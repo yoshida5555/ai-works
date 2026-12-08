@@ -40,8 +40,8 @@
       "id": "T-006",
       "priority": 2,
       "category": "research",
-      "title": "世界市場スコアの未確認項目を一次情報で埋める（ITU・各国統計・Google Trends等）",
-      "status": "todo"
+      "title": "世界市場スコアの未確認項目を一次情報で埋める（済：ITUネット利用率・AI3社提供国・Stripe対応国 / 残：PPP・人口・Google Trends・生成AI利用率・法規制・越境決済）",
+      "status": "doing"
     },
     {
       "id": "T-007",

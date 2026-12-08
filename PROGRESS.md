@@ -21,3 +21,4 @@
 - 2026-12-09 00:59 JST `qc` → **succeeded** 動画全12本合格後の品質検査
 - 2026-12-09 01:00 JST `web` → **succeeded** LPのスマホ幅で長い英単語のはみ出し対策（CIで検出）
 - 2026-12-09 01:02 JST `metrics` → **succeeded** scheduled run (fresh session) verification
+- 2026-12-09 05:50 JST `research` → **succeeded** T-006 一次データ第1回：ITUネット利用率・AI3社提供国・Stripe対応国

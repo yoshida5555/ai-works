@@ -108,6 +108,20 @@
       ],
       "deterministic_ok": true,
       "finished": "2026-12-09T01:02:35.108975+09:00"
+    },
+    "research": {
+      "started": "2026-12-09T05:49:21.943099+09:00",
+      "status": "succeeded",
+      "steps": [
+        {
+          "step": "research_lint",
+          "status": "ok",
+          "attempt": 1,
+          "sec": 0.0
+        }
+      ],
+      "deterministic_ok": true,
+      "finished": "2026-12-09T05:50:58.315170+09:00"
     }
   },
   "halted": {},
@@ -115,11 +129,12 @@
     "web": 0,
     "qc": 0,
     "video": 0,
-    "metrics": 0
+    "metrics": 0,
+    "research": 0
   },
   "last_run": {
-    "job": "metrics",
+    "job": "research",
     "status": "succeeded",
-    "at": "2026-12-09T01:02:35.109009+09:00"
+    "at": "2026-12-09T05:50:58.315209+09:00"
   }
 }
