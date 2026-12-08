@@ -20,9 +20,10 @@
       "lessons_complete": [
         1,
         2,
-        3
+        3,
+        4
       ],
-      "prompts": 10,
+      "prompts": 15,
       "sale_status": "not_on_sale",
       "free_pdf": "products/accounting/{lang}/free/AIWORKS_free_prompts_{lang}.pdf"
     }
@@ -122,6 +123,38 @@
       ],
       "deterministic_ok": true,
       "finished": "2026-12-09T05:50:58.315170+09:00"
+    },
+    "content": {
+      "started": "2026-12-09T06:54:41.524870+09:00",
+      "status": "succeeded",
+      "steps": [
+        {
+          "step": "sample_data",
+          "status": "ok",
+          "attempt": 1,
+          "sec": 0.0
+        },
+        {
+          "step": "i18n_check",
+          "status": "ok",
+          "attempt": 1,
+          "sec": 0.0
+        },
+        {
+          "step": "build",
+          "status": "ok",
+          "attempt": 1,
+          "sec": 5.9
+        },
+        {
+          "step": "tests",
+          "status": "ok",
+          "attempt": 1,
+          "sec": 0.2
+        }
+      ],
+      "deterministic_ok": true,
+      "finished": "2026-12-09T07:01:35.760297+09:00"
     }
   },
   "halted": {},
@@ -130,11 +163,12 @@
     "qc": 0,
     "video": 0,
     "metrics": 0,
-    "research": 0
+    "research": 0,
+    "content": 0
   },
   "last_run": {
-    "job": "research",
+    "job": "content",
     "status": "succeeded",
-    "at": "2026-12-09T05:50:58.315209+09:00"
+    "at": "2026-12-09T07:01:35.760309+09:00"
   }
 }

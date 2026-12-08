@@ -90,5 +90,75 @@
     "tax": 110.0,
     "total": 1210.0,
     "due": "2026-11-30"
-  }
+  },
+  "contract": {
+    "fee_monthly": 2200.0,
+    "included_hours": 20,
+    "overtime_rate": 80.0,
+    "late_interest_pct": "14.6",
+    "start": "2026-04-01",
+    "end": "2027-03-31",
+    "renewal_notice_months": 3,
+    "renewal_deadline": "2026-12-31",
+    "termination_notice_days": 60,
+    "liability_months": 6,
+    "liability_cap_at_current_fee": 13200.0,
+    "confidentiality_years": 3
+  },
+  "kpi": {
+    "sep": {
+      "gross_margin": "40.00",
+      "ad_ratio": "2.50",
+      "op_margin": "5.80",
+      "sga_ratio": "34.20"
+    },
+    "oct": {
+      "gross_margin": "37.00",
+      "ad_ratio": "6.52",
+      "op_margin": "0.53",
+      "sga_ratio": "36.47"
+    }
+  },
+  "bank_payers": [
+    {
+      "desc": "TRANSFER AOZORA TRADING",
+      "deposit": 5500.0,
+      "withdrawal": 0.0
+    },
+    {
+      "desc": "DIRECT DEBIT RENT",
+      "deposit": 0.0,
+      "withdrawal": 3300.0
+    },
+    {
+      "desc": "TRANSFER MIDORI INDUSTRIES",
+      "deposit": 4180.0,
+      "withdrawal": 0.0
+    },
+    {
+      "desc": "PAYROLL",
+      "deposit": 0.0,
+      "withdrawal": 12500.0
+    },
+    {
+      "desc": "TRANSFER YAMANAMI STORE",
+      "deposit": 0.0,
+      "withdrawal": 2750.0
+    },
+    {
+      "desc": "TRANSFER FEE",
+      "deposit": 0.0,
+      "withdrawal": 6.6
+    },
+    {
+      "desc": "TRANSFER KOGERA TRADING",
+      "deposit": 1320.0,
+      "withdrawal": 0.0
+    },
+    {
+      "desc": "INTEREST",
+      "deposit": 0.12,
+      "withdrawal": 0.0
+    }
+  ]
 }

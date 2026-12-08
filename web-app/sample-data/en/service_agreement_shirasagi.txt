@@ -1,0 +1,41 @@
+SERVICE AGREEMENT (sample, fictional)
+
+This agreement is between Minato Goods Co. (fictional company, the "Client") and Shirasagi Systems Inc. (fictional company, the "Provider").
+
+Article 1 (Purpose)
+The Client engages the Provider to maintain the Client's inventory management system (the "Services").
+
+Article 2 (Scope)
+The Services consist of incident response, answering inquiries and one monthly operations report.
+
+Article 3 (Fees)
+1. The fee is 2,200.00 per month, excluding sales tax. Sales tax, if any, is paid by the Client in addition.
+2. If work on the Services exceeds 20 hours in a month, the Client pays an additional 80.00 per hour, excluding tax, for the excess hours.
+
+Article 4 (Payment)
+Fees are invoiced as of the last day of each month and paid by bank transfer to the Provider's designated account by the last day of the following month. The Client bears transfer fees.
+
+Article 5 (Term)
+This agreement runs from April 1, 2026 to March 31, 2027. Unless either party gives written notice at least 3 months before the end of the term, it renews automatically for another 1 year on the same terms, and likewise thereafter.
+
+Article 6 (Late payment)
+If the Client pays late, the Client pays late-payment interest at 14.6% per year from the day after the due date until payment.
+
+Article 7 (Subcontracting)
+The Provider may subcontract part of the Services only with the Client's prior written consent.
+
+Article 8 (Termination for convenience)
+The Client may terminate this agreement by giving the Provider written notice at least 60 days in advance.
+
+Article 9 (Confidentiality)
+Each party shall not disclose the other party's confidential information learned under this agreement to any third party. This obligation survives for 3 years after the agreement ends.
+
+Article 10 (Liability)
+The Provider's liability for damages under this agreement is capped at the total fees the Client paid the Provider in the 6 months before the month in which the damage occurred, except in cases of the Provider's willful misconduct or gross negligence.
+
+Article 11 (Good-faith discussion)
+Matters not covered by this agreement will be settled by good-faith discussion between the parties.
+
+March 20, 2026
+Client: Minato Goods Co. (fictional company)
+Provider: Shirasagi Systems Inc. (fictional company)

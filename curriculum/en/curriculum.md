@@ -11,7 +11,7 @@
 | 1 | What AI can and cannot do in accounting work | Your AI task sorting table | draft_complete |
 | 2 | Prompt basics for accounting work (the 5 boxes) | A 5-box prompt and draft expense accounts | draft_complete |
 | 3 | Bringing AI into your workflow | Month-end close procedure with AI touchpoints | draft_complete |
-| 4 | Reading long documents and contracts | Key terms table with source references | planned |
+| 4 | Reading long documents and contracts | Key terms table with source references | draft_complete |
 | 5 | Working with Excel and spreadsheets | AI-written formulas and a test table | planned |
 | 6 | Cleaning and reshaping accounting data | A cleaned transaction list | planned |
 | 7 | Checking AI output and avoiding hallucinations | Your own verification checklist | planned |

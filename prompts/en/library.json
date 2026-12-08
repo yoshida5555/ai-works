@@ -679,5 +679,333 @@
     "_i18n": "ok",
     "region_dependency": "low",
     "sale_ready": true
+  },
+  {
+    "id": "ACC-011",
+    "title": "Turn a contract into a key terms table (payment, renewal, termination)",
+    "job": [
+      "Accountant",
+      "Finance staff"
+    ],
+    "task": "Contract reading",
+    "category": "AI basics",
+    "difficulty": 2,
+    "purpose": "Pull only the money and deadline terms out of a long contract, with article numbers and exact quotes, so nothing is missed",
+    "inputs": [
+      "Contract text",
+      "Your side of the contract (e.g. Client / Provider)"
+    ],
+    "ai": [
+      "ChatGPT",
+      "Claude",
+      "Gemini"
+    ],
+    "plan": "Pasting text works on free plans. Long contracts (roughly 20+ pages) may exceed free-plan input limits, so paste them a few articles at a time",
+    "free": false,
+    "day": 4,
+    "form_fields": [
+      {
+        "key": "party",
+        "label": "Your side of the contract (as the contract names it)",
+        "type": "text",
+        "placeholder": "e.g. Client (the party buying the service)",
+        "required": true
+      },
+      {
+        "key": "focus",
+        "label": "Anything you especially want to know (optional)",
+        "type": "textarea",
+        "placeholder": "e.g. deadline to stop auto-renewal, extra fees",
+        "required": false
+      },
+      {
+        "key": "contract",
+        "label": "Contract text (hide company and personal names before pasting)",
+        "type": "textarea",
+        "placeholder": "Article 1 (Purpose)...",
+        "required": true
+      }
+    ],
+    "template": "You are an assistant helping an accountant. Read the contract below and list, as a table, the terms that accounting needs to track. We are the \"{{party}}\" in the contract.\n\n# Table columns\nItem | Term (short) | Article | Exact quote from the contract\n\n# Items to always check\nFees | Extra fees | Payment terms (invoice date, due date, who pays transfer fees) | Term | Auto-renewal and conditions | Deadline to give notice to stop renewal | Termination | Late-payment interest | Liability cap | Confidentiality period | Subcontracting\n\n# Especially want to know\n{{focus}}\n\n# Rules\n- If an item is not in the contract, write \"not stated\". Do not guess.\n- If you calculated a date or amount yourself, mark it \"(calculated)\" and show the formula.\n- Quote the contract word for word.\n- After the table, list \"Items not stated\" and \"Points to check with legal or an expert\". Do not judge legal validity.\n\n# Contract\n{{contract}}",
+    "input_example": {
+      "party": "Client (the party buying the service)",
+      "focus": "Deadline to stop auto-renewal",
+      "contract": "(sample-data/en/service_agreement_shirasagi.txt)"
+    },
+    "output_example": "| Item | Term | Article | Quote |\n|---|---|---|---|\n| Fees | 2,200.00 per month, excluding sales tax; tax paid in addition | Art. 3(1) | \"The fee is 2,200.00 per month, excluding sales tax.\" |\n| Extra fees | 80.00 per hour, excluding tax, for hours over 20 in a month | Art. 3(2) | \"If work on the Services exceeds 20 hours in a month, the Client pays an additional 80.00 per hour, excluding tax, for the excess hours.\" |\n| Payment terms | Invoiced at month end; paid by the last day of the following month. We (Client) pay transfer fees | Art. 4 | \"...paid by bank transfer...by the last day of the following month. The Client bears transfer fees.\" |\n| Term | April 1, 2026 to March 31, 2027 | Art. 5 | \"This agreement runs from April 1, 2026 to March 31, 2027.\" |\n| Auto-renewal | Yes. Renews for 1 year at a time on the same terms unless written notice is given | Art. 5 | \"Unless either party gives written notice at least 3 months before the end of the term, it renews automatically for another 1 year\" |\n| Deadline to stop renewal | By December 31, 2026 (calculated: 3 months before March 31, 2027) | Art. 5 | Same as above |\n| Termination | Client may terminate with 60 days' written notice. Termination by the Provider: not stated | Art. 8 | \"The Client may terminate this agreement by giving the Provider written notice at least 60 days in advance.\" |\n| Late-payment interest | 14.6% per year | Art. 6 | \"late-payment interest at 14.6% per year\" |\n| Liability cap | Total fees paid in the 6 months before the month of the damage; no cap for willful misconduct or gross negligence. (calculated: 2,200.00 x 6 months = 13,200.00, if there were no extra fees) | Art. 10 | \"capped at the total fees the Client paid the Provider in the 6 months before the month in which the damage occurred\" |\n| Confidentiality period | 3 years after the agreement ends | Art. 9 | \"This obligation survives for 3 years after the agreement ends.\" |\n| Subcontracting | Needs the Client's prior written consent | Art. 7 | \"only with the Client's prior written consent\" |\n\nItems not stated\n- How fees can be changed\n- Termination by the Provider\n- Governing law and court for disputes\n\nPoints to check with legal or an expert\n- How \"at least 3 months before\" is counted (is December 31, 2026 right?)\n- Whether the liability cap includes tax and extra fees",
+    "verification": [
+      "Each amount, date and rate in the table matches the quoted text",
+      "You recalculated every \"(calculated)\" item yourself",
+      "You searched the contract for each \"not stated\" item to confirm it really is missing",
+      "Deadlines such as the renewal notice date are in your team calendar"
+    ],
+    "cautions": [
+      "Before entering a real contract, check your company's AI policy and the contract's confidentiality clause. If not allowed, practice on a copy with names and amounts hidden.",
+      "AI cannot judge whether a contract is valid or favorable. Contract law differs by country; legal judgment belongs to your legal team or a qualified lawyer."
+    ],
+    "last_verified": "2026-12-09",
+    "verification_status": "Example output written by the producer (Claude). Numbers checked automatically against the sample data. Not yet tested in consumer apps",
+    "version": "1.0.0",
+    "_i18n": "ok",
+    "region_dependency": "high",
+    "sale_ready": false
+  },
+  {
+    "id": "ACC-012",
+    "title": "Describe the total you need and get Excel formulas plus a way to check them",
+    "job": [
+      "Accountant"
+    ],
+    "task": "Spreadsheet formulas",
+    "category": "Daily work",
+    "difficulty": 1,
+    "purpose": "Get working formulas without knowing functions, just by describing the totals you need, plus a way to confirm the answers are right",
+    "inputs": [
+      "How your table is laid out (column names and contents)",
+      "What you want to total or count"
+    ],
+    "ai": [
+      "ChatGPT",
+      "Claude",
+      "Gemini"
+    ],
+    "plan": "Works on free plans (you share only the column layout, not the data)",
+    "free": false,
+    "day": 5,
+    "form_fields": [
+      {
+        "key": "app",
+        "label": "Spreadsheet app",
+        "type": "text",
+        "placeholder": "e.g. Excel (Microsoft 365), Google Sheets",
+        "required": true
+      },
+      {
+        "key": "columns",
+        "label": "Table layout (column letters, headings, row range)",
+        "type": "textarea",
+        "placeholder": "e.g. Column A Date, Column B Description... (rows 2-21)",
+        "required": true
+      },
+      {
+        "key": "goal",
+        "label": "What you want to calculate (bullet points)",
+        "type": "textarea",
+        "placeholder": "e.g. total amount, total per account",
+        "required": true
+      }
+    ],
+    "template": "Write formulas for {{app}}. I am not familiar with formulas.\n\n# Table layout\n{{columns}}\n\n# What I want\n{{goal}}\n\n# Output\n1. For each item: cell to enter | formula (ready to copy) | what it does (one plain sentence)\n2. Test table: how to check each answer without formulas (filters, the sum shown in the status bar, etc.)\n3. Three common errors (such as #VALUE!) and how to fix them\n\n# Rules\n- Do not use columns or rows that are not in the layout.\n- Only use functions available in {{app}}.\n- Do not write the calculated results (I will check them in my own sheet).",
+    "input_example": {
+      "app": "Excel (Microsoft 365)",
+      "columns": "Column A Date, Column B Description, Column C Amount (incl. tax), Column D Account. Headings in row 1, data in rows 2-21 (sample-data/en/expenses_2026-10_answer.csv)",
+      "goal": "- Total amount\n- Total for Travel\n- Number of entries\n- Number of entries of 100.00 or more"
+    },
+    "output_example": "1. Formulas\n| What | Cell | Formula | What it does |\n|---|---|---|---|\n| Total amount | F2 | =SUM(C2:C21) | Adds rows 2-21 of column C |\n| Total for Travel | F3 | =SUMIFS(C2:C21,D2:D21,\"Travel\") | Adds column C only where column D is \"Travel\" |\n| Number of entries | F4 | =COUNTA(B2:B21) | Counts rows with a description |\n| Entries of 100.00 or more | F5 | =COUNTIF(C2:C21,\">=100\") | Counts rows where column C is 100 or more |\n\n2. Test table (answers with the sample data)\n| Formula | Value you should see | How to check without formulas |\n|---|---|---|\n| Total amount | 3,287.46 | Select C2:C21 and read \"Sum\" in the status bar |\n| Total for Travel | 348.20 | Filter column D to \"Travel\", select column C, read \"Sum\" |\n| Number of entries | 20 | Read \"Count\" in the status bar |\n| Entries of 100.00 or more | 5 | Filter column C to \"100 or more\" and count the rows |\n\n3. Common errors\n- #VALUE!: amounts stored as text -> select the column and use \"Convert to Number\"\n- Result is 0: spaces before/after the account name -> make a helper column with =TRIM(D2)\n- #NAME?: misspelled function name -> retype it",
+    "verification": [
+      "The formula result matches the filter + status-bar sum",
+      "Ranges (such as C2:C21) reach the last row of data",
+      "The condition text (account name) matches the table exactly"
+    ],
+    "cautions": [
+      "You don't need to paste real amounts or names; the column layout is enough for the AI to write formulas.",
+      "The \"value you should see\" column is for the course sample data. In your own sheet, check with filters and the status-bar sum."
+    ],
+    "last_verified": "2026-12-09",
+    "verification_status": "Example output written by the producer (Claude). Numbers checked automatically against the sample data. Not yet tested in consumer apps",
+    "version": "1.0.0",
+    "_i18n": "ok",
+    "region_dependency": "low",
+    "sale_ready": true
+  },
+  {
+    "id": "ACC-013",
+    "title": "Clean up bank statement descriptions and match them to customer names",
+    "job": [
+      "Accountant"
+    ],
+    "task": "Data cleanup",
+    "category": "Daily work",
+    "difficulty": 2,
+    "purpose": "Turn abbreviated, inconsistent bank descriptions into your official customer and supplier names so you can total and match them",
+    "inputs": [
+      "Bank statement (CSV contents)",
+      "List of customers and suppliers (official names)"
+    ],
+    "ai": [
+      "ChatGPT",
+      "Claude",
+      "Gemini"
+    ],
+    "plan": "Works on free plans (up to about 100 rows; paste larger statements in parts)",
+    "free": false,
+    "day": 6,
+    "form_fields": [
+      {
+        "key": "partners",
+        "label": "Customer and supplier list (one official name per line)",
+        "type": "textarea",
+        "placeholder": "Aozora Trading Co.\nMidori Industries Ltd.",
+        "required": true
+      },
+      {
+        "key": "statement",
+        "label": "Bank statement (paste the CSV contents; remove account numbers)",
+        "type": "textarea",
+        "placeholder": "Date,Description,Deposit,Withdrawal,Balance",
+        "required": true
+      }
+    ],
+    "template": "Clean up the descriptions in the bank statement below and match each one to an official name from the list.\n\n# Output table\nDate | Original description | Cleaned description | Counterparty (official name from the list) | Deposit | Withdrawal | Confidence (high / medium / low)\n\n# Rules\n- Make descriptions easy to read: normal capitalization, no codes or truncation marks.\n- If the counterparty is not in the list, leave that column blank and write only what the description shows (rent, payroll, etc.).\n- If two or more names in the list look similar, set confidence to medium or lower and show both candidates.\n- Do not change any amount. Leave out the \"Opening balance\" row and use it for the check.\n- After the table, calculate \"Check: opening balance + total deposits - total withdrawals = balance on the last row\" and write match / no match.\n\n# Customer and supplier list\n{{partners}}\n\n# Bank statement\n{{statement}}",
+    "input_example": {
+      "partners": "Aozora Trading Co.\nMidori Industries Ltd.\nYamanami Store\nKogera Trading Co.\nKogera Industries Ltd.",
+      "statement": "(sample-data/en/bank_statement_2026-10.csv)"
+    },
+    "output_example": "| Date | Original description | Cleaned description | Counterparty | Deposit | Withdrawal | Confidence |\n|---|---|---|---|---|---|---|\n| 2026-10-05 | TRANSFER AOZORA TRADING | Transfer from Aozora Trading | Aozora Trading Co. | 5,500.00 |  | High |\n| 2026-10-10 | DIRECT DEBIT RENT | Direct debit: rent | (not in list: rent) |  | 3,300.00 | High |\n| 2026-10-15 | TRANSFER MIDORI INDUSTRIES | Transfer from Midori Industries | Midori Industries Ltd. | 4,180.00 |  | High |\n| 2026-10-20 | PAYROLL | Payroll | (not in list: payroll) |  | 12,500.00 | High |\n| 2026-10-25 | TRANSFER YAMANAMI STORE | Transfer to Yamanami Store | Yamanami Store |  | 2,750.00 | High |\n| 2026-10-25 | TRANSFER FEE | Bank transfer fee | (not in list: bank fee) |  | 6.60 | High |\n| 2026-10-28 | TRANSFER KOGERA TRADING | Transfer from Kogera Trading | Kogera Trading Co. (candidate: Kogera Industries Ltd.) | 1,320.00 |  | Medium |\n| 2026-10-31 | INTEREST | Interest received | (not in list: interest) | 0.12 |  | High |\n\nCheck: opening balance 32,000.00 + total deposits 11,000.12 - total withdrawals 18,556.60 = 24,443.52 -> matches the last row\n\nPoints to confirm\n- The 10/28 deposit says \"Trading\", so Kogera Trading Co. is likely, but confirm against the invoice amount.",
+    "verification": [
+      "The check says \"match\" and you confirmed it with a calculator",
+      "Row count equals the original statement (excluding the opening balance)",
+      "Medium and low confidence rows were checked against invoices or expected receipts",
+      "No amount changed (compare side by side with the original CSV)"
+    ],
+    "cautions": [
+      "Remove account numbers and personal names (such as payroll recipients) before pasting.",
+      "Even when the AI picks a counterparty, a person confirms the match against the invoice."
+    ],
+    "last_verified": "2026-12-09",
+    "verification_status": "Example output written by the producer (Claude). Numbers checked automatically against the sample data. Not yet tested in consumer apps",
+    "version": "1.0.0",
+    "_i18n": "ok",
+    "region_dependency": "low",
+    "sale_ready": true
+  },
+  {
+    "id": "ACC-014",
+    "title": "Draft a journal entry and the points to check from an invoice",
+    "job": [
+      "Accountant"
+    ],
+    "task": "Journal entry draft",
+    "category": "Daily work",
+    "difficulty": 2,
+    "purpose": "Get a draft journal entry from an invoice plus a list of the account and timing questions to settle, so decisions take less preparation",
+    "inputs": [
+      "Invoice text",
+      "How your company records sales tax / VAT",
+      "Accounts your company commonly uses"
+    ],
+    "ai": [
+      "ChatGPT",
+      "Claude",
+      "Gemini"
+    ],
+    "plan": "Works on free plans",
+    "free": false,
+    "day": 9,
+    "form_fields": [
+      {
+        "key": "method",
+        "label": "How you record sales tax / VAT",
+        "type": "text",
+        "placeholder": "e.g. VAT recorded separately as input tax",
+        "required": true
+      },
+      {
+        "key": "accounts",
+        "label": "Accounts you commonly use (optional)",
+        "type": "textarea",
+        "placeholder": "e.g. Outsourcing, Advertising, Accounts payable, Input VAT",
+        "required": false
+      },
+      {
+        "key": "invoice",
+        "label": "Invoice text (copy and paste)",
+        "type": "textarea",
+        "placeholder": "Invoice no., items, amounts...",
+        "required": true
+      }
+    ],
+    "template": "You are an assistant helping an accountant. As the company that received the invoice below, draft a journal entry. The final decision will be made by me, my manager and our accountant.\n\n# Assumptions\n- Tax recording: {{method}}\n- Common accounts: {{accounts}}\n\n# Output\n1. Draft entry table: Date | Debit account | Debit | Credit account | Credit | Memo\n2. Check: do total debits, total credits and the invoice total match?\n3. Points to check: account choice, posting date, expense vs. asset, tax treatment, etc. For each, write why it is unclear and who to ask about what\n\n# Rules\n- Use only the amounts on the invoice.\n- If more than one account could apply, list the candidates and mark \"to confirm\".\n- If you mention a tax rule or standard, add \"check the current version\".\n\n# Invoice\n{{invoice}}",
+    "input_example": {
+      "method": "Sales tax recorded separately (input tax)",
+      "accounts": "Outsourcing, Advertising, Accounts payable, Input tax",
+      "invoice": "(sample-data/en/invoice_kawasemi_2026-10.txt)"
+    },
+    "output_example": "1. Draft entry\n| Date | Debit account | Debit | Credit account | Credit | Memo |\n|---|---|---|---|---|---|\n| 2026-10-31 | Outsourcing (to confirm) | 800.00 | Accounts payable | 1,210.00 | Kawasemi Design, product packaging design |\n| 2026-10-31 | Advertising | 300.00 |  |  | Kawasemi Design, promotional flyers x2 |\n| 2026-10-31 | Input tax | 110.00 |  |  | 10% |\n\n2. Check\nTotal debits 800.00 + 300.00 + 110.00 = 1,210.00 / total credits 1,210.00 / invoice total 1,210.00 -> match\n\n3. Points to check\n- Packaging design: outsourcing or advertising, or capitalize as an asset? If your chart of accounts doesn't say, ask your manager\n- Posting date: invoice date (10/31) or delivery date? Check the delivery note\n- Input tax: can this tax be reclaimed in your country? If not, include it in the expense. Ask your accountant\n- Due date 2026-11-30: add to the payment schedule",
+    "verification": [
+      "Total debits, total credits and the invoice total all match",
+      "No amount differs from the invoice",
+      "For each \"to confirm\" point, you decided whether company rules, your manager or your accountant will settle it"
+    ],
+    "cautions": [
+      "A person makes the final decision and posts the entry. Do not enter the AI's draft into your accounting software as is.",
+      "Accounts and tax treatment differ by country and company. The English edition of this lesson will not be sold until reviewed by a qualified local expert."
+    ],
+    "last_verified": "2026-12-09",
+    "verification_status": "Example output written by the producer (Claude). Numbers checked automatically against the sample data. Not yet tested in consumer apps",
+    "version": "1.0.0",
+    "_i18n": "ok",
+    "region_dependency": "high",
+    "sale_ready": false
+  },
+  {
+    "id": "ACC-015",
+    "title": "Build KPI candidates and formulas from your monthly P&L",
+    "job": [
+      "Accountant",
+      "Finance staff"
+    ],
+    "task": "KPI design",
+    "category": "Financial analysis",
+    "difficulty": 2,
+    "purpose": "From monthly P&L data, list the indicators (KPIs) worth tracking each month, with Excel formulas and the latest values",
+    "inputs": [
+      "Monthly P&L data (CSV)",
+      "Your industry and why you look at the numbers"
+    ],
+    "ai": [
+      "ChatGPT",
+      "Claude",
+      "Gemini"
+    ],
+    "plan": "Works on free plans",
+    "free": false,
+    "day": 16,
+    "form_fields": [
+      {
+        "key": "business",
+        "label": "Industry and why you look at the numbers",
+        "type": "textarea",
+        "placeholder": "e.g. Wholesale of household goods. Want to know quickly why profit fell",
+        "required": true
+      },
+      {
+        "key": "data",
+        "label": "Monthly P&L data (CSV contents, including the heading row)",
+        "type": "textarea",
+        "placeholder": "Month,Revenue,Cost of sales,...",
+        "required": true
+      }
+    ],
+    "template": "Using the monthly P&L data below, suggest up to 5 KPIs (key indicators) worth tracking every month.\n\n# Company and purpose\n{{business}}\n\n# Output\n1. KPI table: KPI | What it tells you (one plain line) | Formula (in words) | Excel formula (cell references in the pasted table) | Values for the last 2 months\n2. What the data shows (facts only)\n3. What to find out (anything involving guesses goes here)\n\n# Rules\n- KPIs that need data not provided (customer counts, inventory, etc.) go in a separate list marked \"needs more data\".\n- Round rates to 2 decimal places and show the formula.\n- Write Excel formulas assuming the data, including headings, was pasted starting at cell A1.\n\n# Data\n{{data}}",
+    "input_example": {
+      "business": "Wholesale of household goods (fictional company). Want to know quickly why profit fell in October",
+      "data": "(sample-data/en/monthly_pl_2026.csv. Pasted at A1, September is row 7 and October is row 8)"
+    },
+    "output_example": "1. KPI candidates\n| KPI | What it tells you | Formula | Excel (October) | Sep | Oct |\n|---|---|---|---|---|---|\n| Gross margin | Share of revenue left after cost of sales | Gross profit / Revenue | =D8/B8 | 40.00% | 37.00% |\n| Advertising ratio | How much of revenue went to advertising | Advertising / Revenue | =G8/B8 | 2.50% | 6.52% |\n| SG&A ratio | Weight of all operating expenses vs. revenue | Total SG&A / Revenue | =I8/B8 | 34.20% | 36.47% |\n| Operating margin | How much profit the core business keeps | Operating profit / Revenue | =J8/B8 | 5.80% | 0.53% |\n| Revenue growth (MoM) | How fast revenue is growing | This month / Last month - 1 | =B8/B7-1 | - | 6.25% |\n\nNeeds more data: average order value, inventory days (no customer or inventory data)\n\n2. What the data shows\n- October revenue grew 6.25% over September, but gross margin fell from 40.00% to 37.00%\n- The advertising ratio rose from 2.50% to 6.52%\n- As a result, operating margin fell from 5.80% to 0.53%\n\n3. What to find out\n- Why gross margin fell (discounts, higher purchase prices, product mix? These are guesses; ask Sales and Purchasing)\n- Whether the advertising shows up in sales from November",
+    "verification": [
+      "You recalculated each KPI with the Excel formula and got the same value",
+      "Cell references (such as B8) match the rows and columns in your sheet",
+      "\"What the data shows\" contains no causes that aren't in the data"
+    ],
+    "cautions": [
+      "These KPIs are a starting point. Agree on the final set with your manager to fit company goals and industry practice."
+    ],
+    "last_verified": "2026-12-09",
+    "verification_status": "Example output written by the producer (Claude). Numbers checked automatically against the sample data. Not yet tested in consumer apps",
+    "version": "1.0.0",
+    "_i18n": "ok",
+    "region_dependency": "low",
+    "sale_ready": true
   }
 ]

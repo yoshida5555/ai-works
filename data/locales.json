@@ -20,6 +20,6 @@
   },
   "region_dependent_content": {
     "rule": "会計・税務・法律など地域固有の判断を含む項目は、翻訳だけで販売しない。expert_review が approved になるまで locale 版は sale_ready=false。",
-    "prompt_dependency": {"ACC-001": "low", "ACC-002": "low", "ACC-003": "low", "ACC-004": "high", "ACC-005": "medium", "ACC-006": "high", "ACC-007": "low", "ACC-008": "low", "ACC-009": "low", "ACC-010": "low"}
+    "prompt_dependency": {"ACC-001": "low", "ACC-002": "low", "ACC-003": "low", "ACC-004": "high", "ACC-005": "medium", "ACC-006": "high", "ACC-007": "low", "ACC-008": "low", "ACC-009": "low", "ACC-010": "low", "ACC-011": "high", "ACC-012": "low", "ACC-013": "low", "ACC-014": "high", "ACC-015": "low"}
   }
 }

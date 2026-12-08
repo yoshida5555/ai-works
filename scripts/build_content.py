@@ -58,6 +58,13 @@ BEGINNER_CHECK = {
 }
 
 
+
+def vref(lang, vid, md=True):
+    """動画の参照。まだ生成されていない動画は「未制作」と明示する（存在しないファイルを案内しない）。"""
+    if (ROOT / "video-factory" / "renders" / lang / f"{vid}.mp4").exists():
+        return f"`video-factory/renders/{lang}/{vid}.mp4`" if md else vid
+    return f"{vid}（未制作）" if lang == "ja" else f"{vid} (not yet produced)"
+
 def level1(p, lang):
     ph = "【ここに入力】" if lang == "ja" else "[PASTE HERE]"
     import re
@@ -107,8 +114,8 @@ def lesson_md(b, l):
     o += ["", f"## 12. {t['advanced']}"]
     for a in l["advanced_prompts"]:
         o += [f"### {a['title']}", "```text", a["prompt"], "```"]
-    o += ["", f"## 13. {t['videos']}", f"- {t['explainer']}: `video-factory/renders/{lang}/{l['videos']['explainer']}.mp4`",
-          f"- {t['short']}: `video-factory/renders/{lang}/{l['videos']['short']}.mp4`", "", f"## 14. {t['quiz']}"]
+    o += ["", f"## 13. {t['videos']}", f"- {t['explainer']}: {vref(lang, l['videos']['explainer'])}",
+          f"- {t['short']}: {vref(lang, l['videos']['short'])}", "", f"## 14. {t['quiz']}"]
     for i, q in enumerate(l["quiz"], 1):
         o += [f"{i}. {q['q']}"] + [f"   - ({chr(97+j)}) {c}" for j, c in enumerate(q["choices"])]
     o += ["", f"<details><summary>{t['answers']}</summary>", ""] + [f"{i}. ({chr(97+q['answer'])}) {q['explain']}" for i, q in enumerate(l["quiz"], 1)] + ["", "</details>", ""]
@@ -177,7 +184,7 @@ def lesson_html(b, l):
     h.append(f"<h2>10. {t['check']}</h2><ul class='ck'>" + "".join(f"<li>{E(c)}</li>" for c in l["checklist"]) + "</ul>")
     h.append(f"<h2>11. {t['mistakes']}</h2><ul>" + "".join(f"<li><b>{E(m['problem'])}</b> → {E(m['fix'])}</li>" for m in l["mistakes"] + st["recover"]) + "</ul>")
     h.append(f"<h2>12. {t['advanced']}</h2>" + "".join(f"<h3>{E(a['title'])}</h3><pre>{E(a['prompt'])}</pre>" for a in l["advanced_prompts"]))
-    h.append(f"<h2>13. {t['videos']}</h2><p>{t['explainer']}: {l['videos']['explainer']} ／ {t['short']}: {l['videos']['short']}</p>")
+    h.append(f"<h2>13. {t['videos']}</h2><p>{t['explainer']}: {E(vref(lang, l['videos']['explainer'], md=False))} ／ {t['short']}: {E(vref(lang, l['videos']['short'], md=False))}</p>")
     h.append(f"<h2>14. {t['quiz']}</h2><ol>" + "".join(f"<li>{E(q['q'])}<br>" + " ".join(f"({chr(97+j)}) {E(c)}" for j, c in enumerate(q["choices"])) + "</li>" for q in l["quiz"]) + "</ol>")
     h.append(f"<p class='meta'>{t['answers']}: " + " ／ ".join(f"{i}-({chr(97+q['answer'])})" for i, q in enumerate(l["quiz"], 1)) + "</p>")
     h.append(f"<p class='meta'>{t['fictional']}</p>")

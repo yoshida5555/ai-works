@@ -89,5 +89,75 @@
     "tax": 11000,
     "total": 121000,
     "due": "2026-11-30"
-  }
+  },
+  "contract": {
+    "fee_monthly": 220000,
+    "included_hours": 20,
+    "overtime_rate": 8000,
+    "late_interest_pct": "14.6",
+    "start": "2026-04-01",
+    "end": "2027-03-31",
+    "renewal_notice_months": 3,
+    "renewal_deadline": "2026-12-31",
+    "termination_notice_days": 60,
+    "liability_months": 6,
+    "liability_cap_at_current_fee": 1320000,
+    "confidentiality_years": 3
+  },
+  "kpi": {
+    "sep": {
+      "gross_margin": "40.00",
+      "ad_ratio": "2.50",
+      "op_margin": "5.80",
+      "sga_ratio": "34.20"
+    },
+    "oct": {
+      "gross_margin": "37.00",
+      "ad_ratio": "6.52",
+      "op_margin": "0.53",
+      "sga_ratio": "36.47"
+    }
+  },
+  "bank_payers": [
+    {
+      "desc": "振込 ｱｵｿﾞﾗｼｮｳｼﾞ(ｶ",
+      "deposit": 550000,
+      "withdrawal": 0
+    },
+    {
+      "desc": "口座振替 家賃",
+      "deposit": 0,
+      "withdrawal": 330000
+    },
+    {
+      "desc": "振込 ﾐﾄﾞﾘｺｳｷﾞｮｳ(ｶ",
+      "deposit": 418000,
+      "withdrawal": 0
+    },
+    {
+      "desc": "給与振込",
+      "deposit": 0,
+      "withdrawal": 1250000
+    },
+    {
+      "desc": "振込 ﾔﾏﾅﾐｼｮｳﾃﾝ",
+      "deposit": 0,
+      "withdrawal": 275000
+    },
+    {
+      "desc": "振込手数料",
+      "deposit": 0,
+      "withdrawal": 660
+    },
+    {
+      "desc": "振込 ｺｹﾞﾗｼｮｳｼﾞ(ｶ",
+      "deposit": 132000,
+      "withdrawal": 0
+    },
+    {
+      "desc": "受取利息",
+      "deposit": 12,
+      "withdrawal": 0
+    }
+  ]
 }

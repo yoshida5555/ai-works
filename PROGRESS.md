@@ -22,3 +22,4 @@
 - 2026-12-09 01:00 JST `web` → **succeeded** LPのスマホ幅で長い英単語のはみ出し対策（CIで検出）
 - 2026-12-09 01:02 JST `metrics` → **succeeded** scheduled run (fresh session) verification
 - 2026-12-09 05:50 JST `research` → **succeeded** T-006 一次データ第1回：ITUネット利用率・AI3社提供国・Stripe対応国
+- 2026-12-09 07:01 JST `content` → **succeeded** Day 4 教材（契約書読解・日英）とプロンプト ACC-011〜015（日英）、サンプル契約書、数値照合テスト6件を追加

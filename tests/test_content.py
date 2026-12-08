@@ -77,6 +77,98 @@ class TestNumbers(unittest.TestCase):
             self.assertIn(pl["sales_change_pct"] + "%", P["ACC-010"])
 
 
+class TestDay4to16Prompts(unittest.TestCase):
+    """ACC-011〜015 の出力例を、サンプルデータ（契約書・経費・銀行明細・請求書・月次損益）から再計算した値と照合する。"""
+    def setUp(self):
+        self.d = {}
+        for lang in LANGS:
+            exp = json.loads((ROOT / "sample-data" / lang / "expected.json").read_text(encoding="utf-8"))
+            P = {p["id"]: p for p in C.bundle(lang)["prompts"]}
+            self.d[lang] = (exp, P, lambda v, lang=lang: fmt(v, lang))
+
+    def test_contract_terms_in_source_and_output(self):
+        for lang, (exp, P, f) in self.d.items():
+            src = (ROOT / "sample-data" / lang / "service_agreement_shirasagi.txt").read_text(encoding="utf-8")
+            out = P["ACC-011"]["output_example"]
+            ct = exp["contract"]
+            for v in (ct["fee_monthly"], ct["overtime_rate"]):
+                self.assertIn(f(v), src); self.assertIn(f(v), out)
+            self.assertEqual(Decimal(str(ct["liability_cap_at_current_fee"])), Decimal(str(ct["fee_monthly"])) * ct["liability_months"])
+            self.assertIn(f(ct["liability_cap_at_current_fee"]), out)
+            self.assertIn(ct["late_interest_pct"] + "%", src); self.assertIn(ct["late_interest_pct"] + "%", out)
+            for n in (ct["included_hours"], ct["termination_notice_days"], ct["liability_months"], ct["confidentiality_years"], ct["renewal_notice_months"]):
+                self.assertRegex(src, rf"(?<!\d){n}(?!\d)")
+            # 更新を止める期限 = 契約終了日の renewal_notice_months か月前の月末
+            from datetime import date
+            end = date.fromisoformat(ct["end"]); m = end.month - ct["renewal_notice_months"]
+            y, m = (end.year, m) if m > 0 else (end.year - 1, m + 12)
+            import calendar
+            dl = date(y, m, min(end.day, calendar.monthrange(y, m)[1]))
+            self.assertEqual(dl.isoformat(), ct["renewal_deadline"])
+            want = f"{dl.year}年{dl.month}月{dl.day}日" if lang == "ja" else f"{calendar.month_name[dl.month]} {dl.day}, {dl.year}"
+            self.assertIn(want, out)
+            self.assertIn("service_agreement_shirasagi.txt", P["ACC-011"]["input_example"]["contract"])
+
+    def test_excel_formulas_expected_values(self):
+        for lang, (exp, P, f) in self.d.items():
+            rows = list(csv.reader(open(ROOT / "sample-data" / lang / "expenses_2026-10_answer.csv", encoding="utf-8-sig")))[1:]
+            out = P["ACC-012"]["output_example"]
+            travel = "旅費交通費" if lang == "ja" else "Travel"
+            self.assertIn(f(sum(Decimal(r[2]) for r in rows)), out)
+            self.assertIn(f(sum(Decimal(r[2]) for r in rows if r[3] == travel)), out)
+            self.assertIn(f'"{travel}"', out)
+            th = Decimal(10000) if lang == "ja" else Decimal(100)
+            n_big = sum(1 for r in rows if Decimal(r[2]) >= th)
+            self.assertRegex(out, rf"\| {n_big} \|")
+            self.assertRegex(out, rf"\| {len(rows)} \|")
+            self.assertIn("=SUM(C2:C21)", out); self.assertEqual(len(rows), 20)
+
+    def test_bank_cleanup_totals(self):
+        for lang, (exp, P, f) in self.d.items():
+            out = P["ACC-013"]["output_example"]
+            bank = list(csv.reader(open(ROOT / "sample-data" / lang / "bank_statement_2026-10.csv", encoding="utf-8-sig")))[1:]
+            body = bank[1:]
+            dep = sum(Decimal(r[2]) for r in body); wd = sum(Decimal(r[3]) for r in body)
+            self.assertEqual(Decimal(bank[0][4]) + dep - wd, Decimal(bank[-1][4]))
+            for v in (bank[0][4], dep, wd, bank[-1][4]):
+                self.assertIn(f(v), out)
+            for r in body:
+                amt = r[2] if Decimal(r[2]) else r[3]
+                self.assertIn(f"| {f(amt)} |", out, r[1])
+            self.assertEqual(out.count("\n| 2026-10-"), len(body))
+
+    def test_journal_entry_balances(self):
+        for lang, (exp, P, f) in self.d.items():
+            out = P["ACC-014"]["output_example"]
+            inv = exp["invoice"]
+            for k in ("tax", "total"):
+                self.assertIn(f(inv[k]), out)
+            lines = [Decimal(str(v)) * (Decimal(1) if lang == "ja" else Decimal("0.01")) for v in (80000, 30000)]
+            self.assertEqual(sum(lines), Decimal(str(inv["subtotal"])))
+            for v in lines:
+                self.assertIn(f(v), out)
+
+    def test_kpi_values(self):
+        for lang, (exp, P, f) in self.d.items():
+            out = P["ACC-015"]["output_example"]
+            for mon in ("sep", "oct"):
+                for k, v in exp["kpi"][mon].items():
+                    self.assertIn(v + "%", out, f"{lang} {mon} {k}")
+            self.assertIn(exp["monthly_pl"]["sales_change_pct"] + "%", out)
+            rows = list(csv.reader(open(ROOT / "sample-data" / lang / "monthly_pl_2026.csv", encoding="utf-8-sig")))
+            self.assertTrue(rows[6][0].endswith("09") and rows[7][0].endswith("10"), "Excel行番号（9月=7行目・10月=8行目）")
+
+    def test_lesson_day4(self):
+        for lang in LANGS:
+            l = next(x for x in C.bundle(lang)["lessons"] if x["day"] == 4)
+            self.assertEqual(l["main_prompt"], "ACC-011")
+            exp = json.loads((ROOT / "sample-data" / lang / "expected.json").read_text(encoding="utf-8"))
+            txt = json.dumps(l["checklist"], ensure_ascii=False)
+            self.assertIn(fmt(exp["contract"]["fee_monthly"], lang), txt)
+            self.assertIn(fmt(exp["contract"]["overtime_rate"], lang), txt)
+            self.assertEqual(l["expert_review"]["status"], "pending")
+
+
 class TestLessons(unittest.TestCase):
     def test_lessons_complete(self):
         for lang in LANGS:
