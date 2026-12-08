@@ -49,17 +49,38 @@
       ],
       "deterministic_ok": false,
       "finished": "2026-12-09T00:57:14.781204+09:00"
+    },
+    "web": {
+      "started": "2026-12-09T00:57:24.358692+09:00",
+      "status": "succeeded",
+      "steps": [
+        {
+          "step": "build",
+          "status": "ok",
+          "attempt": 1,
+          "sec": 0.1
+        },
+        {
+          "step": "web_smoke",
+          "status": "ok",
+          "attempt": 1,
+          "sec": 7.1
+        }
+      ],
+      "deterministic_ok": true,
+      "finished": "2026-12-09T00:57:31.522427+09:00"
     }
   },
   "halted": {
     "video": "3回連続失敗（2026-12-09T00:57+09:00）。原因調査が必要"
   },
   "consecutive_failures": {
-    "video": 3
+    "video": 3,
+    "web": 0
   },
   "last_run": {
-    "job": "video",
-    "status": "failed",
-    "at": "2026-12-09T00:57:14.781208+09:00"
+    "job": "web",
+    "status": "succeeded",
+    "at": "2026-12-09T00:57:31.522447+09:00"
   }
 }

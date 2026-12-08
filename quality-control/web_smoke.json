@@ -146,7 +146,7 @@
   ],
   [
    "en/pc lesson video present",
-   false
+   true
   ],
   [
    "en/pc quiz feedback",
@@ -206,7 +206,7 @@
   ],
   [
    "en/mobile lesson video present",
-   false
+   true
   ],
   [
    "en/mobile quiz feedback",
@@ -241,8 +241,5 @@
    true
   ]
  ],
- "failed": [
-  "en/pc lesson video present",
-  "en/mobile lesson video present"
- ]
+ "failed": []
 }

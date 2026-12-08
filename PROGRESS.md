@@ -15,3 +15,4 @@
 - 2026-12-09 00:55 JST `video` → **failed** 初回: QC不合格7本の修正後再生成
 - 2026-12-09 00:56 JST `video` → **failed** QC不合格2本の修正後再生成
 - 2026-12-09 00:57 JST `video` → **failed** en short-d01 はみ出し修正
+- 2026-12-09 00:57 JST `web` → **succeeded** 初回: ビルドとWebスモークテスト
