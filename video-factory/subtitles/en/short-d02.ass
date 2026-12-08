@@ -10,12 +10,12 @@ Style: Default,DejaVu Sans,62,&H00FFFFFF,&H00FFFFFF,&H00000000,&HB0202A3A,1,0,0,
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:00.00,0:00:03.86,Default,,0,0,0,,You asked AI to sort your expenses, and\Ngot a wall of text back?
-Dialogue: 0,0:00:04.21,0:00:08.83,Default,,0,0,0,,The problem is missing information. With\Njust 'categorize these expenses',
+Dialogue: 0,0:00:00.00,0:00:03.86,Default,,0,0,0,,You asked AI to sort your expenses,\Nand got a wall of text back?
+Dialogue: 0,0:00:04.21,0:00:08.83,Default,,0,0,0,,The problem is missing information.\NWith just 'categorize these expenses',
 Dialogue: 0,0:00:08.83,0:00:11.57,Default,,0,0,0,,the AI doesn't know the\Nformat or the rules.
-Dialogue: 0,0:00:11.92,0:00:16.71,Default,,0,0,0,,So fill in five boxes: role, goal, output\Nformat, rules, and material.
-Dialogue: 0,0:00:16.71,0:00:20.41,Default,,0,0,0,,Now you get a table you can paste\Nstraight into Excel.
-Dialogue: 0,0:00:20.76,0:00:23.59,Default,,0,0,0,,Finally, check the total\Nwith Excel's SUM.
-Dialogue: 0,0:00:23.59,0:00:28.98,Default,,0,0,0,,Three thousand two hundred eighty-seven dollars\Nand forty-six cents. It matches.
-Dialogue: 0,0:00:28.98,0:00:32.35,Default,,0,0,0,,A person decides the one item\Nmarked needs review.
-Dialogue: 0,0:00:32.70,0:00:37.54,Default,,0,0,0,,The five-box template and practice data are\Nfree. Get them from the link in bio.
+Dialogue: 0,0:00:11.92,0:00:16.71,Default,,0,0,0,,So fill in five boxes: role, goal,\Noutput format, rules, and material.
+Dialogue: 0,0:00:16.71,0:00:20.41,Default,,0,0,0,,Now you get a table you can\Npaste straight into Excel.
+Dialogue: 0,0:00:20.76,0:00:23.59,Default,,0,0,0,,Finally, check the\Ntotal with Excel's SUM.
+Dialogue: 0,0:00:23.59,0:00:28.98,Default,,0,0,0,,Three thousand two hundred eighty-seven\Ndollars and forty-six cents. It matches.
+Dialogue: 0,0:00:28.98,0:00:32.35,Default,,0,0,0,,A person decides the one\Nitem marked needs review.
+Dialogue: 0,0:00:32.70,0:00:37.54,Default,,0,0,0,,The five-box template and practice data\Nare free. Get them from the link in bio.

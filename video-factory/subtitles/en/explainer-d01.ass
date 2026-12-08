@@ -10,60 +10,60 @@ Style: Default,DejaVu Sans,48,&H00FFFFFF,&H00FFFFFF,&H00000000,&HB0202A3A,1,0,0,
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:00.00,0:00:03.61,Default,,0,0,0,,Day 1. What AI can and cannot do\Nin accounting work.
+Dialogue: 0,0:00:00.00,0:00:03.61,Default,,0,0,0,,Day 1. What AI can and\Ncannot do in accounting work.
 Dialogue: 0,0:00:03.61,0:00:06.18,Default,,0,0,0,,The goal of this lesson is to finish:
-Dialogue: 0,0:00:06.18,0:00:11.19,Default,,0,0,0,,Your 'AI task sorting table' (about 10\Ntasks) and one task to try first.
+Dialogue: 0,0:00:06.18,0:00:11.19,Default,,0,0,0,,Your 'AI task sorting table' (about\N10 tasks) and one task to try first.
 Dialogue: 0,0:00:11.19,0:00:12.99,Default,,0,0,0,,It takes about 10 minutes.
 Dialogue: 0,0:00:13.34,0:00:16.82,Default,,0,0,0,,Does this sound familiar? Everyone\Ntalks about generative AI,
-Dialogue: 0,0:00:16.82,0:00:20.93,Default,,0,0,0,,but you don't know which of your accounting\Ntasks it should be used for,
-Dialogue: 0,0:00:20.93,0:00:24.07,Default,,0,0,0,,and which it shouldn't. Before:\NYou feel AI could help,
-Dialogue: 0,0:00:24.07,0:00:27.66,Default,,0,0,0,,but can't decide what to try first, so\Nyou don't use it at all.
-Dialogue: 0,0:00:27.66,0:00:30.34,Default,,0,0,0,,You also worry you might use\Nit in a risky way.
+Dialogue: 0,0:00:16.82,0:00:20.93,Default,,0,0,0,,but you don't know which of your\Naccounting tasks it should be used for,
+Dialogue: 0,0:00:20.93,0:00:24.07,Default,,0,0,0,,and which it shouldn't.\NBefore: You feel AI could help,
+Dialogue: 0,0:00:24.07,0:00:27.66,Default,,0,0,0,,but can't decide what to try\Nfirst, so you don't use it at all.
+Dialogue: 0,0:00:27.66,0:00:30.34,Default,,0,0,0,,You also worry you might\Nuse it in a risky way.
 Dialogue: 0,0:00:30.69,0:00:31.91,Default,,0,0,0,,After this lesson:
-Dialogue: 0,0:00:31.91,0:00:37.26,Default,,0,0,0,,You have a table that sorts your tasks into\N'AI drafts it / AI only assists / a
-Dialogue: 0,0:00:37.26,0:00:41.25,Default,,0,0,0,,human does it', and you've picked\None task to try tomorrow.
-Dialogue: 0,0:00:41.60,0:00:46.97,Default,,0,0,0,,First, a few key terms. Generative AI: AI that\Nwrites text and tables for you,
-Dialogue: 0,0:00:46.97,0:00:49.93,Default,,0,0,0,,such as ChatGPT, Claude and\NGemini. Prompt:
-Dialogue: 0,0:00:49.93,0:00:54.40,Default,,0,0,0,,The message you write to ask the AI for\Nsomething. Hallucination:
+Dialogue: 0,0:00:31.91,0:00:37.26,Default,,0,0,0,,You have a table that sorts your tasks\Ninto 'AI drafts it / AI only assists / a
+Dialogue: 0,0:00:37.26,0:00:41.25,Default,,0,0,0,,human does it', and you've\Npicked one task to try tomorrow.
+Dialogue: 0,0:00:41.60,0:00:46.97,Default,,0,0,0,,First, a few key terms. Generative AI:\NAI that writes text and tables for you,
+Dialogue: 0,0:00:46.97,0:00:49.93,Default,,0,0,0,,such as ChatGPT, Claude\Nand Gemini. Prompt:
+Dialogue: 0,0:00:49.93,0:00:54.40,Default,,0,0,0,,The message you write to ask the\NAI for something. Hallucination:
 Dialogue: 0,0:00:54.40,0:00:58.25,Default,,0,0,0,,When AI writes something that\Nsounds right but is wrong.
 Dialogue: 0,0:00:58.25,0:01:00.38,Default,,0,0,0,,That's why a person must check.
-Dialogue: 0,0:01:00.73,0:01:06.22,Default,,0,0,0,,Here are 3 key points. AI is good at: first\Ndrafts, summaries, organizing tables,
+Dialogue: 0,0:01:00.73,0:01:06.22,Default,,0,0,0,,Here are 3 key points. AI is good at:\Nfirst drafts, summaries, organizing tables,
 Dialogue: 0,0:01:06.22,0:01:10.42,Default,,0,0,0,,rephrasing explanations, structuring\Nprocedures AI is weak at:
 Dialogue: 0,0:01:10.42,0:01:14.15,Default,,0,0,0,,up-to-date laws and tax rules,\Nguaranteed-correct math,
 Dialogue: 0,0:01:14.15,0:01:19.50,Default,,0,0,0,,judging your company's internal situation\NNever hand to AI: executing payments,
 Dialogue: 0,0:01:19.50,0:01:24.11,Default,,0,0,0,,approvals, final accounting and tax\Ndecisions (these are human jobs)
 Dialogue: 0,0:01:24.46,0:01:31.00,Default,,0,0,0,,You'll use Any one of ChatGPT, Claude or\NGemini. Can be completed on a free plan.
 Dialogue: 0,0:01:31.00,0:01:33.83,Default,,0,0,0,,Paid plans (for example Claude Pro,
-Dialogue: 0,0:01:33.83,0:01:38.52,Default,,0,0,0,,USD 20 per month as listed in August\N2026) are not needed.
-Dialogue: 0,0:01:38.87,0:01:42.79,Default,,0,0,0,,Now, step by step. Step 1. Open\Nthe sample task list.
-Dialogue: 0,0:01:42.79,0:01:48.57,Default,,0,0,0,,Download my_tasks_list.txt from "Sample files"\Nin the web app (to use your own
-Dialogue: 0,0:01:48.57,0:01:52.42,Default,,0,0,0,,tasks, write task names only, one\Nper line). Step 2.
-Dialogue: 0,0:01:52.42,0:01:57.15,Default,,0,0,0,,Build prompt ACC-001 with the form.\NOpen ACC-001 in the web app,
-Dialogue: 0,0:01:57.15,0:02:02.93,Default,,0,0,0,,paste the list into "Your tasks", choose "Your\Nrole" and click "Build prompt".
-Dialogue: 0,0:02:02.93,0:02:07.89,Default,,0,0,0,,In the PDF, copy the prompt below and\Nreplace [PASTE HERE]. Step 3.
-Dialogue: 0,0:02:07.89,0:02:13.00,Default,,0,0,0,,Paste into the AI and send. Follow the\Ncommon steps "Paste and send".
-Dialogue: 0,0:02:13.35,0:02:18.62,Default,,0,0,0,,Step 4. Paste the table into your notes or\NExcel. Select and copy the AI's table,
-Dialogue: 0,0:02:18.62,0:02:22.66,Default,,0,0,0,,then paste it into Excel. Step 5.\NCheck it with the checklist.
-Dialogue: 0,0:02:22.66,0:02:27.61,Default,,0,0,0,,Go through the checklist below and change any\Ngrouping that doesn't fit your
+Dialogue: 0,0:01:33.83,0:01:38.52,Default,,0,0,0,,USD 20 per month as listed in\NAugust 2026) are not needed.
+Dialogue: 0,0:01:38.87,0:01:42.79,Default,,0,0,0,,Now, step by step. Step 1.\NOpen the sample task list.
+Dialogue: 0,0:01:42.79,0:01:48.57,Default,,0,0,0,,Download my_tasks_list.txt from "Sample\Nfiles" in the web app (to use your own
+Dialogue: 0,0:01:48.57,0:01:52.42,Default,,0,0,0,,tasks, write task names\Nonly, one per line). Step 2.
+Dialogue: 0,0:01:52.42,0:01:57.15,Default,,0,0,0,,Build prompt ACC-001 with the\Nform. Open ACC-001 in the web app,
+Dialogue: 0,0:01:57.15,0:02:02.93,Default,,0,0,0,,paste the list into "Your tasks", choose\N"Your role" and click "Build prompt".
+Dialogue: 0,0:02:02.93,0:02:07.89,Default,,0,0,0,,In the PDF, copy the prompt below\Nand replace [PASTE HERE]. Step 3.
+Dialogue: 0,0:02:07.89,0:02:13.00,Default,,0,0,0,,Paste into the AI and send. Follow\Nthe common steps "Paste and send".
+Dialogue: 0,0:02:13.35,0:02:18.62,Default,,0,0,0,,Step 4. Paste the table into your notes\Nor Excel. Select and copy the AI's table,
+Dialogue: 0,0:02:18.62,0:02:22.66,Default,,0,0,0,,then paste it into Excel. Step\N5. Check it with the checklist.
+Dialogue: 0,0:02:22.66,0:02:27.61,Default,,0,0,0,,Go through the checklist below and\Nchange any grouping that doesn't fit your
 Dialogue: 0,0:02:27.61,0:02:28.13,Default,,0,0,0,,company.
-Dialogue: 0,0:02:28.48,0:02:33.32,Default,,0,0,0,,Here is the actual prompt and an example of\Nthe output. Just copy the prompt,
+Dialogue: 0,0:02:28.48,0:02:33.32,Default,,0,0,0,,Here is the actual prompt and an example\Nof the output. Just copy the prompt,
 Dialogue: 0,0:02:33.32,0:02:35.26,Default,,0,0,0,,paste it into the AI, and send.
-Dialogue: 0,0:02:35.61,0:02:40.55,Default,,0,0,0,,Never use the AI's answer as is. Here are 4\Nthings to check. Executing payments,
+Dialogue: 0,0:02:35.61,0:02:40.55,Default,,0,0,0,,Never use the AI's answer as is. Here are\N4 things to check. Executing payments,
 Dialogue: 0,0:02:40.55,0:02:43.32,Default,,0,0,0,,approvals and accounting\Ndecisions are in 'C:
-Dialogue: 0,0:02:43.32,0:02:47.46,Default,,0,0,0,,a human does it' The 'must NOT give'\Ncolumn includes personal data,
-Dialogue: 0,0:02:47.46,0:02:52.21,Default,,0,0,0,,bank account numbers and unpublished results\NThe reasons fit how your company
+Dialogue: 0,0:02:43.32,0:02:47.46,Default,,0,0,0,,a human does it' The 'must NOT\Ngive' column includes personal data,
+Dialogue: 0,0:02:47.46,0:02:52.21,Default,,0,0,0,,bank account numbers and unpublished\Nresults The reasons fit how your company
 Dialogue: 0,0:02:52.21,0:02:56.96,Default,,0,0,0,,actually works (the AI doesn't know your\Nrules) The first task to try repeats
 Dialogue: 0,0:02:56.96,0:02:58.93,Default,,0,0,0,,every month and is easy to check
-Dialogue: 0,0:02:59.28,0:03:04.20,Default,,0,0,0,,Common mistakes, and how to fix them. You sent\Nreal customer names or amounts.
-Dialogue: 0,0:03:04.20,0:03:08.62,Default,,0,0,0,,In that case: You can't unsend it. From\Nnow on, enter task names only,
+Dialogue: 0,0:02:59.28,0:03:04.20,Default,,0,0,0,,Common mistakes, and how to fix them.\NYou sent real customer names or amounts.
+Dialogue: 0,0:03:04.20,0:03:08.62,Default,,0,0,0,,In that case: You can't unsend it.\NFrom now on, enter task names only,
 Dialogue: 0,0:03:08.62,0:03:11.08,Default,,0,0,0,,and report it if your company requires.
-Dialogue: 0,0:03:11.08,0:03:15.30,Default,,0,0,0,,Also check each service's setting for\Nnot using chats for training.
-Dialogue: 0,0:03:15.30,0:03:18.20,Default,,0,0,0,,Every task came back as A. In\Nthat case: Send:
+Dialogue: 0,0:03:11.08,0:03:15.30,Default,,0,0,0,,Also check each service's setting\Nfor not using chats for training.
+Dialogue: 0,0:03:15.30,0:03:18.20,Default,,0,0,0,,Every task came back as\NA. In that case: Send:
 Dialogue: 0,0:03:18.20,0:03:22.49,Default,,0,0,0,,"Please put any task that involves\Napproval or judgment in group C."
-Dialogue: 0,0:03:22.84,0:03:27.97,Default,,0,0,0,,One last important point. Do not enter real\Ncustomer names, personal names,
-Dialogue: 0,0:03:27.97,0:03:30.98,Default,,0,0,0,,bank account numbers or\Nunpublished results.
+Dialogue: 0,0:03:22.84,0:03:27.97,Default,,0,0,0,,One last important point. Do not enter\Nreal customer names, personal names,
+Dialogue: 0,0:03:27.97,0:03:30.98,Default,,0,0,0,,bank account numbers\Nor unpublished results.
 Dialogue: 0,0:03:30.98,0:03:34.19,Default,,0,0,0,,Always practice with the\Nfictional sample data,
 Dialogue: 0,0:03:34.19,0:03:38.56,Default,,0,0,0,,and check your company's AI policy\Nbefore using AI on real work.
-Dialogue: 0,0:03:38.91,0:03:42.91,Default,,0,0,0,,The practice data and prompts are in the\Nweb app and the lesson PDF.
-Dialogue: 0,0:03:42.91,0:03:47.37,Default,,0,0,0,,When you've finished today's work, mark the\Nlesson as done in your progress.
+Dialogue: 0,0:03:38.91,0:03:42.91,Default,,0,0,0,,The practice data and prompts are\Nin the web app and the lesson PDF.
+Dialogue: 0,0:03:42.91,0:03:47.37,Default,,0,0,0,,When you've finished today's work, mark\Nthe lesson as done in your progress.
 Dialogue: 0,0:03:47.37,0:03:47.96,Default,,0,0,0,,Great job.

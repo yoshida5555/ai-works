@@ -2,24 +2,24 @@
  "id": "explainer-d03",
  "lang": "ja",
  "kind": "explainer",
- "input_hash": "6558a7850df74285",
- "status": "qc_failed",
- "started": "2026-12-08T15:31:28+0000",
- "finished": "2026-12-08T15:32:46+0000",
+ "input_hash": "b1fec2b0b66a23a7",
+ "status": "passed",
+ "started": "2026-12-08T15:44:35+0000",
+ "finished": "2026-12-08T15:45:56+0000",
  "duration_sec": 235.58,
  "scenes": 13,
  "frames": 27,
- "wall_sec": 78.74,
- "cpu_sec_process": 28.65,
+ "wall_sec": 81.33,
+ "cpu_sec_process": 24.27,
  "timings": {
   "script_storyboard": 0.0,
-  "narration": 6.82,
-  "frames": 2.07,
-  "render": 61.86,
-  "qc": 7.31
+  "narration": 6.61,
+  "frames": 2.19,
+  "render": 65.01,
+  "qc": 6.84
  },
  "qc": {
-  "pass": false,
+  "pass": true,
   "checks": {
    "resolution": {
     "ok": true,
@@ -57,10 +57,8 @@
     "value": []
    },
    "glyph_coverage": {
-    "ok": false,
-    "value": [
-     "☑"
-    ]
+    "ok": true,
+    "value": []
    },
    "mojibake": {
     "ok": true,

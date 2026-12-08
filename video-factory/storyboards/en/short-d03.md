@@ -2,7 +2,7 @@
 
 ## Scene 1 (hook)
 - 画面: {"headline": "Does your close\nonly live in your head?", "sub": "Day 3 | Bringing AI into your workflow"}
-- ナレーション: Does your month-end close procedure only exist in your head?
+- ナレーション: Does your month-end close procedure only exist in your head? If you were away tomorrow, could anyone else close the books?
 
 ## Scene 2 (before)
 - 画面: {"headline": "Sound familiar?", "bullets": ["Only one person knows the steps", "Monthly comments: 2 hours", "Payment matching: 3 hours"]}
@@ -18,4 +18,4 @@
 
 ## Scene 5 (cta)
 - 画面: {"headline": "Procedure prompt\n+ practice notes", "sub": "Free | Link in bio", "note": "Works with ChatGPT, Claude, Gemini / free plans OK"}
-- ナレーション: The procedure prompt and practice notes are free. Get them from the link in bio.
+- ナレーション: The procedure prompt and the practice notes are free. Get them from the link in bio, and try it on your own process this week.

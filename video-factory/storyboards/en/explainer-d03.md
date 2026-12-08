@@ -37,7 +37,7 @@
 - ナレーション: Here is the actual prompt and an example of the output. Just copy the prompt, paste it into the AI, and send.
 
 ## Scene 10 (before)
-- 画面: {"headline": "Output checklist", "bullets": ["☑ No steps were added that aren't in your notes (or they're under 'Suggestions')", "☑ Times are only those in your notes; others say 'unknown'", "☑ Approvals, payments and accounting decisions are marked × (no AI)", "☑ The top 3 steps match the steps that really take the most time"]}
+- 画面: {"headline": "Output checklist", "bullets": ["□ No steps were added that aren't in your notes (or they're under 'Suggestions')", "□ Times are only those in your notes; others say 'unknown'", "□ Approvals, payments and accounting decisions are marked × (no AI)", "□ The top 3 steps match the steps that really take the most time"]}
 - ナレーション: Never use the AI's answer as is. Here are 4 things to check. No steps were added that aren't in your notes (or they're under 'Suggestions') Times are only those in your notes; others say 'unknown' Approvals, payments and accounting decisions are marked × (no AI) The top 3 steps match the steps that really take the most time
 
 ## Scene 11 (before)

@@ -37,7 +37,7 @@
 - ナレーション: Here is the actual prompt and an example of the output. Just copy the prompt, paste it into the AI, and send.
 
 ## Scene 10 (before)
-- 画面: {"headline": "Output checklist", "bullets": ["☑ Executing payments, approvals and accounting decisions are in 'C: a human does it'", "☑ The 'must NOT give' column includes personal data, bank account numbers and unpublished results", "☑ The reasons fit how your company actually works (the AI doesn't know your rules)", "☑ The first task to try repeats every month and is easy to check"]}
+- 画面: {"headline": "Output checklist", "bullets": ["□ Executing payments, approvals and accounting decisions are in 'C: a human does it'", "□ The 'must NOT give' column includes personal data, bank account numbers and unpublished results", "□ The reasons fit how your company actually works (the AI doesn't know your rules)", "□ The first task to try repeats every month and is easy to check"]}
 - ナレーション: Never use the AI's answer as is. Here are 4 things to check. Executing payments, approvals and accounting decisions are in 'C: a human does it' The 'must NOT give' column includes personal data, bank account numbers and unpublished results The reasons fit how your company actually works (the AI doesn't know your rules) The first task to try repeats every month and is easy to check
 
 ## Scene 11 (before)

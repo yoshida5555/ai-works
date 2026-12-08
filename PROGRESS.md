@@ -12,3 +12,4 @@
 - Phase 9 承認事項：APPROVALS.json に整理。
 
 ## 実行履歴（自動追記）
+- 2026-12-09 00:55 JST `video` → **failed** 初回: QC不合格7本の修正後再生成

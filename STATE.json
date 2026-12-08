@@ -36,7 +36,28 @@
     "gate": "初期検証（無料PDFの需要検証・専門家レビュー）を通過するまでは、1日あたりプロンプト5本・教材1本・ショート動画は既存台本のみに制限"
   },
   "repo": "https://github.com/yoshida5555/ai-works (public; owner approved 2026-12-08)",
-  "runs": {},
+  "runs": {
+    "video": {
+      "started": "2026-12-09T00:41:15.511698+09:00",
+      "status": "failed",
+      "steps": [
+        {
+          "step": "videos",
+          "status": "failed",
+          "output": "skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"short-d02\", \"lang\": \"ja\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"short-d03\", \"lang\": \"ja\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"explainer-d01\", \"lang\": \"ja\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"explainer-d02\", \"lang\": \"ja\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"explainer-d03\", \"lang\": \"ja\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"short-d01\", \"lang\": \"en\", \"status\": \"qc_failed\", \"duration_sec\": 31.86, \"wall_sec\": 24.75, \"failed_checks\": [\"text_overflow\"]}\n{\"id\": \"short-d02\", \"lang\": \"en\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"short-d03\", \"lang\": \"en\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"explainer-d01\", \"lang\": \"en\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"explainer-d02\", \"lang\": \"en\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"explainer-d03\", \"lang\": \"en\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}"
+        }
+      ],
+      "deterministic_ok": false,
+      "finished": "2026-12-09T00:55:09.475131+09:00"
+    }
+  },
   "halted": {},
-  "consecutive_failures": {}
+  "consecutive_failures": {
+    "video": 1
+  },
+  "last_run": {
+    "job": "video",
+    "status": "failed",
+    "at": "2026-12-09T00:55:09.475156+09:00"
+  }
 }

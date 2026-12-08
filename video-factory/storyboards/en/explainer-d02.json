@@ -130,11 +130,11 @@
    "screen": {
     "headline": "Output checklist",
     "bullets": [
-     "☑ All five boxes are filled (blank boxes make answers inconsistent)",
-     "☑ The AI's answer has 20 lines, same as the source",
-     "☑ The AI's total matches your Excel SUM (3,287.46)",
-     "☑ No amounts were changed (compare line by line, or with the model answer file)",
-     "☑ A person decided every 'needs review' line"
+     "□ All five boxes are filled (blank boxes make answers inconsistent)",
+     "□ The AI's answer has 20 lines, same as the source",
+     "□ The AI's total matches your Excel SUM (3,287.46)",
+     "□ No amounts were changed (compare line by line, or with the model answer file)",
+     "□ A person decided every 'needs review' line"
     ]
    }
   },

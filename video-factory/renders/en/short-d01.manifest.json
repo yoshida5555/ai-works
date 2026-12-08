@@ -4,19 +4,19 @@
  "kind": "short",
  "input_hash": "96cb20c7df6ea61f",
  "status": "qc_failed",
- "started": "2026-12-08T15:32:46+0000",
- "finished": "2026-12-08T15:33:08+0000",
+ "started": "2026-12-08T15:54:24+0000",
+ "finished": "2026-12-08T15:54:49+0000",
  "duration_sec": 31.86,
  "scenes": 5,
  "frames": 14,
- "wall_sec": 21.82,
- "cpu_sec_process": 58.29,
+ "wall_sec": 24.75,
+ "cpu_sec_process": 36.03,
  "timings": {
   "script_storyboard": 0.0,
-  "narration": 8.48,
-  "frames": 1.44,
-  "render": 10.23,
-  "qc": 0.98
+  "narration": 10.02,
+  "frames": 1.65,
+  "render": 11.26,
+  "qc": 1.12
  },
  "qc": {
   "pass": false,
@@ -50,7 +50,7 @@
    },
    "subtitle_line_length": {
     "ok": true,
-    "value": 43
+    "value": 37
    },
    "text_overflow": {
     "ok": false,

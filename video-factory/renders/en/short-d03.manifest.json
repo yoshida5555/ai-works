@@ -2,24 +2,24 @@
  "id": "short-d03",
  "lang": "en",
  "kind": "short",
- "input_hash": "089e3f96513112d5",
- "status": "qc_failed",
- "started": "2026-12-08T15:33:33+0000",
- "finished": "2026-12-08T15:33:53+0000",
- "duration_sec": 28.45,
+ "input_hash": "9f982c690a774cdb",
+ "status": "passed",
+ "started": "2026-12-08T15:46:45+0000",
+ "finished": "2026-12-08T15:47:08+0000",
+ "duration_sec": 34.42,
  "scenes": 5,
  "frames": 14,
- "wall_sec": 19.35,
- "cpu_sec_process": 120.47,
+ "wall_sec": 23.27,
+ "cpu_sec_process": 124.5,
  "timings": {
   "script_storyboard": 0.0,
-  "narration": 7.05,
-  "frames": 1.52,
-  "render": 9.19,
-  "qc": 0.92
+  "narration": 8.45,
+  "frames": 1.5,
+  "render": 11.43,
+  "qc": 1.19
  },
  "qc": {
-  "pass": false,
+  "pass": true,
   "checks": {
    "resolution": {
     "ok": true,
@@ -34,8 +34,8 @@
     "value": "aac"
    },
    "duration": {
-    "ok": false,
-    "value": 28.8,
+    "ok": true,
+    "value": 34.77,
     "range": [
      30.0,
      60.0
@@ -44,13 +44,13 @@
    "subtitle_audio_sync": {
     "ok": true,
     "value": {
-     "last_cue_end": 28.45,
-     "audio_end": 28.45
+     "last_cue_end": 34.42,
+     "audio_end": 34.42
     }
    },
    "subtitle_line_length": {
     "ok": true,
-    "value": 43
+    "value": 37
    },
    "text_overflow": {
     "ok": true,

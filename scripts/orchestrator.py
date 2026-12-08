@@ -118,6 +118,8 @@ def release(job):
 
 # ---------------- コマンド ----------------
 def cmd_start(job):
+    if git("remote").stdout.strip() and not git("status", "--porcelain").stdout.strip():
+        git("pull", "--rebase", "origin", "main")  # 前回の続きから始める
     st = jload(STATE, {})
     if job not in JOBS:
         sys.exit(f"unknown job {job}")
@@ -239,8 +241,19 @@ def cmd_finish(job, status=None, note=""):
     c = git("commit", "-m", f"[{job}] {status}: {note[:60]}\n\nautomated run {now().isoformat(timespec='minutes')}")
     pushed = "no-remote"
     if git("remote").stdout.strip():
-        p = subprocess.run(["git", "-c", "push.negotiate=true", "push", "origin", "HEAD:main"], cwd=ROOT, capture_output=True, text=True)
-        pushed = "ok" if p.returncode == 0 else f"failed: {p.stderr[-200:]}"
+        pushed = "failed"
+        for attempt in range(3):  # 他ジョブの push と競合した場合は取り込み直して再試行
+            p = subprocess.run(["git", "-c", "push.negotiate=true", "push", "origin", "HEAD:main"], cwd=ROOT, capture_output=True, text=True)
+            if p.returncode == 0:
+                pushed = "ok"
+                break
+            pl = git("pull", "--rebase", "origin", "main")
+            if pl.returncode != 0:
+                git("rebase", "--abort")
+                pushed = f"failed (rebase conflict): {pl.stderr[-200:]}"
+                break
+            pushed = f"failed: {p.stderr[-200:]}"
+            time.sleep(5 * (attempt + 1))
     b = backup()
     release(job)
     print(json.dumps({"job": job, "status": status, "commit": c.returncode == 0, "push": pushed, "backup": b}, ensure_ascii=False))

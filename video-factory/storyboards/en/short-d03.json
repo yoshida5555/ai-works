@@ -22,7 +22,7 @@
  "scenes": [
   {
    "type": "hook",
-   "narration": "Does your month-end close procedure only exist in your head?",
+   "narration": "Does your month-end close procedure only exist in your head? If you were away tomorrow, could anyone else close the books?",
    "screen": {
     "headline": "Does your close\nonly live in your head?",
     "sub": "Day 3 | Bringing AI into your workflow"
@@ -89,7 +89,7 @@
   },
   {
    "type": "cta",
-   "narration": "The procedure prompt and practice notes are free. Get them from the link in bio.",
+   "narration": "The procedure prompt and the practice notes are free. Get them from the link in bio, and try it on your own process this week.",
    "screen": {
     "headline": "Procedure prompt\n+ practice notes",
     "sub": "Free | Link in bio",

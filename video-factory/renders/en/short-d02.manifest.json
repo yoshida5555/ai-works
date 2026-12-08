@@ -3,23 +3,23 @@
  "lang": "en",
  "kind": "short",
  "input_hash": "feca17c30fe04720",
- "status": "qc_failed",
- "started": "2026-12-08T15:33:08+0000",
- "finished": "2026-12-08T15:33:33+0000",
+ "status": "passed",
+ "started": "2026-12-08T15:46:19+0000",
+ "finished": "2026-12-08T15:46:45+0000",
  "duration_sec": 37.54,
  "scenes": 5,
  "frames": 14,
- "wall_sec": 25.13,
- "cpu_sec_process": 93.09,
+ "wall_sec": 26.04,
+ "cpu_sec_process": 92.09,
  "timings": {
   "script_storyboard": 0.0,
-  "narration": 9.03,
-  "frames": 1.51,
-  "render": 12.71,
+  "narration": 9.51,
+  "frames": 1.48,
+  "render": 13.01,
   "qc": 1.21
  },
  "qc": {
-  "pass": false,
+  "pass": true,
   "checks": {
    "resolution": {
     "ok": true,
@@ -49,8 +49,8 @@
     }
    },
    "subtitle_line_length": {
-    "ok": false,
-    "value": 47
+    "ok": true,
+    "value": 40
    },
    "text_overflow": {
     "ok": true,

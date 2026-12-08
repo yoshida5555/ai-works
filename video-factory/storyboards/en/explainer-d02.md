@@ -41,7 +41,7 @@
 - ナレーション: Here is the actual prompt and an example of the output. Just copy the prompt, paste it into the AI, and send.
 
 ## Scene 11 (before)
-- 画面: {"headline": "Output checklist", "bullets": ["☑ All five boxes are filled (blank boxes make answers inconsistent)", "☑ The AI's answer has 20 lines, same as the source", "☑ The AI's total matches your Excel SUM (3,287.46)", "☑ No amounts were changed (compare line by line, or with the model answer file)", "☑ A person decided every 'needs review' line"]}
+- 画面: {"headline": "Output checklist", "bullets": ["□ All five boxes are filled (blank boxes make answers inconsistent)", "□ The AI's answer has 20 lines, same as the source", "□ The AI's total matches your Excel SUM (3,287.46)", "□ No amounts were changed (compare line by line, or with the model answer file)", "□ A person decided every 'needs review' line"]}
 - ナレーション: Never use the AI's answer as is. Here are 5 things to check. All five boxes are filled (blank boxes make answers inconsistent) The AI's answer has 20 lines, same as the source The AI's total matches your Excel SUM (3,287.46) No amounts were changed (compare line by line, or with the model answer file) A person decided every 'needs review' line
 
 ## Scene 12 (before)

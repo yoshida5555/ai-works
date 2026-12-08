@@ -5,69 +5,69 @@ Day 2. Prompt basics for
 accounting work (the 5 boxes).
 
 00:00:03.805 --> 00:00:08.440
-The goal of this lesson is to finish:
-One 5-box prompt of your own,
+The goal of this lesson is to
+finish: One 5-box prompt of your own,
 
 00:00:08.440 --> 00:00:12.452
-and suggested accounts for the 20
-sample expenses (draft).
+and suggested accounts for the
+20 sample expenses (draft).
 
 00:00:12.452 --> 00:00:14.251
 It takes about 15 minutes.
 
 00:00:14.601 --> 00:00:18.107
-Does this sound familiar? You ask
-the AI for something,
+Does this sound familiar?
+You ask the AI for something,
 
 00:00:18.107 --> 00:00:21.551
-but the answer never comes back in
-the shape you want.
+but the answer never comes
+back in the shape you want.
 
 00:00:21.551 --> 00:00:24.101
 You keep rewording and retrying. Before:
 
 00:00:24.101 --> 00:00:28.309
-You type "categorize these expenses" and
-get long paragraphs back.
+You type "categorize these expenses"
+and get long paragraphs back.
 
 00:00:28.309 --> 00:00:31.625
-You can't tell whether the line
-count is even right.
+You can't tell whether the
+line count is even right.
 
 00:00:31.975 --> 00:00:37.238
-After this lesson: By filling in five boxes
-(role, goal, output format, rules,
+After this lesson: By filling in five
+boxes (role, goal, output format, rules,
 
 00:00:37.238 --> 00:00:41.084
 material), you get the same
 Excel-ready table every time.
 
 00:00:41.434 --> 00:00:45.297
-First, a few key terms. Account
-(chart of accounts):
+First, a few key terms.
+Account (chart of accounts):
 
 00:00:45.297 --> 00:00:48.937
-The category names used to sort
-money in and out,
+The category names used
+to sort money in and out,
 
 00:00:48.937 --> 00:00:54.805
 such as Travel or Office supplies. Output
 format: The shape of the AI's answer:
 
 00:00:54.805 --> 00:01:00.748
-a table, bullets, an email... SUM function: The
-Excel formula that adds numbers,
+a table, bullets, an email... SUM function:
+The Excel formula that adds numbers,
 
 00:01:00.748 --> 00:01:02.085
 e.g. =SUM(C2:C21).
 
 00:01:02.435 --> 00:01:06.186
-Here are 5 key points. 1. Role: who
-the AI should be (e.g.
+Here are 5 key points. 1. Role:
+who the AI should be (e.g.
 
 00:01:06.186 --> 00:01:10.715
-a bookkeeper at a small business) 2. Goal:
-what you want to make (e.g.
+a bookkeeper at a small business)
+2. Goal: what you want to make (e.g.
 
 00:01:10.715 --> 00:01:14.208
 suggest an account for each
@@ -78,66 +78,66 @@ the shape you want back (e.g. an Excel-ready
 table, with column names) 4. Rules:
 
 00:01:19.382 --> 00:01:24.105
-write 'needs review' when unsure, never
-change amounts, etc. 5. Material:
+write 'needs review' when unsure,
+never change amounts, etc. 5. Material:
 
 00:01:24.105 --> 00:01:26.563
 the data you give the AI (put it last)
 
 00:01:26.913 --> 00:01:30.370
-You'll use Any one of ChatGPT,
-Claude or Gemini,
+You'll use Any one of
+ChatGPT, Claude or Gemini,
 
 00:01:30.370 --> 00:01:35.915
-Excel or Google Sheets (to check the total).
-Can be completed on a free plan.
+Excel or Google Sheets (to check the
+total). Can be completed on a free plan.
 
 00:01:36.265 --> 00:01:40.998
-Now, step by step. Step 1. Open the
-sample expense data.
+Now, step by step. Step 1.
+Open the sample expense data.
 
 00:01:40.998 --> 00:01:47.675
 Download expenses_2026-10.csv from "Sample
 files" in the web app and open it in
 
 00:01:47.675 --> 00:01:51.986
-Excel. Step 2. Copy the whole
-table. Click cell A1,
+Excel. Step 2. Copy the
+whole table. Click cell A1,
 
 00:01:51.986 --> 00:01:57.987
-press Ctrl+A (Cmd+A on Mac) to select all,
-then Ctrl+C to copy. Step 3.
+press Ctrl+A (Cmd+A on Mac) to select
+all, then Ctrl+C to copy. Step 3.
 
 00:01:57.987 --> 00:02:02.973
-Open the ACC-002 form in the web
-app. There are five boxes.
+Open the ACC-002 form in the
+web app. There are five boxes.
 
 00:02:02.973 --> 00:02:06.523
-Fill them in while looking
-at the example,
+Fill them in while
+looking at the example,
 
 00:02:06.523 --> 00:02:10.073
-and paste the table into box
-3 (Material).
+and paste the table
+into box 3 (Material).
 
 00:02:10.423 --> 00:02:17.099
-Step 4. Click "Build prompt" then "Copy". The
-finished prompt is copied. Step 5.
+Step 4. Click "Build prompt" then "Copy".
+The finished prompt is copied. Step 5.
 
 00:02:17.099 --> 00:02:22.106
-Paste into the AI and send. Follow
-the common steps. Step 6.
+Paste into the AI and send.
+Follow the common steps. Step 6.
 
 00:02:22.106 --> 00:02:24.276
 Check the count and total.
 
 00:02:24.276 --> 00:02:30.619
-In an empty Excel cell type =SUM(C2:C21) and
-check it matches the AI's total
+In an empty Excel cell type =SUM(C2:C21)
+and check it matches the AI's total
 
 00:02:30.619 --> 00:02:34.124
-(3,287.46). Also check there
-are 20 lines.
+(3,287.46). Also check
+there are 20 lines.
 
 00:02:34.474 --> 00:02:37.444
 Step 7. Decide the 'needs
@@ -152,26 +152,26 @@ leave a note to check with your
 company rules or accountant.
 
 00:02:44.339 --> 00:02:49.175
-Here is the actual prompt and an example of
-the output. Just copy the prompt,
+Here is the actual prompt and an example
+of the output. Just copy the prompt,
 
 00:02:49.175 --> 00:02:51.123
 paste it into the AI, and send.
 
 00:02:51.473 --> 00:02:55.855
-Never use the AI's answer as is. Here
-are 5 things to check.
+Never use the AI's answer as
+is. Here are 5 things to check.
 
 00:02:55.855 --> 00:03:01.259
-All five boxes are filled (blank boxes make
-answers inconsistent) The AI's
+All five boxes are filled (blank boxes
+make answers inconsistent) The AI's
 
 00:03:01.259 --> 00:03:02.720
 answer has 20 lines,
 
 00:03:02.720 --> 00:03:08.417
-same as the source The AI's total matches your
-Excel SUM (3,287.46) No amounts
+same as the source The AI's total matches
+your Excel SUM (3,287.46) No amounts
 
 00:03:08.417 --> 00:03:10.973
 were changed (compare line by line,
@@ -181,34 +181,34 @@ or with the model answer file) A person
 decided every 'needs review' line
 
 00:03:16.655 --> 00:03:21.733
-Common mistakes, and how to fix them. Some
-lines were skipped ('...and so on').
+Common mistakes, and how to fix them.
+Some lines were skipped ('...and so on').
 
 00:03:21.733 --> 00:03:22.954
 In that case: Send:
 
 00:03:22.954 --> 00:03:27.518
-"Please list every line without skipping
-any." The total doesn't match.
+"Please list every line without
+skipping any." The total doesn't match.
 
 00:03:27.518 --> 00:03:30.475
-In that case: AI can make
-arithmetic mistakes.
+In that case: AI can
+make arithmetic mistakes.
 
 00:03:30.475 --> 00:03:34.653
-Treat your Excel SUM as correct and
-tell the AI: "The total is X.
+Treat your Excel SUM as correct
+and tell the AI: "The total is X.
 
 00:03:34.653 --> 00:03:36.324
 Please recheck the table."
 
 00:03:36.674 --> 00:03:41.801
-One last important point. Do not enter real
-customer names, personal names,
+One last important point. Do not enter
+real customer names, personal names,
 
 00:03:41.801 --> 00:03:44.809
-bank account numbers or
-unpublished results.
+bank account numbers
+or unpublished results.
 
 00:03:44.809 --> 00:03:48.022
 Always practice with the
@@ -219,12 +219,12 @@ and check your company's AI policy
 before using AI on real work.
 
 00:03:52.747 --> 00:03:56.741
-The practice data and prompts are in the
-web app and the lesson PDF.
+The practice data and prompts are
+in the web app and the lesson PDF.
 
 00:03:56.741 --> 00:04:01.205
-When you've finished today's work, mark the
-lesson as done in your progress.
+When you've finished today's work, mark
+the lesson as done in your progress.
 
 00:04:01.205 --> 00:04:01.792
 Great job.
