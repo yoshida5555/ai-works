@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-09 00:57",
+ "generated": "2026-12-09 00:59",
  "automated": {
   "unit_tests（構造・数値照合・禁止事項）": {
    "pass": true,
-   "log": "rceWarning: unclosed file <_io.TextIOWrapper name='/home/user/ai-works/sample-data/en/cash_ledger_2026-10.csv' mode='r' encoding='utf-8-sig'>\n  book = list(csv.reader(open(d / \"cash_ledger_2026-10.csv\", encoding=\"utf-8-sig\")))\nResourceWarning: Enable tracemalloc to get the object allocation traceback\n----------------------------------------------------------------------\nRan 10 tests in 0.057s\n\nOK\n"
+   "log": "rceWarning: unclosed file <_io.TextIOWrapper name='/home/user/ai-works/sample-data/en/cash_ledger_2026-10.csv' mode='r' encoding='utf-8-sig'>\n  book = list(csv.reader(open(d / \"cash_ledger_2026-10.csv\", encoding=\"utf-8-sig\")))\nResourceWarning: Enable tracemalloc to get the object allocation traceback\n----------------------------------------------------------------------\nRan 10 tests in 0.059s\n\nOK\n"
   },
   "translation_qa_en（プレースホルダー・数値・未翻訳・文字化け）": {
    "pass": true,
@@ -90,12 +90,10 @@
   {
    "id": "short-d01",
    "lang": "en",
-   "status": "qc_failed",
+   "status": "passed",
    "duration": 31.86,
-   "wall_sec": 22.97,
-   "failed": [
-    "text_overflow"
-   ]
+   "wall_sec": 24.19,
+   "failed": []
   },
   {
    "id": "short-d02",
@@ -181,5 +179,5 @@
    "顧客検証（無料配布後のアンケート）が必要"
   ]
  ],
- "automated_all_pass": false
+ "automated_all_pass": true
 }

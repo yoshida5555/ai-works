@@ -1,6 +1,6 @@
-# 品質検査レポート（2026-12-09 00:57 JST）
+# 品質検査レポート（2026-12-09 00:59 JST）
 
-自動検査の総合判定：**不合格あり**
+自動検査の総合判定：**合格**
 
 ## 自動検査
 | 検査 | 結果 | 詳細 |
@@ -21,7 +21,7 @@
 | explainer-d01 | en | passed | 227.96 | 135.02 |  |
 | explainer-d02 | en | passed | 241.79 | 141.95 |  |
 | explainer-d03 | en | passed | 194.96 | 118.9 |  |
-| short-d01 | en | qc_failed | 31.86 | 22.97 | text_overflow |
+| short-d01 | en | passed | 31.86 | 24.19 |  |
 | short-d02 | en | passed | 37.54 | 26.04 |  |
 | short-d03 | en | passed | 34.42 | 23.27 |  |
 
