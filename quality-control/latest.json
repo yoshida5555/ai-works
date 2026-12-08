@@ -1,0 +1,185 @@
+{
+ "generated": "2026-12-09 00:57",
+ "automated": {
+  "unit_tests（構造・数値照合・禁止事項）": {
+   "pass": true,
+   "log": "rceWarning: unclosed file <_io.TextIOWrapper name='/home/user/ai-works/sample-data/en/cash_ledger_2026-10.csv' mode='r' encoding='utf-8-sig'>\n  book = list(csv.reader(open(d / \"cash_ledger_2026-10.csv\", encoding=\"utf-8-sig\")))\nResourceWarning: Enable tracemalloc to get the object allocation traceback\n----------------------------------------------------------------------\nRan 10 tests in 0.057s\n\nOK\n"
+  },
+  "translation_qa_en（プレースホルダー・数値・未翻訳・文字化け）": {
+   "pass": true,
+   "log": "[]\n"
+  },
+  "web_smoke（PC/スマホ・主要機能）": {
+   "pass": true,
+   "log": "60/60 passed; failed=[]"
+  }
+ },
+ "videos": [
+  {
+   "id": "explainer-d01",
+   "lang": "ja",
+   "status": "passed",
+   "duration": 276.58,
+   "wall_sec": 93.05,
+   "failed": []
+  },
+  {
+   "id": "explainer-d02",
+   "lang": "ja",
+   "status": "passed",
+   "duration": 302.12,
+   "wall_sec": 106.69,
+   "failed": []
+  },
+  {
+   "id": "explainer-d03",
+   "lang": "ja",
+   "status": "passed",
+   "duration": 235.58,
+   "wall_sec": 81.33,
+   "failed": []
+  },
+  {
+   "id": "short-d01",
+   "lang": "ja",
+   "status": "passed",
+   "duration": 42.27,
+   "wall_sec": 17.7,
+   "failed": []
+  },
+  {
+   "id": "short-d02",
+   "lang": "ja",
+   "status": "passed",
+   "duration": 46.01,
+   "wall_sec": 19.01,
+   "failed": []
+  },
+  {
+   "id": "short-d03",
+   "lang": "ja",
+   "status": "passed",
+   "duration": 37.61,
+   "wall_sec": 16.56,
+   "failed": []
+  },
+  {
+   "id": "explainer-d01",
+   "lang": "en",
+   "status": "passed",
+   "duration": 227.96,
+   "wall_sec": 135.02,
+   "failed": []
+  },
+  {
+   "id": "explainer-d02",
+   "lang": "en",
+   "status": "passed",
+   "duration": 241.79,
+   "wall_sec": 141.95,
+   "failed": []
+  },
+  {
+   "id": "explainer-d03",
+   "lang": "en",
+   "status": "passed",
+   "duration": 194.96,
+   "wall_sec": 118.9,
+   "failed": []
+  },
+  {
+   "id": "short-d01",
+   "lang": "en",
+   "status": "qc_failed",
+   "duration": 31.86,
+   "wall_sec": 22.97,
+   "failed": [
+    "text_overflow"
+   ]
+  },
+  {
+   "id": "short-d02",
+   "lang": "en",
+   "status": "passed",
+   "duration": 37.54,
+   "wall_sec": 26.04,
+   "failed": []
+  },
+  {
+   "id": "short-d03",
+   "lang": "en",
+   "status": "passed",
+   "duration": 34.42,
+   "wall_sec": 23.27,
+   "failed": []
+  }
+ ],
+ "human_review": [
+  "[ja] Day 1 専門家レビュー待ち：業務分類の妥当性（会計実務の観点）を有資格者が確認する",
+  "[ja] Day 2 専門家レビュー待ち：勘定科目の模範解答（特に会議費／交際費、少額資産の扱い）を有資格者が確認する",
+  "[ja] Day 3 専門家レビュー待ち：月次決算手順の一般性・妥当性を実務経験者が確認する",
+  "[en] Day 1 専門家レビュー待ち：業務分類の妥当性（会計実務の観点）を有資格者が確認する",
+  "[en] Day 2 専門家レビュー待ち：勘定科目の模範解答（特に会議費／交際費、少額資産の扱い）を有資格者が確認する",
+  "[en] Day 3 専門家レビュー待ち：月次決算手順の一般性・妥当性を実務経験者が確認する",
+  "[en] ACC-004 地域依存（high）：現地の会計専門家の確認まで販売不可",
+  "[en] ACC-005 地域依存（medium）：現地の会計専門家の確認まで販売不可",
+  "[en] ACC-006 地域依存（high）：現地の会計専門家の確認まで販売不可",
+  "[全言語] プロンプト10種：ChatGPT・Gemini・各社の消費者アプリでの実地検証は未実施（制作環境のClaudeでのみ確認）",
+  "[en] 英語版のネイティブ話者レビュー未実施",
+  "[全言語] 動画ナレーションの人による試聴確認は未実施（自動検査のみ）",
+  "[全言語] 法務ページは下書き（弁護士確認・事業者情報の記入が必要）"
+ ],
+ "rubric": [
+  [
+   "初心者でも操作できるか",
+   "一部自動",
+   "手順をボタン単位に分解・用語説明あり。実ユーザーテストは未実施"
+  ],
+  [
+   "実務上の有用性",
+   "人のレビュー待ち",
+   "専門家・利用者の評価が必要"
+  ],
+  [
+   "プロンプトが実際に機能するか",
+   "一部自動",
+   "制作環境(Claude)で確認済み。他AI・消費者アプリは未検証"
+  ],
+  [
+   "入力例と出力例の整合",
+   "自動",
+   "サンプルデータからの再計算とテストで照合"
+  ],
+  [
+   "数値計算の正確性",
+   "自動",
+   "Decimalで再計算しテスト"
+  ],
+  [
+   "最新のツール仕様との整合",
+   "人のレビュー待ち",
+   "UIは変わるため確認日を明記。月次で再確認タスク"
+  ],
+  [
+   "専門的な誤りがないか",
+   "人のレビュー待ち",
+   "会計・税務の判断を含む教材は専門家レビュー待ち"
+  ],
+  [
+   "機密情報漏洩リスク",
+   "自動＋設計",
+   "全教材に入力禁止情報を表示。データは架空のみ"
+  ],
+  [
+   "著作権",
+   "設計",
+   "素材は自作・TTSは商用可ライセンス（表記あり）・競合文章の複製なし"
+  ],
+  [
+   "価格に見合う価値",
+   "未検証",
+   "顧客検証（無料配布後のアンケート）が必要"
+  ]
+ ],
+ "automated_all_pass": false
+}

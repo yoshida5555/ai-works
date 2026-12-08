@@ -69,6 +69,25 @@
       ],
       "deterministic_ok": true,
       "finished": "2026-12-09T00:57:31.522427+09:00"
+    },
+    "qc": {
+      "started": "2026-12-09T00:57:40.510621+09:00",
+      "status": "failed",
+      "steps": [
+        {
+          "step": "tests",
+          "status": "ok",
+          "attempt": 1,
+          "sec": 0.1
+        },
+        {
+          "step": "qc_report",
+          "status": "failed",
+          "output": "# 品質検査レポート（2026-12-09 00:57 JST）\n\n自動検査の総合判定：**不合格あり**\n\n## 自動検査\n| 検査 | 結果 | 詳細 |\n|---|---|---|\n| unit_tests（構造・数値照合・禁止事項） | ✅ | OK |\n| translation_qa_en（プレースホルダー・数値・未翻訳・文字化け） | ✅ | [] |\n| web_smoke（PC/スマホ・主要機能） | ✅ | 60/60 passed; failed=[] |\n\n## 動画"
+        }
+      ],
+      "deterministic_ok": false,
+      "finished": "2026-12-09T00:58:16.311196+09:00"
     }
   },
   "halted": {
@@ -76,11 +95,12 @@
   },
   "consecutive_failures": {
     "video": 3,
-    "web": 0
+    "web": 0,
+    "qc": 1
   },
   "last_run": {
-    "job": "web",
-    "status": "succeeded",
-    "at": "2026-12-09T00:57:31.522447+09:00"
+    "job": "qc",
+    "status": "failed",
+    "at": "2026-12-09T00:58:16.311219+09:00"
   }
 }
