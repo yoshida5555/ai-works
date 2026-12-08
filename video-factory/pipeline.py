@@ -204,8 +204,13 @@ def scene_html(scene, step, kind, lang, label, total_steps):
                 "<tr class='{}'>".format("" if i <= step else "hide") + "".join((f"<th>{esc(c)}</th>" if i == 0 else f"<td>{esc(c)}</td>") for c in r) + "</tr>"
                 for i, r in enumerate(rows)) + "</table></div>"
         body += "</div>"
-    return f"<!DOCTYPE html><html lang='{lang}'><head><meta charset='utf-8'><style>{css}</style></head><body><div class='top'><span>AI WORKS</span><span class='lab'>{esc(label)}</span></div><div class='stage {t}'>{body}</div></body></html>"
+    return f"<!DOCTYPE html><html lang='{lang}'><head><meta charset='utf-8'><style>{css}</style></head><body><div class='top'><span>AI WORKS</span><span class='lab'>{esc(label)}</span></div><div class='stage {t}'>{body}</div>{AUTOFIT_JS}</body></html>"
 
+
+# 翻訳で文字量が増えた場合に、はみ出さないよう文字サイズを最大30%まで自動縮小する（縮小後もはみ出せばQCで不合格）
+AUTOFIT_JS = """<script>(function(){var st=document.querySelector('.stage');if(!st)return;var els=[].slice.call(st.querySelectorAll('h1,li,.sub,.note,.bubble,table,.big'));
+var base=els.map(function(e){return parseFloat(getComputedStyle(e).fontSize);});var k=1;
+while(st.scrollHeight>st.clientHeight+1&&k>0.7){k-=0.03;els.forEach(function(e,i){e.style.fontSize=(base[i]*k)+'px';});}})();</script>"""
 
 OVERFLOW_JS = """() => { const out=[]; const W=innerWidth, H=innerHeight;
  document.querySelectorAll('.fit, li, h1, .bubble.ai, table').forEach(e=>{ const r=e.getBoundingClientRect();

@@ -3,23 +3,23 @@
  "lang": "en",
  "kind": "short",
  "input_hash": "96cb20c7df6ea61f",
- "status": "qc_failed",
- "started": "2026-12-08T15:56:51+0000",
- "finished": "2026-12-08T15:57:14+0000",
+ "status": "passed",
+ "started": "2026-12-08T15:58:52+0000",
+ "finished": "2026-12-08T15:59:16+0000",
  "duration_sec": 31.86,
  "scenes": 5,
  "frames": 14,
- "wall_sec": 22.97,
- "cpu_sec_process": 31.84,
+ "wall_sec": 24.19,
+ "cpu_sec_process": 37.4,
  "timings": {
   "script_storyboard": 0.0,
-  "narration": 8.75,
-  "frames": 1.61,
-  "render": 10.7,
-  "qc": 1.26
+  "narration": 10.42,
+  "frames": 1.51,
+  "render": 10.34,
+  "qc": 1.17
  },
  "qc": {
-  "pass": false,
+  "pass": true,
   "checks": {
    "resolution": {
     "ok": true,
@@ -53,10 +53,8 @@
     "value": 37
    },
    "text_overflow": {
-    "ok": false,
-    "value": [
-     "scene3:stage_overflow"
-    ]
+    "ok": true,
+    "value": []
    },
    "glyph_coverage": {
     "ok": true,
