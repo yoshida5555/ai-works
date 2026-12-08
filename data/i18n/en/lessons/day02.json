@@ -1,0 +1,125 @@
+{
+  "id": "ACC28-D02",
+  "title": "Prompt basics for accounting work (the 5 boxes)",
+  "problem": "You ask the AI for something, but the answer never comes back in the shape you want. You keep rewording and retrying.",
+  "before": "You type \"categorize these expenses\" and get long paragraphs back. You can't tell whether the line count is even right.",
+  "after": "By filling in five boxes (role, goal, output format, rules, material), you get the same Excel-ready table every time.",
+  "deliverable": "One 5-box prompt of your own, and suggested accounts for the 20 sample expenses (draft)",
+  "tools": [
+    "Any one of ChatGPT, Claude or Gemini",
+    "Excel or Google Sheets (to check the total)"
+  ],
+  "plan": "Can be completed on a free plan.",
+  "glossary": [
+    {
+      "term": "Account (chart of accounts)",
+      "plain": "The category names used to sort money in and out, such as Travel or Office supplies."
+    },
+    {
+      "term": "Output format",
+      "plain": "The shape of the AI's answer: a table, bullets, an email..."
+    },
+    {
+      "term": "SUM function",
+      "plain": "The Excel formula that adds numbers, e.g. =SUM(C2:C21)."
+    }
+  ],
+  "key_points": [
+    "1. Role: who the AI should be (e.g. a bookkeeper at a small business)",
+    "2. Goal: what you want to make (e.g. suggest an account for each expense)",
+    "3. Output format: the shape you want back (e.g. an Excel-ready table, with column names)",
+    "4. Rules: write 'needs review' when unsure, never change amounts, etc.",
+    "5. Material: the data you give the AI (put it last)"
+  ],
+  "steps": [
+    {
+      "action": "Open the sample expense data",
+      "detail": "Download expenses_2026-10.csv from \"Sample files\" in the web app and open it in Excel."
+    },
+    {
+      "action": "Copy the whole table",
+      "detail": "Click cell A1, press Ctrl+A (Cmd+A on Mac) to select all, then Ctrl+C to copy."
+    },
+    {
+      "action": "Open the ACC-002 form in the web app",
+      "detail": "There are five boxes. Fill them in while looking at the example, and paste the table into box 3 (Material)."
+    },
+    {
+      "action": "Click \"Build prompt\" then \"Copy\"",
+      "detail": "The finished prompt is copied."
+    },
+    {
+      "action": "Paste into the AI and send",
+      "detail": "Follow the common steps."
+    },
+    {
+      "action": "Check the count and total",
+      "detail": "In an empty Excel cell type =SUM(C2:C21) and check it matches the AI's total (3,287.46). Also check there are 20 lines."
+    },
+    {
+      "action": "Decide the 'needs review' lines yourself",
+      "detail": "For the line marked 'needs review' (the laptop), leave a note to check with your company rules or accountant."
+    }
+  ],
+  "checklist": [
+    "All five boxes are filled (blank boxes make answers inconsistent)",
+    "The AI's answer has 20 lines, same as the source",
+    "The AI's total matches your Excel SUM (3,287.46)",
+    "No amounts were changed (compare line by line, or with the model answer file)",
+    "A person decided every 'needs review' line"
+  ],
+  "mistakes": [
+    {
+      "problem": "Some lines were skipped ('...and so on')",
+      "fix": "Send: \"Please list every line without skipping any.\""
+    },
+    {
+      "problem": "The total doesn't match",
+      "fix": "AI can make arithmetic mistakes. Treat your Excel SUM as correct and tell the AI: \"The total is X. Please recheck the table.\""
+    },
+    {
+      "problem": "Unfamiliar account names appeared",
+      "fix": "Add to box 4: \"Only use these accounts: ...\" with your company's list, and send again."
+    }
+  ],
+  "advanced_prompts": [
+    {
+      "title": "Match your company's chart of accounts",
+      "prompt": "Redo the table using only the accounts below. Mark anything that doesn't fit as 'needs review'.\nAccounts: [PASTE YOUR ACCOUNT LIST]"
+    },
+    {
+      "title": "Explain it to non-accountants",
+      "prompt": "In three lines, explain the difference between meeting expenses and client entertainment for staff outside accounting. Where company rules are unknown, write 'check company rules'."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Which of the 5 boxes is best placed last?",
+      "choices": [
+        "Role",
+        "Material (data)",
+        "Output format"
+      ],
+      "explain": "Putting long data last keeps your instructions from getting buried."
+    },
+    {
+      "q": "What is a good way to check the AI's total?",
+      "choices": [
+        "Ask the AI again",
+        "Use Excel's SUM function",
+        "Just trust it"
+      ],
+      "explain": "Spreadsheets are the reliable way to check math."
+    },
+    {
+      "q": "How should the AI handle transactions it can't judge?",
+      "choices": [
+        "Guess",
+        "Write 'needs review'",
+        "Delete them"
+      ],
+      "explain": "Mark them 'needs review' so a person decides."
+    }
+  ],
+  "_source_hash": "b85cc65e45ae7bd3"
+}

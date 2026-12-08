@@ -1,0 +1,23 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,IPAGothic,62,&H00FFFFFF,&H00FFFFFF,&H00000000,&HB0202A3A,1,0,0,0,100,100,0,0,3,12,0,2,70,70,430,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:04.01,Default,,0,0,0,,経理のその仕事、AIに\N任せて大丈夫ですか？
+Dialogue: 0,0:00:04.36,0:00:09.36,Default,,0,0,0,,AIが便利なのは分かる。でも、\N何から試せばいいか分からない。
+Dialogue: 0,0:00:09.36,0:00:13.19,Default,,0,0,0,,危ない使い方をしていないかも\N不安。そんな方へ。
+Dialogue: 0,0:00:13.54,0:00:18.29,Default,,0,0,0,,やることは、自分の業務名を\N貼り付けて送るだけ。AIが、
+Dialogue: 0,0:00:18.29,0:00:21.80,Default,,0,0,0,,下書きを任せる業務、\N補助にとどめる業務、
+Dialogue: 0,0:00:21.80,0:00:24.96,Default,,0,0,0,,人がやる業務の三つに\N分けてくれます。
+Dialogue: 0,0:00:25.32,0:00:30.95,Default,,0,0,0,,完成するのは、AI活用仕分け表。\N支払いや会計処理の判断は、
+Dialogue: 0,0:00:30.95,0:00:34.26,Default,,0,0,0,,必ず人が行う、と分けられています。
+Dialogue: 0,0:00:34.61,0:00:36.20,Default,,0,0,0,,このプロンプトを含む、
+Dialogue: 0,0:00:36.20,0:00:39.96,Default,,0,0,0,,経理のための実務プロンプト10選を\N無料で配布中です。
+Dialogue: 0,0:00:39.96,0:00:42.27,Default,,0,0,0,,プロフィールのリンクからどうぞ。

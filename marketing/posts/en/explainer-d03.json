@@ -1,0 +1,21 @@
+{
+ "id": "explainer-d03",
+ "lang": "en",
+ "title": "Day 3｜Bringing AI into your workflow (writing the procedure)",
+ "caption": "Your rough notes have become a procedure a new hire can follow, each step marked 'use AI / don't', with the top 3 steps where AI helps most.",
+ "hashtags": [],
+ "cta": "",
+ "target": "",
+ "purpose": "Lesson explainer",
+ "hypothesis": "",
+ "credit": "Voice: Kokoro-82M (Apache-2.0)",
+ "video": "video-factory/renders/en/explainer-d03.mp4",
+ "thumbnail": "video-factory/renders/en/explainer-d03.jpg",
+ "publish_status": "not_published (requires owner approval: APPROVALS.json A-004)",
+ "platforms": [
+  "YouTube Shorts",
+  "Instagram",
+  "TikTok",
+  "LinkedIn"
+ ]
+}

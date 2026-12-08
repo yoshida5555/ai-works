@@ -1,0 +1,168 @@
+{
+  "title": "28 Days of Practical AI for Accounting and Finance Staff",
+  "audience": "Accounting and finance staff using generative AI at work for the first time (no technical knowledge needed)",
+  "time_per_day": "5-15 minutes",
+  "required_tools_default": "Any of ChatGPT, Claude or Gemini (free plan is fine)",
+  "weeks": [
+    {
+      "week": 1,
+      "title": "AI basics for real work"
+    },
+    {
+      "week": 2,
+      "title": "Speeding up daily work"
+    },
+    {
+      "week": 3,
+      "title": "Financial analysis and management"
+    },
+    {
+      "week": 4,
+      "title": "Advanced work and automation"
+    }
+  ],
+  "days": [
+    {
+      "day": 1,
+      "title": "What AI can and cannot do in accounting work",
+      "deliverable": "Your AI task sorting table"
+    },
+    {
+      "day": 2,
+      "title": "Prompt basics for accounting work (the 5 boxes)",
+      "deliverable": "A 5-box prompt and draft expense accounts"
+    },
+    {
+      "day": 3,
+      "title": "Bringing AI into your workflow",
+      "deliverable": "Month-end close procedure with AI touchpoints"
+    },
+    {
+      "day": 4,
+      "title": "Reading long documents and contracts",
+      "deliverable": "Key terms table with source references"
+    },
+    {
+      "day": 5,
+      "title": "Working with Excel and spreadsheets",
+      "deliverable": "AI-written formulas and a test table"
+    },
+    {
+      "day": 6,
+      "title": "Cleaning and reshaping accounting data",
+      "deliverable": "A cleaned transaction list"
+    },
+    {
+      "day": 7,
+      "title": "Checking AI output and avoiding hallucinations",
+      "deliverable": "Your own verification checklist"
+    },
+    {
+      "day": 8,
+      "title": "Extracting data from invoices",
+      "deliverable": "Invoice field table ready to paste"
+    },
+    {
+      "day": 9,
+      "title": "Drafting journal entries",
+      "deliverable": "Draft entries and open questions (a person decides)"
+    },
+    {
+      "day": 10,
+      "title": "Bank reconciliation",
+      "deliverable": "Draft bank reconciliation"
+    },
+    {
+      "day": 11,
+      "title": "Categorizing expenses",
+      "deliverable": "Expense list with suggested accounts and a review list"
+    },
+    {
+      "day": 12,
+      "title": "Writing business emails",
+      "deliverable": "Three draft emails ready to check"
+    },
+    {
+      "day": 13,
+      "title": "Meeting minutes and action items",
+      "deliverable": "Action list with owners and deadlines"
+    },
+    {
+      "day": 14,
+      "title": "Summarizing financial documents",
+      "deliverable": "One-page summary checked against the source"
+    },
+    {
+      "day": 15,
+      "title": "Financial statement analysis",
+      "deliverable": "Month-over-month variance comments"
+    },
+    {
+      "day": 16,
+      "title": "KPI analysis",
+      "deliverable": "KPI candidates and formulas for your company"
+    },
+    {
+      "day": 17,
+      "title": "Cash flow forecasting",
+      "deliverable": "Draft 3-month cash flow forecast"
+    },
+    {
+      "day": 18,
+      "title": "Spotting anomalies",
+      "deliverable": "Anomaly list and who to ask"
+    },
+    {
+      "day": 19,
+      "title": "Financial modeling",
+      "deliverable": "Simple revenue model with stated assumptions"
+    },
+    {
+      "day": 20,
+      "title": "Power Query and data preparation",
+      "deliverable": "Step-by-step data prep guide"
+    },
+    {
+      "day": 21,
+      "title": "Management dashboards",
+      "deliverable": "One-page monthly dashboard draft"
+    },
+    {
+      "day": 22,
+      "title": "Researching accounting and tax questions",
+      "deliverable": "Issue memo with primary sources (expert to confirm)"
+    },
+    {
+      "day": 23,
+      "title": "Preparing for audits",
+      "deliverable": "Audit preparation checklist (a person decides)"
+    },
+    {
+      "day": 24,
+      "title": "Contract review support",
+      "deliverable": "Accounting checkpoints table (legal advice from experts)"
+    },
+    {
+      "day": 25,
+      "title": "Budgeting",
+      "deliverable": "Budget assumptions and first draft"
+    },
+    {
+      "day": 26,
+      "title": "Scenario and sensitivity analysis",
+      "deliverable": "Three-scenario comparison table"
+    },
+    {
+      "day": 27,
+      "title": "Building custom AI instructions for your tasks",
+      "deliverable": "Your own custom instructions"
+    },
+    {
+      "day": 28,
+      "title": "Building your personal AI work system",
+      "deliverable": "Your task-by-prompt operating table"
+    }
+  ],
+  "localization_note": "Days 9, 11, 22, 23 and 24 depend on local accounting/tax rules. They will not be sold in English until reviewed by a qualified local expert.",
+  "_source_hash": "34f9d29819ec19c3"
+}

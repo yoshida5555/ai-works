@@ -1,0 +1,29 @@
+{
+ "id": "short-d03",
+ "lang": "ja",
+ "title": "月次決算の手順、あなたの頭の中にしかない？",
+ "caption": "箇条書きのメモを貼るだけで、月次決算の手順書とAI活用ポイントが作れます。\nAIには『メモにない作業を足さない』と指示するのがコツです。\n※画面はデモ用の再現です。サンプルは架空のデータです。",
+ "hashtags": [
+  "#経理",
+  "#月次決算",
+  "#業務改善",
+  "#生成AI",
+  "#ChatGPT",
+  "#マニュアル作成",
+  "#属人化"
+ ],
+ "cta": "手順書プロンプトはプロフィールのリンクから無料で",
+ "target": "業務が属人化している経理担当者・経理責任者",
+ "purpose": "無料PDFの取得",
+ "hypothesis": "『属人化』の課題提示は、時短訴求よりも管理職層のサイト流入率が高い",
+ "credit": "音声合成: Open JTalk / HTS Voice \"Mei\" (CC BY 3.0, 名古屋工業大学)",
+ "video": "video-factory/renders/ja/short-d03.mp4",
+ "thumbnail": "video-factory/renders/ja/short-d03.jpg",
+ "publish_status": "not_published (requires owner approval: APPROVALS.json A-004)",
+ "platforms": [
+  "Instagram",
+  "TikTok",
+  "YouTube Shorts",
+  "X"
+ ]
+}

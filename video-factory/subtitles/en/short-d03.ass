@@ -1,0 +1,20 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,DejaVu Sans,62,&H00FFFFFF,&H00FFFFFF,&H00000000,&HB0202A3A,1,0,0,0,100,100,0,0,3,12,0,2,70,70,430,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:03.39,Default,,0,0,0,,Does your month-end close procedure\Nonly exist in your head?
+Dialogue: 0,0:00:03.74,0:00:07.66,Default,,0,0,0,,The same steps take too long every month.\NBut nothing is written down,
+Dialogue: 0,0:00:07.66,0:00:09.29,Default,,0,0,0,,so you can't see what to fix.
+Dialogue: 0,0:00:09.64,0:00:11.63,Default,,0,0,0,,Paste your rough notes as they are.
+Dialogue: 0,0:00:11.63,0:00:15.55,Default,,0,0,0,,The key is telling the AI not to add\Nsteps that aren't in your notes.
+Dialogue: 0,0:00:15.90,0:00:20.67,Default,,0,0,0,,Along with the procedure, you see the top\Nthree steps where AI helps most.
+Dialogue: 0,0:00:20.67,0:00:23.45,Default,,0,0,0,,Approvals and payments stay\Nas no-AI steps.
+Dialogue: 0,0:00:23.80,0:00:28.45,Default,,0,0,0,,The procedure prompt and practice notes are\Nfree. Get them from the link in bio.

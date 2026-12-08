@@ -1,0 +1,21 @@
+{
+ "id": "explainer-d01",
+ "lang": "ja",
+ "title": "Day 1｜AIでできる会計業務とできない業務",
+ "caption": "自分の担当業務を『AIに下書きを任せる／補助にとどめる／人が行う』の3つに分けた表が手元にあり、明日から試す業務が1つ決まっている。",
+ "hashtags": [],
+ "cta": "",
+ "target": "",
+ "purpose": "教材内の解説動画",
+ "hypothesis": "",
+ "credit": "音声合成: Open JTalk / HTS Voice \"Mei\" (CC BY 3.0, 名古屋工業大学)",
+ "video": "video-factory/renders/ja/explainer-d01.mp4",
+ "thumbnail": "video-factory/renders/ja/explainer-d01.jpg",
+ "publish_status": "not_published (requires owner approval: APPROVALS.json A-004)",
+ "platforms": [
+  "Instagram",
+  "TikTok",
+  "YouTube Shorts",
+  "X"
+ ]
+}

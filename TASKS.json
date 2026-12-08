@@ -1,0 +1,110 @@
+{
+  "updated": "2026-12-08",
+  "tasks": [
+    {
+      "id": "T-001",
+      "priority": 1,
+      "category": "content",
+      "title": "Day 4〜7 の教材（日英）を作成（各Day: 18項目・サンプルデータ・出力例テスト）",
+      "status": "todo"
+    },
+    {
+      "id": "T-002",
+      "priority": 1,
+      "category": "content",
+      "title": "プロンプト ACC-011〜020 を作成（Day 4〜13 対応。異なる業務課題のみ）",
+      "status": "todo"
+    },
+    {
+      "id": "T-003",
+      "priority": 1,
+      "category": "qc",
+      "title": "ChatGPT・Gemini 無料プランでのプロンプト実地検証の手順書を作り、検証ログ様式を用意（実行は人手または承認後）",
+      "status": "todo"
+    },
+    {
+      "id": "T-004",
+      "priority": 2,
+      "category": "content",
+      "title": "es / pt-BR / id の追加検証：地域依存度lowのプロンプト5本を翻訳し、所要時間・費用・レビュー工数を実測",
+      "status": "todo"
+    },
+    {
+      "id": "T-005",
+      "priority": 2,
+      "category": "content",
+      "title": "id（インドネシア語）の商用可TTSを調査・選定（Kokoro未対応）",
+      "status": "todo"
+    },
+    {
+      "id": "T-006",
+      "priority": 2,
+      "category": "research",
+      "title": "世界市場スコアの未確認項目を一次情報で埋める（ITU・各国統計・Google Trends等）",
+      "status": "todo"
+    },
+    {
+      "id": "T-007",
+      "priority": 2,
+      "category": "research",
+      "title": "Udemy・SNS（YouTube/TikTok/Instagram）の競合講座・投稿の定量調査（取得方法の承認後）",
+      "status": "todo"
+    },
+    {
+      "id": "T-008",
+      "priority": 2,
+      "category": "web",
+      "title": "購入・会員認証の設計（決済テスト環境・ログイン・有料教材の保護）",
+      "status": "todo"
+    },
+    {
+      "id": "T-009",
+      "priority": 2,
+      "category": "web",
+      "title": "利用状況・フィードバックのサーバー集計（無料枠の範囲。個人情報を取らない設計）",
+      "status": "todo"
+    },
+    {
+      "id": "T-010",
+      "priority": 3,
+      "category": "web",
+      "title": "GitHub Pages での Webアプリ・LP 公開準備（公開は承認後）",
+      "status": "todo"
+    },
+    {
+      "id": "T-011",
+      "priority": 2,
+      "category": "video",
+      "title": "ショート動画をDay 4〜7分追加（台本データ作成→自動生成）",
+      "status": "todo"
+    },
+    {
+      "id": "T-012",
+      "priority": 3,
+      "category": "video",
+      "title": "動画にBGM（商用可・帰属表記つき）と画面遷移アニメーションを追加し、視聴維持率の仮説検証に備える",
+      "status": "todo"
+    },
+    {
+      "id": "T-013",
+      "priority": 3,
+      "category": "content",
+      "title": "AI WORKS 職種横展開の雛形：一般ビジネス（メール・Excel・資料作成）教材のマスター構造を作成",
+      "status": "todo"
+    },
+    {
+      "id": "T-014",
+      "priority": 2,
+      "category": "qc",
+      "title": "英語版のネイティブレビュー依頼文と、逆翻訳による意味チェックの自動レポート",
+      "status": "todo"
+    },
+    {
+      "id": "T-015",
+      "priority": 3,
+      "category": "marketing",
+      "title": "SNS投稿カレンダー（日英・プラットフォーム別、同一内容の大量投稿をしない設計）",
+      "status": "todo"
+    }
+  ]
+}

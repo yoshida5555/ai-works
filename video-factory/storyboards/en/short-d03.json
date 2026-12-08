@@ -1,0 +1,101 @@
+{
+ "id": "short-d03",
+ "kind": "short",
+ "lesson": "ACC28-D03",
+ "prompt": "ACC-003",
+ "version": "1.0.0",
+ "title": "Does your month-end close only live in your head?",
+ "target": "Accountants and finance leads whose processes depend on one person",
+ "purpose": "Download of the free PDF",
+ "hypothesis": "A 'key-person risk' angle drives more site visits from managers than a time-saving angle",
+ "hashtags": [
+  "#accounting",
+  "#monthendclose",
+  "#processimprovement",
+  "#ChatGPT",
+  "#AItools",
+  "#finance",
+  "#SOP"
+ ],
+ "caption": "Paste your rough notes and get a month-end close procedure with AI touchpoints.\nThe trick: tell the AI not to add steps that aren't in your notes.\nScreens are a demo re-creation. Sample data is fictional.",
+ "cta": "Get the procedure prompt free from the link in bio",
+ "scenes": [
+  {
+   "type": "hook",
+   "narration": "Does your month-end close procedure only exist in your head?",
+   "screen": {
+    "headline": "Does your close\nonly live in your head?",
+    "sub": "Day 3 | Bringing AI into your workflow"
+   }
+  },
+  {
+   "type": "before",
+   "narration": "The same steps take too long every month. But nothing is written down, so you can't see what to fix.",
+   "screen": {
+    "headline": "Sound familiar?",
+    "bullets": [
+     "Only one person knows the steps",
+     "Monthly comments: 2 hours",
+     "Payment matching: 3 hours"
+    ]
+   }
+  },
+  {
+   "type": "demo",
+   "narration": "Paste your rough notes as they are. The key is telling the AI not to add steps that aren't in your notes.",
+   "screen": {
+    "label": "Demo (re-created screen)",
+    "user": "Turn my month-end close notes into a procedure a new hire can follow.\n- Don't add steps that aren't in my notes\n- If no time is given, write \"unknown\"\n\n(paste month-end notes)",
+    "ai_table": [
+     [
+      "Task",
+      "Time",
+      "AI use"
+     ],
+     [
+      "Download bank CSV",
+      "unknown",
+      "×"
+     ],
+     [
+      "Payment matching",
+      "3 hours",
+      "○ assists"
+     ],
+     [
+      "Monthly comments",
+      "2 hours",
+      "◎ drafts"
+     ],
+     [
+      "Report email",
+      "unknown",
+      "◎ drafts"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "result",
+   "narration": "Along with the procedure, you see the top three steps where AI helps most. Approvals and payments stay as no-AI steps.",
+   "screen": {
+    "headline": "Done: procedure with AI touchpoints",
+    "bullets": [
+     "1. Monthly comments (2 hours)",
+     "2. Payment matching (3 hours)",
+     "3. Report email (written from scratch)"
+    ]
+   }
+  },
+  {
+   "type": "cta",
+   "narration": "The procedure prompt and practice notes are free. Get them from the link in bio.",
+   "screen": {
+    "headline": "Procedure prompt\n+ practice notes",
+    "sub": "Free | Link in bio",
+    "note": "Works with ChatGPT, Claude, Gemini / free plans OK"
+   }
+  }
+ ],
+ "_i18n": "ok"
+}

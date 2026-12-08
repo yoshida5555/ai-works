@@ -1,0 +1,21 @@
+{
+ "id": "explainer-d02",
+ "lang": "en",
+ "title": "Day 2｜Prompt basics for accounting work (the 5 boxes)",
+ "caption": "By filling in five boxes (role, goal, output format, rules, material), you get the same Excel-ready table every time.",
+ "hashtags": [],
+ "cta": "",
+ "target": "",
+ "purpose": "Lesson explainer",
+ "hypothesis": "",
+ "credit": "Voice: Kokoro-82M (Apache-2.0)",
+ "video": "video-factory/renders/en/explainer-d02.mp4",
+ "thumbnail": "video-factory/renders/en/explainer-d02.jpg",
+ "publish_status": "not_published (requires owner approval: APPROVALS.json A-004)",
+ "platforms": [
+  "YouTube Shorts",
+  "Instagram",
+  "TikTok",
+  "LinkedIn"
+ ]
+}

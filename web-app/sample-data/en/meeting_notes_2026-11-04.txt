@@ -1,0 +1,7 @@
+Finance team weekly meeting (2026-11-04) notes, fictional
+Attendees: Sato (manager), Tanaka, Suzuki
+- October close finished on day 4. Payment matching took long. Tanaka will build a payer-name lookup table. By 11/14.
+- One supplier tax ID was not checked. Suzuki will check the tax IDs of all suppliers in the master file. Within this month.
+- Advertising jumped vs last month; ask Sales why. Owner: Sato, at next week's managers' meeting.
+- Proposal to set the expense claim cutoff to the 25th of each month. Everyone to think about it before next meeting.
+- Next meeting: 11/18 (Wed) 10:00.

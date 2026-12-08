@@ -1,0 +1,94 @@
+{
+  "lang": "en",
+  "company": "Minato Goods Co. (fictional company)",
+  "currency": "USD",
+  "expenses": {
+    "count": 20,
+    "total": 3287.46,
+    "by_account": {
+      "Travel": 348.2,
+      "Office supplies": 107.58,
+      "Client entertainment": 274.4,
+      "Software subscriptions": 32.78,
+      "Postage & communication": 67.0,
+      "Books & subscriptions": 30.8,
+      "Meeting expenses": 78.0,
+      "Bank charges": 4.4,
+      "Advertising": 550.0,
+      "Training": 110.0,
+      "Taxes & duties": 20.0,
+      "Shipping": 14.3,
+      "Needs review (capitalize as equipment or expense?)": 1650.0
+    }
+  },
+  "bank_rec": {
+    "bank_end": 24443.52,
+    "book_end": 22880.0,
+    "difference": 1563.52,
+    "adjusted_balance": 23563.52,
+    "items": [
+      {
+        "item": "Bank fee not recorded in books",
+        "side": "bank",
+        "amount": -6.6
+      },
+      {
+        "item": "Receipt from Kogera Trading not recorded in books",
+        "side": "bank",
+        "amount": 1320.0
+      },
+      {
+        "item": "Interest not recorded in books",
+        "side": "bank",
+        "amount": 0.12
+      },
+      {
+        "item": "Midori Industries receipt posted with wrong amount",
+        "side": "book",
+        "amount": 630.0
+      },
+      {
+        "item": "Payment to Shirakaba Supply not yet processed by bank (timing)",
+        "side": "book",
+        "amount": -880.0
+      }
+    ]
+  },
+  "monthly_pl": {
+    "sep": {
+      "sales": 88000.0,
+      "cogs": 52800.0,
+      "gross": 35200.0,
+      "people": 19000.0,
+      "rent": 3300.0,
+      "ad": 2200.0,
+      "other": 5600.0,
+      "sga": 30100.0,
+      "op": 5100.0
+    },
+    "oct": {
+      "sales": 93500.0,
+      "cogs": 58905.0,
+      "gross": 34595.0,
+      "people": 19000.0,
+      "rent": 3300.0,
+      "ad": 6100.0,
+      "other": 5700.0,
+      "sga": 34100.0,
+      "op": 495.0
+    },
+    "gross_margin_sep": "40.00",
+    "gross_margin_oct": "37.00",
+    "sales_change": 5500.0,
+    "sales_change_pct": "6.25",
+    "ad_change": 3900.0,
+    "op_change": -4605.0
+  },
+  "invoice": {
+    "number": "KS-2026-1031",
+    "subtotal": 1100.0,
+    "tax": 110.0,
+    "total": 1210.0,
+    "due": "2026-11-30"
+  }
+}

@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.tmp
+*.tmp.mp4
+video-factory/work/
+video-factory/narration/**/*.wav
+web-app/media/
+.cache/
+.env
+*.onnx
+*.bin
+operations/locks/

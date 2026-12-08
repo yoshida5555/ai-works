@@ -1,0 +1,65 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,DejaVu Sans,48,&H00FFFFFF,&H00FFFFFF,&H00000000,&HB0202A3A,1,0,0,0,100,100,0,0,3,12,0,2,70,70,50,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:04.14,Default,,0,0,0,,Day 3. Bringing AI into your workflow\N(writing the procedure).
+Dialogue: 0,0:00:04.14,0:00:06.62,Default,,0,0,0,,The goal of this lesson is to finish:
+Dialogue: 0,0:00:06.62,0:00:11.63,Default,,0,0,0,,A month-end close procedure with AI\Ntouchpoints. It takes about 15 minutes.
+Dialogue: 0,0:00:11.98,0:00:13.53,Default,,0,0,0,,Does this sound familiar?
+Dialogue: 0,0:00:13.53,0:00:17.64,Default,,0,0,0,,Processes like the month-end close live\Nonly in one person's head,
+Dialogue: 0,0:00:17.64,0:00:22.06,Default,,0,0,0,,so you can't tell where AI would help.\NBefore: Only you know the steps.
+Dialogue: 0,0:00:22.06,0:00:24.62,Default,,0,0,0,,The same steps take too\Nlong every month,
+Dialogue: 0,0:00:24.62,0:00:27.29,Default,,0,0,0,,but you can't see where to\Nstart improving.
+Dialogue: 0,0:00:27.64,0:00:28.83,Default,,0,0,0,,After this lesson:
+Dialogue: 0,0:00:28.83,0:00:32.98,Default,,0,0,0,,Your rough notes have become a\Nprocedure a new hire can follow,
+Dialogue: 0,0:00:32.98,0:00:37.99,Default,,0,0,0,,each step marked 'use AI / don't', with the\Ntop 3 steps where AI helps most.
+Dialogue: 0,0:00:38.34,0:00:42.80,Default,,0,0,0,,First, a few key terms. Workflow: The\Norder in which work gets done.
+Dialogue: 0,0:00:42.80,0:00:43.91,Default,,0,0,0,,Payment matching:
+Dialogue: 0,0:00:43.91,0:00:49.02,Default,,0,0,0,,Linking each customer payment to its invoice\Nso the invoice is marked as paid.
+Dialogue: 0,0:00:49.02,0:00:53.48,Default,,0,0,0,,Trial balance: A list of every account's\Nbalance at a point in time,
+Dialogue: 0,0:00:53.48,0:00:54.66,Default,,0,0,0,,such as month end.
+Dialogue: 0,0:00:55.01,0:00:58.45,Default,,0,0,0,,Here are 3 key points. It doesn't\Nneed to be perfect:
+Dialogue: 0,0:00:58.45,0:01:03.51,Default,,0,0,0,,start by giving the AI your bullet-point notes\NTelling the AI 'don't add steps
+Dialogue: 0,0:01:03.51,0:01:08.57,Default,,0,0,0,,that aren't in my notes' keeps facts and\Nsuggestions apart AI pays off most on
+Dialogue: 0,0:01:08.57,0:01:12.40,Default,,0,0,0,,steps that repeat monthly, take\Ntime, and are easy to check
+Dialogue: 0,0:01:12.75,0:01:18.27,Default,,0,0,0,,You'll use Any one of ChatGPT, Claude or\NGemini. Can be completed on a free plan.
+Dialogue: 0,0:01:18.62,0:01:22.38,Default,,0,0,0,,Now, step by step. Step 1. Open the\Nsample month-end notes.
+Dialogue: 0,0:01:22.38,0:01:27.36,Default,,0,0,0,,Open monthly_close_memo.txt from "Sample\Nfiles" in the web app and copy all of
+Dialogue: 0,0:01:27.36,0:01:32.14,Default,,0,0,0,,it. Step 2. Open ACC-003 in the web app and\Nfill in the form. Process name:
+Dialogue: 0,0:01:32.14,0:01:35.58,Default,,0,0,0,,"Month-end close". Paste the notes\Ninto the notes box,
+Dialogue: 0,0:01:35.58,0:01:39.66,Default,,0,0,0,,and put the 'Pain points' line into the\Npain points box. Step 3.
+Dialogue: 0,0:01:39.66,0:01:43.55,Default,,0,0,0,,Click "Build prompt" -> "Copy" ->\Npaste into the AI and send.
+Dialogue: 0,0:01:43.55,0:01:45.08,Default,,0,0,0,,Follow the common steps.
+Dialogue: 0,0:01:45.43,0:01:48.22,Default,,0,0,0,,Step 4. Paste the procedure\Ntable into Excel.
+Dialogue: 0,0:01:48.22,0:01:52.18,Default,,0,0,0,,Copy the table into Excel and add a\Ncheckbox column at the left.
+Dialogue: 0,0:01:52.18,0:01:54.48,Default,,0,0,0,,Now it's a monthly checklist. Step 5.
+Dialogue: 0,0:01:54.48,0:01:58.01,Default,,0,0,0,,Check it with the checklist and fix\Nit in your own words.
+Dialogue: 0,0:01:58.01,0:02:01.49,Default,,0,0,0,,Make sure no steps were added that\Naren't in your notes,
+Dialogue: 0,0:02:01.49,0:02:03.35,Default,,0,0,0,,and fix anything that's wrong.
+Dialogue: 0,0:02:03.70,0:02:08.53,Default,,0,0,0,,Here is the actual prompt and an example of\Nthe output. Just copy the prompt,
+Dialogue: 0,0:02:08.53,0:02:10.48,Default,,0,0,0,,paste it into the AI, and send.
+Dialogue: 0,0:02:10.83,0:02:14.67,Default,,0,0,0,,Never use the AI's answer as is. Here\Nare 4 things to check.
+Dialogue: 0,0:02:14.67,0:02:19.67,Default,,0,0,0,,No steps were added that aren't in your notes\N(or they're under 'Suggestions')
+Dialogue: 0,0:02:19.67,0:02:23.96,Default,,0,0,0,,Times are only those in your notes;\Nothers say 'unknown' Approvals,
+Dialogue: 0,0:02:23.96,0:02:28.83,Default,,0,0,0,,payments and accounting decisions are marked\N× (no AI) The top 3 steps match
+Dialogue: 0,0:02:28.83,0:02:31.40,Default,,0,0,0,,the steps that really take the most time
+Dialogue: 0,0:02:31.75,0:02:36.50,Default,,0,0,0,,Common mistakes, and how to fix them. The AI\Nadded plausible-sounding steps.
+Dialogue: 0,0:02:36.50,0:02:37.68,Default,,0,0,0,,In that case: Send:
+Dialogue: 0,0:02:37.68,0:02:41.68,Default,,0,0,0,,"Remove any steps not in my notes and\Nlist them separately under
+Dialogue: 0,0:02:41.68,0:02:46.12,Default,,0,0,0,,'Suggestions'." The AI guessed how long\Nsteps take. In that case: Send:
+Dialogue: 0,0:02:46.12,0:02:49.49,Default,,0,0,0,,"Write 'unknown' for any time not\Nstated in my notes."
+Dialogue: 0,0:02:49.84,0:02:54.97,Default,,0,0,0,,One last important point. Do not enter real\Ncustomer names, personal names,
+Dialogue: 0,0:02:54.97,0:02:57.98,Default,,0,0,0,,bank account numbers or\Nunpublished results.
+Dialogue: 0,0:02:57.98,0:03:01.19,Default,,0,0,0,,Always practice with the\Nfictional sample data,
+Dialogue: 0,0:03:01.19,0:03:05.57,Default,,0,0,0,,and check your company's AI policy\Nbefore using AI on real work.
+Dialogue: 0,0:03:05.92,0:03:09.91,Default,,0,0,0,,The practice data and prompts are in the\Nweb app and the lesson PDF.
+Dialogue: 0,0:03:09.91,0:03:14.38,Default,,0,0,0,,When you've finished today's work, mark the\Nlesson as done in your progress.
+Dialogue: 0,0:03:14.38,0:03:14.96,Default,,0,0,0,,Great job.

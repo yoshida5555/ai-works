@@ -1,0 +1,21 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,IPAGothic,62,&H00FFFFFF,&H00FFFFFF,&H00000000,&HB0202A3A,1,0,0,0,100,100,0,0,3,12,0,2,70,70,430,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:04.42,Default,,0,0,0,,月次決算の手順、あなたの\N頭の中にしかありませんか？
+Dialogue: 0,0:00:04.76,0:00:09.58,Default,,0,0,0,,毎月同じところで時間がかかる。\Nでも手順が整理されていないので、
+Dialogue: 0,0:00:09.58,0:00:12.22,Default,,0,0,0,,どこを改善すればいいか分からない。
+Dialogue: 0,0:00:12.57,0:00:17.06,Default,,0,0,0,,走り書きのメモを、その\Nまま貼って送ります。ポイントは、
+Dialogue: 0,0:00:17.06,0:00:21.06,Default,,0,0,0,,メモにない作業を勝手に\N足さない、と指示すること。
+Dialogue: 0,0:00:21.41,0:00:26.41,Default,,0,0,0,,手順書と一緒に、効果が大きい工程の\Nトップスリーも分かります。
+Dialogue: 0,0:00:26.41,0:00:30.58,Default,,0,0,0,,承認や支払いは、AIを\N使わない工程として残ります。
+Dialogue: 0,0:00:30.92,0:00:35.18,Default,,0,0,0,,手順書を作るプロンプトと\N練習用メモは、無料で配布中です。
+Dialogue: 0,0:00:35.18,0:00:37.61,Default,,0,0,0,,プロフィールのリンクからどうぞ。

@@ -1,0 +1,10 @@
+How I do the month-end close (accountant's notes, fictional)
+- Day 1: download the bank statement as CSV from online banking
+- Import into the accounting software and key in unmatched transactions by hand
+- Total expense claims in Excel and match to receipts (mix of paper and PDF)
+- Day 2: match customer payments to invoices. Payer names on the bank statement often don't match customer names
+- Record sales from invoice PDFs sent by the sales team. They sometimes arrive late
+- Day 3: run the trial balance, compare with last month, note accounts that moved a lot
+- Email the trial balance and comments to my manager (I write the text from scratch every month)
+- Day 4: answer my manager's questions, re-run reports if anything changes
+- Pain points: month-over-month comments take 2 hours every month, payment matching takes 3 hours. The procedure exists only in my head

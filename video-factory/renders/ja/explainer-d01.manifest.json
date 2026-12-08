@@ -1,0 +1,84 @@
+{
+ "id": "explainer-d01",
+ "lang": "ja",
+ "kind": "explainer",
+ "input_hash": "25813b5d1149f7a4",
+ "status": "qc_failed",
+ "started": "2026-12-08T15:28:15+0000",
+ "finished": "2026-12-08T15:29:48+0000",
+ "duration_sec": 276.58,
+ "scenes": 13,
+ "frames": 27,
+ "wall_sec": 92.85,
+ "cpu_sec_process": 12.56,
+ "timings": {
+  "script_storyboard": 0.0,
+  "narration": 8.25,
+  "frames": 2.3,
+  "render": 73.97,
+  "qc": 7.71
+ },
+ "qc": {
+  "pass": false,
+  "checks": {
+   "resolution": {
+    "ok": true,
+    "value": "1920x1080"
+   },
+   "codec": {
+    "ok": true,
+    "value": "h264/yuv420p"
+   },
+   "audio_stream": {
+    "ok": true,
+    "value": "aac"
+   },
+   "duration": {
+    "ok": true,
+    "value": 276.93,
+    "range": [
+     120.0,
+     330.0
+    ]
+   },
+   "subtitle_audio_sync": {
+    "ok": true,
+    "value": {
+     "last_cue_end": 276.58,
+     "audio_end": 276.58
+    }
+   },
+   "subtitle_line_length": {
+    "ok": true,
+    "value": 19
+   },
+   "text_overflow": {
+    "ok": true,
+    "value": []
+   },
+   "glyph_coverage": {
+    "ok": false,
+    "value": [
+     "☑"
+    ]
+   },
+   "mojibake": {
+    "ok": true,
+    "value": null
+   },
+   "loudness_lufs": {
+    "ok": true,
+    "value": -15.5
+   }
+  }
+ },
+ "external_cost_jpy": 0,
+ "cost_note": "外部API・有料素材なし。計算資源はClaude Codeクラウド環境（既存契約内）。",
+ "files": {
+  "mp4": "video-factory/renders/ja/explainer-d01.mp4",
+  "thumbnail": "video-factory/renders/ja/explainer-d01.jpg",
+  "vtt": "video-factory/renders/ja/explainer-d01.vtt",
+  "ass": "video-factory/subtitles/ja/explainer-d01.ass",
+  "storyboard": "video-factory/storyboards/ja/explainer-d01.md"
+ }
+}

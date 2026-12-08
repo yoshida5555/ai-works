@@ -1,0 +1,113 @@
+{
+  "id": "ACC28-D03",
+  "title": "Bringing AI into your workflow (writing the procedure)",
+  "problem": "Processes like the month-end close live only in one person's head, so you can't tell where AI would help.",
+  "before": "Only you know the steps. The same steps take too long every month, but you can't see where to start improving.",
+  "after": "Your rough notes have become a procedure a new hire can follow, each step marked 'use AI / don't', with the top 3 steps where AI helps most.",
+  "deliverable": "A month-end close procedure with AI touchpoints",
+  "tools": [
+    "Any one of ChatGPT, Claude or Gemini"
+  ],
+  "plan": "Can be completed on a free plan.",
+  "glossary": [
+    {
+      "term": "Workflow",
+      "plain": "The order in which work gets done."
+    },
+    {
+      "term": "Payment matching",
+      "plain": "Linking each customer payment to its invoice so the invoice is marked as paid."
+    },
+    {
+      "term": "Trial balance",
+      "plain": "A list of every account's balance at a point in time, such as month end."
+    }
+  ],
+  "key_points": [
+    "It doesn't need to be perfect: start by giving the AI your bullet-point notes",
+    "Telling the AI 'don't add steps that aren't in my notes' keeps facts and suggestions apart",
+    "AI pays off most on steps that repeat monthly, take time, and are easy to check"
+  ],
+  "steps": [
+    {
+      "action": "Open the sample month-end notes",
+      "detail": "Open monthly_close_memo.txt from \"Sample files\" in the web app and copy all of it."
+    },
+    {
+      "action": "Open ACC-003 in the web app and fill in the form",
+      "detail": "Process name: \"Month-end close\". Paste the notes into the notes box, and put the 'Pain points' line into the pain points box."
+    },
+    {
+      "action": "Click \"Build prompt\" -> \"Copy\" -> paste into the AI and send",
+      "detail": "Follow the common steps."
+    },
+    {
+      "action": "Paste the procedure table into Excel",
+      "detail": "Copy the table into Excel and add a checkbox column at the left. Now it's a monthly checklist."
+    },
+    {
+      "action": "Check it with the checklist and fix it in your own words",
+      "detail": "Make sure no steps were added that aren't in your notes, and fix anything that's wrong."
+    }
+  ],
+  "checklist": [
+    "No steps were added that aren't in your notes (or they're under 'Suggestions')",
+    "Times are only those in your notes; others say 'unknown'",
+    "Approvals, payments and accounting decisions are marked × (no AI)",
+    "The top 3 steps match the steps that really take the most time"
+  ],
+  "mistakes": [
+    {
+      "problem": "The AI added plausible-sounding steps",
+      "fix": "Send: \"Remove any steps not in my notes and list them separately under 'Suggestions'.\""
+    },
+    {
+      "problem": "The AI guessed how long steps take",
+      "fix": "Send: \"Write 'unknown' for any time not stated in my notes.\""
+    },
+    {
+      "problem": "You entered internal system names",
+      "fix": "Next time, replace them with generic words such as 'accounting software'."
+    }
+  ],
+  "advanced_prompts": [
+    {
+      "title": "Turn it into a handover manual",
+      "prompt": "Turn the procedure table above into a handover manual for someone new to the team. Add 'common mistakes' and 'who to ask (job title)' for each step, and leave anything unknown blank."
+    },
+    {
+      "title": "Make a time log",
+      "prompt": "For each step in the procedure above, create an Excel table to log time every month. Columns: Month | Step No | Start | End | Minutes (=End-Start formula) | AI used? | Notes"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "What should you prepare first when asking AI to write a procedure?",
+      "choices": [
+        "A perfect manual",
+        "Bullet-point notes",
+        "Your accounting software password"
+      ],
+      "explain": "Notes are enough. Never enter passwords."
+    },
+    {
+      "q": "Which steps benefit most from AI?",
+      "choices": [
+        "Ones done once a year",
+        "Ones that repeat monthly and take time",
+        "Ones that need approval"
+      ],
+      "explain": "The more a task repeats, the more the savings add up."
+    },
+    {
+      "q": "What should you do when the AI adds steps that aren't in your notes?",
+      "choices": [
+        "Keep them",
+        "Have it move them to 'Suggestions'",
+        "Stop using AI"
+      ],
+      "explain": "Separating facts from suggestions keeps the procedure accurate."
+    }
+  ],
+  "_source_hash": "f2ff29e1cc3a0b29"
+}

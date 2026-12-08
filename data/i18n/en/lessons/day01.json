@@ -1,0 +1,113 @@
+{
+  "id": "ACC28-D01",
+  "title": "What AI can and cannot do in accounting work",
+  "problem": "Everyone talks about generative AI, but you don't know which of your accounting tasks it should be used for, and which it shouldn't.",
+  "before": "You feel AI could help, but can't decide what to try first, so you don't use it at all. You also worry you might use it in a risky way.",
+  "after": "You have a table that sorts your tasks into 'AI drafts it / AI only assists / a human does it', and you've picked one task to try tomorrow.",
+  "deliverable": "Your 'AI task sorting table' (about 10 tasks) and one task to try first",
+  "tools": [
+    "Any one of ChatGPT, Claude or Gemini"
+  ],
+  "plan": "Can be completed on a free plan. Paid plans (for example Claude Pro, USD 20 per month as listed in August 2026) are not needed.",
+  "glossary": [
+    {
+      "term": "Generative AI",
+      "plain": "AI that writes text and tables for you, such as ChatGPT, Claude and Gemini."
+    },
+    {
+      "term": "Prompt",
+      "plain": "The message you write to ask the AI for something."
+    },
+    {
+      "term": "Hallucination",
+      "plain": "When AI writes something that sounds right but is wrong. That's why a person must check."
+    }
+  ],
+  "key_points": [
+    "AI is good at: first drafts, summaries, organizing tables, rephrasing explanations, structuring procedures",
+    "AI is weak at: up-to-date laws and tax rules, guaranteed-correct math, judging your company's internal situation",
+    "Never hand to AI: executing payments, approvals, final accounting and tax decisions (these are human jobs)"
+  ],
+  "steps": [
+    {
+      "action": "Open the sample task list",
+      "detail": "Download my_tasks_list.txt from \"Sample files\" in the web app (to use your own tasks, write task names only, one per line)."
+    },
+    {
+      "action": "Build prompt ACC-001 with the form",
+      "detail": "Open ACC-001 in the web app, paste the list into \"Your tasks\", choose \"Your role\" and click \"Build prompt\". In the PDF, copy the prompt below and replace [PASTE HERE]."
+    },
+    {
+      "action": "Paste into the AI and send",
+      "detail": "Follow the common steps \"Paste and send\"."
+    },
+    {
+      "action": "Paste the table into your notes or Excel",
+      "detail": "Select and copy the AI's table, then paste it into Excel."
+    },
+    {
+      "action": "Check it with the checklist",
+      "detail": "Go through the checklist below and change any grouping that doesn't fit your company."
+    }
+  ],
+  "checklist": [
+    "Executing payments, approvals and accounting decisions are in 'C: a human does it'",
+    "The 'must NOT give' column includes personal data, bank account numbers and unpublished results",
+    "The reasons fit how your company actually works (the AI doesn't know your rules)",
+    "The first task to try repeats every month and is easy to check"
+  ],
+  "mistakes": [
+    {
+      "problem": "You sent real customer names or amounts",
+      "fix": "You can't unsend it. From now on, enter task names only, and report it if your company requires. Also check each service's setting for not using chats for training."
+    },
+    {
+      "problem": "Every task came back as A",
+      "fix": "Send: \"Please put any task that involves approval or judgment in group C.\""
+    },
+    {
+      "problem": "You got paragraphs instead of a table",
+      "fix": "Send: \"Please give me that as a table.\""
+    }
+  ],
+  "advanced_prompts": [
+    {
+      "title": "Turn the table into next week's trial plan",
+      "prompt": "For the group A tasks in the table above, make a plan to try one per day next week. For each task, give the day, the sample to use, and how I'll judge success (time or accuracy) in a table."
+    },
+    {
+      "title": "Draft team rules for using AI",
+      "prompt": "Based on the 'must NOT give' column above, draft AI usage rules for our accounting team in 10 bullet points or fewer. Write it as a draft for my manager to decide on."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Which task should a human do instead of AI?",
+      "choices": [
+        "Drafting month-over-month comments",
+        "Executing a supplier payment",
+        "Organizing meeting notes"
+      ],
+      "explain": "Payments are costly to get wrong and hard to undo, so a person does them."
+    },
+    {
+      "q": "Which information must you NOT enter into AI?",
+      "choices": [
+        "The task name 'checking expense claims'",
+        "A supplier's bank account number",
+        "Fictional sample data"
+      ],
+      "explain": "Confidential data such as bank details never goes into external services."
+    },
+    {
+      "q": "What is a hallucination?",
+      "choices": [
+        "When AI writes something wrong that sounds right",
+        "When AI answers slowly",
+        "The name of an AI price plan"
+      ],
+      "explain": "That's why a person always checks AI answers."
+    }
+  ],
+  "_source_hash": "0a7f8aee7eacce8f"
+}

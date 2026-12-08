@@ -1,0 +1,25 @@
+{
+  "master": "ja",
+  "locales": {
+    "ja": {"name": "日本語", "dir": "ltr", "status": "active", "currency": "JPY", "number_locale": "ja-JP",
+           "tts": {"engine": "openjtalk", "voice": "mei_normal", "license": "HTS Voice Mei: CC BY 3.0 (Nagoya Institute of Technology)", "credit": "音声合成: Open JTalk / HTS Voice \"Mei\" (CC BY 3.0, 名古屋工業大学)"},
+           "font": "IPAGothic", "ai_services": ["ChatGPT", "Claude", "Gemini", "Microsoft Copilot"],
+           "sns": ["Instagram", "TikTok", "YouTube Shorts", "X"],
+           "prices": {"free": 0, "starter": 2980, "core": 9800, "pro": 29800}, "price_status": "仮説（競合調査に基づく。顧客検証前）",
+           "review": {"native": "not_required", "expert_accounting": "required"}},
+    "en": {"name": "English", "dir": "ltr", "status": "active", "currency": "USD", "number_locale": "en-US",
+           "tts": {"engine": "kokoro", "voice": "af_heart", "lang": "en-us", "license": "Kokoro-82M: Apache-2.0", "credit": "Voice: Kokoro-82M (Apache-2.0)"},
+           "font": "DejaVu Sans", "ai_services": ["ChatGPT", "Claude", "Gemini", "Microsoft Copilot"],
+           "sns": ["YouTube Shorts", "Instagram", "TikTok", "LinkedIn"],
+           "prices": {"free": 0, "starter": 19, "core": 49, "pro": 149}, "price_status": "hypothesis (not FX conversion; set from competitor range: CPA Ontario 2h course USD 116-138; needs validation)",
+           "review": {"native": "required", "expert_accounting": "required_local"}},
+    "es": {"name": "Español", "dir": "ltr", "status": "planned", "currency": "USD", "tts": {"engine": "kokoro", "voice": "ef_dora", "lang": "es"}},
+    "pt-BR": {"name": "Português (Brasil)", "dir": "ltr", "status": "planned", "currency": "BRL", "tts": {"engine": "kokoro", "voice": "pf_dora", "lang": "pt-br"}},
+    "id": {"name": "Bahasa Indonesia", "dir": "ltr", "status": "planned", "currency": "IDR", "tts": {"engine": "unverified", "note": "Kokoroは未対応。商用可TTSの選定が必要"}},
+    "ar": {"name": "العربية", "dir": "rtl", "status": "planned", "currency": "USD", "tts": {"engine": "unverified"}}
+  },
+  "region_dependent_content": {
+    "rule": "会計・税務・法律など地域固有の判断を含む項目は、翻訳だけで販売しない。expert_review が approved になるまで locale 版は sale_ready=false。",
+    "prompt_dependency": {"ACC-001": "low", "ACC-002": "low", "ACC-003": "low", "ACC-004": "high", "ACC-005": "medium", "ACC-006": "high", "ACC-007": "low", "ACC-008": "low", "ACC-009": "low", "ACC-010": "low"}
+  }
+}

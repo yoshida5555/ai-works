@@ -1,0 +1,29 @@
+{
+ "id": "short-d01",
+ "lang": "ja",
+ "title": "経理のその仕事、AIに任せて大丈夫？",
+ "caption": "AIに任せていい経理業務と、任せてはいけない業務。\n業務名を貼るだけで『AI活用仕分け表』が作れるプロンプトを無料で配布しています（ChatGPT・Claude・Gemini対応、無料プランで可）。\n※画面はデモ用の再現です。サンプルは架空のデータです。",
+ "hashtags": [
+  "#経理",
+  "#生成AI",
+  "#ChatGPT",
+  "#Claude",
+  "#経理の仕事",
+  "#業務効率化",
+  "#AI初心者"
+ ],
+ "cta": "無料のプロンプト10選はプロフィールのリンクから",
+ "target": "生成AIを業務で使ったことがない経理担当者",
+ "purpose": "無料PDF（プロンプト10選＋28日ロードマップ）の取得",
+ "hypothesis": "『AIに任せてはいけない業務』という不安訴求は、効率化訴求よりも保存率が高い",
+ "credit": "音声合成: Open JTalk / HTS Voice \"Mei\" (CC BY 3.0, 名古屋工業大学)",
+ "video": "video-factory/renders/ja/short-d01.mp4",
+ "thumbnail": "video-factory/renders/ja/short-d01.jpg",
+ "publish_status": "not_published (requires owner approval: APPROVALS.json A-004)",
+ "platforms": [
+  "Instagram",
+  "TikTok",
+  "YouTube Shorts",
+  "X"
+ ]
+}

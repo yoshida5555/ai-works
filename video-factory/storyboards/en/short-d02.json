@@ -1,0 +1,101 @@
+{
+ "id": "short-d02",
+ "kind": "short",
+ "lesson": "ACC28-D02",
+ "prompt": "ACC-002",
+ "version": "1.0.0",
+ "title": "Your AI answers depend on 5 boxes",
+ "target": "Accounting staff who tried AI and didn't get the answer they wanted",
+ "purpose": "Download of the free PDF",
+ "hypothesis": "Showing the total matching a spreadsheet SUM raises retention among AI-skeptical viewers",
+ "hashtags": [
+  "#accounting",
+  "#promptengineering",
+  "#ChatGPT",
+  "#Excel",
+  "#expenses",
+  "#AItools",
+  "#AIforbeginners"
+ ],
+ "caption": "\"Categorize these expenses\" is not enough.\nFill in five boxes (role, goal, output format, rules, material) and you get an Excel-ready table.\nAlways check the total with SUM.\nScreens are a demo re-creation. Sample data is fictional.",
+ "cta": "Get the 5-box template free from the link in bio",
+ "scenes": [
+  {
+   "type": "hook",
+   "narration": "You asked AI to sort your expenses, and got a wall of text back?",
+   "screen": {
+    "headline": "Asked AI for help,\ngot a wall of text?",
+    "sub": "Day 2 | Prompt basics for accounting"
+   }
+  },
+  {
+   "type": "before",
+   "narration": "The problem is missing information. With just 'categorize these expenses', the AI doesn't know the format or the rules.",
+   "screen": {
+    "headline": "\"Categorize these expenses\"...",
+    "bullets": [
+     "Different format every time",
+     "Can't tell if the count or total is right",
+     "Unfamiliar account names"
+    ]
+   }
+  },
+  {
+   "type": "demo",
+   "narration": "So fill in five boxes: role, goal, output format, rules, and material. Now you get a table you can paste straight into Excel.",
+   "screen": {
+    "label": "Demo (re-created screen)",
+    "user": "# Role\nA bookkeeper at a small business\n# Goal\nSuggest an account for each expense\n# Output format\nTable: Date | Description | Amount | Account | Reason\n# Rules\nIf unsure, write \"needs review\"\n# Material\n(paste 20 expense lines)",
+    "ai_table": [
+     [
+      "Description",
+      "Amount",
+      "Account"
+     ],
+     [
+      "Taxi to client meeting",
+      "23.80",
+      "Travel"
+     ],
+     [
+      "Client dinner, 4 people",
+      "242.00",
+      "Entertainment"
+     ],
+     [
+      "Internal meeting lunch",
+      "64.80",
+      "Meeting expenses"
+     ],
+     [
+      "Laptop x1",
+      "1,650.00",
+      "Needs review"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "result",
+   "narration": "Finally, check the total with Excel's SUM. Three thousand two hundred eighty-seven dollars and forty-six cents. It matches. A person decides the one item marked needs review.",
+   "screen": {
+    "headline": "Check the total with SUM",
+    "big": "3,287.46 matches",
+    "bullets": [
+     "Lines: 20",
+     "Needs review: laptop (a person decides)"
+    ]
+   }
+  },
+  {
+   "type": "cta",
+   "narration": "The five-box template and practice data are free. Get them from the link in bio.",
+   "screen": {
+    "headline": "5-box template\n+ practice data",
+    "sub": "Free | Link in bio",
+    "note": "Works with ChatGPT, Claude, Gemini / free plans OK"
+   }
+  }
+ ],
+ "_i18n": "ok"
+}

@@ -1,0 +1,21 @@
+{
+ "id": "explainer-d03",
+ "lang": "ja",
+ "title": "Day 3｜業務フローのAI化（手順書づくり）",
+ "caption": "箇条書きのメモから、新人でも読める手順表ができ、各工程に『AIを使う／使わない』の印と、効果が大きい工程トップ3が分かっている。",
+ "hashtags": [],
+ "cta": "",
+ "target": "",
+ "purpose": "教材内の解説動画",
+ "hypothesis": "",
+ "credit": "音声合成: Open JTalk / HTS Voice \"Mei\" (CC BY 3.0, 名古屋工業大学)",
+ "video": "video-factory/renders/ja/explainer-d03.mp4",
+ "thumbnail": "video-factory/renders/ja/explainer-d03.jpg",
+ "publish_status": "not_published (requires owner approval: APPROVALS.json A-004)",
+ "platforms": [
+  "Instagram",
+  "TikTok",
+  "YouTube Shorts",
+  "X"
+ ]
+}

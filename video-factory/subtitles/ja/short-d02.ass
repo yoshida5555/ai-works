@@ -1,0 +1,24 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,IPAGothic,62,&H00FFFFFF,&H00FFFFFF,&H00000000,&HB0202A3A,1,0,0,0,100,100,0,0,3,12,0,2,70,70,430,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:04.42,Default,,0,0,0,,AIに経費の仕分けを頼んだら、\N長い文章で返ってきた。
+Dialogue: 0,0:00:04.42,0:00:06.46,Default,,0,0,0,,そんな経験ありませんか？
+Dialogue: 0,0:00:06.82,0:00:12.19,Default,,0,0,0,,原因は、頼み方の情報不足です。\N経費を分類して、だけでは、
+Dialogue: 0,0:00:12.19,0:00:15.07,Default,,0,0,0,,AIは形も基準も分かりません。
+Dialogue: 0,0:00:15.42,0:00:20.20,Default,,0,0,0,,そこで、役割、目的、\N出力形式、守ること、材料。
+Dialogue: 0,0:00:20.20,0:00:24.14,Default,,0,0,0,,この五つの箱を\N埋めて送ります。すると、
+Dialogue: 0,0:00:24.14,0:00:27.68,Default,,0,0,0,,エクセルに貼れる表で返ってきます。
+Dialogue: 0,0:00:28.02,0:00:31.84,Default,,0,0,0,,最後に、合計をエクセルの\Nサム関数で確認。
+Dialogue: 0,0:00:31.84,0:00:37.19,Default,,0,0,0,,三十二万八千七百四十六円で\N一致しました。要確認の一件は、
+Dialogue: 0,0:00:37.19,0:00:38.71,Default,,0,0,0,,人が判断します。
+Dialogue: 0,0:00:39.06,0:00:43.54,Default,,0,0,0,,五つの箱のテンプレートと\N練習用データは、無料で配布中です。
+Dialogue: 0,0:00:43.54,0:00:46.02,Default,,0,0,0,,プロフィールのリンクからどうぞ。

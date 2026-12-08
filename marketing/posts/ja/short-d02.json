@@ -1,0 +1,29 @@
+{
+ "id": "short-d02",
+ "lang": "ja",
+ "title": "AIへの頼み方は『5つの箱』で決まる",
+ "caption": "AIに『経費を分類して』だけでは、欲しい形で返ってきません。\n役割・目的・出力形式・守ること・材料の5つの箱を埋めると、Excelに貼れる表で返ってきます。\n合計はExcelのSUMで必ず確認しましょう。\n※画面はデモ用の再現です。サンプルは架空のデータです。",
+ "hashtags": [
+  "#経理",
+  "#プロンプト",
+  "#ChatGPT",
+  "#Excel",
+  "#経費精算",
+  "#生成AI",
+  "#AI初心者"
+ ],
+ "cta": "5つの箱テンプレートはプロフィールのリンクから無料で",
+ "target": "AIを試したが期待した答えが返ってこなかった経理担当者",
+ "purpose": "無料PDFの取得",
+ "hypothesis": "『合計が電卓と一致する』という検証場面を見せると、AIへの不信感がある層の視聴維持率が上がる",
+ "credit": "音声合成: Open JTalk / HTS Voice \"Mei\" (CC BY 3.0, 名古屋工業大学)",
+ "video": "video-factory/renders/ja/short-d02.mp4",
+ "thumbnail": "video-factory/renders/ja/short-d02.jpg",
+ "publish_status": "not_published (requires owner approval: APPROVALS.json A-004)",
+ "platforms": [
+  "Instagram",
+  "TikTok",
+  "YouTube Shorts",
+  "X"
+ ]
+}

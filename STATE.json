@@ -1,0 +1,42 @@
+{
+  "business": "AI WORKS（仮称）",
+  "phase": "Phase 7-9: 品質検査・需要検証準備・販売開始承認待ち",
+  "updated": "2026-12-08",
+  "active_langs": [
+    "ja",
+    "en"
+  ],
+  "next_langs_to_test": [
+    "es",
+    "pt-BR",
+    "id"
+  ],
+  "budget": {
+    "monthly_cap_jpy": 0,
+    "note": "初期は無料・既存契約の範囲。上限変更は経営者承認（APPROVALS A-001）"
+  },
+  "products": {
+    "accounting-28days": {
+      "lessons_complete": [
+        1,
+        2,
+        3
+      ],
+      "prompts": 10,
+      "sale_status": "not_on_sale",
+      "free_pdf": "products/accounting/{lang}/free/AIWORKS_free_prompts_{lang}.pdf"
+    }
+  },
+  "production_targets_after_validation": {
+    "daily_prompts": 10,
+    "daily_shorts": 3,
+    "daily_lessons": 1,
+    "weekly": "既存商品の改善",
+    "monthly": "新規商品候補の検証",
+    "gate": "初期検証（無料PDFの需要検証・専門家レビュー）を通過するまでは、1日あたりプロンプト5本・教材1本・ショート動画は既存台本のみに制限"
+  },
+  "repo": "https://github.com/yoshida5555/ai-works (public; owner approved 2026-12-08)",
+  "runs": {},
+  "halted": {},
+  "consecutive_failures": {}
+}

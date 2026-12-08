@@ -1,0 +1,84 @@
+{
+ "id": "short-d01",
+ "lang": "en",
+ "kind": "short",
+ "input_hash": "96cb20c7df6ea61f",
+ "status": "qc_failed",
+ "started": "2026-12-08T15:32:46+0000",
+ "finished": "2026-12-08T15:33:08+0000",
+ "duration_sec": 31.86,
+ "scenes": 5,
+ "frames": 14,
+ "wall_sec": 21.82,
+ "cpu_sec_process": 58.29,
+ "timings": {
+  "script_storyboard": 0.0,
+  "narration": 8.48,
+  "frames": 1.44,
+  "render": 10.23,
+  "qc": 0.98
+ },
+ "qc": {
+  "pass": false,
+  "checks": {
+   "resolution": {
+    "ok": true,
+    "value": "1080x1920"
+   },
+   "codec": {
+    "ok": true,
+    "value": "h264/yuv420p"
+   },
+   "audio_stream": {
+    "ok": true,
+    "value": "aac"
+   },
+   "duration": {
+    "ok": true,
+    "value": 32.21,
+    "range": [
+     30.0,
+     60.0
+    ]
+   },
+   "subtitle_audio_sync": {
+    "ok": true,
+    "value": {
+     "last_cue_end": 31.86,
+     "audio_end": 31.86
+    }
+   },
+   "subtitle_line_length": {
+    "ok": true,
+    "value": 43
+   },
+   "text_overflow": {
+    "ok": false,
+    "value": [
+     "scene3:stage_overflow"
+    ]
+   },
+   "glyph_coverage": {
+    "ok": true,
+    "value": []
+   },
+   "mojibake": {
+    "ok": true,
+    "value": null
+   },
+   "loudness_lufs": {
+    "ok": true,
+    "value": -15.4
+   }
+  }
+ },
+ "external_cost_jpy": 0,
+ "cost_note": "外部API・有料素材なし。計算資源はClaude Codeクラウド環境（既存契約内）。",
+ "files": {
+  "mp4": "video-factory/renders/en/short-d01.mp4",
+  "thumbnail": "video-factory/renders/en/short-d01.jpg",
+  "vtt": "video-factory/renders/en/short-d01.vtt",
+  "ass": "video-factory/subtitles/en/short-d01.ass",
+  "storyboard": "video-factory/storyboards/en/short-d01.md"
+ }
+}

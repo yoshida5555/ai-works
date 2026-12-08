@@ -1,0 +1,51 @@
+{
+  "open_ai": [
+    {
+      "action": "Open a web browser on your computer (Chrome, Edge, Safari, etc.)",
+      "detail": "A phone works too, but tables are easier to read on a computer."
+    },
+    {
+      "action": "Open the AI service you will use",
+      "detail": "ChatGPT: chatgpt.com / Claude: claude.ai / Gemini: gemini.google.com. If you have no account, click \"Sign up\" or \"Start for free\" (the free plan is enough)."
+    },
+    {
+      "action": "Start a new chat",
+      "detail": "Click \"New chat\" (pencil or + icon) at the top left, so earlier conversations do not affect the answer."
+    }
+  ],
+  "paste_and_send": [
+    {
+      "action": "Click the \"Copy\" button below to copy the prompt",
+      "detail": "In the web app use the Copy button. In the PDF, select all text in the box and press Ctrl+C (Cmd+C on Mac)."
+    },
+    {
+      "action": "Click the AI's message box and paste",
+      "detail": "Click the box at the bottom of the screen and press Ctrl+V (Cmd+V on Mac)."
+    },
+    {
+      "action": "Replace [PASTE HERE] with your data",
+      "detail": "For practice, paste the contents of the sample file."
+    },
+    {
+      "action": "Click the send button (the up arrow)",
+      "detail": "Enter sometimes just adds a new line, so clicking the button is safest."
+    }
+  ],
+  "recover": [
+    {
+      "problem": "The answer stopped halfway",
+      "fix": "Type \"Please continue\" and send."
+    },
+    {
+      "problem": "The answer looks wrong or you want to start over",
+      "fix": "Click \"New chat\" and paste the prompt again. Losing the old chat is fine."
+    },
+    {
+      "problem": "The table looks broken",
+      "fix": "Send: \"Please output the table again as tab-separated text I can paste into Excel.\""
+    }
+  ],
+  "ui_note": "AI services change their screens without notice. If a button has a different name or place, look for a button with the same meaning (checked 2026-12-08).",
+  "privacy": "Do not enter real customer names, personal names, bank account numbers or unpublished results. Always practice with the fictional sample data, and check your company's AI policy before using AI on real work.",
+  "_source_hash": "a8c4d00e545daa9d"
+}

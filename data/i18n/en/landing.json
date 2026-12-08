@@ -1,0 +1,174 @@
+{
+  "id": "landing-accounting",
+  "meta_title": "28 Days of Practical AI for Accounting and Finance Staff | AI WORKS",
+  "meta_description": "No AI expertise needed. Copy, paste and fill in simple forms to produce real accounting work products. Practice data, example outputs and checklists included. Free trial.",
+  "hero": {
+    "eyebrow": "For accounting and finance staff",
+    "title": "28 Days of Practical AI",
+    "lead": "No AI knowledge needed. Copy a prompt, paste it into the AI you already use, and draft variance comments, procedures and bank reconciliations. 5-15 minutes a day, practicing safely on fictional data.",
+    "cta_free": "Try it free",
+    "cta_detail": "See the curriculum"
+  },
+  "problems": {
+    "title": "Does this sound like you?",
+    "items": [
+      "You want to use generative AI, but don't know which accounting tasks it fits",
+      "You ask AI for help but don't get answers in the shape you need",
+      "You don't trust AI answers, so you end up redoing the work",
+      "You worry about entering confidential data, so you hold back"
+    ]
+  },
+  "value": {
+    "title": "What you get",
+    "items": [
+      {
+        "h": "Copy-and-paste prompts",
+        "p": "Every lesson has a ready-made prompt you can paste as is, plus a form that tailors it to your situation."
+      },
+      {
+        "h": "Practice data with answers",
+        "p": "Practice on a fictional company's data, so you never need confidential information. Numbers in the example outputs are checked automatically against the source data."
+      },
+      {
+        "h": "Output checklists",
+        "p": "Each lesson shows exactly what to check in the AI's answer and how. A person always makes the final call."
+      },
+      {
+        "h": "Works on free plans",
+        "p": "Designed to be completed on free plans of ChatGPT, Claude or Gemini (we say clearly when a paid plan helps)."
+      }
+    ]
+  },
+  "before_after": {
+    "title": "Before / After (examples)",
+    "note": "Times come from the sample work notes and are not a guarantee of results.",
+    "rows": [
+      [
+        "Monthly variance comments",
+        "Written from scratch every month",
+        "Paste the numbers, get a draft, check the figures"
+      ],
+      [
+        "Month-end close procedure",
+        "Only in one person's head",
+        "Notes become a procedure with AI touchpoints"
+      ],
+      [
+        "Bank reconciliation",
+        "Hunting for differences by eye",
+        "Draft difference list and reconciliation, then confirm with documents"
+      ]
+    ]
+  },
+  "trial": {
+    "title": "Try it free first",
+    "lead": "Day 1 and Day 2 lessons and the 10 practical prompts (PDF) are free. No email sign-up needed.",
+    "pdf_label": "Download the free PDF",
+    "app_label": "Try the web app"
+  },
+  "curriculum_title": "The 28-day curriculum",
+  "howto": {
+    "title": "How to use the prompts (3 steps)",
+    "steps": [
+      "Pick a task in the web app, fill in the form, click \"Build prompt\"",
+      "Click \"Copy\" and paste into the ChatGPT, Claude or Gemini you already use",
+      "Check the output with the checklist and finish it"
+    ]
+  },
+  "contents": {
+    "title": "What's included",
+    "items": [
+      "28 days of practical lessons (web and PDF)",
+      "Practical prompts (10 at first release, more added over time; target 100+)",
+      "Explainer and short videos",
+      "Fictional practice data and model answers",
+      "Output checklists and quizzes",
+      "Web app with progress tracking and favorites"
+    ],
+    "status_note": "Days 1-3 and 10 prompts are complete today. What is included at launch will be stated clearly on this page."
+  },
+  "pricing": {
+    "title": "Pricing (planned)",
+    "note": "Prices are planned and will be confirmed at launch. They are set for this market, not converted from another currency.",
+    "plans": [
+      {
+        "key": "free",
+        "name": "Free trial",
+        "items": [
+          "Day 1-2 lessons",
+          "10 practical prompts PDF",
+          "28-day roadmap"
+        ]
+      },
+      {
+        "key": "starter",
+        "name": "Starter",
+        "items": [
+          "Beginner prompt pack",
+          "Basic how-to videos",
+          "PDF manual"
+        ]
+      },
+      {
+        "key": "core",
+        "name": "Core: 28-day course",
+        "items": [
+          "28 days of lessons",
+          "Practical prompts (growing)",
+          "Videos and sample data",
+          "Web lessons"
+        ],
+        "featured": true
+      },
+      {
+        "key": "pro",
+        "name": "Pro",
+        "items": [
+          "Advanced prompts",
+          "Automation templates",
+          "Custom AI instructions",
+          "Ongoing updates"
+        ]
+      }
+    ],
+    "buy_label": "Not on sale yet",
+    "tax_note": "Taxes may apply depending on your country."
+  },
+  "faq": {
+    "title": "FAQ",
+    "items": [
+      {
+        "q": "Do I need AI or programming knowledge?",
+        "a": "No. If you can copy, paste and fill in a form, you can follow along. Technical terms are explained in plain words."
+      },
+      {
+        "q": "Do I need a paid AI plan?",
+        "a": "The course is designed to be completed on the free plans of ChatGPT, Claude or Gemini. Prices change, so lessons show when they were checked and how to check."
+      },
+      {
+        "q": "Can I enter my company's confidential data?",
+        "a": "All practice uses fictional data. Before using AI on real work, check your company's AI policy. Every lesson lists what you must never enter."
+      },
+      {
+        "q": "Can I use the AI's answer as is?",
+        "a": "No. AI output is a draft. Final accounting, tax and audit decisions must be made by you or a qualified professional. Accounting and tax rules differ by country."
+      },
+      {
+        "q": "Are results guaranteed?",
+        "a": "No. Time-saving examples are based on sample work, not guarantees."
+      },
+      {
+        "q": "Can I get a refund?",
+        "a": "Please see the refund and cancellation policy. You can try the free lessons before buying."
+      }
+    ]
+  },
+  "legal_links": {
+    "terms": "Terms of use",
+    "privacy": "Privacy policy",
+    "tokushoho": "Legal notice (seller information)",
+    "refund": "Refund and cancellation policy"
+  },
+  "footer": "© AI WORKS (working name) | All company names and data in the lessons are fictional. AI output is a draft; final decisions are made by the user or a qualified professional.",
+  "_source_hash": "63b4cb3a5e5f9471"
+}

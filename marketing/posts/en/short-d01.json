@@ -1,0 +1,29 @@
+{
+ "id": "short-d01",
+ "lang": "en",
+ "title": "Should AI really do this accounting task?",
+ "caption": "Which accounting tasks can you hand to AI, and which should you never hand over?\nPaste your task names and get an 'AI task sorting table'. Free prompt, works with ChatGPT, Claude and Gemini on free plans.\nScreens are a demo re-creation. Sample data is fictional.",
+ "hashtags": [
+  "#accounting",
+  "#bookkeeping",
+  "#ChatGPT",
+  "#AItools",
+  "#finance",
+  "#productivity",
+  "#AIforbeginners"
+ ],
+ "cta": "Get the 10 free prompts from the link in bio",
+ "target": "Accounting staff who have never used generative AI at work",
+ "purpose": "Download of the free PDF (10 prompts + 28-day roadmap)",
+ "hypothesis": "A 'what NOT to give AI' angle gets a higher save rate than a pure time-saving angle",
+ "credit": "Voice: Kokoro-82M (Apache-2.0)",
+ "video": "video-factory/renders/en/short-d01.mp4",
+ "thumbnail": "video-factory/renders/en/short-d01.jpg",
+ "publish_status": "not_published (requires owner approval: APPROVALS.json A-004)",
+ "platforms": [
+  "YouTube Shorts",
+  "Instagram",
+  "TikTok",
+  "LinkedIn"
+ ]
+}

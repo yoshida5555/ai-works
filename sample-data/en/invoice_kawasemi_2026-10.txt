@@ -1,0 +1,18 @@
+INVOICE
+Invoice date: October 31, 2026
+Invoice no.: KS-2026-1031
+Bill to: Minato Goods Co. (fictional company)
+
+From: Kawasemi Design Inc. (fictional company)
+Tax ID: 00-0000000 (fictional)
+1-2-3 Sample Street, Fictional City
+
+Payment due: November 30, 2026
+Bank: Sakura Bank (fictional), Account 0000000, Kawasemi Design Inc.
+
+Item                         Qty   Unit price    Amount
+Product packaging design       1       800.00    800.00
+Promotional flyer design       2       150.00    300.00
+Subtotal                                       1,100.00
+Sales tax (10%)                                  110.00
+Total                                          1,210.00

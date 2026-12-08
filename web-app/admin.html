@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>AI WORKS 管理画面</title><link rel="stylesheet" href="assets/app.css">
+<script src="assets/data/ja.js"></script></head>
+<body><header><span class="logo">AI WORKS 管理</span><nav><a href="#add">教材・プロンプト追加</a><a href="#versions">バージョン</a><a href="#usage">利用状況</a><a href="#fb">フィードバック</a></nav></header>
+<main>
+<p class="notice">この管理画面はサーバーを持たない版です。追加したプロンプトは JSON として書き出し、<code>data/prompts/</code> に保存すると、次回のビルド（<code>scripts/build_content.py</code>）で全言語の Web・PDF に反映されます。利用状況はこの端末のブラウザに保存された分のみ表示します。</p>
+<h2 id="add">プロンプトを追加（マスター＝日本語）</h2>
+<form id="f">
+<label>ID（例：ACC-011）<input name="id" required pattern="[A-Z]{3}-\d{3}"></label>
+<label>タイトル<input name="title" required></label>
+<label>対象職種（カンマ区切り）<input name="job" required value="経理担当者"></label>
+<label>対象業務<input name="task" required></label>
+<label>カテゴリ<input name="category" required value="日常業務"></label>
+<label>難易度<select name="difficulty"><option value="1">1 かんたん</option><option value="2">2 ふつう</option><option value="3">3 応用</option></select></label>
+<label>利用目的<input name="purpose" required></label>
+<label>必要な入力情報（カンマ区切り）<input name="inputs" required></label>
+<label>完成プロンプト（入力欄は {{key}} で書く）<textarea name="template" rows="8" required></textarea></label>
+<label>フォーム項目（1行に「key|ラベル|text/textarea/select|必須(y/n)」）<textarea name="fields" rows="4" required placeholder="memo|会議メモ|textarea|y"></textarea></label>
+<label>出力例<textarea name="output_example" rows="6" required></textarea></label>
+<label>検証方法（1行に1つ）<textarea name="verification" rows="3" required></textarea></label>
+<label>注意事項（1行に1つ）<textarea name="cautions" rows="3" required></textarea></label>
+<label>無料で公開する<select name="free"><option value="true">はい</option><option value="false">いいえ（有料）</option></select></label>
+<button class="btn" type="submit">検証して JSON を作る</button></form>
+<div id="err" class="notice" hidden></div>
+<pre class="code" id="out" hidden></pre><button class="btn" id="dl" hidden>JSONをダウンロード</button>
+<h2 id="versions">収録コンテンツのバージョン</h2><div id="ver"></div>
+<h2 id="usage">利用状況（この端末・言語別）</h2><div id="use"></div>
+<h2 id="fb">フィードバック（この端末）</h2><div id="fbl"></div>
+</main>
+<script>
+const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+$("#f").onsubmit=e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));const errs=[];
+ const fields=f.fields.trim().split("\n").map(l=>{const [key,label,type,req]=l.split("|").map(x=>(x||"").trim());return {key,label,type:type||"text",required:req!=="n",placeholder:""};});
+ const ph=[...new Set([...f.template.matchAll(/\{\{(\w+)\}\}/g)].map(m=>m[1]))];
+ const fk=fields.map(x=>x.key);
+ if(ph.sort().join()!==fk.slice().sort().join()) errs.push("プロンプト内の {{key}} とフォーム項目が一致しません："+ph.join(",")+" / "+fk.join(","));
+ if(window.AIW.prompts.some(p=>p.id===f.id)) errs.push("IDが重複しています");
+ if(errs.length){$("#err").hidden=false;$("#err").textContent=errs.join("\n");return;} $("#err").hidden=true;
+ const today=new Date().toISOString().slice(0,10);
+ const obj={id:f.id,title:f.title,job:f.job.split(/[,、]/).map(s=>s.trim()),task:f.task,category:f.category,difficulty:+f.difficulty,purpose:f.purpose,
+  inputs:f.inputs.split(/[,、]/).map(s=>s.trim()),ai:["ChatGPT","Claude","Gemini"],plan:"無料プランで可",free:f.free==="true",day:null,form_fields:fields,template:f.template,
+  input_example:{},output_example:f.output_example,verification:f.verification.trim().split("\n"),cautions:f.cautions.trim().split("\n"),
+  last_verified:today,verification_status:"未検証（追加直後）",version:"0.1.0"};
+ const txt=JSON.stringify(obj,null,2);$("#out").hidden=false;$("#out").textContent=txt;$("#dl").hidden=false;
+ $("#dl").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"application/json"}));a.download=f.id+".json";a.click();};};
+$("#ver").innerHTML="<div class='tbl'><table><tr><th>ID</th><th>タイトル</th><th>版</th><th>最終検証日</th></tr>"+window.AIW.prompts.map(p=>`<tr><td>${p.id}</td><td>${esc(p.title)}</td><td>${p.version}</td><td>${p.last_verified}</td></tr>`).join("")+
+ window.AIW.lessons.map(l=>`<tr><td>Day ${l.day}</td><td>${esc(l.title)}</td><td>${l.version}</td><td>${l.updated}</td></tr>`).join("")+"</table></div>";
+const ev=JSON.parse(localStorage.getItem("aiw:events")||"[]"), agg={};
+ev.forEach(e=>{const k=e.lang+"|"+e.ev;agg[k]=(agg[k]||0)+1;});
+$("#use").innerHTML=Object.keys(agg).length?"<div class='tbl'><table><tr><th>言語</th><th>イベント</th><th>件数</th></tr>"+Object.entries(agg).sort().map(([k,v])=>{const [l,e]=k.split("|");return `<tr><td>${l}</td><td>${e}</td><td>${v}</td></tr>`}).join("")+"</table></div>":"<p>記録なし</p>";
+const fb=JSON.parse(localStorage.getItem("aiw:feedback")||"[]");
+$("#fbl").innerHTML=fb.length?"<ul>"+fb.map(x=>`<li>${x.t.slice(0,16)} [${x.lang}] ${esc(x.text)}</li>`).join("")+"</ul>":"<p>まだありません</p>";
+</script></body></html>

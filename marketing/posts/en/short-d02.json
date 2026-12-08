@@ -1,0 +1,29 @@
+{
+ "id": "short-d02",
+ "lang": "en",
+ "title": "Your AI answers depend on 5 boxes",
+ "caption": "\"Categorize these expenses\" is not enough.\nFill in five boxes (role, goal, output format, rules, material) and you get an Excel-ready table.\nAlways check the total with SUM.\nScreens are a demo re-creation. Sample data is fictional.",
+ "hashtags": [
+  "#accounting",
+  "#promptengineering",
+  "#ChatGPT",
+  "#Excel",
+  "#expenses",
+  "#AItools",
+  "#AIforbeginners"
+ ],
+ "cta": "Get the 5-box template free from the link in bio",
+ "target": "Accounting staff who tried AI and didn't get the answer they wanted",
+ "purpose": "Download of the free PDF",
+ "hypothesis": "Showing the total matching a spreadsheet SUM raises retention among AI-skeptical viewers",
+ "credit": "Voice: Kokoro-82M (Apache-2.0)",
+ "video": "video-factory/renders/en/short-d02.mp4",
+ "thumbnail": "video-factory/renders/en/short-d02.jpg",
+ "publish_status": "not_published (requires owner approval: APPROVALS.json A-004)",
+ "platforms": [
+  "YouTube Shorts",
+  "Instagram",
+  "TikTok",
+  "LinkedIn"
+ ]
+}

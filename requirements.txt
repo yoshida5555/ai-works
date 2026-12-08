@@ -1,0 +1,6 @@
+numpy
+pyopenjtalk==0.4.1
+kokoro-onnx
+soundfile
+playwright
+fonttools

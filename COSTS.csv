@@ -1,0 +1,4 @@
+date,category,item,amount_jpy,approved_by,note
+2026-12-08,infrastructure,Claude Code クラウド実行環境,0,既存契約,既存契約の範囲内。追加支出なし
+2026-12-08,tts,Open JTalk + HTS Voice Mei / Kokoro-82M,0,不要（無料・商用可ライセンス）,CC BY 3.0 / Apache-2.0
+2026-12-08,research,公開Web情報の調査,0,不要,

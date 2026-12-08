@@ -1,0 +1,21 @@
+{
+ "id": "explainer-d02",
+ "lang": "ja",
+ "title": "Day 2｜会計業務用プロンプトの基本（5つの箱）",
+ "caption": "『役割・目的・出力形式・守ること・材料』の5つの箱を埋めるだけで、Excelに貼れる表がいつも同じ形で返ってくる。",
+ "hashtags": [],
+ "cta": "",
+ "target": "",
+ "purpose": "教材内の解説動画",
+ "hypothesis": "",
+ "credit": "音声合成: Open JTalk / HTS Voice \"Mei\" (CC BY 3.0, 名古屋工業大学)",
+ "video": "video-factory/renders/ja/explainer-d02.mp4",
+ "thumbnail": "video-factory/renders/ja/explainer-d02.jpg",
+ "publish_status": "not_published (requires owner approval: APPROVALS.json A-004)",
+ "platforms": [
+  "Instagram",
+  "TikTok",
+  "YouTube Shorts",
+  "X"
+ ]
+}
