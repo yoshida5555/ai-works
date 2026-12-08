@@ -211,8 +211,8 @@ def backup():
         for p in ["STATE.json", "TASKS.json", "APPROVALS.json", "DECISIONS.md", "PROGRESS.md", "COSTS.csv", "KPI.csv", "RUN_LOG.jsonl"]:
             if (ROOT / p).exists():
                 tf.add(ROOT / p, arcname=p)
-    for pat in ("ai-works-*.bundle", "ai-works-*.tar.gz"):
-        old = sorted(BACKUP_DIR.glob(pat))[:-14]
+    for pat, keep in (("ai-works-*.bundle", 3), ("ai-works-*.tar.gz", 30)):  # 履歴全体は GitHub にもあるため bundle は3世代
+        old = sorted(BACKUP_DIR.glob(pat))[:-keep]
         for o in old:
             o.unlink()
     return "ok" if r.returncode == 0 else f"bundle failed: {r.stderr[-200:]}"
