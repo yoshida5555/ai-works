@@ -200,7 +200,7 @@ def git(*a, check=False):
 
 def backup():
     """プロジェクトファイル領域に tar.gz と git bundle を保存（最新14世代）。"""
-    if not BACKUP_DIR.parent.exists():
+    if not Path("/mnt/project-files").exists() and "AIW_BACKUP_DIR" not in os.environ:
         return "skipped (no project-files mount)"
     BACKUP_DIR.mkdir(parents=True, exist_ok=True)
     stamp = now().strftime("%Y%m%d-%H%M")

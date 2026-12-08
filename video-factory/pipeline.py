@@ -524,6 +524,7 @@ def main():
     ap.add_argument("--force", action="store_true")
     a = ap.parse_args()
     results = []
+    crashed = False
     for lang in a.lang.split(","):
         ids = [x for x in a.id.split(",") if x]
         if a.all_shorts:
@@ -531,11 +532,16 @@ def main():
         if a.all_explainers:
             ids += [l["videos"]["explainer"] for l in C.bundle(lang)["lessons"]]
         for vid in ids:
-            r = produce(lang, vid, force=a.force)
+            try:
+                r = produce(lang, vid, force=a.force)
+            except Exception as e:  # 1本の失敗で全体を止めず、終了コードで失敗を返す
+                crashed = True
+                r = {"id": vid, "lang": lang, "status": "failed", "error": str(e)[-300:]}
             results.append({k: r.get(k) for k in ("id", "lang", "status", "duration_sec", "wall_sec")} | {"failed_checks": [k for k, v in r.get("qc", {}).get("checks", {}).items() if not v["ok"]]})
             print(json.dumps(results[-1], ensure_ascii=False), flush=True)
     bad = [r for r in results if r["status"] not in ("passed", "skipped_unchanged")]
-    sys.exit(1 if bad else 0)
+    # 1 = 例外（再試行の価値あり） / 4 = 品質検査不合格（同じ入力で再試行しても結果は同じ）
+    sys.exit(1 if crashed else (4 if bad else 0))
 
 
 if __name__ == "__main__":

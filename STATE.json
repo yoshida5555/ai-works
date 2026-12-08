@@ -38,26 +38,26 @@
   "repo": "https://github.com/yoshida5555/ai-works (public; owner approved 2026-12-08)",
   "runs": {
     "video": {
-      "started": "2026-12-09T00:41:15.511698+09:00",
+      "started": "2026-12-09T00:55:34.566958+09:00",
       "status": "failed",
       "steps": [
         {
           "step": "videos",
           "status": "failed",
-          "output": "skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"short-d02\", \"lang\": \"ja\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"short-d03\", \"lang\": \"ja\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"explainer-d01\", \"lang\": \"ja\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"explainer-d02\", \"lang\": \"ja\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"explainer-d03\", \"lang\": \"ja\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"short-d01\", \"lang\": \"en\", \"status\": \"qc_failed\", \"duration_sec\": 31.86, \"wall_sec\": 24.75, \"failed_checks\": [\"text_overflow\"]}\n{\"id\": \"short-d02\", \"lang\": \"en\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"short-d03\", \"lang\": \"en\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"explainer-d01\", \"lang\": \"en\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"explainer-d02\", \"lang\": \"en\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"explainer-d03\", \"lang\": \"en\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}"
+          "output": "skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"short-d02\", \"lang\": \"ja\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"short-d03\", \"lang\": \"ja\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"explainer-d01\", \"lang\": \"ja\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"explainer-d02\", \"lang\": \"ja\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"explainer-d03\", \"lang\": \"ja\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"short-d01\", \"lang\": \"en\", \"status\": \"qc_failed\", \"duration_sec\": 31.86, \"wall_sec\": 22.57, \"failed_checks\": [\"text_overflow\"]}\n{\"id\": \"short-d02\", \"lang\": \"en\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"short-d03\", \"lang\": \"en\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"explainer-d01\", \"lang\": \"en\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"explainer-d02\", \"lang\": \"en\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"explainer-d03\", \"lang\": \"en\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}"
         }
       ],
       "deterministic_ok": false,
-      "finished": "2026-12-09T00:55:09.475131+09:00"
+      "finished": "2026-12-09T00:56:25.881773+09:00"
     }
   },
   "halted": {},
   "consecutive_failures": {
-    "video": 1
+    "video": 2
   },
   "last_run": {
     "job": "video",
     "status": "failed",
-    "at": "2026-12-09T00:55:09.475156+09:00"
+    "at": "2026-12-09T00:56:25.881825+09:00"
   }
 }
