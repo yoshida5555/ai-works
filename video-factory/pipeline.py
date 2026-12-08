@@ -172,7 +172,7 @@ def scene_html(scene, step, kind, lang, label, total_steps):
     .badge{{display:inline-block;background:{BRAND['amber']};color:#1F2933;font-size:{34*fs}px;font-weight:700;padding:8px 20px;border-radius:99px;align-self:flex-start}}
     .chat{{display:flex;flex-direction:column;gap:{24*fs}px}}
     .bubble{{border-radius:22px;padding:{24*fs}px {28*fs}px;font-size:{(30 if vert else 26)}px;line-height:1.45;white-space:normal}}
-    .user{{background:#E7EEF8;align-self:flex-end;max-width:94%;max-height:{520 if vert else 300}px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 80%,transparent)}}
+    .user{{background:#E7EEF8;align-self:flex-end;max-width:94%;max-height:{470 if vert else 300}px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 80%,transparent)}}
     .ai{{background:#fff;border:2px solid #DDE2E8;align-self:flex-start;width:100%}}
     table{{border-collapse:collapse;width:100%;font-size:{(34 if vert else 26)}px}}
     td,th{{border:2px solid #DDE2E8;padding:{10*fs}px {14*fs}px;text-align:left}}th{{background:#EEF2F6}}
