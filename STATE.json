@@ -105,18 +105,18 @@
       "finished": "2026-12-09T11:52:06.989671+09:00"
     },
     "metrics": {
-      "started": "2026-12-09T01:02:13.503722+09:00",
+      "started": "2026-12-09T21:53:39.247554+09:00",
       "status": "succeeded",
       "steps": [
         {
           "step": "metrics",
           "status": "ok",
           "attempt": 1,
-          "sec": 0.0
+          "sec": 0.1
         }
       ],
       "deterministic_ok": true,
-      "finished": "2026-12-09T01:02:35.108975+09:00"
+      "finished": "2026-12-09T21:54:11.473815+09:00"
     },
     "research": {
       "started": "2026-12-09T05:49:21.943099+09:00",
@@ -175,8 +175,8 @@
     "content": 0
   },
   "last_run": {
-    "job": "web",
+    "job": "metrics",
     "status": "succeeded",
-    "at": "2026-12-09T17:48:49.041495+09:00"
+    "at": "2026-12-09T21:54:11.473837+09:00"
   }
 }
