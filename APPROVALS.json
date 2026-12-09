@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "items": [
     {
       "id": "A-001",
@@ -56,6 +56,14 @@
       "type": "publish",
       "status": "pending",
       "created": "2026-12-08"
+    },
+    {
+      "id": "A-008",
+      "title": "プロンプト実地検証の実施（ChatGPT・Gemini 無料プラン）",
+      "detail": "手順書と検証票・記録様式を用意済み（quality-control/field-test/README.md、checklist_ja.md / checklist_en.md、log.csv）。外部サービスへのログインが必要なため人が実施します（新規アカウント作成はしない）。費用0円。目安：1本5〜10分、まず日本語×ChatGPTで Day 1〜4 用（ACC-001・002・003・011）の4本、約30分。結果を log.csv に追記すると qc ジョブで自動集計し、conditional/fail は次回 qc で修正します。",
+      "type": "human_action",
+      "status": "pending",
+      "created": "2026-12-09"
     }
   ]
 }

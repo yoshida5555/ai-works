@@ -6,6 +6,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from aiw import content as C
+sys.path.insert(0, str(ROOT / "quality-control"))
+import field_test as FT
 PY = sys.executable
 
 def run(cmd):
@@ -34,8 +36,11 @@ def main():
         for pr in C.bundle(lang)["prompts"]:
             if lang != "ja" and pr["region_dependency"] != "low":
                 res["human_review"].append(f"[{lang}] {pr['id']} 地域依存（{pr['region_dependency']}）：現地の会計専門家の確認まで販売不可")
-    res["human_review"] += ["[全言語] プロンプト10種：ChatGPT・Gemini・各社の消費者アプリでの実地検証は未実施（制作環境のClaudeでのみ確認）",
-                            "[en] 英語版のネイティブ話者レビュー未実施", "[全言語] 動画ナレーションの人による試聴確認は未実施（自動検査のみ）",
+    FT.build()
+    ft_lines, ft_errors = FT.report_lines()
+    res["automated"]["field_test_log（実地検証の記録様式）"] = {"pass": not ft_errors, "log": "; ".join(ft_errors) or "OK"}
+    res["human_review"] += ft_lines
+    res["human_review"] += ["[en] 英語版のネイティブ話者レビュー未実施", "[全言語] 動画ナレーションの人による試聴確認は未実施（自動検査のみ）",
                             "[全言語] 法務ページは下書き（弁護士確認・事業者情報の記入が必要）"]
     rubric = [("初心者でも操作できるか", "一部自動", "手順をボタン単位に分解・用語説明あり。実ユーザーテストは未実施"),
               ("実務上の有用性", "人のレビュー待ち", "専門家・利用者の評価が必要"),

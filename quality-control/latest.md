@@ -1,4 +1,4 @@
-# 品質検査レポート（2026-12-09 00:59 JST）
+# 品質検査レポート（2026-12-09 11:52 JST）
 
 自動検査の総合判定：**合格**
 
@@ -8,6 +8,7 @@
 | unit_tests（構造・数値照合・禁止事項） | ✅ | OK |
 | translation_qa_en（プレースホルダー・数値・未翻訳・文字化け） | ✅ | [] |
 | web_smoke（PC/スマホ・主要機能） | ✅ | 60/60 passed; failed=[] |
+| field_test_log（実地検証の記録様式） | ✅ | OK |
 
 ## 動画
 | ID | 言語 | 判定 | 尺(秒) | 制作時間(秒) | 不合格項目 |
@@ -43,13 +44,20 @@
 - [ja] Day 1 専門家レビュー待ち：業務分類の妥当性（会計実務の観点）を有資格者が確認する
 - [ja] Day 2 専門家レビュー待ち：勘定科目の模範解答（特に会議費／交際費、少額資産の扱い）を有資格者が確認する
 - [ja] Day 3 専門家レビュー待ち：月次決算手順の一般性・妥当性を実務経験者が確認する
+- [ja] Day 4 専門家レビュー待ち：契約条項の読み方（期間の数え方・損害賠償の上限など）の説明が一般的に妥当か、法務・会計の実務経験者が確認する
 - [en] Day 1 専門家レビュー待ち：業務分類の妥当性（会計実務の観点）を有資格者が確認する
 - [en] Day 2 専門家レビュー待ち：勘定科目の模範解答（特に会議費／交際費、少額資産の扱い）を有資格者が確認する
 - [en] Day 3 専門家レビュー待ち：月次決算手順の一般性・妥当性を実務経験者が確認する
+- [en] Day 4 専門家レビュー待ち：A legal/accounting practitioner checks that the explanation of how to read the clauses (counting notice periods, liability caps, etc.) is generally sound. Contract law differs by country.
 - [en] ACC-004 地域依存（high）：現地の会計専門家の確認まで販売不可
 - [en] ACC-005 地域依存（medium）：現地の会計専門家の確認まで販売不可
 - [en] ACC-006 地域依存（high）：現地の会計専門家の確認まで販売不可
-- [全言語] プロンプト10種：ChatGPT・Gemini・各社の消費者アプリでの実地検証は未実施（制作環境のClaudeでのみ確認）
+- [en] ACC-011 地域依存（high）：現地の会計専門家の確認まで販売不可
+- [en] ACC-014 地域依存（high）：現地の会計専門家の確認まで販売不可
+- [ja] ChatGPT 無料プランでの実地検証：0/15 本実施・合格 0 本（未実施。手順：quality-control/field-test/README.md）
+- [ja] Gemini 無料プランでの実地検証：0/15 本実施・合格 0 本（未実施。手順：quality-control/field-test/README.md）
+- [en] ChatGPT 無料プランでの実地検証：0/15 本実施・合格 0 本（未実施。手順：quality-control/field-test/README.md）
+- [en] Gemini 無料プランでの実地検証：0/15 本実施・合格 0 本（未実施。手順：quality-control/field-test/README.md）
 - [en] 英語版のネイティブ話者レビュー未実施
 - [全言語] 動画ナレーションの人による試聴確認は未実施（自動検査のみ）
 - [全言語] 法務ページは下書き（弁護士確認・事業者情報の記入が必要）
