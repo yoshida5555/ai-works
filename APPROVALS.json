@@ -52,7 +52,7 @@
     {
       "id": "A-007",
       "title": "Webアプリ・LPの公開（GitHub Pages等）",
-      "detail": "リポジトリは公開済み。サイトとして公開するかは別途承認。",
+      "detail": "リポジトリは公開済み。サイトとして公開するかは別途承認。公開準備は完了（2026-12-09 web：dist/site 生成と自動検査、手順 operations/pages/README.md）。公開には A-005・A-006・A-002 の解決も必要。",
       "type": "publish",
       "status": "pending",
       "created": "2026-12-08"

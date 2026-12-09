@@ -170,7 +170,7 @@
     const l = D.lessons.find((x) => x.day === +day);
     if (!l) return "<p>Not found</p>";
     track("view_lesson", { day: l.day });
-    const unlocked = l.access === "free" || store.get("unlock", false);
+    const unlocked = (l.access === "free" || store.get("unlock", false)) && !l._stub; // _stub: 公開用ビルドで本文を除いた有料Day
     const st = D.common_steps;
     const head = `<div class="row"><span class="tag ${l.access === "free" ? "free" : "paid"}">${l.access === "free" ? T.free : T.paid}</span><span class="tag">${l.minutes}${T.min}</span><span class="muted">${T.version} ${esc(l.version)}</span></div>
       <h1>${T.day} ${l.day}｜${esc(l.title)}</h1><p>${esc(l.problem)}</p>

@@ -1,0 +1,37 @@
+# GitHub Pages デプロイ用ワークフローの雛形（T-010）。
+# ★ これは雛形であり、有効化していない（.github/workflows/ に置いていないので動かない）。
+# 有効化してよいのは APPROVALS.json の A-007（Webアプリ・LPの公開）が approved になった後だけ。
+# 有効化手順は operations/pages/README.md を参照。
+name: deploy-pages
+on:
+  workflow_dispatch:   # 手動実行のみ（push で自動公開しない）
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build site (public)
+        # PAGES_BASE_URL はリポジトリの Variables に設定する（例 https://<owner>.github.io/ai-works/）
+        run: python scripts/build_site.py --mode public --base-url "${{ vars.PAGES_BASE_URL }}"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

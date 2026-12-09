@@ -10,3 +10,4 @@ web-app/media/
 *.onnx
 *.bin
 operations/locks/
+dist/

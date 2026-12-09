@@ -239,6 +239,98 @@
   [
    "en/mobile LP buy disabled",
    true
+  ],
+  [
+   "site build + link check ok",
+   true
+  ],
+  [
+   "site preview mode",
+   true
+  ],
+  [
+   "site has .nojekyll/404/robots",
+   true
+  ],
+  [
+   "site robots disallow all (preview)",
+   true
+  ],
+  [
+   "site admin.html excluded",
+   true
+  ],
+  [
+   "site paid lesson files excluded",
+   true
+  ],
+  [
+   "site free PDFs present",
+   true
+  ],
+  [
+   "site ja paid lessons stubbed",
+   true
+  ],
+  [
+   "site ja paid explainer videos excluded",
+   true
+  ],
+  [
+   "site en paid lessons stubbed",
+   true
+  ],
+  [
+   "site en paid explainer videos excluded",
+   true
+  ],
+  [
+   "site all pages noindex (preview)",
+   true
+  ],
+  [
+   "site ja LP links to app",
+   true
+  ],
+  [
+   "site ja app opens from LP",
+   true
+  ],
+  [
+   "site ja paid lesson locked even if unlocked flag",
+   true
+  ],
+  [
+   "site ja free lesson + video works",
+   true
+  ],
+  [
+   "site en LP links to app",
+   true
+  ],
+  [
+   "site en app opens from LP",
+   true
+  ],
+  [
+   "site en paid lesson locked even if unlocked flag",
+   true
+  ],
+  [
+   "site en free lesson + video works",
+   true
+  ],
+  [
+   "site root redirects to LP",
+   true
+  ],
+  [
+   "site 404 links home",
+   true
+  ],
+  [
+   "site no JS errors",
+   true
   ]
  ],
  "failed": []

@@ -54,7 +54,7 @@
       "id": "T-008",
       "priority": 2,
       "category": "web",
-      "title": "購入・会員認証の設計（決済テスト環境・ログイン・有料教材の保護）",
+      "title": "購入・会員認証の設計（決済テスト環境・ログイン・有料教材の保護）（要判断：有料プロンプト本文が Webアプリで閲覧可能。quality-control/site_readiness.md 参照）",
       "status": "todo"
     },
     {
@@ -68,8 +68,8 @@
       "id": "T-010",
       "priority": 3,
       "category": "web",
-      "title": "GitHub Pages での Webアプリ・LP 公開準備（公開は承認後）",
-      "status": "todo"
+      "title": "GitHub Pages での Webアプリ・LP 公開準備（公開は承認後）（済：scripts/build_site.py で dist/site 生成・有料Day本文/動画除外・リンク/容量/混入検査・noindex preview・デプロイ雛形 operations/pages / 残：A-007 承認後の有効化）",
+      "status": "done"
     },
     {
       "id": "T-011",

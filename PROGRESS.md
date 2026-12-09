@@ -24,3 +24,4 @@
 - 2026-12-09 05:50 JST `research` → **succeeded** T-006 一次データ第1回：ITUネット利用率・AI3社提供国・Stripe対応国
 - 2026-12-09 07:01 JST `content` → **succeeded** Day 4 教材（契約書読解・日英）とプロンプト ACC-011〜015（日英）、サンプル契約書、数値照合テスト6件を追加
 - 2026-12-09 11:52 JST `qc` → **succeeded** T-003 実地検証の手順書・検証票自動生成・log.csv様式・qc集計を追加、プロンプト本数の固定表記を解消、A-008追加
+- 2026-12-09 17:48 JST `web` → **succeeded** T-010 GitHub Pages公開準備：scripts/build_site.py（dist/site生成・有料Day本文と解説動画の除外・リンク/容量/混入検査・preview noindex・public はA-007承認必須）、デプロイ雛形 operations/pages（未有効化）、web_smokeに公開用サイト検査を追加（83/83）

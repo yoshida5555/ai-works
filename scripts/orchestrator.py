@@ -47,7 +47,7 @@ JOBS = {
     "qc": {"time": "12:00", "ai": "quality-control/latest.md の不合格項目と TASKS.json の category=qc を修正する。専門判断が必要なものは APPROVALS.json へ。",
            "steps": [["tests", [PY, "-m", "unittest", "discover", "-s", "tests", "-q"]], ["qc_report", [PY, "quality-control/run_qc.py"]]]},
     "web": {"time": "18:00", "ai": "TASKS.json の category=web を1件実装する（Webアプリ・LP）。",
-            "steps": [["build", [PY, "scripts/build_content.py", "--no-pdf"]], ["web_smoke", [PY, "tests/web_smoke.py"]]]},
+            "steps": [["build", [PY, "scripts/build_content.py", "--no-pdf"]], ["site", [PY, "scripts/build_site.py"]], ["web_smoke", [PY, "tests/web_smoke.py"]]]},
     "metrics": {"time": "22:00", "ai": "scripts/metrics.py の出力をもとに reports/daily/YYYY-MM-DD.md に日次レポート（日本語）を書く。未確認の数字は未確認と書く。",
                 "steps": [["metrics", [PY, "scripts/metrics.py"]]]},
     "video": {"time": "00:00", "ai": "原則なし（定型処理のみ）。失敗した場合のみ原因を調査して TASKS.json に追加。",

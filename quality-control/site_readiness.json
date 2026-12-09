@@ -1,0 +1,70 @@
+{
+ "mode": "preview",
+ "langs": [
+  "en",
+  "ja"
+ ],
+ "paid_lessons_stubbed": {
+  "en": [
+   3,
+   4
+  ],
+  "ja": [
+   3,
+   4
+  ]
+ },
+ "paid_videos_excluded": {
+  "en": [
+   "explainer-d03",
+   "explainer-d04"
+  ],
+  "ja": [
+   "explainer-d03",
+   "explainer-d04"
+  ]
+ },
+ "paid_prompts_visible": {
+  "en": [
+   "ACC-011",
+   "ACC-012",
+   "ACC-013",
+   "ACC-014",
+   "ACC-015"
+  ],
+  "ja": [
+   "ACC-011",
+   "ACC-012",
+   "ACC-013",
+   "ACC-014",
+   "ACC-015"
+  ]
+ },
+ "files": 75,
+ "size_mb": 45.0,
+ "largest": [
+  {
+   "path": "web-app/media/ja/explainer-d02.mp4",
+   "mb": 9.5
+  },
+  {
+   "path": "web-app/media/ja/explainer-d01.mp4",
+   "mb": 9.0
+  },
+  {
+   "path": "web-app/media/en/explainer-d02.mp4",
+   "mb": 8.1
+  }
+ ],
+ "broken_links": [],
+ "links_outside_site": [],
+ "leaked_private_files": [],
+ "size_ok": true,
+ "blocking_approvals": [
+  "A-002",
+  "A-005",
+  "A-006",
+  "A-007"
+ ],
+ "ok": true
+}

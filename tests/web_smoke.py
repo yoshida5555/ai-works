@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """Webアプリ・LPのスモークテスト（実ブラウザ）。PC と スマートフォン幅で主要機能を確認する。"""
-import json, os, sys
+import json, os, subprocess, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 CHROME = os.environ.get("AIW_CHROME", "/usr/bin/google-chrome")
 results, errors = [], []
+SITE = ROOT / "dist" / "site"
+# 公開用サイト（preview）を毎回組み立ててから検査する（CI でも単独で動くように）
+site_rc = subprocess.run([sys.executable, str(ROOT / "scripts" / "build_site.py")], capture_output=True, text=True).returncode
 
 def check(name, cond):
     results.append((name, bool(cond)))
@@ -52,6 +55,45 @@ with sync_playwright() as p:
             check(f"{lang}/{tag} LP no overflow", pg.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
             check(f"{lang}/{tag} LP buy disabled", pg.locator("[aria-disabled=true]").count() >= 3)
             ctx.close()
+    # ---- 公開用サイト dist/site（T-010：GitHub Pages 公開準備。公開はしない） ----
+    check("site build + link check ok", site_rc == 0)
+    rd = json.loads((ROOT / "quality-control" / "site_readiness.json").read_text(encoding="utf-8"))
+    check("site preview mode", rd["mode"] == "preview")
+    check("site has .nojekyll/404/robots", all((SITE / f).exists() for f in (".nojekyll", "404.html", "robots.txt")))
+    check("site robots disallow all (preview)", "Disallow: /" in (SITE / "robots.txt").read_text())
+    check("site admin.html excluded", not (SITE / "web-app" / "admin.html").exists())
+    check("site paid lesson files excluded", not list(SITE.glob("products/accounting/*/day*")))
+    check("site free PDFs present", len(list(SITE.glob("products/accounting/*/free/*.pdf"))) >= 2)
+    paid_text = {}
+    for lang in ("ja", "en"):
+        d = json.loads((SITE / "web-app" / "assets" / "data" / f"{lang}.js").read_text(encoding="utf-8")[len("window.AIW="):].rstrip().rstrip(";"))
+        paid = [l for l in d["lessons"] if l["access"] != "free"]
+        check(f"site {lang} paid lessons stubbed", paid and all(l.get("_stub") and "steps" not in l and "quiz" not in l for l in paid))
+        check(f"site {lang} paid explainer videos excluded", not any(f"explainer-d{l['day']:02d}" in d["video_files"] for l in paid))
+        paid_text[lang] = [l["day"] for l in paid]
+    ctx = br.new_context(viewport={"width": 390, "height": 844})
+    pg = ctx.new_page(); js_err = []
+    pg.on("pageerror", lambda e: js_err.append(str(e)))
+    html_all = list(SITE.rglob("*.html"))
+    check("site all pages noindex (preview)", all('name="robots"' in h.read_text(encoding="utf-8") for h in html_all))
+    for lang in ("ja", "en"):
+        pg.goto((SITE / "landing-page" / lang / "index.html").as_uri()); pg.wait_for_timeout(100)
+        app_link = pg.locator(f'a[href*="web-app/{lang}/"]').first
+        check(f"site {lang} LP links to app", app_link.count() == 1)
+        app_link.click(); pg.wait_for_selector("main .card")
+        check(f"site {lang} app opens from LP", pg.locator(".card").count() >= 6)
+        pg.evaluate("localStorage.setItem('aiw:unlock','true')")  # 端末側の解除フラグがあっても本文は出ない
+        pg.goto(pg.url.split("#")[0] + f"#/lesson/{paid_text[lang][0]}"); pg.wait_for_timeout(150)
+        check(f"site {lang} paid lesson locked even if unlocked flag", pg.locator(".notice").count() >= 1 and pg.locator("#quiz").count() == 0)
+        pg.goto(pg.url.split("#")[0] + "#/lesson/1"); pg.wait_for_selector("#quiz")
+        check(f"site {lang} free lesson + video works", pg.locator("video source").count() >= 1)
+        pg.evaluate("localStorage.removeItem('aiw:unlock')")
+    pg.goto((SITE / "index.html").as_uri()); pg.wait_for_url("**/landing-page/*/index.html", timeout=5000)
+    check("site root redirects to LP", "/landing-page/" in pg.url)
+    pg.goto((SITE / "404.html").as_uri())
+    check("site 404 links home", pg.locator('a[href="index.html"]').count() == 1)
+    check("site no JS errors", not js_err)
+    ctx.close()
     br.close()
 out = ROOT / "quality-control" / "web_smoke.json"
 out.write_text(json.dumps({"results": results, "failed": errors}, ensure_ascii=False, indent=1), encoding="utf-8")
