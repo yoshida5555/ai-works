@@ -34,6 +34,8 @@ QC = ROOT / "quality-control"
 FILE_WARN_MB = 50      # GitHub の推奨上限（100MB でpush拒否）
 SITE_LIMIT_MB = 1000   # GitHub Pages の公開サイト上限 1GB
 # 有料 Day でも目次・ロック画面に必要な項目
+PROMPT_STUB_KEYS = ("id", "title", "job", "task", "category", "difficulty", "purpose", "inputs", "ai", "plan", "free", "day",
+                    "last_verified", "verification_status", "version", "region_dependency", "sale_ready")
 STUB_KEYS = ("id", "day", "version", "updated", "access", "title", "problem", "before", "after", "deliverable",
              "minutes", "tools", "plan", "main_prompt", "expert_review")
 NOINDEX = '<meta name="robots" content="noindex,nofollow">'
@@ -118,7 +120,15 @@ def strip_paid(site, lang, report):
     p.write_text("window.AIW=" + json.dumps(d, ensure_ascii=False) + ";\n", encoding="utf-8")
     report["paid_lessons_stubbed"][lang] = stubs
     report["paid_videos_excluded"][lang] = sorted(v for v in drop_videos if v)
-    report["paid_prompts_visible"][lang] = sorted(x["id"] for x in d["prompts"] if not x.get("free"))
+    # D-2026-12-09-01: 有料プロンプトは公開用データから本文（テンプレ・入力欄・例・検証項目）を除き、目次情報だけ残す
+    stubbed_prompts = []
+    for i, x in enumerate(d["prompts"]):
+        if not x.get("free"):
+            d["prompts"][i] = {k: x[k] for k in PROMPT_STUB_KEYS if k in x} | {"_stub": True}
+            stubbed_prompts.append(x["id"])
+    p.write_text("window.AIW=" + json.dumps(d, ensure_ascii=False) + ";\n", encoding="utf-8")
+    report["paid_prompts_stubbed"][lang] = sorted(stubbed_prompts)
+    report["paid_prompts_visible"][lang] = sorted(x["id"] for x in d["prompts"] if not x.get("free") and not x.get("_stub"))
 
 
 def add_noindex(site):
@@ -139,7 +149,7 @@ def build(mode="preview", base_url=""):
     if DIST.exists():
         shutil.rmtree(DIST)
     DIST.mkdir(parents=True)
-    report = {"mode": mode, "langs": langs, "paid_lessons_stubbed": {}, "paid_videos_excluded": {}, "paid_prompts_visible": {}}
+    report = {"mode": mode, "langs": langs, "paid_lessons_stubbed": {}, "paid_videos_excluded": {}, "paid_prompts_visible": {}, "paid_prompts_stubbed": {}}
 
     shutil.copytree(ROOT / "web-app", DIST / "web-app", ignore=shutil.ignore_patterns("admin.html", "*.tmp*"))
     shutil.copytree(ROOT / "landing-page", DIST / "landing-page")
@@ -195,7 +205,7 @@ def build(mode="preview", base_url=""):
           f"- 容量：{report['size_mb']} MB・{len(files)} ファイル（上限 1GB／1ファイル {FILE_WARN_MB}MB 目安）",
           f"- 有料 Day の本文を除外：{report['paid_lessons_stubbed']}",
           f"- 有料 Day の解説動画を除外：{report['paid_videos_excluded']}",
-          f"- 要判断：有料プロンプトの本文は Web アプリで閲覧可能なまま（{report['paid_prompts_visible'].get('ja', [])}）。販売設計（T-008）で保護方法を決める。",
+          f"- 有料プロンプトの本文を除外（D-2026-12-09-01）：{report['paid_prompts_stubbed']}／本文が残っている有料プロンプト：{report['paid_prompts_visible']}",
           f"- 公開前に必要な承認（未承認）：{', '.join(report['blocking_approvals']) or 'なし'}", ""]
     md += [f"- 壊れたリンク：{b}" for b in broken] + [f"- サイト外リンク：{b}" for b in outside] + [f"- 混入：{b}" for b in leaked]
     (QC / "site_readiness.md").write_text("\n".join(md) + "\n", encoding="utf-8")

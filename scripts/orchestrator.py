@@ -146,6 +146,13 @@ def cmd_start(job):
     print(f"\n[未完了タスク 上位]")
     for t in open_t[:12]:
         print(f"  {t['id']} P{t.get('priority')} [{t.get('category')}] {t['title']} ({t['status']})")
+    decs = [t for t in tasks if t.get("category") == "decision" and t["status"] in ("todo", "doing")]
+    print(f"\n[判断ルール] 選択肢のある判断は operations/DECISION_POLICY.md の手順で処理する。"
+          f"費用0円・非公開・取り消し可能などの8条件をすべて満たす判断は自分で決めて scripts/decide.py record で記録（1ジョブ3件まで）。"
+          f"1つでも該当すれば APPROVALS.json へ。経営者に「どちらにしますか」と聞かない。")
+    print(f"[未決の判断] {len(decs)}件")
+    for t in decs[:5]:
+        print(f"  {t['id']} {t['title']}")
     print(f"\n[承認待ち] {len(appr)}件（承認待ちでも独立作業は進める）")
     for a in appr[:10]:
         print(f"  {a['id']} {a['title']}")

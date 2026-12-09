@@ -25,6 +25,10 @@
   ]
  },
  "paid_prompts_visible": {
+  "en": [],
+  "ja": []
+ },
+ "paid_prompts_stubbed": {
   "en": [
    "ACC-011",
    "ACC-012",

@@ -71,6 +71,8 @@ with sync_playwright() as p:
         check(f"site {lang} paid lessons stubbed", paid and all(l.get("_stub") and "steps" not in l and "quiz" not in l for l in paid))
         check(f"site {lang} paid explainer videos excluded", not any(f"explainer-d{l['day']:02d}" in d["video_files"] for l in paid))
         paid_text[lang] = [l["day"] for l in paid]
+        pp = [x for x in d["prompts"] if not x.get("free")]
+        check(f"site {lang} paid prompts stubbed", all(x.get("_stub") and "template" not in x and "form_fields" not in x for x in pp))
     ctx = br.new_context(viewport={"width": 390, "height": 844})
     pg = ctx.new_page(); js_err = []
     pg.on("pageerror", lambda e: js_err.append(str(e)))

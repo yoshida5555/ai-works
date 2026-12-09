@@ -277,11 +277,19 @@
    true
   ],
   [
+   "site ja paid prompts stubbed",
+   true
+  ],
+  [
    "site en paid lessons stubbed",
    true
   ],
   [
    "site en paid explainer videos excluded",
+   true
+  ],
+  [
+   "site en paid prompts stubbed",
    true
   ],
   [
