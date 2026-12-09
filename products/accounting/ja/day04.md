@@ -130,7 +130,7 @@ ChatGPT・Claude・Gemini のいずれか1つ
 ```
 
 ## 13. 動画
-- 解説動画: explainer-d04（未制作）
+- 解説動画: `video-factory/renders/ja/explainer-d04.mp4`
 - ショート動画: short-d04（未制作）
 
 ## 14. 理解度確認テスト

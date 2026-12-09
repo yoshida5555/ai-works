@@ -130,7 +130,7 @@ Below are the old and new versions of the same contract. List only the differenc
 ```
 
 ## 13. Videos
-- Explainer video: explainer-d04 (not yet produced)
+- Explainer video: `video-factory/renders/en/explainer-d04.mp4`
 - Short video: short-d04 (not yet produced)
 
 ## 14. Quick quiz

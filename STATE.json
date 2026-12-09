@@ -39,24 +39,24 @@
   "repo": "https://github.com/yoshida5555/ai-works (public; owner approved 2026-12-08)",
   "runs": {
     "video": {
-      "started": "2026-12-09T00:58:52.568551+09:00",
+      "started": "2026-12-10T00:09:37.666149+09:00",
       "status": "succeeded",
       "steps": [
         {
           "step": "videos",
           "status": "ok",
           "attempt": 1,
-          "sec": 24.4
+          "sec": 238.1
         },
         {
           "step": "build",
           "status": "ok",
           "attempt": 1,
-          "sec": 0.2
+          "sec": 0.1
         }
       ],
       "deterministic_ok": true,
-      "finished": "2026-12-09T00:59:17.134115+09:00"
+      "finished": "2026-12-10T00:13:49.922362+09:00"
     },
     "web": {
       "started": "2026-12-09T17:46:10.926066+09:00",
@@ -175,8 +175,8 @@
     "content": 0
   },
   "last_run": {
-    "job": "metrics",
+    "job": "video",
     "status": "succeeded",
-    "at": "2026-12-09T21:54:11.473837+09:00"
+    "at": "2026-12-10T00:13:49.922377+09:00"
   }
 }

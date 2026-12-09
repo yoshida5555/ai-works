@@ -1,0 +1,78 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,DejaVu Sans,48,&H00FFFFFF,&H00FFFFFF,&H00000000,&HB0202A3A,1,0,0,0,100,100,0,0,3,12,0,2,70,70,50,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:04.79,Default,,0,0,0,,Day 4. Reading long documents and\Ncontracts (building a key terms table).
+Dialogue: 0,0:00:04.79,0:00:07.21,Default,,0,0,0,,The goal of this lesson is to finish:
+Dialogue: 0,0:00:07.21,0:00:11.67,Default,,0,0,0,,A key terms table with source\Nreferences. It takes about 15 minutes.
+Dialogue: 0,0:00:12.02,0:00:15.01,Default,,0,0,0,,Does this sound familiar?\NFinding payment dates,
+Dialogue: 0,0:00:15.01,0:00:19.51,Default,,0,0,0,,auto-renewal and termination terms\Nin contracts and long documents takes
+Dialogue: 0,0:00:19.51,0:00:22.57,Default,,0,0,0,,time, and deadlines\Nsometimes get missed. Before:
+Dialogue: 0,0:00:22.57,0:00:26.93,Default,,0,0,0,,You read each contract from the start\Nand copy the terms you need into
+Dialogue: 0,0:00:26.93,0:00:31.18,Default,,0,0,0,,notes. Sometimes you notice the\Ndeadline to stop a renewal too late.
+Dialogue: 0,0:00:31.53,0:00:32.63,Default,,0,0,0,,After this lesson:
+Dialogue: 0,0:00:32.63,0:00:36.63,Default,,0,0,0,,Paste a contract and get a table\Nof the money and deadline terms,
+Dialogue: 0,0:00:36.63,0:00:39.59,Default,,0,0,0,,each with its article\Nnumber and an exact quote,
+Dialogue: 0,0:00:39.59,0:00:42.91,Default,,0,0,0,,which you can check against\Nthe original in 5 minutes.
+Dialogue: 0,0:00:42.91,0:00:44.82,Default,,0,0,0,,Deadlines are in your calendar.
+Dialogue: 0,0:00:45.17,0:00:49.66,Default,,0,0,0,,First, a few key terms. Article /\Nclause: A numbered section of a contract,
+Dialogue: 0,0:00:49.66,0:00:53.37,Default,,0,0,0,,such as "Article 5". Used to\Npoint to where a term comes from.
+Dialogue: 0,0:00:53.37,0:00:54.15,Default,,0,0,0,,Auto-renewal:
+Dialogue: 0,0:00:54.15,0:00:58.46,Default,,0,0,0,,The contract continues on the same\Nterms unless someone says "we want to
+Dialogue: 0,0:00:58.46,0:01:01.03,Default,,0,0,0,,stop" by a deadline.\NLate-payment interest:
+Dialogue: 0,0:01:01.03,0:01:05.52,Default,,0,0,0,,Extra money owed when a payment is\Nlate, based on how many days late it is.
+Dialogue: 0,0:01:05.52,0:01:08.34,Default,,0,0,0,,Quote: Copying the original\Ntext word for word.
+Dialogue: 0,0:01:08.34,0:01:11.45,Default,,0,0,0,,It lets you check whether\Nthe AI's summary is right.
+Dialogue: 0,0:01:11.80,0:01:15.62,Default,,0,0,0,,Here are 3 key points. Let\Nthe AI find and arrange terms;
+Dialogue: 0,0:01:15.62,0:01:20.18,Default,,0,0,0,,a person checks accuracy and makes\Nany legal judgment Always ask for
+Dialogue: 0,0:01:20.18,0:01:22.39,Default,,0,0,0,,article numbers and exact quotes,
+Dialogue: 0,0:01:22.39,0:01:26.74,Default,,0,0,0,,so checking takes minutes Ask the\NAI to mark dates and amounts it
+Dialogue: 0,0:01:26.74,0:01:30.77,Default,,0,0,0,,calculated as "(calculated)",\Nthen recalculate them yourself
+Dialogue: 0,0:01:31.12,0:01:34.63,Default,,0,0,0,,You'll use Any one of\NChatGPT, Claude or Gemini.
+Dialogue: 0,0:01:34.63,0:01:39.97,Default,,0,0,0,,Can be completed on a free plan (the\Nsample contract is about 400 words).
+Dialogue: 0,0:01:40.32,0:01:44.02,Default,,0,0,0,,Now, step by step. Step 1.\NOpen the sample contract.
+Dialogue: 0,0:01:44.02,0:01:49.07,Default,,0,0,0,,Open service_agreement_shirasagi.txt\Nfrom "Sample files" in the web app
+Dialogue: 0,0:01:49.07,0:01:53.70,Default,,0,0,0,,and copy all of it (it is a\Nfictional service agreement). Step 2.
+Dialogue: 0,0:01:53.70,0:01:57.97,Default,,0,0,0,,Open ACC-011 in the web app and\Nfill in the form. Your side:
+Dialogue: 0,0:01:57.97,0:02:02.60,Default,,0,0,0,,"Client (the party buying the\Nservice)". Especially want to know:
+Dialogue: 0,0:02:02.60,0:02:07.58,Default,,0,0,0,,"Deadline to stop auto-renewal".\NPaste the contract into the text box.
+Dialogue: 0,0:02:07.58,0:02:12.07,Default,,0,0,0,,Step 3. "Build prompt" -> "Copy"\N-> paste into the AI and send.
+Dialogue: 0,0:02:12.07,0:02:13.85,Default,,0,0,0,,Same as the common steps.
+Dialogue: 0,0:02:14.20,0:02:17.03,Default,,0,0,0,,Step 4. Check each row\Nagainst the contract.
+Dialogue: 0,0:02:17.03,0:02:21.42,Default,,0,0,0,,Search the contract (Ctrl+F) for\Neach quote and confirm the amounts,
+Dialogue: 0,0:02:21.42,0:02:25.80,Default,,0,0,0,,dates and rates match. Recalculate\Nthe "(calculated)" rows yourself.
+Dialogue: 0,0:02:25.80,0:02:29.54,Default,,0,0,0,,Step 5. Put deadlines in your\Ncalendar and save the table.
+Dialogue: 0,0:02:29.54,0:02:34.31,Default,,0,0,0,,Set a reminder two weeks before the\Ndeadline to stop renewal (December 31,
+Dialogue: 0,0:02:34.31,0:02:38.18,Default,,0,0,0,,2026 in the sample) and save\Nthe table next to the contract.
+Dialogue: 0,0:02:38.53,0:02:41.98,Default,,0,0,0,,Here is the actual prompt\Nand an example of the output.
+Dialogue: 0,0:02:41.98,0:02:45.31,Default,,0,0,0,,Just copy the prompt, paste\Nit into the AI, and send.
+Dialogue: 0,0:02:45.66,0:02:50.14,Default,,0,0,0,,Never use the AI's answer as\Nis. Here are 5 things to check.
+Dialogue: 0,0:02:50.14,0:02:55.51,Default,,0,0,0,,Every row has an article number and\Nan exact quote Amounts (2,200.00 per
+Dialogue: 0,0:02:55.51,0:02:55.96,Default,,0,0,0,,month,
+Dialogue: 0,0:02:55.96,0:03:01.18,Default,,0,0,0,,80.00 per extra hour) and the rate\N(14.6% per year) match the contract
+Dialogue: 0,0:03:01.18,0:03:05.59,Default,,0,0,0,,You recalculated the "(calculated)"\Nrows (renewal deadline,
+Dialogue: 0,0:03:05.59,0:03:10.89,Default,,0,0,0,,liability cap) You searched the\Ncontract for each "not stated" item and
+Dialogue: 0,0:03:10.89,0:03:15.89,Default,,0,0,0,,confirmed it is really missing You\Ndid not rely on the AI's view of
+Dialogue: 0,0:03:15.89,0:03:19.02,Default,,0,0,0,,whether the contract\Nis valid or favorable
+Dialogue: 0,0:03:19.37,0:03:21.55,Default,,0,0,0,,Common mistakes, and how to fix them.
+Dialogue: 0,0:03:21.55,0:03:25.21,Default,,0,0,0,,The AI wrote a plausible term\Nthat isn't in the contract (e.g.
+Dialogue: 0,0:03:25.21,0:03:28.10,Default,,0,0,0,,termination by the Provider).\NIn that case: Send:
+Dialogue: 0,0:03:28.10,0:03:32.17,Default,,0,0,0,,"Delete any row without a quote from\Nthe contract and move it to 'not
+Dialogue: 0,0:03:32.17,0:03:36.42,Default,,0,0,0,,stated'." A quote is slightly different\Nfrom the original (paraphrased).
+Dialogue: 0,0:03:36.42,0:03:38.84,Default,,0,0,0,,In that case: Send:\N"Quote word for word.
+Dialogue: 0,0:03:38.84,0:03:41.73,Default,,0,0,0,,Don't use any words that\Naren't in the original."
+Dialogue: 0,0:03:42.08,0:03:47.20,Default,,0,0,0,,One last important point. Do not enter\Nreal customer names, personal names,
+Dialogue: 0,0:03:47.20,0:03:50.21,Default,,0,0,0,,bank account numbers\Nor unpublished results.
+Dialogue: 0,0:03:50.21,0:03:53.42,Default,,0,0,0,,Always practice with the\Nfictional sample data,
+Dialogue: 0,0:03:53.42,0:03:57.80,Default,,0,0,0,,and check your company's AI policy\Nbefore using AI on real work.
+Dialogue: 0,0:03:58.15,0:04:02.14,Default,,0,0,0,,The practice data and prompts are\Nin the web app and the lesson PDF.
+Dialogue: 0,0:04:02.14,0:04:04.14,Default,,0,0,0,,When you've finished today's work,
+Dialogue: 0,0:04:04.14,0:04:07.20,Default,,0,0,0,,mark the lesson as done in\Nyour progress. Great job.
