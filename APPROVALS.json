@@ -20,7 +20,7 @@
     {
       "id": "A-003",
       "title": "販売開始の承認と決済サービスの選定",
-      "detail": "Stripe等のテスト環境の作成（外部サービス認証）→ 本番決済の有効化は別途承認。",
+      "detail": "Stripe等のテスト環境の作成（外部サービス認証）→ 本番決済の有効化は別途承認。 比較材料（2026-12-10 research）：Stripe Managed Payments（販売代行型）は日本所在の事業者・オンライン講座が対象で、海外向けの消費税/VAT/GSTを80か国超で代行（ブラジル・UAE・日本国内向けは対象外）。手数料はカード3.6%＋3.5%（通貨換算時＋2%）。申込・審査は未実施。詳細 research/2026-12-10_population-crossborder-payment.md。",
       "type": "launch",
       "status": "pending",
       "created": "2026-12-08"

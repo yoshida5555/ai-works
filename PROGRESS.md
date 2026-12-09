@@ -27,3 +27,4 @@
 - 2026-12-09 17:48 JST `web` → **succeeded** T-010 GitHub Pages公開準備：scripts/build_site.py（dist/site生成・有料Day本文と解説動画の除外・リンク/容量/混入検査・preview noindex・public はA-007承認必須）、デプロイ雛形 operations/pages（未有効化）、web_smokeに公開用サイト検査を追加（83/83）
 - 2026-12-09 21:54 JST `metrics` → **succeeded** 日次レポート更新：Day4・ACC-015まで、承認待ち8件、支出0円
 - 2026-12-10 00:13 JST `video` → **succeeded** 
+- 2026-12-10 05:51 JST `research` → **succeeded** T-006 一次データ第2回：国連人口・推定ネット利用者数・日本からの越境決済（Stripe Managed Payments の対象・税務代行範囲・手数料）
