@@ -43,6 +43,9 @@ L = {
         ],
         "bank": ["前月繰越", "振込 ｱｵｿﾞﾗｼｮｳｼﾞ(ｶ", "口座振替 家賃", "振込 ﾐﾄﾞﾘｺｳｷﾞｮｳ(ｶ", "給与振込", "振込 ﾔﾏﾅﾐｼｮｳﾃﾝ", "振込手数料", "振込 ｺｹﾞﾗｼｮｳｼﾞ(ｶ", "受取利息"],
         "book": ["前月繰越", "売掛金回収 あおぞら商事", "10月分家賃", "売掛金回収 みどり工業", "10月分給与", "買掛金支払 やまなみ商店", "買掛金支払 しらかば物産（11/1銀行処理予定）"],
+        "h_cash": ["区分", "項目", "2026-11", "2026-12", "2027-01"], "cash_kinds": ("期首", "入金", "出金"),
+        "cash_items": ["10月末の預金残高（銀行明細より）", "売掛金の回収", "仕入代金の支払", "給与・社会保険料（12月は賞与を含む）",
+                       "家賃", "広告宣伝費", "その他経費", "保守委託料（しらさぎシステム・税込）", "借入金の返済"],
         "rec_items": ["振込手数料 帳簿未記帳", "こげら商事からの入金 帳簿未記帳", "受取利息 帳簿未記帳", "みどり工業 入金額の転記誤り", "しらかば物産への支払 銀行未処理（期末日後処理）"],
     },
     "en": {
@@ -74,6 +77,10 @@ L = {
         ],
         "bank": ["Opening balance", "TRANSFER AOZORA TRADING", "DIRECT DEBIT RENT", "TRANSFER MIDORI INDUSTRIES", "PAYROLL", "TRANSFER YAMANAMI STORE", "TRANSFER FEE", "TRANSFER KOGERA TRADING", "INTEREST"],
         "book": ["Opening balance", "Receipt from Aozora Trading", "October rent", "Receipt from Midori Industries", "October payroll", "Payment to Yamanami Store", "Payment to Shirakaba Supply (bank to process Nov 1)"],
+        "h_cash": ["Type", "Item", "2026-11", "2026-12", "2027-01"], "cash_kinds": ("Opening", "In", "Out"),
+        "cash_items": ["Bank balance at Oct 31 (per bank statement)", "Collections from customers", "Payments to suppliers",
+                       "Payroll and social insurance (Dec includes bonus)", "Rent", "Advertising", "Other expenses",
+                       "Maintenance fee (Shirasagi Systems, incl. tax)", "Loan repayment"],
         "rec_items": ["Bank fee not recorded in books", "Receipt from Kogera Trading not recorded in books", "Interest not recorded in books", "Midori Industries receipt posted with wrong amount", "Payment to Shirakaba Supply not yet processed by bank (timing)"],
     },
 }
@@ -99,6 +106,15 @@ SALES = [8200000, 8450000, 8100000, 8700000, 7900000, 8800000, 9350000]
 COGS = [4920000, 5070000, 4860000, 5220000, 4740000, 5280000, 5890500]
 SGA = [[1850000, 1850000, 1880000, 1880000, 1880000, 1900000, 1900000], [330000] * 7,
        [180000, 200000, 190000, 210000, 160000, 220000, 610000], [520000, 540000, 510000, 530000, 500000, 560000, 570000]]
+
+# 資金繰り予定（Day 17 / ACC-017）。期首は銀行明細の10月末残高。金額は ja 基準
+CASH_IN = [("in", [8800000, 9350000, 8900000])]
+CASH_OUT = [[5280000, 5890500, 5500000], [1900000, 3100000, 1900000], [330000] * 3, [610000, 250000, 200000],
+            [570000] * 3, [242000] * 3, [300000] * 3]
+CASH_MIN = 1_000_000  # 社内ルール上の最低残高（例）
+# 予算の前提（Day 25 / ACC-020）
+BUDGET = {"months": ["2026-11", "2026-12", "2027-01"], "sales": [9000000, 9600000, 8400000], "cogs_rate": 60,
+          "ad_rate": 3, "people": 1900000, "rent": 330000, "other": 560000}
 
 TEXTS = {
     "ja": {
@@ -203,6 +219,46 @@ def gen(lang):
     # 銀行明細の整形（Day 6 / ACC-013）：入金明細の取引先と金額
     exp["bank_payers"] = [{"desc": c["bank"][i], "deposit": num(m(BANK[i][1])), "withdrawal": num(m(BANK[i][2]))}
                           for i in range(1, len(BANK))]
+    # 異常値検出（Day 18 / ACC-016）：10月を4〜9月平均と比較（±20%以上を候補）、原価率の変化
+    q2 = lambda x: str(Decimal(x).quantize(Decimal("0.01"), rounding="ROUND_HALF_UP"))  # noqa: E731
+    base = pl[:6]
+    exp["anomaly"] = {"threshold_pct": 20, "items": {}}
+    for j, k in enumerate(keys, start=1):
+        avg = Decimal(sum(r[j] for r in base)) / 6
+        exp["anomaly"]["items"][k] = {"avg": num(money(avg.quantize(Decimal(1), rounding="ROUND_HALF_UP"), lang)) if lang == "ja" else num((avg * L[lang]["scale"]).quantize(Decimal("0.01"), rounding="ROUND_HALF_UP")),
+                                      "oct": num(m(octo[j])), "dev_pct": q2((Decimal(octo[j]) / avg - 1) * 100)}
+    exp["anomaly"]["flagged"] = [k for k, v in exp["anomaly"]["items"].items() if abs(Decimal(v["dev_pct"])) >= 20]
+    exp["anomaly"]["cogs_rate_base"] = sorted({pct(r[2], r[1]) for r in base})
+    exp["anomaly"]["cogs_rate_oct"] = pct(octo[2], octo[1])
+    # 資金繰り（Day 17 / ACC-017）
+    opening = bank_end
+    rows_c = [(c["cash_kinds"][0], c["cash_items"][0], m(opening), "", "")]
+    rows_c.append((c["cash_kinds"][1], c["cash_items"][1]) + tuple(m(v) for v in CASH_IN[0][1]))
+    for n, vals in zip(c["cash_items"][2:], CASH_OUT):
+        rows_c.append((c["cash_kinds"][2], n) + tuple(m(v) for v in vals))
+    w_csv(out / "cash_plan_inputs_2026-11.csv", c["h_cash"], rows_c)
+    bal, months_c = opening, []
+    for i in range(3):
+        inn = CASH_IN[0][1][i]; outt = sum(v[i] for v in CASH_OUT)
+        start = bal; bal = bal + inn - outt
+        months_c.append({"start": num(m(start)), "in": num(m(inn)), "out": num(m(outt)), "net": num(m(inn - outt)),
+                         "end": num(m(bal)), "below_min": bal < CASH_MIN})
+    exp["cash_plan"] = {"min_balance": num(m(CASH_MIN)), "months": months_c}
+    # ダッシュボード（Day 21 / ACC-019）：4〜10月累計
+    exp["dashboard"] = {"ytd_sales": num(m(sum(SALES))), "ytd_op": num(m(sum(r[9] for r in pl))),
+                        "oct_sales": num(m(octo[1])), "oct_op": num(m(octo[9])), "oct_op_margin": pct(octo[9], octo[1]),
+                        "ytd_op_margin": pct(sum(r[9] for r in pl), sum(SALES))}
+    # 予算（Day 25 / ACC-020）
+    B = BUDGET; bm = []
+    for i, mo in enumerate(B["months"]):
+        sa = B["sales"][i]; cg = sa * B["cogs_rate"] // 100; ad = sa * B["ad_rate"] // 100
+        sg = B["people"] + B["rent"] + ad + B["other"]
+        bm.append({"month": mo, "sales": num(m(sa)), "cogs": num(m(cg)), "gross": num(m(sa - cg)), "ad": num(m(ad)),
+                   "sga": num(m(sg)), "op": num(m(sa - cg - sg))})
+    exp["budget"] = {"assumptions": {k: (num(m(v)) if k in ("people", "rent", "other") else v) for k, v in B.items() if k not in ("sales",)},
+                     "sales_in": [num(m(v)) for v in B["sales"]], "months": bm,
+                     "total_sales": num(m(sum(B["sales"]))),
+                     "total_op": num(m(sum(sa - sa * B["cogs_rate"] // 100 - (B["people"] + B["rent"] + sa * B["ad_rate"] // 100 + B["other"]) for sa in B["sales"])))}
     (out / "expected.json").write_text(json.dumps(exp, ensure_ascii=False, indent=2), encoding="utf-8")
     return exp
 

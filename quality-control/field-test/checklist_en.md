@@ -130,3 +130,44 @@
 - [ ] You recalculated each KPI with the Excel formula and got the same value
 - [ ] Cell references (such as B8) match the rows and columns in your sheet
 - [ ] "What the data shows" contains no causes that aren't in the data
+
+## ACC-016 Find unusual numbers in a monthly P&L by comparing with the average
+- Day: 18 / Version: 1.0.0 / Plan needed: Works on free plans
+
+**Checks (all OK = pass)**
+- [ ] You recalculated the averages yourself (e.g. =AVERAGE(G2:G7)) and they match the table
+- [ ] Items marked * really meet your rule (such as ±20%)
+- [ ] Possible causes are labelled as guesses and paired with who to ask
+
+## ACC-017 Build a 3-month cash flow plan from expected receipts and payments, and spot months that run short
+- Day: 17 / Version: 1.0.0 / Plan needed: Works on free plans
+
+**Checks (all OK = pass)**
+- [ ] You recalculated each closing balance with a calculator or Excel and it matches
+- [ ] Each month's opening balance equals the previous month's closing balance
+- [ ] No receipts or payments were added that aren't in the plan
+
+## ACC-018 Replace your monthly CSV import with Power Query steps
+- Day: 20 / Version: 1.0.0 / Plan needed: Works on free plans (you share only the column layout, not the data)
+
+**Checks (all OK = pass)**
+- [ ] Row count, total deposits and total withdrawals after loading match what you see when you open the original CSV
+- [ ] Opening balance + deposits - withdrawals equals the month-end balance
+- [ ] Next month, after Refresh with the new CSV, no rows are missing or duplicated
+
+## ACC-019 Design a one-page management dashboard from your monthly P&L
+- Day: 21 / Version: 1.0.0 / Plan needed: Works on free plans
+
+**Checks (all OK = pass)**
+- [ ] The card values match what the formula cells show
+- [ ] Year-to-date ranges (such as B2:B8) run from April to the latest month
+- [ ] The note contains no reasons or judgments that aren't in the data
+
+## ACC-020 Draft a monthly budget from your assumptions and list the assumptions to check
+- Day: 25 / Version: 1.0.0 / Plan needed: Works on free plans
+
+**Checks (all OK = pass)**
+- [ ] You recalculated each month's operating profit as gross profit minus total SG&A
+- [ ] Period totals equal the sum of the months
+- [ ] No numbers that aren't in the assumptions (such as costs the AI added) slipped in
+- [ ] You reviewed the "gaps" table with your manager

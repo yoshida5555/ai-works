@@ -748,5 +748,246 @@
     ],
     "verification_status": "Example output written by the producer (Claude). Numbers checked automatically against the sample data. Not yet tested in consumer apps",
     "_source_hash": "2f2d68ee50912db6"
+  },
+  {
+    "id": "ACC-016",
+    "title": "Find unusual numbers in a monthly P&L by comparing with the average",
+    "job": [
+      "Accountant",
+      "Finance staff"
+    ],
+    "task": "Anomaly check",
+    "category": "Financial analysis",
+    "purpose": "Compare monthly figures with past averages and ratios, mechanically, to list items that moved unusually (anomaly candidates) and who to ask about each",
+    "inputs": [
+      "Monthly P&L data (CSV)",
+      "Month to check and what to compare it with"
+    ],
+    "plan": "Works on free plans",
+    "form_fields": [
+      {
+        "key": "target",
+        "label": "Month to check and what to compare it with",
+        "placeholder": "e.g. Compare October with the April-September average"
+      },
+      {
+        "key": "threshold",
+        "label": "When to flag an item",
+        "placeholder": "e.g. ±20% or more from the average, or a ratio that never moved like this before"
+      },
+      {
+        "key": "data",
+        "label": "Monthly P&L data (CSV contents, including the heading row)",
+        "placeholder": "Month,Revenue,Cost of sales,..."
+      }
+    ],
+    "template": "Using the monthly P&L data below, find items that moved unusually (anomaly candidates).\n\n# How to check\n{{target}}\n\n# When to flag\n{{threshold}}\n\n# Output\n1. Amount table: Item | Average of the comparison period | Month checked | Difference from average (%) | Candidate (mark * if it meets the rule)\n2. Ratio table: compare ratios to revenue (such as cost of sales ratio) the same way\n3. Candidate list: Candidate | What the data shows | Who to ask, and what\n4. Excel formulas to check (cell references assuming the data is pasted at A1)\n\n# Rules\n- Show averages and differences to 2 decimal places, and make the calculation clear.\n- The data cannot show causes. If you suggest a possible cause, label it \"guess\" and pair it with who to ask.\n- An anomaly candidate does not mean an error or fraud. Do not use wording that says so.\n\n# Data\n{{data}}",
+    "input_example": {
+      "target": "Compare October with the 6-month average for April-September",
+      "threshold": "Items ±20% or more from the average. Ratios to revenue that moved in a way not seen in the past 6 months",
+      "data": "(sample-data/en/monthly_pl_2026.csv. Pasted at A1, April is row 2 and October is row 8)"
+    },
+    "output_example": "1. Amounts (October vs. the 6-month average for April-September, rounded to the cent)\n| Item | Apr-Sep average | October | Difference from average | Candidate |\n|---|---|---|---|---|\n| Revenue | 83,583.33 | 93,500.00 | +11.86% | - |\n| Cost of sales | 50,150.00 | 58,905.00 | +17.46% | - |\n| Gross profit | 33,433.33 | 34,595.00 | +3.47% | - |\n| Payroll | 18,733.33 | 19,000.00 | +1.42% | - |\n| Rent | 3,300.00 | 3,300.00 | 0.00% | - |\n| Advertising | 1,933.33 | 6,100.00 | +215.52% | * |\n| Other SG&A | 5,266.67 | 5,700.00 | +8.23% | - |\n| Total SG&A | 29,233.33 | 34,100.00 | +16.65% | - |\n| Operating profit | 4,200.00 | 495.00 | -88.21% | * |\n\n2. Ratios\n| Ratio | Apr-Sep | October | Candidate |\n|---|---|---|---|\n| Cost of sales ratio (Cost of sales / Revenue) | 60.00% every month | 63.00% | * |\nIn amounts, cost of sales is only +17.46% from its average, below the ±20% threshold. But the cost of sales ratio stayed at 60.00% for 6 months, so 63.00% in October is a new movement.\n\n3. Candidates and who to ask\n| Candidate | What the data shows | Who to ask, and what |\n|---|---|---|\n| Advertising | October 6,100.00 is about 3.2 times the average of 1,933.33 | Sales: was there a special campaign in October, and will it continue from November? |\n| Cost of sales ratio | 60.00% -> 63.00% | Purchasing and Sales: purchase price changes, discounts, product mix (all guesses; the data can't tell) |\n| Operating profit | October 495.00 is 88.21% below the average of 4,200.00 | Check whether the two answers above explain it |\n\n4. Excel formulas to check (data pasted at A1; April is row 2, October is row 8)\n- Advertising average: =AVERAGE(G2:G7)\n- Difference from average: =G8/AVERAGE(G2:G7)-1\n- October cost of sales ratio: =C8/B8",
+    "verification": [
+      "You recalculated the averages yourself (e.g. =AVERAGE(G2:G7)) and they match the table",
+      "Items marked * really meet your rule (such as ±20%)",
+      "Possible causes are labelled as guesses and paired with who to ask"
+    ],
+    "cautions": [
+      "An anomaly candidate means \"different from usual\", not an error or fraud. Ask the responsible team before drawing conclusions.",
+      "The figures above are for the course sample data."
+    ],
+    "verification_status": "Example output written by the producer (Claude). Numbers checked automatically against the sample data. Not yet tested in consumer apps",
+    "_source_hash": "9fc8525dfd5b3e84"
+  },
+  {
+    "id": "ACC-017",
+    "title": "Build a 3-month cash flow plan from expected receipts and payments, and spot months that run short",
+    "job": [
+      "Accountant",
+      "Finance staff"
+    ],
+    "task": "Cash flow plan",
+    "category": "Financial analysis",
+    "purpose": "Paste planned receipts and payments to get a month-by-month balance forecast, and spot early any month that falls below your company's minimum balance",
+    "inputs": [
+      "Planned receipts and payments (CSV)",
+      "Your company's minimum cash balance"
+    ],
+    "plan": "Works on free plans",
+    "form_fields": [
+      {
+        "key": "min_balance",
+        "label": "Minimum cash balance (or a rough guide)",
+        "placeholder": "e.g. 10,000.00"
+      },
+      {
+        "key": "data",
+        "label": "Planned receipts and payments (CSV contents, including the heading row)",
+        "placeholder": "Type,Item,2026-11,..."
+      }
+    ],
+    "template": "From the planned receipts and payments below, build a 3-month cash flow plan.\n\n# Minimum balance\n{{min_balance}}\n\n# Output\n1. Cash flow table: Month | Opening | In | Out | Net | Closing | vs. minimum balance (show the shortfall if below)\n2. How it is calculated (example Excel formulas)\n3. What the data shows (facts only)\n4. Options to discuss with your manager (list options only; don't say which is best)\n\n# Rules\n- Don't add receipts or payments that aren't in the plan.\n- Calculate Opening + In - Out, and show the calculation for every month in the table.\n- Don't decide on financing or delaying payments. People decide.\n\n# Planned receipts and payments\n{{data}}",
+    "input_example": {
+      "min_balance": "10,000.00 (example company rule)",
+      "data": "(sample-data/en/cash_plan_inputs_2026-11.csv. The opening balance is the bank balance at October 31)"
+    },
+    "output_example": "1. Cash flow plan (3 months)\n| Month | Opening | In | Out | Net | Closing | vs. minimum balance |\n|---|---|---|---|---|---|---|\n| Nov | 24,443.52 | 88,000.00 | 92,320.00 | -4,320.00 | 20,123.52 | above |\n| Dec | 20,123.52 | 93,500.00 | 106,825.00 | -13,325.00 | 6,798.52 | short by 3,201.48 |\n| Jan | 6,798.52 | 89,000.00 | 90,420.00 | -1,420.00 | 5,378.52 | short by 4,621.48 |\n\n2. How it is calculated (Excel)\n- Closing = Opening + In - Out (e.g. =B2+C2-D2)\n- Next month's opening = this month's closing (e.g. =F2)\n- December outflows are higher because payroll and social insurance are planned at 31,000.00 (including the bonus).\n\n3. What the data shows\n- The balance falls below the 10,000.00 minimum in December (6,798.52) and January (5,378.52).\n- Outflows exceed inflows in all three months.\n\n4. Options to discuss with your manager (people decide which to choose)\n- Can any customers pay earlier? (ask Sales)\n- Can supplier payment dates be discussed? (ask Purchasing)\n- Is there unused room in credit lines or overdraft? (ask the finance lead or the bank)",
+    "verification": [
+      "You recalculated each closing balance with a calculator or Excel and it matches",
+      "Each month's opening balance equals the previous month's closing balance",
+      "No receipts or payments were added that aren't in the plan"
+    ],
+    "cautions": [
+      "A cash flow plan is a forecast based on plans. Your manager or finance lead decides on financing or changing payment dates.",
+      "The figures above are for the course sample data."
+    ],
+    "verification_status": "Example output written by the producer (Claude). Numbers checked automatically against the sample data. Not yet tested in consumer apps",
+    "_source_hash": "8b990b66eeb32e98"
+  },
+  {
+    "id": "ACC-018",
+    "title": "Replace your monthly CSV import with Power Query steps",
+    "job": [
+      "Accountant",
+      "Finance staff"
+    ],
+    "task": "Data import automation",
+    "category": "Workflow",
+    "purpose": "Turn the monthly routine of pasting a CSV, deleting unneeded rows and fixing formats into Excel Power Query steps, so next month it takes one Refresh click",
+    "inputs": [
+      "Which Excel you use",
+      "The CSV column layout",
+      "What you do by hand every month"
+    ],
+    "plan": "Works on free plans (you share only the column layout, not the data)",
+    "form_fields": [
+      {
+        "key": "app",
+        "label": "Your Excel",
+        "placeholder": "e.g. Excel (Microsoft 365, Windows)"
+      },
+      {
+        "key": "columns",
+        "label": "CSV column layout (headings and what they contain)",
+        "placeholder": "e.g. Date, Description, Deposit, Withdrawal, Balance"
+      },
+      {
+        "key": "manual",
+        "label": "What you do by hand every month (bullet points)",
+        "placeholder": "e.g. delete the opening balance row, convert amounts to numbers"
+      }
+    ],
+    "template": "Write steps to automate my monthly CSV import with Power Query in {{app}}. I have never used Power Query.\n\n# CSV column layout\n{{columns}}\n\n# What I do by hand every month\n{{manual}}\n\n# Output\n1. Steps on screen: No. | What to do (names of the buttons) | Name shown on the right of the editor (Applied Steps)\n2. Using it next month (how to load the new CSV)\n3. Checks after loading (row count and totals, checked without formulas)\n4. Reference: the same steps as a formula (for the Advanced Editor)\n\n# Rules\n- Don't use columns that aren't in the layout.\n- Use button names as shown in {{app}}. If you aren't sure, write \"names differ by version\".\n- Don't write calculated results (I'll check them with my own data).",
+    "input_example": {
+      "app": "Excel (Microsoft 365, Windows)",
+      "columns": "Date, Description, Deposit, Withdrawal, Balance (row 1 is headings, row 2 is \"Opening balance\". sample-data/en/bank_statement_2026-10.csv)",
+      "manual": "- Delete the opening balance row\n- Set Date as a date and Deposit, Withdrawal, Balance as numbers\n- Check total deposits and withdrawals"
+    },
+    "output_example": "1. Steps on screen (Excel for Microsoft 365, Windows)\n| No. | What to do | Name shown on the right of the editor (Applied Steps) |\n|---|---|---|\n| 1 | Data -> From Text/CSV, choose bank_statement_2026-10.csv, then click Transform Data | Source |\n| 2 | Check that row 1 became the headings (if not, click Use First Row as Headers) | Promoted Headers |\n| 3 | In the Description column filter, untick \"Opening balance\" | Filtered Rows |\n| 4 | Set Date to Date, and Deposit, Withdrawal, Balance to Decimal Number (icon left of each heading) | Changed Type |\n| 5 | Click Close & Load | - |\n\n2. Using it next month\n- Save the new CSV in the same folder with the same file name, then right-click the table -> Refresh\n- If the file name changes every month, open Data -> Queries & Connections, open Source and pick the new file\n\n3. Checks after loading (with the sample data)\n| Check | Where to look | Correct value |\n|---|---|---|\n| Rows | Row count below the table (excluding headings) | 8 |\n| Total deposits | Select the Deposit column, read Sum in the status bar | 11,000.12 |\n| Total withdrawals | Select the Withdrawal column, read Sum in the status bar | 18,556.60 |\n| Balance ties out | Opening balance 32,000.00 + deposits - withdrawals | 24,443.52 (matches the Oct 31 balance) |\n\n4. Reference: the same steps as a formula (for the Advanced Editor; not required, the screen steps are enough)\nlet\n    Source = Csv.Document(File.Contents(\"C:\\Accounting\\bank_statement_2026-10.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),\n    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),\n    Filtered = Table.SelectRows(Promoted, each [Description] <> \"Opening balance\"),\n    Typed = Table.TransformColumnTypes(Filtered, {{\"Date\", type date}, {\"Deposit\", type number}, {\"Withdrawal\", type number}, {\"Balance\", type number}})\nin\n    Typed",
+    "verification": [
+      "Row count, total deposits and total withdrawals after loading match what you see when you open the original CSV",
+      "Opening balance + deposits - withdrawals equals the month-end balance",
+      "Next month, after Refresh with the new CSV, no rows are missing or duplicated"
+    ],
+    "cautions": [
+      "Power Query button names can differ by Excel version (Windows, Mac, web). If you can't find one, tell the AI your version and ask again.",
+      "The \"correct values\" above are for the course sample data.",
+      "The sample formula is for reference. It has not been tested in Excel yet, so build the query with the on-screen steps first."
+    ],
+    "verification_status": "Example output written by the producer (Claude). Numbers checked automatically against the sample data. Not yet tested in consumer apps",
+    "_source_hash": "054939160f182ea4"
+  },
+  {
+    "id": "ACC-019",
+    "title": "Design a one-page management dashboard from your monthly P&L",
+    "job": [
+      "Accountant",
+      "Finance staff"
+    ],
+    "task": "Dashboard design",
+    "category": "Financial analysis",
+    "purpose": "From monthly P&L data, design a one-page dashboard (number cards, charts, Excel formulas and build order) that lets your manager grasp the month at a glance",
+    "inputs": [
+      "Who will view it and what they want to decide",
+      "Monthly P&L data (CSV)"
+    ],
+    "plan": "Works on free plans",
+    "form_fields": [
+      {
+        "key": "audience",
+        "label": "Who will view it and what they want to decide",
+        "placeholder": "e.g. The CEO. Wants to see in 30 seconds each month whether revenue and profit are on track"
+      },
+      {
+        "key": "data",
+        "label": "Monthly P&L data (CSV contents, including the heading row)",
+        "placeholder": "Month,Revenue,Cost of sales,..."
+      }
+    ],
+    "template": "From the monthly P&L data below, design a one-page management dashboard. I will build it myself in Excel.\n\n# Viewer and purpose\n{{audience}}\n\n# Output\n1. Number cards at the top (up to 4): Card | Value (latest month) | Excel formula (cell references assuming the data is pasted at A1) | Small figure underneath\n2. Charts (up to 3): Chart | Type | Columns | What the viewer learns\n3. Order of work (including how to update it next month)\n4. Note for viewers (numbers only, no reasons)\n\n# Rules\n- Don't use numbers that aren't in the data (targets, last year, etc.). If needed, list them separately as \"additional data needed\".\n- Show ratios to 2 decimal places with the formula.\n- Include only charts that relate to the viewer's purpose.\n\n# Data\n{{data}}",
+    "input_example": {
+      "audience": "The CEO. Wants to see the flow of revenue and profit in 30 seconds each month and ask Accounting about anything that stands out",
+      "data": "(sample-data/en/monthly_pl_2026.csv. Pasted at A1, April is row 2 and October is row 8)"
+    },
+    "output_example": "1. Number cards at the top (4)\n| Card | Value (October) | Excel formula (data pasted at A1) | Small figure underneath |\n|---|---|---|---|\n| Revenue this month | 93,500.00 | =B8 | +6.25% vs last month (=B8/B7-1) |\n| Operating profit this month | 495.00 | =J8 | Operating margin 0.53% (=J8/B8) |\n| Revenue year to date (Apr-Oct) | 595,000.00 | =SUM(B2:B8) | - |\n| Operating profit year to date (Apr-Oct) | 25,695.00 | =SUM(J2:J8) | YTD operating margin 4.32% (=SUM(J2:J8)/SUM(B2:B8)) |\n\n2. Charts (3)\n| Chart | Type | Columns | What the viewer learns |\n|---|---|---|---|\n| Revenue and operating profit by month | Combo (revenue = bars, operating profit = line on secondary axis) | A, B, J | Months where revenue rose but profit fell stand out |\n| Gross margin by month | Line | Helper column K (=D2/B2 copied down to row 8) | Months where cost of sales weighed more |\n| SG&A breakdown | Stacked column | A, E, F, G, H | Which expense grew |\n\n3. Order of work\n1) Paste the monthly P&L on a \"Monthly data\" sheet -> 2) On a \"Dashboard\" sheet, put the card formulas at the top -> 3) Insert the 3 charts below -> 4) Next month, add one row under row 8 and extend formula and chart ranges by one row\n\n4. Note for viewers (numbers only, no reasons)\n- October revenue was up 6.25% on September, while the operating margin was 0.53%.",
+    "verification": [
+      "The card values match what the formula cells show",
+      "Year-to-date ranges (such as B2:B8) run from April to the latest month",
+      "The note contains no reasons or judgments that aren't in the data"
+    ],
+    "cautions": [
+      "Agree on the indicators with the people who will view the dashboard. To show targets or last year, prepare that data separately.",
+      "The figures above are for the course sample data."
+    ],
+    "verification_status": "Example output written by the producer (Claude). Numbers checked automatically against the sample data. Not yet tested in consumer apps",
+    "_source_hash": "08a2e19b3a19b734"
+  },
+  {
+    "id": "ACC-020",
+    "title": "Draft a monthly budget from your assumptions and list the assumptions to check",
+    "job": [
+      "Accountant",
+      "Finance staff"
+    ],
+    "task": "Budgeting",
+    "category": "Financial analysis",
+    "purpose": "Give the AI your assumptions (revenue targets, cost of sales ratio, costs) to get a draft monthly budget, and find assumptions that look unrealistic against recent actuals",
+    "inputs": [
+      "Budget assumptions (period, revenue, cost ratio, expenses)",
+      "Recent monthly P&L actuals (CSV)"
+    ],
+    "plan": "Works on free plans",
+    "form_fields": [
+      {
+        "key": "assumptions",
+        "label": "Budget assumptions (bullet points)",
+        "placeholder": "e.g. Period Nov-Jan, revenue X per month, cost of sales 60%..."
+      },
+      {
+        "key": "data",
+        "label": "Recent monthly P&L actuals (CSV contents, including the heading row)",
+        "placeholder": "Month,Revenue,Cost of sales,..."
+      }
+    ],
+    "template": "Using the assumptions below, draft a monthly budget. Also list assumptions that need checking when compared with recent actuals.\n\n# Budget assumptions\n{{assumptions}}\n\n# Output\n1. Monthly budget table: Item | Each month | Period total | How calculated\n2. Example Excel formulas\n3. Gaps between assumptions and actuals: Assumption | In the budget | Actual | Comment\n4. Impact if an assumption is wrong (change one assumption only)\n\n# Rules\n- Don't use numbers that aren't in the assumptions. If an assumption is missing, write \"assumption needed\".\n- Show how each line is calculated so it can be checked in the table.\n- Don't make tax or accounting judgments (such as bonus accruals); write \"ask a qualified professional\".\n\n# Actuals\n{{data}}",
+    "input_example": {
+      "assumptions": "- Period: November 2026 to January 2027\n- Revenue: Nov 90,000.00, Dec 96,000.00, Jan 84,000.00\n- Cost of sales: 60% of revenue\n- Advertising: 3% of revenue\n- Payroll: 19,000.00 per month\n- Rent: 3,300.00 per month\n- Other SG&A: 5,600.00 per month",
+      "data": "(sample-data/en/monthly_pl_2026.csv)"
+    },
+    "output_example": "1. Draft monthly budget\n| Item | Nov | Dec | Jan | 3-month total | How calculated |\n|---|---|---|---|---|---|\n| Revenue | 90,000.00 | 96,000.00 | 84,000.00 | 270,000.00 | given |\n| Cost of sales | 54,000.00 | 57,600.00 | 50,400.00 | 162,000.00 | Revenue x 60% |\n| Gross profit | 36,000.00 | 38,400.00 | 33,600.00 | 108,000.00 | Revenue - Cost of sales |\n| Payroll | 19,000.00 | 19,000.00 | 19,000.00 | 57,000.00 | given |\n| Rent | 3,300.00 | 3,300.00 | 3,300.00 | 9,900.00 | given |\n| Advertising | 2,700.00 | 2,880.00 | 2,520.00 | 8,100.00 | Revenue x 3% |\n| Other SG&A | 5,600.00 | 5,600.00 | 5,600.00 | 16,800.00 | given |\n| Total SG&A | 30,600.00 | 30,780.00 | 30,420.00 | 91,800.00 | sum of the 4 items |\n| Operating profit | 5,400.00 | 7,620.00 | 3,180.00 | 16,200.00 | Gross profit - Total SG&A |\n\n2. Excel formulas (example with November in column B and revenue in row 2)\n- Cost of sales: =B2*60%\n- Advertising: =B2*3%\n- Operating profit: =B4-B9\n\n3. Gaps between assumptions and actuals (please check)\n| Assumption | In the budget | Actual | Comment |\n|---|---|---|---|\n| Cost of sales ratio | 60% | Apr-Sep 60.00%, Oct 63.00% | If October's increase continues, the assumption needs revisiting |\n| Advertising as % of revenue | 3% | Oct 6.52% | Ask Sales whether October's advertising was one-off |\n| Payroll | 19,000.00 | Oct 19,000.00 | Same level. Ask your manager or external accountant how to treat the December bonus in the P&L |\n\n4. If an assumption is wrong (reference)\n- If the cost of sales ratio stays at 63%, 3-month operating profit falls from 16,200.00 to 8,100.00 (3% of revenue of 270,000.00).",
+    "verification": [
+      "You recalculated each month's operating profit as gross profit minus total SG&A",
+      "Period totals equal the sum of the months",
+      "No numbers that aren't in the assumptions (such as costs the AI added) slipped in",
+      "You reviewed the \"gaps\" table with your manager"
+    ],
+    "cautions": [
+      "Management decides budget assumptions such as revenue targets and cost ratios. Use the AI's table as a draft.",
+      "Ask your external accountant about items that involve accounting treatment, such as bonuses and accruals.",
+      "The figures above are for the course sample data and example assumptions."
+    ],
+    "verification_status": "Example output written by the producer (Claude). Numbers checked automatically against the sample data. Not yet tested in consumer apps",
+    "_source_hash": "1b5bad103cf2db87"
   }
 ]

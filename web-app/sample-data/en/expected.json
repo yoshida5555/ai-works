@@ -160,5 +160,150 @@
       "deposit": 0.12,
       "withdrawal": 0.0
     }
-  ]
+  ],
+  "anomaly": {
+    "threshold_pct": 20,
+    "items": {
+      "sales": {
+        "avg": 83583.33,
+        "oct": 93500.0,
+        "dev_pct": "11.86"
+      },
+      "cogs": {
+        "avg": 50150.0,
+        "oct": 58905.0,
+        "dev_pct": "17.46"
+      },
+      "gross": {
+        "avg": 33433.33,
+        "oct": 34595.0,
+        "dev_pct": "3.47"
+      },
+      "people": {
+        "avg": 18733.33,
+        "oct": 19000.0,
+        "dev_pct": "1.42"
+      },
+      "rent": {
+        "avg": 3300.0,
+        "oct": 3300.0,
+        "dev_pct": "0.00"
+      },
+      "ad": {
+        "avg": 1933.33,
+        "oct": 6100.0,
+        "dev_pct": "215.52"
+      },
+      "other": {
+        "avg": 5266.67,
+        "oct": 5700.0,
+        "dev_pct": "8.23"
+      },
+      "sga": {
+        "avg": 29233.33,
+        "oct": 34100.0,
+        "dev_pct": "16.65"
+      },
+      "op": {
+        "avg": 4200.0,
+        "oct": 495.0,
+        "dev_pct": "-88.21"
+      }
+    },
+    "flagged": [
+      "ad",
+      "op"
+    ],
+    "cogs_rate_base": [
+      "60.00"
+    ],
+    "cogs_rate_oct": "63.00"
+  },
+  "cash_plan": {
+    "min_balance": 10000.0,
+    "months": [
+      {
+        "start": 24443.52,
+        "in": 88000.0,
+        "out": 92320.0,
+        "net": -4320.0,
+        "end": 20123.52,
+        "below_min": false
+      },
+      {
+        "start": 20123.52,
+        "in": 93500.0,
+        "out": 106825.0,
+        "net": -13325.0,
+        "end": 6798.52,
+        "below_min": true
+      },
+      {
+        "start": 6798.52,
+        "in": 89000.0,
+        "out": 90420.0,
+        "net": -1420.0,
+        "end": 5378.52,
+        "below_min": true
+      }
+    ]
+  },
+  "dashboard": {
+    "ytd_sales": 595000.0,
+    "ytd_op": 25695.0,
+    "oct_sales": 93500.0,
+    "oct_op": 495.0,
+    "oct_op_margin": "0.53",
+    "ytd_op_margin": "4.32"
+  },
+  "budget": {
+    "assumptions": {
+      "months": [
+        "2026-11",
+        "2026-12",
+        "2027-01"
+      ],
+      "cogs_rate": 60,
+      "ad_rate": 3,
+      "people": 19000.0,
+      "rent": 3300.0,
+      "other": 5600.0
+    },
+    "sales_in": [
+      90000.0,
+      96000.0,
+      84000.0
+    ],
+    "months": [
+      {
+        "month": "2026-11",
+        "sales": 90000.0,
+        "cogs": 54000.0,
+        "gross": 36000.0,
+        "ad": 2700.0,
+        "sga": 30600.0,
+        "op": 5400.0
+      },
+      {
+        "month": "2026-12",
+        "sales": 96000.0,
+        "cogs": 57600.0,
+        "gross": 38400.0,
+        "ad": 2880.0,
+        "sga": 30780.0,
+        "op": 7620.0
+      },
+      {
+        "month": "2027-01",
+        "sales": 84000.0,
+        "cogs": 50400.0,
+        "gross": 33600.0,
+        "ad": 2520.0,
+        "sga": 30420.0,
+        "op": 3180.0
+      }
+    ],
+    "total_sales": 270000.0,
+    "total_op": 16200.0
+  }
 }

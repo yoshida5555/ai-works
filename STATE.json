@@ -1,7 +1,7 @@
 {
   "business": "AI WORKS（仮称）",
   "phase": "Phase 7-9: 品質検査・需要検証準備・販売開始承認待ち",
-  "updated": "2026-12-08",
+  "updated": "2026-12-10",
   "active_langs": [
     "ja",
     "en"
@@ -21,9 +21,10 @@
         1,
         2,
         3,
-        4
+        4,
+        5
       ],
-      "prompts": 15,
+      "prompts": 20,
       "sale_status": "not_on_sale",
       "free_pdf": "products/accounting/{lang}/free/AIWORKS_free_prompts_{lang}.pdf"
     }
@@ -133,7 +134,7 @@
       "finished": "2026-12-10T05:51:05.726269+09:00"
     },
     "content": {
-      "started": "2026-12-09T06:54:41.524870+09:00",
+      "started": "2026-12-10T06:55:00.563196+09:00",
       "status": "succeeded",
       "steps": [
         {
@@ -152,17 +153,17 @@
           "step": "build",
           "status": "ok",
           "attempt": 1,
-          "sec": 5.9
+          "sec": 6.9
         },
         {
           "step": "tests",
           "status": "ok",
           "attempt": 1,
-          "sec": 0.2
+          "sec": 0.4
         }
       ],
       "deterministic_ok": true,
-      "finished": "2026-12-09T07:01:35.760297+09:00"
+      "finished": "2026-12-10T07:02:00.520110+09:00"
     }
   },
   "halted": {},
@@ -175,8 +176,8 @@
     "content": 0
   },
   "last_run": {
-    "job": "research",
+    "job": "content",
     "status": "succeeded",
-    "at": "2026-12-10T05:51:05.726294+09:00"
+    "at": "2026-12-10T07:02:00.520119+09:00"
   }
 }

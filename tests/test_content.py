@@ -169,6 +169,119 @@ class TestDay4to16Prompts(unittest.TestCase):
             self.assertEqual(l["expert_review"]["status"], "pending")
 
 
+class TestDay5AndAcc016to020(unittest.TestCase):
+    """Day 5 教材と ACC-016〜020 の出力例を、サンプルデータ（経費・月次損益・銀行明細・資金繰り予定）から再計算した値と照合する。"""
+    def setUp(self):
+        self.d = {}
+        for lang in LANGS:
+            d = ROOT / "sample-data" / lang
+            exp = json.loads((d / "expected.json").read_text(encoding="utf-8"))
+            P = {p["id"]: p for p in C.bundle(lang)["prompts"]}
+            pl = [[r[0]] + [Decimal(x) for x in r[1:]] for r in list(csv.reader(open(d / "monthly_pl_2026.csv", encoding="utf-8-sig")))[1:]]
+            self.d[lang] = (d, exp, P, pl, lambda v, lang=lang: fmt(v, lang))
+
+    @staticmethod
+    def q2(x):
+        return str(x.quantize(Decimal("0.01"), rounding="ROUND_HALF_UP"))
+
+    def test_lesson_day5(self):
+        for lang, (d, exp, P, pl, f) in self.d.items():
+            l = next(x for x in C.bundle(lang)["lessons"] if x["day"] == 5)
+            self.assertEqual(l["main_prompt"], "ACC-012")
+            rows = list(csv.reader(open(d / "expenses_2026-10_answer.csv", encoding="utf-8-sig")))[1:]
+            travel = "旅費交通費" if lang == "ja" else "Travel"
+            txt = json.dumps(l["checklist"], ensure_ascii=False)
+            self.assertIn(f(sum(Decimal(r[2]) for r in rows)), txt)
+            self.assertIn(f(sum(Decimal(r[2]) for r in rows if r[3] == travel)), txt)
+            self.assertIn(str(len(rows)), txt)
+            th = Decimal(10000) if lang == "ja" else Decimal(100)
+            self.assertIn(f"{sum(1 for r in rows if Decimal(r[2]) >= th)}", txt)
+            self.assertIn("21", txt)  # 最終行
+            self.assertIn("expenses_2026-10_answer.csv", l["sample_data"])
+
+    def test_anomaly(self):
+        for lang, (d, exp, P, pl, f) in self.d.items():
+            out = P["ACC-016"]["output_example"]
+            base, octo = pl[:6], pl[6]
+            flagged = []
+            for j in range(1, 10):
+                avg = sum(r[j] for r in base) / 6
+                avg_disp = avg.quantize(Decimal(1) if lang == "ja" else Decimal("0.01"), rounding="ROUND_HALF_UP")
+                dev = self.q2((octo[j] / avg - 1) * 100)
+                self.assertIn(f"| {f(avg_disp)} | {f(octo[j])} |", out, f"{lang} col{j}")
+                self.assertIn(dev.lstrip("-") + "%", out)
+                if abs(Decimal(dev)) >= 20:
+                    flagged.append(j)
+            self.assertEqual(flagged, [6, 9])  # 広告宣伝費・営業利益
+            self.assertEqual(out.count("★" if lang == "ja" else "| * |"), 3)  # 2項目＋原価率
+            rates = {self.q2(r[2] / r[1] * 100) for r in base}
+            self.assertEqual(rates, {"60.00"})
+            self.assertIn(self.q2(octo[2] / octo[1] * 100) + "%", out)
+            self.assertIn("=AVERAGE(G2:G7)", out)
+
+    def test_cash_plan(self):
+        for lang, (d, exp, P, pl, f) in self.d.items():
+            out = P["ACC-017"]["output_example"]
+            rows = list(csv.reader(open(d / "cash_plan_inputs_2026-11.csv", encoding="utf-8-sig")))[1:]
+            bank = list(csv.reader(open(d / "bank_statement_2026-10.csv", encoding="utf-8-sig")))
+            opening = Decimal(rows[0][2])
+            self.assertEqual(opening, Decimal(bank[-1][4]), "期首は銀行明細の10月末残高")
+            mn = Decimal(10000) if lang == "en" else Decimal(1000000)
+            bal = opening; short = []
+            for i in range(3):
+                inn = sum(Decimal(r[2 + i]) for r in rows if r[0] in ("入金", "In"))
+                outt = sum(Decimal(r[2 + i]) for r in rows if r[0] in ("出金", "Out"))
+                start, bal = bal, bal + inn - outt
+                self.assertIn(f"| {f(start)} | {f(inn)} | {f(outt)} |", out)
+                self.assertIn(f"| {f(bal)} |", out)
+                if bal < mn:
+                    short.append(i); self.assertIn(f(mn - bal), out)
+            self.assertEqual(short, [1, 2])
+            self.assertIn(f(mn), P["ACC-017"]["input_example"]["min_balance"])
+
+    def test_power_query_checks(self):
+        for lang, (d, exp, P, pl, f) in self.d.items():
+            out = P["ACC-018"]["output_example"]
+            bank = list(csv.reader(open(d / "bank_statement_2026-10.csv", encoding="utf-8-sig")))
+            body = bank[2:]
+            self.assertRegex(out, rf"\| {len(body)} \|")
+            self.assertIn(f(sum(Decimal(r[2]) for r in body)), out)
+            self.assertIn(f(sum(Decimal(r[3]) for r in body)), out)
+            self.assertIn(f(bank[1][4]), out); self.assertIn(f(bank[-1][4]), out)
+            self.assertIn(bank[1][1], out)  # 前月繰越の摘要の表記
+
+    def test_dashboard(self):
+        for lang, (d, exp, P, pl, f) in self.d.items():
+            out = P["ACC-019"]["output_example"]
+            ys = sum(r[1] for r in pl); yo = sum(r[9] for r in pl)
+            for v in (pl[6][1], pl[6][9], ys, yo):
+                self.assertIn(f(v), out)
+            self.assertIn(self.q2(pl[6][9] / pl[6][1] * 100) + "%", out)
+            self.assertIn(self.q2(yo / ys * 100) + "%", out)
+            self.assertIn(self.q2((pl[6][1] / pl[5][1] - 1) * 100) + "%", out)
+            self.assertIn("=SUM(B2:B8)", out); self.assertEqual(len(pl), 7)
+
+    def test_budget(self):
+        for lang, (d, exp, P, pl, f) in self.d.items():
+            out = P["ACC-020"]["output_example"]
+            inp = P["ACC-020"]["input_example"]["assumptions"]
+            sc = Decimal(1) if lang == "ja" else Decimal("0.01")
+            sales = [Decimal(v) * sc for v in (9000000, 9600000, 8400000)]
+            people, rent, other = (Decimal(v) * sc for v in (1900000, 330000, 560000))
+            for v in sales + [people, rent, other]:
+                self.assertIn(f(v), inp)
+            ops = []
+            for s_ in sales:
+                cg = s_ * Decimal("0.6"); ad = s_ * Decimal("0.03"); sga = people + rent + ad + other
+                ops.append(s_ - cg - sga)
+                for v in (cg, s_ - cg, ad, sga, s_ - cg - sga):
+                    self.assertIn(f(v), out)
+            self.assertIn(f(sum(ops)), out)
+            self.assertIn(f(sum(ops) - sum(sales) * Decimal("0.03")), out)  # 原価率63%の試算
+            self.assertIn(exp["kpi"]["oct"]["ad_ratio"] + "%", out)
+            self.assertIn("=B4-B9", out)
+
+
 class TestLessons(unittest.TestCase):
     def test_lessons_complete(self):
         for lang in LANGS:

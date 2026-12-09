@@ -28,3 +28,4 @@
 - 2026-12-09 21:54 JST `metrics` → **succeeded** 日次レポート更新：Day4・ACC-015まで、承認待ち8件、支出0円
 - 2026-12-10 00:13 JST `video` → **succeeded** 
 - 2026-12-10 05:51 JST `research` → **succeeded** T-006 一次データ第2回：国連人口・推定ネット利用者数・日本からの越境決済（Stripe Managed Payments の対象・税務代行範囲・手数料）
+- 2026-12-10 07:02 JST `content` → **succeeded** Day 5 教材（Excel関数と検算・日英）とプロンプト ACC-016〜020（異常値・資金繰り・Power Query・ダッシュボード・予算／日英）、資金繰り予定サンプル、数値照合テスト6件を追加。T-002完了

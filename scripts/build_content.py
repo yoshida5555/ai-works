@@ -30,7 +30,7 @@ L10N = {
            "tools": "必要なAIツール", "plan": "必要な契約プラン", "glossary": "用語の説明", "points": "ポイント", "steps": "初心者向け操作手順",
            "prompt": "コピペ用完成プロンプト", "sample": "練習用サンプルデータ", "output": "想定される出力例", "check": "出力の検証チェックリスト",
            "mistakes": "よくある失敗と修正方法", "advanced": "応用プロンプト", "videos": "動画", "quiz": "理解度確認テスト", "answers": "解答",
-           "minutes": "所要時間", "min": "分", "version": "版", "review": "専門家レビュー", "pending": "レビュー待ち（公開前に有資格者の確認が必要）",
+           "minutes": "所要時間", "min": "分", "version": "版", "review": "専門家レビュー", "pending": "レビュー待ち（公開前に有資格者の確認が必要）", "not_required": "対象外（会計・税務・監査の判断を含まない）",
            "privacy": "入力してはいけない情報", "sources": "出典", "explainer": "解説動画", "short": "ショート動画", "free": "無料", "paid": "有料",
            "lib_title": "実務プロンプトライブラリ", "free_title": "経理のためのAI実務プロンプト10選", "free_sub": "＋AI初心者チェックリスト＋28日間ロードマップ",
            "checklist_title": "AI初心者チェックリスト（使う前に毎回確認）", "roadmap": "28日間ロードマップ", "fictional": "教材内の会社名・データはすべて架空です。",
@@ -40,7 +40,7 @@ L10N = {
            "tools": "AI tools needed", "plan": "Plan needed", "glossary": "Key terms", "points": "Key points", "steps": "Step-by-step for beginners",
            "prompt": "Ready-to-paste prompt", "sample": "Practice data", "output": "Example output", "check": "Output checklist",
            "mistakes": "Common mistakes and fixes", "advanced": "Advanced prompts", "videos": "Videos", "quiz": "Quick quiz", "answers": "Answers",
-           "minutes": "Time", "min": "min", "version": "Version", "review": "Expert review", "pending": "Pending (must be checked by a qualified reviewer before release)",
+           "minutes": "Time", "min": "min", "version": "Version", "review": "Expert review", "pending": "Pending (must be checked by a qualified reviewer before release)", "not_required": "Not required (no accounting, tax or audit judgments)",
            "privacy": "Never enter", "sources": "Sources", "explainer": "Explainer video", "short": "Short video", "free": "Free", "paid": "Paid",
            "lib_title": "Practical Prompt Library", "free_title": "10 Practical AI Prompts for Accounting", "free_sub": "+ AI beginner checklist + 28-day roadmap",
            "checklist_title": "AI beginner checklist (check every time)", "roadmap": "28-day roadmap", "fictional": "All company names and data are fictional.",
@@ -57,6 +57,14 @@ BEGINNER_CHECK = {
            "Final accounting, tax, payment and approval decisions were made by me (or a professional)", "When the answer looked wrong, I started over in a new chat"],
 }
 
+
+
+def review_label(l, t):
+    """専門家レビューの表示。required=false の教材は『対象外』と明示する（レビュー待ちと誤表示しない）。"""
+    er = l["expert_review"]
+    if er["status"] == "approved":
+        return "approved"
+    return t["not_required"] if er.get("required") is False else t["pending"]
 
 
 def vref(lang, vid, md=True):
@@ -98,7 +106,7 @@ def lesson_md(b, l):
     mp = next((p for p in b["prompts"] if p["id"] == l["main_prompt"]), None)
     o = [f"# {t['day']} {l['day']}｜{l['title']}", "",
          f"- {t['version']}: {l['version']}（{l['updated']}） / {t['minutes']}: {l['minutes']}{t['min']} / {t['free'] if l['access']=='free' else t['paid']}",
-         f"- {t['review']}: {t['pending'] if l['expert_review']['status']!='approved' else 'approved'}", "",
+         f"- {t['review']}: {review_label(l, t)}", "",
          f"## 1. {t['problem']}", l["problem"], "", f"## 2. {t['before']} / {t['after']}", f"- **{t['before']}**: {l['before']}", f"- **{t['after']}**: {l['after']}", "",
          f"## 3. {t['deliverable']}", l["deliverable"], "", f"## 4. {t['tools']}", " / ".join(l["tools"]), "", f"## 5. {t['plan']}", l["plan"], "",
          f"## {t['glossary']}"] + [f"- **{g['term']}**: {g['plain']}" for g in l["glossary"]] + ["", f"## {t['points']}"] + [f"- {k}" for k in l["key_points"]]
@@ -168,7 +176,7 @@ def lesson_html(b, l):
     st = b["common_steps"]
     mp = next((p for p in b["prompts"] if p["id"] == l["main_prompt"]), None)
     h = [f"<h1>{t['day']} {l['day']}｜{E(l['title'])}</h1>",
-         f"<p class='meta'>{t['version']} {E(l['version'])}（{l['updated']}） ・ {t['minutes']} {l['minutes']}{t['min']} ・ {t['review']}: {E(t['pending'] if l['expert_review']['status']!='approved' else 'approved')}</p>",
+         f"<p class='meta'>{t['version']} {E(l['version'])}（{l['updated']}） ・ {t['minutes']} {l['minutes']}{t['min']} ・ {t['review']}: {E(review_label(l, t))}</p>",
          f"<h2>1. {t['problem']}</h2><p>{E(l['problem'])}</p>",
          f"<h2>2. {t['before']} / {t['after']}</h2><div class='ba'><div><b>{t['before']}</b><br>{E(l['before'])}</div><div><b>{t['after']}</b><br>{E(l['after'])}</div></div>",
          f"<h2>3. {t['deliverable']}</h2><p>{E(l['deliverable'])}</p><h2>4. {t['tools']}</h2><p>{E(' / '.join(l['tools']))}</p><h2>5. {t['plan']}</h2><p>{E(l['plan'])}</p>",

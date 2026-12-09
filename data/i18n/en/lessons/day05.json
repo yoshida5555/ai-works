@@ -1,0 +1,126 @@
+{
+  "id": "ACC28-D05",
+  "title": "Working with Excel and spreadsheets (let AI write formulas, then check them)",
+  "problem": "You don't know functions like SUMIFS or COUNTIF, so you total accounts and count entries with a calculator or by hand, which takes time.",
+  "before": "You filter the expense list and add up each account with a calculator. You repeat this every month, and it's hard to notice a missed line.",
+  "after": "Describe the totals you need in plain words and get ready-to-paste formulas plus a way to check them without formulas. You use a formula only after its answer matches the status-bar sum.",
+  "deliverable": "AI-written formulas and a test table",
+  "tools": [
+    "Any one of ChatGPT, Claude or Gemini",
+    "Excel or Google Sheets"
+  ],
+  "plan": "Can be completed on a free plan (you share only the column layout with the AI, not the data).",
+  "glossary": [
+    {
+      "term": "Function / formula",
+      "plain": "A ready-made calculation such as \"=SUM(C2:C21)\" that you type into a cell."
+    },
+    {
+      "term": "Cell range",
+      "plain": "The first and last cells used in a calculation, such as \"C2:C21\": column C from row 2 to row 21."
+    },
+    {
+      "term": "SUMIFS",
+      "plain": "A function that adds only the rows that meet a condition. Example: add amounts only where the account is \"Travel\"."
+    },
+    {
+      "term": "Status bar",
+      "plain": "The strip at the very bottom of the Excel window. When you select cells it shows their sum and count, which you can use to check without formulas."
+    }
+  ],
+  "key_points": [
+    "Give the AI only the column layout and what you want. It can write formulas without your amounts or names",
+    "Always check a formula's answer another way: filter plus the status-bar sum",
+    "If the answers don't match, first suspect the range (does it reach the last row?) and the condition text (is it spelled exactly the same?)"
+  ],
+  "steps": [
+    {
+      "action": "Open the sample expense list",
+      "detail": "In the web app, open Sample files, download expenses_2026-10_answer.csv and open it in Excel (or Google Sheets). Column A is Date, B Description, C Amount, D Account; data is in rows 2-21 (fictional data)."
+    },
+    {
+      "action": "Open ACC-012 in the web app and fill in the form",
+      "detail": "Enter your app, the table layout (column letters, headings, row range) and the totals you need (total amount, total for Travel, number of entries, entries of 100.00 or more). Don't enter the amounts themselves."
+    },
+    {
+      "action": "Click Build prompt -> Copy -> paste into the AI and send",
+      "detail": "Same as the common steps."
+    },
+    {
+      "action": "Paste the formulas into F2-F5",
+      "detail": "Copy the formula column and paste into empty cells (such as F2). If numbers appear, it worked. If you see an error, check Common mistakes."
+    },
+    {
+      "action": "Check without formulas and save the test table",
+      "detail": "Select C2:C21 and read the sum in the status bar, then filter column D to \"Travel\" and read the sum. Confirm each matches the formula, and save the results as a table."
+    }
+  ],
+  "checklist": [
+    "The total-amount formula matches the status-bar sum when you select C2:C21 (3,287.46 with the sample data)",
+    "The Travel total (348.20 with the sample data) matches the sum after filtering column D",
+    "Number of entries is 20 and entries of 100.00 or more is 5 (sample data)",
+    "Formula ranges reach the last row of data (row 21)",
+    "You did not paste real amounts, customer names or personal names into the AI"
+  ],
+  "mistakes": [
+    {
+      "problem": "Pasting the formula shows #NAME?",
+      "fix": "Check the function name, commas and brackets for typos or non-standard characters and retype them. If it still appears, tell the AI \"I get #NAME?. My app is ...\"."
+    },
+    {
+      "problem": "The Travel total is 0",
+      "fix": "Check that the condition text matches the account name in the table exactly. If there are leading or trailing spaces, ask the AI \"Also show me how to remove spaces in column D\"."
+    },
+    {
+      "problem": "You added rows but the total didn't change",
+      "fix": "The range (C2:C21) doesn't include the new rows. Widen it, or ask the AI \"How can the range grow automatically when rows are added?\" (it will suggest using a Table)."
+    },
+    {
+      "problem": "The AI wrote the values you should see, and they differ from your sheet",
+      "fix": "The AI hasn't seen your sheet. Ignore its numbers and trust the values you checked with filters and the status bar."
+    }
+  ],
+  "advanced_prompts": [
+    {
+      "title": "Build a summary of totals by account",
+      "prompt": "In the same table, I want a summary of total amount per account in column D. Show me two ways, with numbered steps: (1) with functions, listing unique account names in column H and totals in column I, and (2) with a PivotTable. Do not write calculated results."
+    },
+    {
+      "title": "Have a formula explained",
+      "prompt": "Explain what this formula does, piece by piece, for someone who doesn't know functions. Finish with one way to check its answer without formulas.\n\n=SUMIFS(C2:C21,D2:D21,\"Travel\",A2:A21,\">=2026-10-16\")"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "When asking AI to write Excel formulas, what should you give it?",
+      "choices": [
+        "All your expense data",
+        "The column layout and the totals you need",
+        "Customer names and amounts"
+      ],
+      "explain": "Formulas can be written from the column layout alone. You don't need to paste real data."
+    },
+    {
+      "q": "Which is a good way to check that an AI-written formula is right?",
+      "choices": [
+        "Ask the AI \"Is this correct?\"",
+        "Calculate separately with filters and the status-bar sum, and compare",
+        "Type the formula twice"
+      ],
+      "explain": "Checking means getting the same answer by a different method."
+    },
+    {
+      "q": "SUMIFS returns 0 for an account. What should you check first?",
+      "choices": [
+        "Whether the condition text exactly matches the account name in the table",
+        "Restart the computer",
+        "Switch to a different AI service"
+      ],
+      "explain": "Spaces or spelling differences that leave no matching rows are the most common cause."
+    }
+  ],
+  "expert_review": {
+    "reason": "Spreadsheet operations only; no accounting or tax judgments. Checked through the normal quality checks."
+  },
+  "_source_hash": "b281e743e44a6b86"
+}
