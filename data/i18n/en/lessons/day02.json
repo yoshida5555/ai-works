@@ -42,7 +42,7 @@
     },
     {
       "action": "Open the ACC-002 form in the web app",
-      "detail": "There are five boxes. Fill them in while looking at the example, and paste the table into box 3 (Material)."
+      "detail": "There are five boxes. Fill them in while looking at the example, and paste the table into the last box, 5 (Material)."
     },
     {
       "action": "Click \"Build prompt\" then \"Copy\"",
@@ -121,5 +121,5 @@
       "explain": "Mark them 'needs review' so a person decides."
     }
   ],
-  "_source_hash": "b85cc65e45ae7bd3"
+  "_source_hash": "a8b9122512be4430"
 }

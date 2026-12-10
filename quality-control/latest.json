@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-09 11:52",
+ "generated": "2026-12-10 11:53",
  "automated": {
   "unit_tests（構造・数値照合・禁止事項）": {
    "pass": true,
-   "log": "rceWarning: unclosed file <_io.TextIOWrapper name='/home/user/ai-works/sample-data/en/cash_ledger_2026-10.csv' mode='r' encoding='utf-8-sig'>\n  book = list(csv.reader(open(d / \"cash_ledger_2026-10.csv\", encoding=\"utf-8-sig\")))\nResourceWarning: Enable tracemalloc to get the object allocation traceback\n----------------------------------------------------------------------\nRan 19 tests in 0.321s\n\nOK\n"
+   "log": "rceWarning: unclosed file <_io.TextIOWrapper name='/home/user/ai-works/sample-data/en/cash_ledger_2026-10.csv' mode='r' encoding='utf-8-sig'>\n  book = list(csv.reader(open(d / \"cash_ledger_2026-10.csv\", encoding=\"utf-8-sig\")))\nResourceWarning: Enable tracemalloc to get the object allocation traceback\n----------------------------------------------------------------------\nRan 31 tests in 0.473s\n\nOK\n"
   },
   "translation_qa_en（プレースホルダー・数値・未翻訳・文字化け）": {
    "pass": true,
@@ -11,7 +11,11 @@
   },
   "web_smoke（PC/スマホ・主要機能）": {
    "pass": true,
-   "log": "60/60 passed; failed=[]"
+   "log": "85/85 passed; failed=[]"
+  },
+  "backtranslation_en（逆翻訳による意味チェック）": {
+   "pass": true,
+   "log": "checked 56/56; stale=0; missing=0; needs_fix=0"
   },
   "field_test_log（実地検証の記録様式）": {
    "pass": true,
@@ -41,6 +45,14 @@
    "status": "passed",
    "duration": 235.58,
    "wall_sec": 81.33,
+   "failed": []
+  },
+  {
+   "id": "explainer-d04",
+   "lang": "ja",
+   "status": "passed",
+   "duration": 291.56,
+   "wall_sec": 108.17,
    "failed": []
   },
   {
@@ -92,6 +104,14 @@
    "failed": []
   },
   {
+   "id": "explainer-d04",
+   "lang": "en",
+   "status": "passed",
+   "duration": 247.2,
+   "wall_sec": 129.65,
+   "failed": []
+  },
+  {
    "id": "short-d01",
    "lang": "en",
    "status": "passed",
@@ -130,11 +150,13 @@
   "[en] ACC-006 地域依存（high）：現地の会計専門家の確認まで販売不可",
   "[en] ACC-011 地域依存（high）：現地の会計専門家の確認まで販売不可",
   "[en] ACC-014 地域依存（high）：現地の会計専門家の確認まで販売不可",
-  "[ja] ChatGPT 無料プランでの実地検証：0/15 本実施・合格 0 本（未実施。手順：quality-control/field-test/README.md）",
-  "[ja] Gemini 無料プランでの実地検証：0/15 本実施・合格 0 本（未実施。手順：quality-control/field-test/README.md）",
-  "[en] ChatGPT 無料プランでの実地検証：0/15 本実施・合格 0 本（未実施。手順：quality-control/field-test/README.md）",
-  "[en] Gemini 無料プランでの実地検証：0/15 本実施・合格 0 本（未実施。手順：quality-control/field-test/README.md）",
-  "[en] 英語版のネイティブ話者レビュー未実施",
+  "[en] ACC-017 地域依存（medium）：現地の会計専門家の確認まで販売不可",
+  "[en] ACC-020 地域依存（medium）：現地の会計専門家の確認まで販売不可",
+  "[ja] ChatGPT 無料プランでの実地検証：0/20 本実施・合格 0 本（未実施。手順：quality-control/field-test/README.md）",
+  "[ja] Gemini 無料プランでの実地検証：0/20 本実施・合格 0 本（未実施。手順：quality-control/field-test/README.md）",
+  "[en] ChatGPT 無料プランでの実地検証：0/20 本実施・合格 0 本（未実施。手順：quality-control/field-test/README.md）",
+  "[en] Gemini 無料プランでの実地検証：0/20 本実施・合格 0 本（未実施。手順：quality-control/field-test/README.md）",
+  "[en] 英語版のネイティブ話者レビュー未実施（依頼文・レビューシート：quality-control/native-review/。依頼は A-010 の承認後）",
   "[全言語] 動画ナレーションの人による試聴確認は未実施（自動検査のみ）",
   "[全言語] 法務ページは下書き（弁護士確認・事業者情報の記入が必要）"
  ],

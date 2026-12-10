@@ -4,7 +4,7 @@
   stamp --lang en [--ids A,B]           翻訳完了後に元ハッシュを記録
   todo --lang es                        翻訳ジョブ用の作業リスト（AIに渡す）を出力
   qa --lang en                          翻訳品質の自動検査（プレースホルダー・数値・長さ・文字化け）
-翻訳そのもの（文章生成）は content ジョブで Claude が行う。逆翻訳による意味確認も同ジョブで実施し結果を quality-control/i18n/ に保存。
+翻訳そのもの（文章生成）は content ジョブで Claude が行う。逆翻訳による意味確認は qc ジョブで Claude が行い quality-control/backtranslation.py で記録・集計（quality-control/i18n/<lang>/）。
 """
 import argparse, json, re, sys
 from pathlib import Path

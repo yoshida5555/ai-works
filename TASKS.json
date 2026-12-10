@@ -97,8 +97,8 @@
       "id": "T-014",
       "priority": 2,
       "category": "qc",
-      "title": "英語版のネイティブレビュー依頼文と、逆翻訳による意味チェックの自動レポート",
-      "status": "todo"
+      "title": "英語版のネイティブレビュー依頼文と、逆翻訳による意味チェックの自動レポート（済：request_en.md・review_sheet_en.csv自動生成・逆翻訳56項目の記録とqc集計 / 残：依頼の実施 A-010）",
+      "status": "done"
     },
     {
       "id": "T-015",

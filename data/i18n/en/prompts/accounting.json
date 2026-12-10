@@ -75,19 +75,19 @@
         "placeholder": "e.g. suggest an expense account for each line"
       },
       {
-        "key": "material",
-        "label": "3. Material: data or text you give the AI",
-        "placeholder": "e.g. paste the date / description / amount table"
-      },
-      {
         "key": "format",
-        "label": "4. Output format: how do you want it back?",
+        "label": "3. Output format: how do you want it back?",
         "placeholder": "e.g. a table I can paste into Excel (Date | Description | Amount | Suggested account | Reason)"
       },
       {
         "key": "rules",
-        "label": "5. Rules: what should the AI be careful about?",
+        "label": "4. Rules: what should the AI be careful about?",
         "placeholder": "e.g. write 'needs review' when unsure"
+      },
+      {
+        "key": "material",
+        "label": "5. Material: data or text you give the AI",
+        "placeholder": "e.g. paste the date / description / amount table"
       }
     ],
     "template": "# Role\nYou are {{role}}.\n\n# Goal\n{{goal}}\n\n# Output format\n{{format}}\n\n# Rules\n- If something is unclear or could go either way, do not guess. Write \"needs review\".\n- Only use numbers that appear in the material. If you calculate anything, show the formula.\n{{rules}}\n\n# Material\n{{material}}",
@@ -108,7 +108,7 @@
       "If you use real data, remove customer and employee names first."
     ],
     "verification_status": "Checked in the production environment (Claude). Not yet tested in consumer apps",
-    "_source_hash": "b17713d51359bd0f"
+    "_source_hash": "3f7b801f40ad44ed"
   },
   {
     "id": "ACC-003",
@@ -373,7 +373,7 @@
     ],
     "task": "Email writing",
     "category": "Daily work",
-    "purpose": "Write payment reminders, document requests and internal requests without sounding rude",
+    "purpose": "Write payment reminders, requests to reissue documents and internal requests for paperwork without sounding rude",
     "inputs": [
       "Recipient",
       "What you need to say",
@@ -707,7 +707,7 @@
   },
   {
     "id": "ACC-015",
-    "title": "Build KPI candidates and formulas from your monthly P&L",
+    "title": "Build KPI candidates for your own company, with formulas, from your monthly P&L",
     "job": [
       "Accountant",
       "Finance staff"
@@ -907,7 +907,7 @@
     ],
     "task": "Dashboard design",
     "category": "Financial analysis",
-    "purpose": "From monthly P&L data, design a one-page dashboard (number cards, charts, Excel formulas and build order) that lets your manager grasp the month at a glance",
+    "purpose": "From monthly P&L data, design a one-page dashboard (number cards, charts, Excel formulas and build order) that lets your manager or executives grasp the month at a glance",
     "inputs": [
       "Who will view it and what they want to decide",
       "Monthly P&L data (CSV)"

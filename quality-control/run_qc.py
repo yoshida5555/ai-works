@@ -8,6 +8,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from aiw import content as C
 sys.path.insert(0, str(ROOT / "quality-control"))
 import field_test as FT
+import backtranslation as BT
 PY = sys.executable
 
 def run(cmd):
@@ -36,11 +37,18 @@ def main():
         for pr in C.bundle(lang)["prompts"]:
             if lang != "ja" and pr["region_dependency"] != "low":
                 res["human_review"].append(f"[{lang}] {pr['id']} 地域依存（{pr['region_dependency']}）：現地の会計専門家の確認まで販売不可")
+    for lang in C.active_langs():
+        if lang != "ja":
+            bt_rows, bt_err, bt_line = BT.report(lang)
+            res["automated"][f"backtranslation_{lang}（逆翻訳による意味チェック）"] = {"pass": not bt_err, "log": bt_line + ("; " + "; ".join(bt_err) if bt_err else "")}
+            todo = sum(1 for r in bt_rows if r["state"] != "ok")
+            if todo:
+                res["human_review"].append(f"[{lang}] 逆翻訳チェック未実施・再確認待ち {todo} 件（qc ジョブで実施。quality-control/i18n/{lang}/backtranslation.md）")
     FT.build()
     ft_lines, ft_errors = FT.report_lines()
     res["automated"]["field_test_log（実地検証の記録様式）"] = {"pass": not ft_errors, "log": "; ".join(ft_errors) or "OK"}
     res["human_review"] += ft_lines
-    res["human_review"] += ["[en] 英語版のネイティブ話者レビュー未実施", "[全言語] 動画ナレーションの人による試聴確認は未実施（自動検査のみ）",
+    res["human_review"] += ["[en] 英語版のネイティブ話者レビュー未実施（依頼文・レビューシート：quality-control/native-review/。依頼は A-010 の承認後）", "[全言語] 動画ナレーションの人による試聴確認は未実施（自動検査のみ）",
                             "[全言語] 法務ページは下書き（弁護士確認・事業者情報の記入が必要）"]
     rubric = [("初心者でも操作できるか", "一部自動", "手順をボタン単位に分解・用語説明あり。実ユーザーテストは未実施"),
               ("実務上の有用性", "人のレビュー待ち", "専門家・利用者の評価が必要"),

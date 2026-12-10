@@ -37,7 +37,7 @@ Can be completed on a free plan.
 3. **Start a new chat** — Click "New chat" (pencil or + icon) at the top left, so earlier conversations do not affect the answer.
 4. **Open the sample expense data** — Download expenses_2026-10.csv from "Sample files" in the web app and open it in Excel.
 5. **Copy the whole table** — Click cell A1, press Ctrl+A (Cmd+A on Mac) to select all, then Ctrl+C to copy.
-6. **Open the ACC-002 form in the web app** — There are five boxes. Fill them in while looking at the example, and paste the table into box 3 (Material).
+6. **Open the ACC-002 form in the web app** — There are five boxes. Fill them in while looking at the example, and paste the table into the last box, 5 (Material).
 7. **Click "Build prompt" then "Copy"** — The finished prompt is copied.
 8. **Paste into the AI and send** — Follow the common steps.
 9. **Check the count and total** — In an empty Excel cell type =SUM(C2:C21) and check it matches the AI's total (3,287.46). Also check there are 20 lines.

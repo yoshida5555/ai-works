@@ -1,4 +1,4 @@
-# 品質検査レポート（2026-12-09 11:52 JST）
+# 品質検査レポート（2026-12-10 11:53 JST）
 
 自動検査の総合判定：**合格**
 
@@ -7,7 +7,8 @@
 |---|---|---|
 | unit_tests（構造・数値照合・禁止事項） | ✅ | OK |
 | translation_qa_en（プレースホルダー・数値・未翻訳・文字化け） | ✅ | [] |
-| web_smoke（PC/スマホ・主要機能） | ✅ | 60/60 passed; failed=[] |
+| web_smoke（PC/スマホ・主要機能） | ✅ | 85/85 passed; failed=[] |
+| backtranslation_en（逆翻訳による意味チェック） | ✅ | checked 56/56; stale=0; missing=0; needs_fix=0 |
 | field_test_log（実地検証の記録様式） | ✅ | OK |
 
 ## 動画
@@ -16,12 +17,14 @@
 | explainer-d01 | ja | passed | 276.58 | 93.05 |  |
 | explainer-d02 | ja | passed | 302.12 | 106.69 |  |
 | explainer-d03 | ja | passed | 235.58 | 81.33 |  |
+| explainer-d04 | ja | passed | 291.56 | 108.17 |  |
 | short-d01 | ja | passed | 42.27 | 17.7 |  |
 | short-d02 | ja | passed | 46.01 | 19.01 |  |
 | short-d03 | ja | passed | 37.61 | 16.56 |  |
 | explainer-d01 | en | passed | 227.96 | 135.02 |  |
 | explainer-d02 | en | passed | 241.79 | 141.95 |  |
 | explainer-d03 | en | passed | 194.96 | 118.9 |  |
+| explainer-d04 | en | passed | 247.2 | 129.65 |  |
 | short-d01 | en | passed | 31.86 | 24.19 |  |
 | short-d02 | en | passed | 37.54 | 26.04 |  |
 | short-d03 | en | passed | 34.42 | 23.27 |  |
@@ -54,10 +57,12 @@
 - [en] ACC-006 地域依存（high）：現地の会計専門家の確認まで販売不可
 - [en] ACC-011 地域依存（high）：現地の会計専門家の確認まで販売不可
 - [en] ACC-014 地域依存（high）：現地の会計専門家の確認まで販売不可
-- [ja] ChatGPT 無料プランでの実地検証：0/15 本実施・合格 0 本（未実施。手順：quality-control/field-test/README.md）
-- [ja] Gemini 無料プランでの実地検証：0/15 本実施・合格 0 本（未実施。手順：quality-control/field-test/README.md）
-- [en] ChatGPT 無料プランでの実地検証：0/15 本実施・合格 0 本（未実施。手順：quality-control/field-test/README.md）
-- [en] Gemini 無料プランでの実地検証：0/15 本実施・合格 0 本（未実施。手順：quality-control/field-test/README.md）
-- [en] 英語版のネイティブ話者レビュー未実施
+- [en] ACC-017 地域依存（medium）：現地の会計専門家の確認まで販売不可
+- [en] ACC-020 地域依存（medium）：現地の会計専門家の確認まで販売不可
+- [ja] ChatGPT 無料プランでの実地検証：0/20 本実施・合格 0 本（未実施。手順：quality-control/field-test/README.md）
+- [ja] Gemini 無料プランでの実地検証：0/20 本実施・合格 0 本（未実施。手順：quality-control/field-test/README.md）
+- [en] ChatGPT 無料プランでの実地検証：0/20 本実施・合格 0 本（未実施。手順：quality-control/field-test/README.md）
+- [en] Gemini 無料プランでの実地検証：0/20 本実施・合格 0 本（未実施。手順：quality-control/field-test/README.md）
+- [en] 英語版のネイティブ話者レビュー未実施（依頼文・レビューシート：quality-control/native-review/。依頼は A-010 の承認後）
 - [全言語] 動画ナレーションの人による試聴確認は未実施（自動検査のみ）
 - [全言語] 法務ページは下書き（弁護士確認・事業者情報の記入が必要）

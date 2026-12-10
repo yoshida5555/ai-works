@@ -107,7 +107,7 @@ You are [PASTE HERE].
 [PASTE HERE]
 ```
 
-**Form fields (Level 2)**: `role`=1. Role: what expert should the AI be?, `goal`=2. Goal: what do you want to make?, `material`=3. Material: data or text you give the AI, `format`=4. Output format: how do you want it back?, `rules`=5. Rules: what should the AI be careful about?
+**Form fields (Level 2)**: `role`=1. Role: what expert should the AI be?, `goal`=2. Goal: what do you want to make?, `format`=3. Output format: how do you want it back?, `rules`=4. Rules: what should the AI be careful about?, `material`=5. Material: data or text you give the AI
 
 **Example input**
 ```json
@@ -541,7 +541,7 @@ Points to check
 | Roles | Accountant / Office administrator |
 | Task | Email writing |
 | Level | Easy |
-| Purpose | Write payment reminders, document requests and internal requests without sounding rude |
+| Purpose | Write payment reminders, requests to reissue documents and internal requests for paperwork without sounding rude |
 | What you need | Recipient / What you need to say / Deadline |
 | Works with | ChatGPT / Claude / Gemini |
 | Plan needed | Free plan is enough |
@@ -1045,7 +1045,7 @@ Total debits 800.00 + 300.00 + 110.00 = 1,210.00 / total credits 1,210.00 / invo
 - Accounts and tax treatment differ by country and company. The English edition of this lesson will not be sold until reviewed by a qualified local expert.
 
 ---
-## ACC-015 Build KPI candidates and formulas from your monthly P&L
+## ACC-015 Build KPI candidates for your own company, with formulas, from your monthly P&L
 
 | ID | ACC-015 |
 |---|---|
@@ -1390,7 +1390,7 @@ in
 | Roles | Accountant / Finance staff |
 | Task | Dashboard design |
 | Level | Medium |
-| Purpose | From monthly P&L data, design a one-page dashboard (number cards, charts, Excel formulas and build order) that lets your manager grasp the month at a glance |
+| Purpose | From monthly P&L data, design a one-page dashboard (number cards, charts, Excel formulas and build order) that lets your manager or executives grasp the month at a glance |
 | What you need | Who will view it and what they want to decide / Monthly P&L data (CSV) |
 | Works with | ChatGPT / Claude / Gemini |
 | Plan needed | Works on free plans |

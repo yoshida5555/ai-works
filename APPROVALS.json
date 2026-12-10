@@ -72,6 +72,14 @@
       "type": "human_action",
       "status": "pending",
       "created": "2026-12-09"
+    },
+    {
+      "id": "A-010",
+      "title": "英語版のネイティブ話者レビューの依頼（依頼先・費用・期限）",
+      "detail": "英語版の自然さ・初心者への分かりやすさ・現地の会計用語の通りやすさは、AIの逆翻訳チェック（quality-control/i18n/en/backtranslation.md、重要56項目は意味一致）では保証できない。依頼文（quality-control/native-review/request_en.md）とレビューシート（review_sheet_en.csv、全テキスト）は用意済み。決めてほしいこと：依頼先（知人・クラウドソーシング等）、費用（無料代替：知人への依頼）、期限。第三者への連絡と支出を含むため承認事項。しない場合の影響：英語版は機械的な検査とAIの確認のみで販売することになり、不自然な表現が残る可能性がある。英語版の販売開始前までに必要。",
+      "type": "approval",
+      "status": "pending",
+      "created": "2026-12-10"
     }
   ]
 }

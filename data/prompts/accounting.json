@@ -72,7 +72,7 @@
     "task": "プロンプト作成",
     "category": "AI活用の基礎",
     "difficulty": 1,
-    "purpose": "役割・目的・材料・出力形式・守ることの5要素がそろったプロンプトを作る",
+    "purpose": "役割・目的・出力形式・守ること・材料の5要素がそろったプロンプトを作る",
     "inputs": [
       "AIに頼みたいこと（1〜2行）"
     ],
@@ -100,25 +100,25 @@
         "required": true
       },
       {
-        "key": "material",
-        "label": "③ 材料：AIに渡すデータや文章",
-        "type": "textarea",
-        "placeholder": "例：日付・摘要・金額の表を貼り付け",
-        "required": true
-      },
-      {
         "key": "format",
-        "label": "④ 出力形式：どんな形で受け取りたいか",
+        "label": "③ 出力形式：どんな形で受け取りたいか",
         "type": "text",
         "placeholder": "例：Excelに貼れる表（列：日付｜摘要｜金額｜勘定科目案｜理由）",
         "required": true
       },
       {
         "key": "rules",
-        "label": "⑤ 守ること：注意してほしいこと",
+        "label": "④ 守ること：注意してほしいこと",
         "type": "textarea",
         "placeholder": "例：判断に迷うものは『要確認』と書く",
         "required": false
+      },
+      {
+        "key": "material",
+        "label": "⑤ 材料：AIに渡すデータや文章",
+        "type": "textarea",
+        "placeholder": "例：日付・摘要・金額の表を貼り付け",
+        "required": true
       }
     ],
     "template": "# 役割\nあなたは{{role}}です。\n\n# 目的\n{{goal}}\n\n# 出力形式\n{{format}}\n\n# 守ること\n・分からないことや判断が分かれることは推測で埋めず「要確認」と書いてください。\n・数字は材料に書かれている値だけを使い、計算した場合は計算式も示してください。\n{{rules}}\n\n# 材料\n{{material}}",

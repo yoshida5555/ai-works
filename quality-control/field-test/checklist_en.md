@@ -123,7 +123,7 @@
 - [ ] No amount differs from the invoice
 - [ ] For each "to confirm" point, you decided whether company rules, your manager or your accountant will settle it
 
-## ACC-015 Build KPI candidates and formulas from your monthly P&L
+## ACC-015 Build KPI candidates for your own company, with formulas, from your monthly P&L
 - Day: 16 / Version: 1.0.0 / Plan needed: Works on free plans
 
 **Checks (all OK = pass)**

@@ -86,24 +86,24 @@
       "finished": "2026-12-09T17:48:49.041475+09:00"
     },
     "qc": {
-      "started": "2026-12-09T11:50:08.887804+09:00",
+      "started": "2026-12-10T11:50:06.878532+09:00",
       "status": "succeeded",
       "steps": [
         {
           "step": "tests",
           "status": "ok",
           "attempt": 1,
-          "sec": 0.4
+          "sec": 0.6
         },
         {
           "step": "qc_report",
           "status": "ok",
           "attempt": 1,
-          "sec": 0.6
+          "sec": 0.8
         }
       ],
       "deterministic_ok": true,
-      "finished": "2026-12-09T11:52:06.989671+09:00"
+      "finished": "2026-12-10T11:53:48.607949+09:00"
     },
     "metrics": {
       "started": "2026-12-09T21:53:39.247554+09:00",
@@ -176,8 +176,8 @@
     "content": 0
   },
   "last_run": {
-    "job": "content",
+    "job": "qc",
     "status": "succeeded",
-    "at": "2026-12-10T07:02:00.520119+09:00"
+    "at": "2026-12-10T11:53:48.607966+09:00"
   }
 }
