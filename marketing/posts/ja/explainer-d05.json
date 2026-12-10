@@ -1,0 +1,21 @@
+{
+ "id": "explainer-d05",
+ "lang": "ja",
+ "title": "Day 5｜Excel・スプレッドシートとの連携（関数をAIに作らせて検算する）",
+ "caption": "やりたい集計を言葉で伝えると、そのまま貼れる関数と『関数を使わない確かめ方』が手に入る。関数の答えと画面右下の合計表示が一致することを確かめてから使える。",
+ "hashtags": [],
+ "cta": "",
+ "target": "",
+ "purpose": "教材内の解説動画",
+ "hypothesis": "",
+ "credit": "音声合成: Open JTalk / HTS Voice \"Mei\" (CC BY 3.0, 名古屋工業大学)",
+ "video": "video-factory/renders/ja/explainer-d05.mp4",
+ "thumbnail": "video-factory/renders/ja/explainer-d05.jpg",
+ "publish_status": "not_published (requires owner approval: APPROVALS.json A-004)",
+ "platforms": [
+  "Instagram",
+  "TikTok",
+  "YouTube Shorts",
+  "X"
+ ]
+}

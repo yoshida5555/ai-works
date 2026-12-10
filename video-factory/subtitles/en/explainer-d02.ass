@@ -16,57 +16,58 @@ Dialogue: 0,0:00:08.44,0:00:12.45,Default,,0,0,0,,and suggested accounts for the
 Dialogue: 0,0:00:12.45,0:00:14.25,Default,,0,0,0,,It takes about 15 minutes.
 Dialogue: 0,0:00:14.60,0:00:18.11,Default,,0,0,0,,Does this sound familiar?\NYou ask the AI for something,
 Dialogue: 0,0:00:18.11,0:00:21.55,Default,,0,0,0,,but the answer never comes\Nback in the shape you want.
-Dialogue: 0,0:00:21.55,0:00:24.10,Default,,0,0,0,,You keep rewording and retrying. Before:
+Dialogue: 0,0:00:21.55,0:00:24.10,Default,,0,0,0,,You keep rewording\Nand retrying. Before:
 Dialogue: 0,0:00:24.10,0:00:28.31,Default,,0,0,0,,You type "categorize these expenses"\Nand get long paragraphs back.
 Dialogue: 0,0:00:28.31,0:00:31.62,Default,,0,0,0,,You can't tell whether the\Nline count is even right.
-Dialogue: 0,0:00:31.97,0:00:37.24,Default,,0,0,0,,After this lesson: By filling in five\Nboxes (role, goal, output format, rules,
-Dialogue: 0,0:00:37.24,0:00:41.08,Default,,0,0,0,,material), you get the same\NExcel-ready table every time.
+Dialogue: 0,0:00:31.97,0:00:36.77,Default,,0,0,0,,After this lesson: By filling in five\Nboxes (role, goal, output format,
+Dialogue: 0,0:00:36.77,0:00:41.08,Default,,0,0,0,,rules, material), you get the\Nsame Excel-ready table every time.
 Dialogue: 0,0:00:41.43,0:00:45.30,Default,,0,0,0,,First, a few key terms.\NAccount (chart of accounts):
 Dialogue: 0,0:00:45.30,0:00:48.94,Default,,0,0,0,,The category names used\Nto sort money in and out,
-Dialogue: 0,0:00:48.94,0:00:54.80,Default,,0,0,0,,such as Travel or Office supplies. Output\Nformat: The shape of the AI's answer:
-Dialogue: 0,0:00:54.80,0:01:00.75,Default,,0,0,0,,a table, bullets, an email... SUM function:\NThe Excel formula that adds numbers,
-Dialogue: 0,0:01:00.75,0:01:02.08,Default,,0,0,0,,e.g. =SUM(C2:C21).
+Dialogue: 0,0:00:48.94,0:00:52.58,Default,,0,0,0,,such as Travel or Office\Nsupplies. Output format:
+Dialogue: 0,0:00:52.58,0:00:58.00,Default,,0,0,0,,The shape of the AI's answer: a table,\Nbullets, an email... SUM function:
+Dialogue: 0,0:00:58.00,0:01:02.08,Default,,0,0,0,,The Excel formula that adds\Nnumbers, e.g. =SUM(C2:C21).
 Dialogue: 0,0:01:02.43,0:01:06.19,Default,,0,0,0,,Here are 5 key points. 1. Role:\Nwho the AI should be (e.g.
 Dialogue: 0,0:01:06.19,0:01:10.71,Default,,0,0,0,,a bookkeeper at a small business)\N2. Goal: what you want to make (e.g.
 Dialogue: 0,0:01:10.71,0:01:14.21,Default,,0,0,0,,suggest an account for each\Nexpense) 3. Output format:
-Dialogue: 0,0:01:14.21,0:01:19.38,Default,,0,0,0,,the shape you want back (e.g. an Excel-ready\Ntable, with column names) 4. Rules:
-Dialogue: 0,0:01:19.38,0:01:24.10,Default,,0,0,0,,write 'needs review' when unsure,\Nnever change amounts, etc. 5. Material:
-Dialogue: 0,0:01:24.10,0:01:26.56,Default,,0,0,0,,the data you give the AI (put it last)
-Dialogue: 0,0:01:26.91,0:01:30.37,Default,,0,0,0,,You'll use Any one of\NChatGPT, Claude or Gemini,
-Dialogue: 0,0:01:30.37,0:01:35.92,Default,,0,0,0,,Excel or Google Sheets (to check the\Ntotal). Can be completed on a free plan.
-Dialogue: 0,0:01:36.27,0:01:41.00,Default,,0,0,0,,Now, step by step. Step 1.\NOpen the sample expense data.
-Dialogue: 0,0:01:41.00,0:01:47.68,Default,,0,0,0,,Download expenses_2026-10.csv from "Sample\Nfiles" in the web app and open it in
-Dialogue: 0,0:01:47.68,0:01:51.99,Default,,0,0,0,,Excel. Step 2. Copy the\Nwhole table. Click cell A1,
-Dialogue: 0,0:01:51.99,0:01:57.99,Default,,0,0,0,,press Ctrl+A (Cmd+A on Mac) to select\Nall, then Ctrl+C to copy. Step 3.
-Dialogue: 0,0:01:57.99,0:02:02.97,Default,,0,0,0,,Open the ACC-002 form in the\Nweb app. There are five boxes.
-Dialogue: 0,0:02:02.97,0:02:06.52,Default,,0,0,0,,Fill them in while\Nlooking at the example,
-Dialogue: 0,0:02:06.52,0:02:10.07,Default,,0,0,0,,and paste the table\Ninto box 3 (Material).
-Dialogue: 0,0:02:10.42,0:02:17.10,Default,,0,0,0,,Step 4. Click "Build prompt" then "Copy".\NThe finished prompt is copied. Step 5.
-Dialogue: 0,0:02:17.10,0:02:22.11,Default,,0,0,0,,Paste into the AI and send.\NFollow the common steps. Step 6.
-Dialogue: 0,0:02:22.11,0:02:24.28,Default,,0,0,0,,Check the count and total.
-Dialogue: 0,0:02:24.28,0:02:30.62,Default,,0,0,0,,In an empty Excel cell type =SUM(C2:C21)\Nand check it matches the AI's total
-Dialogue: 0,0:02:30.62,0:02:34.12,Default,,0,0,0,,(3,287.46). Also check\Nthere are 20 lines.
-Dialogue: 0,0:02:34.47,0:02:37.44,Default,,0,0,0,,Step 7. Decide the 'needs\Nreview' lines yourself.
-Dialogue: 0,0:02:37.44,0:02:40.35,Default,,0,0,0,,For the line marked 'needs\Nreview' (the laptop),
-Dialogue: 0,0:02:40.35,0:02:43.99,Default,,0,0,0,,leave a note to check with your\Ncompany rules or accountant.
-Dialogue: 0,0:02:44.34,0:02:49.18,Default,,0,0,0,,Here is the actual prompt and an example\Nof the output. Just copy the prompt,
-Dialogue: 0,0:02:49.18,0:02:51.12,Default,,0,0,0,,paste it into the AI, and send.
-Dialogue: 0,0:02:51.47,0:02:55.85,Default,,0,0,0,,Never use the AI's answer as\Nis. Here are 5 things to check.
-Dialogue: 0,0:02:55.85,0:03:01.26,Default,,0,0,0,,All five boxes are filled (blank boxes\Nmake answers inconsistent) The AI's
-Dialogue: 0,0:03:01.26,0:03:02.72,Default,,0,0,0,,answer has 20 lines,
-Dialogue: 0,0:03:02.72,0:03:08.42,Default,,0,0,0,,same as the source The AI's total matches\Nyour Excel SUM (3,287.46) No amounts
-Dialogue: 0,0:03:08.42,0:03:10.97,Default,,0,0,0,,were changed (compare line by line,
-Dialogue: 0,0:03:10.97,0:03:16.30,Default,,0,0,0,,or with the model answer file) A person\Ndecided every 'needs review' line
-Dialogue: 0,0:03:16.65,0:03:21.73,Default,,0,0,0,,Common mistakes, and how to fix them.\NSome lines were skipped ('...and so on').
-Dialogue: 0,0:03:21.73,0:03:22.95,Default,,0,0,0,,In that case: Send:
-Dialogue: 0,0:03:22.95,0:03:27.52,Default,,0,0,0,,"Please list every line without\Nskipping any." The total doesn't match.
-Dialogue: 0,0:03:27.52,0:03:30.47,Default,,0,0,0,,In that case: AI can\Nmake arithmetic mistakes.
-Dialogue: 0,0:03:30.47,0:03:34.65,Default,,0,0,0,,Treat your Excel SUM as correct\Nand tell the AI: "The total is X.
-Dialogue: 0,0:03:34.65,0:03:36.32,Default,,0,0,0,,Please recheck the table."
-Dialogue: 0,0:03:36.67,0:03:41.80,Default,,0,0,0,,One last important point. Do not enter\Nreal customer names, personal names,
-Dialogue: 0,0:03:41.80,0:03:44.81,Default,,0,0,0,,bank account numbers\Nor unpublished results.
-Dialogue: 0,0:03:44.81,0:03:48.02,Default,,0,0,0,,Always practice with the\Nfictional sample data,
-Dialogue: 0,0:03:48.02,0:03:52.40,Default,,0,0,0,,and check your company's AI policy\Nbefore using AI on real work.
-Dialogue: 0,0:03:52.75,0:03:56.74,Default,,0,0,0,,The practice data and prompts are\Nin the web app and the lesson PDF.
-Dialogue: 0,0:03:56.74,0:04:01.20,Default,,0,0,0,,When you've finished today's work, mark\Nthe lesson as done in your progress.
-Dialogue: 0,0:04:01.20,0:04:01.79,Default,,0,0,0,,Great job.
+Dialogue: 0,0:01:14.21,0:01:18.93,Default,,0,0,0,,the shape you want back (e.g. an\NExcel-ready table, with column names) 4.
+Dialogue: 0,0:01:18.93,0:01:23.46,Default,,0,0,0,,Rules: write 'needs review' when\Nunsure, never change amounts, etc. 5.
+Dialogue: 0,0:01:23.46,0:01:26.56,Default,,0,0,0,,Material: the data you\Ngive the AI (put it last)
+Dialogue: 0,0:01:26.91,0:01:30.40,Default,,0,0,0,,You'll use Any one of\NChatGPT, Claude or Gemini,
+Dialogue: 0,0:01:30.40,0:01:33.59,Default,,0,0,0,,Excel or Google Sheets\N(to check the total).
+Dialogue: 0,0:01:33.59,0:01:35.92,Default,,0,0,0,,Can be completed on a free plan.
+Dialogue: 0,0:01:36.27,0:01:40.93,Default,,0,0,0,,Now, step by step. Step 1.\NOpen the sample expense data.
+Dialogue: 0,0:01:40.93,0:01:47.01,Default,,0,0,0,,Download expenses_2026-10.csv from\N"Sample files" in the web app and open
+Dialogue: 0,0:01:47.01,0:01:51.76,Default,,0,0,0,,it in Excel. Step 2. Copy the\Nwhole table. Click cell A1,
+Dialogue: 0,0:01:51.76,0:01:57.67,Default,,0,0,0,,press Ctrl+A (Cmd+A on Mac) to select\Nall, then Ctrl+C to copy. Step 3.
+Dialogue: 0,0:01:57.67,0:02:02.58,Default,,0,0,0,,Open the ACC-002 form in the\Nweb app. There are five boxes.
+Dialogue: 0,0:02:02.58,0:02:06.08,Default,,0,0,0,,Fill them in while\Nlooking at the example,
+Dialogue: 0,0:02:06.08,0:02:10.41,Default,,0,0,0,,and paste the table into\Nthe last box, 5 (Material).
+Dialogue: 0,0:02:10.76,0:02:16.77,Default,,0,0,0,,Step 4. Click "Build prompt" then\N"Copy". The finished prompt is copied.
+Dialogue: 0,0:02:16.77,0:02:22.45,Default,,0,0,0,,Step 5. Paste into the AI and send.\NFollow the common steps. Step 6.
+Dialogue: 0,0:02:22.45,0:02:24.62,Default,,0,0,0,,Check the count and total.
+Dialogue: 0,0:02:24.62,0:02:30.46,Default,,0,0,0,,In an empty Excel cell type =SUM(C2:C21)\Nand check it matches the AI's
+Dialogue: 0,0:02:30.46,0:02:34.47,Default,,0,0,0,,total (3,287.46). Also\Ncheck there are 20 lines.
+Dialogue: 0,0:02:34.82,0:02:37.78,Default,,0,0,0,,Step 7. Decide the 'needs\Nreview' lines yourself.
+Dialogue: 0,0:02:37.78,0:02:40.69,Default,,0,0,0,,For the line marked 'needs\Nreview' (the laptop),
+Dialogue: 0,0:02:40.69,0:02:44.33,Default,,0,0,0,,leave a note to check with your\Ncompany rules or accountant.
+Dialogue: 0,0:02:44.68,0:02:48.13,Default,,0,0,0,,Here is the actual prompt\Nand an example of the output.
+Dialogue: 0,0:02:48.13,0:02:51.46,Default,,0,0,0,,Just copy the prompt, paste\Nit into the AI, and send.
+Dialogue: 0,0:02:51.81,0:02:56.20,Default,,0,0,0,,Never use the AI's answer as\Nis. Here are 5 things to check.
+Dialogue: 0,0:02:56.20,0:03:01.24,Default,,0,0,0,,All five boxes are filled (blank\Nboxes make answers inconsistent) The
+Dialogue: 0,0:03:01.24,0:03:03.06,Default,,0,0,0,,AI's answer has 20 lines,
+Dialogue: 0,0:03:03.06,0:03:08.17,Default,,0,0,0,,same as the source The AI's total\Nmatches your Excel SUM (3,287.46) No
+Dialogue: 0,0:03:08.17,0:03:11.31,Default,,0,0,0,,amounts were changed\N(compare line by line,
+Dialogue: 0,0:03:11.31,0:03:16.65,Default,,0,0,0,,or with the model answer file) A person\Ndecided every 'needs review' line
+Dialogue: 0,0:03:17.00,0:03:19.37,Default,,0,0,0,,Common mistakes, and how to fix them.
+Dialogue: 0,0:03:19.37,0:03:23.30,Default,,0,0,0,,Some lines were skipped ('...and\Nso on'). In that case: Send:
+Dialogue: 0,0:03:23.30,0:03:27.86,Default,,0,0,0,,"Please list every line without\Nskipping any." The total doesn't match.
+Dialogue: 0,0:03:27.86,0:03:30.82,Default,,0,0,0,,In that case: AI can\Nmake arithmetic mistakes.
+Dialogue: 0,0:03:30.82,0:03:34.99,Default,,0,0,0,,Treat your Excel SUM as correct\Nand tell the AI: "The total is X.
+Dialogue: 0,0:03:34.99,0:03:36.67,Default,,0,0,0,,Please recheck the table."
+Dialogue: 0,0:03:37.02,0:03:42.14,Default,,0,0,0,,One last important point. Do not enter\Nreal customer names, personal names,
+Dialogue: 0,0:03:42.14,0:03:45.15,Default,,0,0,0,,bank account numbers\Nor unpublished results.
+Dialogue: 0,0:03:45.15,0:03:48.36,Default,,0,0,0,,Always practice with the\Nfictional sample data,
+Dialogue: 0,0:03:48.36,0:03:52.74,Default,,0,0,0,,and check your company's AI policy\Nbefore using AI on real work.
+Dialogue: 0,0:03:53.09,0:03:57.08,Default,,0,0,0,,The practice data and prompts are\Nin the web app and the lesson PDF.
+Dialogue: 0,0:03:57.08,0:03:59.08,Default,,0,0,0,,When you've finished today's work,
+Dialogue: 0,0:03:59.08,0:04:02.13,Default,,0,0,0,,mark the lesson as done in\Nyour progress. Great job.

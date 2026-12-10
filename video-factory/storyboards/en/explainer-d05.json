@@ -1,0 +1,165 @@
+{
+ "id": "explainer-d05",
+ "kind": "explainer",
+ "lesson": "ACC28-D05",
+ "title": "Day 5｜Working with Excel and spreadsheets (let AI write formulas, then check them)",
+ "version": "1.0.0",
+ "scenes": [
+  {
+   "type": "title",
+   "narration": "Day 5. Working with Excel and spreadsheets (let AI write formulas, then check them). The goal of this lesson is to finish: AI-written formulas and a test table. It takes about 15 minutes.",
+   "screen": {
+    "headline": "Working with Excel and spreadsheets (let AI write formulas, then check them)",
+    "sub": "Day 5",
+    "note": "AI-written formulas and a test table"
+   }
+  },
+  {
+   "type": "before",
+   "narration": "Does this sound familiar? You don't know functions like SUMIFS or COUNTIF, so you total accounts and count entries with a calculator or by hand, which takes time. Before: You filter the expense list and add up each account with a calculator. You repeat this every month, and it's hard to notice a missed line.",
+   "screen": {
+    "headline": "Sound familiar?",
+    "bullets": [
+     "You don't know functions like SUMIFS or COUNTIF, so you total accounts and count entries with a calculator or by hand, which takes time.",
+     "You filter the expense list and add up each account with a calculator. You repeat this every month, and it's hard to notice a missed line."
+    ]
+   }
+  },
+  {
+   "type": "result",
+   "narration": "After this lesson: Describe the totals you need in plain words and get ready-to-paste formulas plus a way to check them without formulas. You use a formula only after its answer matches the status-bar sum.",
+   "screen": {
+    "headline": "Before -> After",
+    "bullets": [
+     "Describe the totals you need in plain words and get ready-to-paste formulas plus a way to check them without formulas. You use a formula only after its answer matches the status-bar sum."
+    ]
+   }
+  },
+  {
+   "type": "before",
+   "narration": "First, a few key terms. Function / formula: A ready-made calculation such as \"=SUM(C2:C21)\" that you type into a cell. Cell range: The first and last cells used in a calculation, such as \"C2:C21\": column C from row 2 to row 21. SUMIFS: A function that adds only the rows that meet a condition. Example: add amounts only where the account is \"Travel\". Status bar: The strip at the very bottom of the Excel window. When you select cells it shows their sum and count, which you can use to check without formulas.",
+   "screen": {
+    "headline": "Key terms",
+    "bullets": [
+     "Function / formula: A ready-made calculation such as \"=SUM(C2:C21)\" that you type into a cell.",
+     "Cell range: The first and last cells used in a calculation, such as \"C2:C21\": column C from row 2 to row 21.",
+     "SUMIFS: A function that adds only the rows that meet a condition. Example: add amounts only where the account is \"Travel\".",
+     "Status bar: The strip at the very bottom of the Excel window. When you select cells it shows their sum and count, which you can use to check without formulas."
+    ]
+   }
+  },
+  {
+   "type": "before",
+   "narration": "Here are 3 key points. Give the AI only the column layout and what you want. It can write formulas without your amounts or names Always check a formula's answer another way: filter plus the status-bar sum If the answers don't match, first suspect the range (does it reach the last row?) and the condition text (is it spelled exactly the same?)",
+   "screen": {
+    "headline": "Key points",
+    "bullets": [
+     "Give the AI only the column layout and what you want. It can write formulas without your amounts or names",
+     "Always check a formula's answer another way: filter plus the status-bar sum",
+     "If the answers don't match, first suspect the range (does it reach the last row?) and the condition text (is it spelled exactly the same?)"
+    ]
+   }
+  },
+  {
+   "type": "result",
+   "narration": "You'll use Any one of ChatGPT, Claude or Gemini, Excel or Google Sheets. Can be completed on a free plan (you share only the column layout with the AI, not the data).",
+   "screen": {
+    "headline": "What you need",
+    "bullets": [
+     "Any one of ChatGPT, Claude or Gemini",
+     "Excel or Google Sheets",
+     "Can be completed on a free plan (you share only the column layout with the AI, not the data)."
+    ]
+   }
+  },
+  {
+   "type": "steps",
+   "narration": "Now, step by step. Step 1. Open the sample expense list. In the web app, open Sample files, download expenses_2026-10_answer.csv and open it in Excel (or Google Sheets). Column A is Date, B Description, C Amount, D Account; data is in rows 2-21 (fictional data). Step 2. Open ACC-012 in the web app and fill in the form. Enter your app, the table layout (column letters, headings, row range) and the totals you need (total amount, total for Travel, number of entries, entries of 100.00 or more). Don't enter the amounts themselves. Step 3. Click Build prompt -> Copy -> paste into the AI and send. Same as the common steps.",
+   "screen": {
+    "headline": "Step by step",
+    "bullets": [
+     "1. Open the sample expense list",
+     "2. Open ACC-012 in the web app and fill in the form",
+     "3. Click Build prompt -> Copy -> paste into the AI and send"
+    ]
+   }
+  },
+  {
+   "type": "steps",
+   "narration": "Step 4. Paste the formulas into F2-F5. Copy the formula column and paste into empty cells (such as F2). If numbers appear, it worked. If you see an error, check Common mistakes. Step 5. Check without formulas and save the test table. Select C2:C21 and read the sum in the status bar, then filter column D to \"Travel\" and read the sum. Confirm each matches the formula, and save the results as a table.",
+   "screen": {
+    "headline": "Step by step",
+    "bullets": [
+     "4. Paste the formulas into F2-F5",
+     "5. Check without formulas and save the test table"
+    ]
+   }
+  },
+  {
+   "type": "demo",
+   "narration": "Here is the actual prompt and an example of the output. Just copy the prompt, paste it into the AI, and send.",
+   "screen": {
+    "label": "Demo (re-created screen)",
+    "user": "Write formulas for [PASTE HERE]. I am not familiar with formulas.\n\n# Table layout\n[PASTE HERE]\n\n# What I want\n[PASTE HERE]\n\n# Output\n1. For each item: cell to enter | formula (ready to copy) | what it does (one plain sentence)\n2. Test table: how to check each answer without formulas (filters, the sum shown in the status bar, etc.)\n3. Three common errors (such as #VALUE!) and how to fix them\n\n# Rules\n- Do not use columns or rows that are not in the layout.\n- Only use functions available in [PASTE HERE].\n- Do not write the calculated results (I will check them in my own sheet).",
+    "ai_table": [
+     [
+      "What",
+      "Cell",
+      "Formula",
+      "What it does"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "before",
+   "narration": "Never use the AI's answer as is. Here are 5 things to check. The total-amount formula matches the status-bar sum when you select C2:C21 (3,287.46 with the sample data) The Travel total (348.20 with the sample data) matches the sum after filtering column D Number of entries is 20 and entries of 100.00 or more is 5 (sample data) Formula ranges reach the last row of data (row 21) You did not paste real amounts, customer names or personal names into the AI",
+   "screen": {
+    "headline": "Output checklist",
+    "bullets": [
+     "□ The total-amount formula matches the status-bar sum when you select C2:C21 (3,287.46 with the sample data)",
+     "□ The Travel total (348.20 with the sample data) matches the sum after filtering column D",
+     "□ Number of entries is 20 and entries of 100.00 or more is 5 (sample data)",
+     "□ Formula ranges reach the last row of data (row 21)",
+     "□ You did not paste real amounts, customer names or personal names into the AI"
+    ]
+   }
+  },
+  {
+   "type": "before",
+   "narration": "Common mistakes, and how to fix them. Pasting the formula shows #NAME?. In that case: Check the function name, commas and brackets for typos or non-standard characters and retype them. If it still appears, tell the AI \"I get #NAME?. My app is ...\". The Travel total is 0. In that case: Check that the condition text matches the account name in the table exactly. If there are leading or trailing spaces, ask the AI \"Also show me how to remove spaces in column D\".",
+   "screen": {
+    "headline": "Common mistakes",
+    "bullets": [
+     "Pasting the formula shows #NAME? → Check the function name, commas and brackets for typos or non-standard characters and retype them. If it still appears, tell the AI \"I get #NAME?. My app is ...\".",
+     "The Travel total is 0 → Check that the condition text matches the account name in the table exactly. If there are leading or trailing spaces, ask the AI \"Also show me how to remove spaces in column D\"."
+    ]
+   }
+  },
+  {
+   "type": "before",
+   "narration": "One last important point. Do not enter real customer names, personal names, bank account numbers or unpublished results. Always practice with the fictional sample data, and check your company's AI policy before using AI on real work.",
+   "screen": {
+    "headline": "Never enter",
+    "bullets": [
+     "Do not enter real customer names, personal names, bank account numbers or unpublished results. Always practice with the fictional sample data, and check your company's AI policy before using AI on real work."
+    ]
+   }
+  },
+  {
+   "type": "cta",
+   "narration": "The practice data and prompts are in the web app and the lesson PDF. When you've finished today's work, mark the lesson as done in your progress. Great job.",
+   "screen": {
+    "headline": "Today's result",
+    "sub": "AI-written formulas and a test table",
+    "note": "AI WORKS"
+   }
+  }
+ ],
+ "caption": "Describe the totals you need in plain words and get ready-to-paste formulas plus a way to check them without formulas. You use a formula only after its answer matches the status-bar sum.",
+ "hashtags": [],
+ "cta": "",
+ "target": "",
+ "purpose": "Lesson explainer",
+ "hypothesis": ""
+}

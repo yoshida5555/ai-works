@@ -2,21 +2,21 @@
  "id": "explainer-d02",
  "lang": "en",
  "kind": "explainer",
- "input_hash": "b22f6c4671d4b2bf",
+ "input_hash": "5f14ef776dba419f",
  "status": "passed",
- "started": "2026-12-08T15:49:23+0000",
- "finished": "2026-12-08T15:51:45+0000",
- "duration_sec": 241.79,
+ "started": "2026-12-10T15:14:58+0000",
+ "finished": "2026-12-10T15:17:21+0000",
+ "duration_sec": 242.13,
  "scenes": 14,
  "frames": 33,
- "wall_sec": 141.95,
- "cpu_sec_process": 566.52,
+ "wall_sec": 143.67,
+ "cpu_sec_process": 268.18,
  "timings": {
   "script_storyboard": 0.0,
-  "narration": 59.58,
-  "frames": 2.75,
-  "render": 70.11,
-  "qc": 8.65
+  "narration": 66.83,
+  "frames": 2.86,
+  "render": 65.12,
+  "qc": 8.15
  },
  "qc": {
   "pass": true,
@@ -35,7 +35,7 @@
    },
    "duration": {
     "ok": true,
-    "value": 242.14,
+    "value": 242.48,
     "range": [
      120.0,
      330.0
@@ -44,13 +44,13 @@
    "subtitle_audio_sync": {
     "ok": true,
     "value": {
-     "last_cue_end": 241.79,
-     "audio_end": 241.79
+     "last_cue_end": 242.13,
+     "audio_end": 242.13
     }
    },
    "subtitle_line_length": {
     "ok": true,
-    "value": 44
+    "value": 40
    },
    "text_overflow": {
     "ok": true,

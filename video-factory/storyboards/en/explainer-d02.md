@@ -26,7 +26,7 @@
 
 ## Scene 7 (steps)
 - 画面: {"headline": "Step by step", "bullets": ["1. Open the sample expense data", "2. Copy the whole table", "3. Open the ACC-002 form in the web app"]}
-- ナレーション: Now, step by step. Step 1. Open the sample expense data. Download expenses_2026-10.csv from "Sample files" in the web app and open it in Excel. Step 2. Copy the whole table. Click cell A1, press Ctrl+A (Cmd+A on Mac) to select all, then Ctrl+C to copy. Step 3. Open the ACC-002 form in the web app. There are five boxes. Fill them in while looking at the example, and paste the table into box 3 (Material).
+- ナレーション: Now, step by step. Step 1. Open the sample expense data. Download expenses_2026-10.csv from "Sample files" in the web app and open it in Excel. Step 2. Copy the whole table. Click cell A1, press Ctrl+A (Cmd+A on Mac) to select all, then Ctrl+C to copy. Step 3. Open the ACC-002 form in the web app. There are five boxes. Fill them in while looking at the example, and paste the table into the last box, 5 (Material).
 
 ## Scene 8 (steps)
 - 画面: {"headline": "Step by step", "bullets": ["4. Click \"Build prompt\" then \"Copy\"", "5. Paste into the AI and send", "6. Check the count and total"]}

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-11",
   "tasks": [
     {
       "id": "T-001",
@@ -105,6 +105,13 @@
       "priority": 3,
       "category": "marketing",
       "title": "SNS投稿カレンダー（日英・プラットフォーム別、同一内容の大量投稿をしない設計）",
+      "status": "todo"
+    },
+    {
+      "id": "T-016",
+      "priority": 1,
+      "category": "video",
+      "title": "explainer-d05（日本語）が尺超過で品質検査不合格（350.6秒＞上限330秒、他の検査は合格、英語版は288.6秒で合格）。原因：Day 5 教材の手順・解説が長く、台本が自動生成のまま上限を超えた。対処：Day 5 の動画用ナレーションを短縮（data/lessons の動画用要約を約25秒分削る）するか、explainer_script で長いシーンを要約する。修正後 video ジョブで再生成し合格を確認",
       "status": "todo"
     }
   ]

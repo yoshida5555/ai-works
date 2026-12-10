@@ -1,0 +1,86 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,DejaVu Sans,48,&H00FFFFFF,&H00FFFFFF,&H00000000,&HB0202A3A,1,0,0,0,100,100,0,0,3,12,0,2,70,70,50,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:04.44,Default,,0,0,0,,Day 5. Working with Excel and\Nspreadsheets (let AI write formulas,
+Dialogue: 0,0:00:04.44,0:00:08.13,Default,,0,0,0,,then check them). The goal\Nof this lesson is to finish:
+Dialogue: 0,0:00:08.13,0:00:12.44,Default,,0,0,0,,AI-written formulas and a test\Ntable. It takes about 15 minutes.
+Dialogue: 0,0:00:12.79,0:00:17.20,Default,,0,0,0,,Does this sound familiar? You don't\Nknow functions like SUMIFS or COUNTIF,
+Dialogue: 0,0:00:17.20,0:00:21.32,Default,,0,0,0,,so you total accounts and count\Nentries with a calculator or by hand,
+Dialogue: 0,0:00:21.32,0:00:22.81,Default,,0,0,0,,which takes time. Before:
+Dialogue: 0,0:00:22.81,0:00:26.99,Default,,0,0,0,,You filter the expense list and add\Nup each account with a calculator.
+Dialogue: 0,0:00:26.99,0:00:30.98,Default,,0,0,0,,You repeat this every month, and\Nit's hard to notice a missed line.
+Dialogue: 0,0:00:31.33,0:00:32.46,Default,,0,0,0,,After this lesson:
+Dialogue: 0,0:00:32.46,0:00:36.60,Default,,0,0,0,,Describe the totals you need in\Nplain words and get ready-to-paste
+Dialogue: 0,0:00:36.60,0:00:39.80,Default,,0,0,0,,formulas plus a way to\Ncheck them without formulas.
+Dialogue: 0,0:00:39.80,0:00:44.01,Default,,0,0,0,,You use a formula only after its\Nanswer matches the status-bar sum.
+Dialogue: 0,0:00:44.36,0:00:47.51,Default,,0,0,0,,First, a few key terms.\NFunction / formula:
+Dialogue: 0,0:00:47.51,0:00:52.92,Default,,0,0,0,,A ready-made calculation such as\N"=SUM(C2:C21)" that you type into a cell.
+Dialogue: 0,0:00:52.92,0:00:57.24,Default,,0,0,0,,Cell range: The first and last\Ncells used in a calculation,
+Dialogue: 0,0:00:57.24,0:01:01.35,Default,,0,0,0,,such as "C2:C21": column C\Nfrom row 2 to row 21. SUMIFS:
+Dialogue: 0,0:01:01.35,0:01:06.18,Default,,0,0,0,,A function that adds only the rows\Nthat meet a condition. Example:
+Dialogue: 0,0:01:06.18,0:01:10.50,Default,,0,0,0,,add amounts only where the\Naccount is "Travel". Status bar:
+Dialogue: 0,0:01:10.50,0:01:14.09,Default,,0,0,0,,The strip at the very\Nbottom of the Excel window.
+Dialogue: 0,0:01:14.09,0:01:17.82,Default,,0,0,0,,When you select cells it\Nshows their sum and count,
+Dialogue: 0,0:01:17.82,0:01:21.04,Default,,0,0,0,,which you can use to\Ncheck without formulas.
+Dialogue: 0,0:01:21.39,0:01:22.74,Default,,0,0,0,,Here are 3 key points.
+Dialogue: 0,0:01:22.74,0:01:26.00,Default,,0,0,0,,Give the AI only the column\Nlayout and what you want.
+Dialogue: 0,0:01:26.00,0:01:30.05,Default,,0,0,0,,It can write formulas without your\Namounts or names Always check a
+Dialogue: 0,0:01:30.05,0:01:31.83,Default,,0,0,0,,formula's answer another way:
+Dialogue: 0,0:01:31.83,0:01:35.39,Default,,0,0,0,,filter plus the status-bar sum\NIf the answers don't match,
+Dialogue: 0,0:01:35.39,0:01:39.75,Default,,0,0,0,,first suspect the range (does it\Nreach the last row?) and the condition
+Dialogue: 0,0:01:39.75,0:01:42.09,Default,,0,0,0,,text (is it spelled\Nexactly the same?)
+Dialogue: 0,0:01:42.44,0:01:47.55,Default,,0,0,0,,You'll use Any one of ChatGPT, Claude\Nor Gemini, Excel or Google Sheets.
+Dialogue: 0,0:01:47.55,0:01:52.52,Default,,0,0,0,,Can be completed on a free plan (you\Nshare only the column layout with
+Dialogue: 0,0:01:52.52,0:01:54.09,Default,,0,0,0,,the AI, not the data).
+Dialogue: 0,0:01:54.44,0:01:59.72,Default,,0,0,0,,Now, step by step. Step 1. Open the\Nsample expense list. In the web app,
+Dialogue: 0,0:01:59.72,0:02:01.04,Default,,0,0,0,,open Sample files,
+Dialogue: 0,0:02:01.04,0:02:06.02,Default,,0,0,0,,download expenses_2026-10_answer.csv\Nand open it in Excel (or Google
+Dialogue: 0,0:02:06.02,0:02:10.57,Default,,0,0,0,,Sheets). Column A is Date, B\NDescription, C Amount, D Account;
+Dialogue: 0,0:02:10.57,0:02:13.94,Default,,0,0,0,,data is in rows 2-21\N(fictional data). Step 2.
+Dialogue: 0,0:02:13.94,0:02:18.71,Default,,0,0,0,,Open ACC-012 in the web app and\Nfill in the form. Enter your app,
+Dialogue: 0,0:02:18.71,0:02:21.86,Default,,0,0,0,,the table layout (column\Nletters, headings,
+Dialogue: 0,0:02:21.86,0:02:26.77,Default,,0,0,0,,row range) and the totals you need\N(total amount, total for Travel,
+Dialogue: 0,0:02:26.77,0:02:30.15,Default,,0,0,0,,number of entries, entries\Nof 100.00 or more).
+Dialogue: 0,0:02:30.15,0:02:33.30,Default,,0,0,0,,Don't enter the amounts\Nthemselves. Step 3.
+Dialogue: 0,0:02:33.30,0:02:37.48,Default,,0,0,0,,Click Build prompt -> Copy ->\Npaste into the AI and send.
+Dialogue: 0,0:02:37.48,0:02:39.31,Default,,0,0,0,,Same as the common steps.
+Dialogue: 0,0:02:39.66,0:02:42.15,Default,,0,0,0,,Step 4. Paste the\Nformulas into F2-F5.
+Dialogue: 0,0:02:42.15,0:02:46.32,Default,,0,0,0,,Copy the formula column and paste\Ninto empty cells (such as F2).
+Dialogue: 0,0:02:46.32,0:02:51.09,Default,,0,0,0,,If numbers appear, it worked. If you\Nsee an error, check Common mistakes.
+Dialogue: 0,0:02:51.09,0:02:54.68,Default,,0,0,0,,Step 5. Check without formulas\Nand save the test table.
+Dialogue: 0,0:02:54.68,0:02:57.88,Default,,0,0,0,,Select C2:C21 and read\Nthe sum in the status bar,
+Dialogue: 0,0:02:57.88,0:03:01.15,Default,,0,0,0,,then filter column D to\N"Travel" and read the sum.
+Dialogue: 0,0:03:01.15,0:03:05.46,Default,,0,0,0,,Confirm each matches the formula,\Nand save the results as a table.
+Dialogue: 0,0:03:05.81,0:03:09.26,Default,,0,0,0,,Here is the actual prompt\Nand an example of the output.
+Dialogue: 0,0:03:09.26,0:03:12.59,Default,,0,0,0,,Just copy the prompt, paste\Nit into the AI, and send.
+Dialogue: 0,0:03:12.94,0:03:18.13,Default,,0,0,0,,Never use the AI's answer as\Nis. Here are 5 things to check.
+Dialogue: 0,0:03:18.13,0:03:23.92,Default,,0,0,0,,The total-amount formula matches\Nthe status-bar sum when you select
+Dialogue: 0,0:03:23.92,0:03:30.15,Default,,0,0,0,,C2:C21 (3,287.46 with the sample data)\NThe Travel total (348.20 with the
+Dialogue: 0,0:03:30.15,0:03:36.29,Default,,0,0,0,,sample data) matches the sum after\Nfiltering column D Number of entries
+Dialogue: 0,0:03:36.29,0:03:42.25,Default,,0,0,0,,is 20 and entries of 100.00 or more\Nis 5 (sample data) Formula ranges
+Dialogue: 0,0:03:42.25,0:03:48.05,Default,,0,0,0,,reach the last row of data (row\N21) You did not paste real amounts,
+Dialogue: 0,0:03:48.05,0:03:51.85,Default,,0,0,0,,customer names or\Npersonal names into the AI
+Dialogue: 0,0:03:52.20,0:03:57.02,Default,,0,0,0,,Common mistakes, and how to fix them.\NPasting the formula shows #NAME?.
+Dialogue: 0,0:03:57.02,0:03:59.60,Default,,0,0,0,,In that case: Check\Nthe function name,
+Dialogue: 0,0:03:59.60,0:04:04.55,Default,,0,0,0,,commas and brackets for typos or\Nnon-standard characters and retype them.
+Dialogue: 0,0:04:04.55,0:04:08.82,Default,,0,0,0,,If it still appears, tell the AI\N"I get #NAME?. My app is ...".
+Dialogue: 0,0:04:08.82,0:04:11.26,Default,,0,0,0,,The Travel total is 0. In that case:
+Dialogue: 0,0:04:11.26,0:04:15.81,Default,,0,0,0,,Check that the condition text\Nmatches the account name in the table
+Dialogue: 0,0:04:15.81,0:04:19.13,Default,,0,0,0,,exactly. If there are\Nleading or trailing spaces,
+Dialogue: 0,0:04:19.13,0:04:23.13,Default,,0,0,0,,ask the AI "Also show me how\Nto remove spaces in column D".
+Dialogue: 0,0:04:23.48,0:04:28.61,Default,,0,0,0,,One last important point. Do not enter\Nreal customer names, personal names,
+Dialogue: 0,0:04:28.61,0:04:31.61,Default,,0,0,0,,bank account numbers\Nor unpublished results.
+Dialogue: 0,0:04:31.61,0:04:34.83,Default,,0,0,0,,Always practice with the\Nfictional sample data,
+Dialogue: 0,0:04:34.83,0:04:39.20,Default,,0,0,0,,and check your company's AI policy\Nbefore using AI on real work.
+Dialogue: 0,0:04:39.55,0:04:43.55,Default,,0,0,0,,The practice data and prompts are\Nin the web app and the lesson PDF.
+Dialogue: 0,0:04:43.55,0:04:45.54,Default,,0,0,0,,When you've finished today's work,
+Dialogue: 0,0:04:45.54,0:04:48.60,Default,,0,0,0,,mark the lesson as done in\Nyour progress. Great job.
