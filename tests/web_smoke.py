@@ -21,6 +21,8 @@ with sync_playwright() as p:
             ctx = br.new_context(viewport={"width": vw, "height": vh})
             pg = ctx.new_page(); js_err = []
             pg.on("pageerror", lambda e: js_err.append(str(e)))
+            net = []  # T-009: 送信先未接続の間は外部へ一切通信しない
+            pg.on("request", lambda r: net.append(r.url) if r.url.startswith(("http:", "https:")) else None)
             base = (ROOT / "web-app" / lang / "index.html").as_uri()
             pg.goto(base + "#/"); pg.wait_for_selector("main")
             check(f"{lang}/{tag} home renders", pg.locator(".card").count() >= 6)
@@ -49,6 +51,23 @@ with sync_playwright() as p:
             check(f"{lang}/{tag} sample files listed", pg.locator("main a[download]").count() >= 8)
             ev = pg.evaluate("JSON.parse(localStorage.getItem('aiw:events')||'[]').map(e=>e.ev)")
             check(f"{lang}/{tag} analytics events", {"copy", "build_prompt", "view_lesson", "quiz"} <= set(ev))
+            # ---- T-009 匿名集計：同意は初期オフ・送信内容に検索語なし・伏せ字・未接続なら通信ゼロ ----
+            pg.goto(base + "#/feedback"); pg.wait_for_selector("#consent")
+            check(f"{lang}/{tag} privacy module loaded, endpoint empty", pg.evaluate("!!window.AIWPrivacy && window.AIWPrivacy.endpoint()===''"))
+            check(f"{lang}/{tag} consent default off", not pg.is_checked("#consent") and not pg.is_checked("#fbshare"))
+            check(f"{lang}/{tag} not-connected notice", pg.locator("#collectStatus").count() == 1)
+            pv = json.loads(pg.inner_text("#sendPreview") or pg.evaluate("document.querySelector('#sendPreview').textContent"))
+            check(f"{lang}/{tag} summary counts only (no search words)", pv["schema"] == "aiw-usage/1" and pv["counts"].get("search", 0) >= 1
+                  and word not in json.dumps(pv, ensure_ascii=False) and "TEST-" not in json.dumps(pv) and "ACC-008" in pv["prompts"]
+                  and set(pv) == {"schema", "lang", "from", "to", "counts", "prompts", "lessons", "search_no_result"})
+            masked = pg.evaluate("AIWPrivacy.maskPII('mail taro@example.com tel 090-1234-5678 https://x.example/a 1234567')")
+            check(f"{lang}/{tag} feedback PII masked", not any(x in masked for x in ("taro@", "090-1234", "https://", "1234567")))
+            pg.check("#consent"); pg.fill("#fbt", "TEST-FEEDBACK"); pg.check("#fbshare"); pg.click("#fb button[type=submit]"); pg.wait_for_timeout(100)
+            fbs = pg.evaluate("JSON.parse(localStorage.getItem('aiw:feedback')||'[]')")
+            check(f"{lang}/{tag} feedback saved locally", fbs and fbs[-1]["text"] == "TEST-FEEDBACK" and not pg.is_checked("#fbshare"))
+            check(f"{lang}/{tag} consent persisted", pg.evaluate("AIWPrivacy.consent()===true"))
+            pg.reload(); pg.wait_for_selector("#consent")
+            check(f"{lang}/{tag} no network while endpoint unset", not net)
             check(f"{lang}/{tag} no JS errors", not js_err)
             lp = (ROOT / "landing-page" / lang / "index.html").as_uri()
             pg.goto(lp); pg.wait_for_timeout(100)
@@ -61,6 +80,9 @@ with sync_playwright() as p:
     check("site preview mode", rd["mode"] == "preview")
     check("site has .nojekyll/404/robots", all((SITE / f).exists() for f in (".nojekyll", "404.html", "robots.txt")))
     check("site robots disallow all (preview)", "Disallow: /" in (SITE / "robots.txt").read_text())
+    check("site privacy.js shipped + loaded", (SITE / "web-app" / "assets" / "privacy.js").exists()
+          and all("privacy.js" in (SITE / "web-app" / l / "index.html").read_text(encoding="utf-8") for l in ("ja", "en")))
+    check("site privacy endpoint empty (A-011 pending)", 'const ENDPOINT = "";' in (SITE / "web-app" / "assets" / "privacy.js").read_text(encoding="utf-8"))
     check("site admin.html excluded", not (SITE / "web-app" / "admin.html").exists())
     check("site paid lesson files excluded", not list(SITE.glob("products/accounting/*/day*")))
     check("site free PDFs present", len(list(SITE.glob("products/accounting/*/free/*.pdf"))) >= 2)

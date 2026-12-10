@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>AI WORKS 管理画面</title><link rel="stylesheet" href="assets/app.css">
-<script src="assets/data/ja.js"></script></head>
+<script src="assets/data/ja.js"></script><script src="assets/privacy.js"></script></head>
 <body><header><span class="logo">AI WORKS 管理</span><nav><a href="#add">教材・プロンプト追加</a><a href="#versions">バージョン</a><a href="#usage">利用状況</a><a href="#fb">フィードバック</a></nav></header>
 <main>
 <p class="notice">この管理画面はサーバーを持たない版です。追加したプロンプトは JSON として書き出し、<code>data/prompts/</code> に保存すると、次回のビルド（<code>scripts/build_content.py</code>）で全言語の Web・PDF に反映されます。利用状況はこの端末のブラウザに保存された分のみ表示します。</p>
@@ -26,6 +26,7 @@
 <pre class="code" id="out" hidden></pre><button class="btn" id="dl" hidden>JSONをダウンロード</button>
 <h2 id="versions">収録コンテンツのバージョン</h2><div id="ver"></div>
 <h2 id="usage">利用状況（この端末・言語別）</h2><div id="use"></div>
+<p><button class="btn" id="exp">匿名集計をJSONで書き出す</button> <span class="muted">件数のみ（検索語・ご意見本文・時刻は含みません）。<code>analytics/inbox/</code> に置き <code>python3 scripts/usage_aggregate.py</code> で集計します。</span></p>
 <h2 id="fb">フィードバック（この端末）</h2><div id="fbl"></div>
 </main>
 <script>
@@ -49,6 +50,8 @@ $("#ver").innerHTML="<div class='tbl'><table><tr><th>ID</th><th>タイトル</th
 const ev=JSON.parse(localStorage.getItem("aiw:events")||"[]"), agg={};
 ev.forEach(e=>{const k=e.lang+"|"+e.ev;agg[k]=(agg[k]||0)+1;});
 $("#use").innerHTML=Object.keys(agg).length?"<div class='tbl'><table><tr><th>言語</th><th>イベント</th><th>件数</th></tr>"+Object.entries(agg).sort().map(([k,v])=>{const [l,e]=k.split("|");return `<tr><td>${l}</td><td>${e}</td><td>${v}</td></tr>`}).join("")+"</table></div>":"<p>記録なし</p>";
+$("#exp").onclick=()=>{const langs=[...new Set(ev.map(e=>e.lang))].filter(Boolean);const out=langs.map(l=>window.AIWPrivacy.summarize(ev,l,null));
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,1)],{type:"application/json"}));a.download="usage-"+new Date().toISOString().slice(0,10)+".json";a.click();};
 const fb=JSON.parse(localStorage.getItem("aiw:feedback")||"[]");
 $("#fbl").innerHTML=fb.length?"<ul>"+fb.map(x=>`<li>${x.t.slice(0,16)} [${x.lang}] ${esc(x.text)}</li>`).join("")+"</ul>":"<p>まだありません</p>";
 </script></body></html>

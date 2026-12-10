@@ -7,21 +7,25 @@
  "paid_lessons_stubbed": {
   "en": [
    3,
-   4
+   4,
+   5
   ],
   "ja": [
    3,
-   4
+   4,
+   5
   ]
  },
  "paid_videos_excluded": {
   "en": [
    "explainer-d03",
-   "explainer-d04"
+   "explainer-d04",
+   "explainer-d05"
   ],
   "ja": [
    "explainer-d03",
-   "explainer-d04"
+   "explainer-d04",
+   "explainer-d05"
   ]
  },
  "paid_prompts_visible": {
@@ -34,17 +38,27 @@
    "ACC-012",
    "ACC-013",
    "ACC-014",
-   "ACC-015"
+   "ACC-015",
+   "ACC-016",
+   "ACC-017",
+   "ACC-018",
+   "ACC-019",
+   "ACC-020"
   ],
   "ja": [
    "ACC-011",
    "ACC-012",
    "ACC-013",
    "ACC-014",
-   "ACC-015"
+   "ACC-015",
+   "ACC-016",
+   "ACC-017",
+   "ACC-018",
+   "ACC-019",
+   "ACC-020"
   ]
  },
- "files": 75,
+ "files": 78,
  "size_mb": 45.0,
  "largest": [
   {

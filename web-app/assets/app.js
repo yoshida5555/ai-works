@@ -21,7 +21,10 @@
       send: "送信", fb_saved: "ありがとうございます。この端末に保存しました（送信機能は販売開始時に接続します）。", nofav: "まだお気に入りはありません。",
       demo_note: "画面・データはすべて架空のデモです。", difficulty: ["", "かんたん", "ふつう", "応用"], region: "地域依存度",
       not_ready: "この言語版は現地の専門家による確認待ちのため、参考用として表示しています。", recover: "困ったときは", privacy: "入力してはいけない情報",
-      lang_label: "言語", min: "分", day: "Day", buy: "購入（準備中）", openlp: "商品案内を見る", sample_dl: "ダウンロード", noresult: "該当するプロンプトがありません。"
+      lang_label: "言語", min: "分", day: "Day", buy: "購入（準備中）", openlp: "商品案内を見る", sample_dl: "ダウンロード", noresult: "該当するプロンプトがありません。",
+      data_title: "データの扱い", consent: "利用状況の匿名集計に協力する（件数のみ。検索語・ご意見の本文・端末IDは含みません）",
+      not_connected: "現在は送信先が未接続のため、どの情報も外部へ送信されません（この端末にだけ保存されます）。", connected: "同意した場合だけ、1日1回、下の内容を送信します。",
+      preview: "送信される内容を見る", fb_share: "このご意見を匿名で送る（メールアドレス・電話番号・URL・長い数字は自動で伏せ字になります）", fb_noid: "お名前・会社名・顧客情報は書かないでください。"
     },
     en: {
       brand: "AI WORKS", tagline: "No AI expertise needed. Copy, paste, get the work done.", home: "Home", prompts: "Prompts", course: "28-day course",
@@ -37,7 +40,10 @@
       send: "Send", fb_saved: "Thank you. Saved on this device (sending will be connected at launch).", nofav: "No favorites yet.",
       demo_note: "All screens and data are fictional demos.", difficulty: ["", "Easy", "Medium", "Advanced"], region: "Depends on local rules",
       not_ready: "This language version is waiting for review by a local expert and is shown for reference only.", recover: "If something goes wrong", privacy: "Never enter",
-      lang_label: "Language", min: "min", day: "Day", buy: "Buy (coming soon)", openlp: "See the product page", sample_dl: "Download", noresult: "No prompts found."
+      lang_label: "Language", min: "min", day: "Day", buy: "Buy (coming soon)", openlp: "See the product page", sample_dl: "Download", noresult: "No prompts found.",
+      data_title: "How your data is handled", consent: "Help us with anonymous usage counts (counts only; no search words, feedback text or device ID)",
+      not_connected: "No destination is connected yet, so nothing is sent anywhere (data stays on this device only).", connected: "Only if you agree, the content below is sent once a day.",
+      preview: "See exactly what would be sent", fb_share: "Send this feedback anonymously (emails, phone numbers, URLs and long numbers are masked automatically)", fb_noid: "Please do not include names, company names or client details."
     }
   };
   const T = UI[LANG] || UI.en;
@@ -217,7 +223,26 @@
     return `<h1>${T.favorites}</h1><div class="cards">${D.prompts.filter((p) => f.includes(p.id)).map(card).join("") || `<p>${T.nofav}</p>`}</div>`;
   }
   function fbView() {
-    return `<h1>${T.feedback}</h1><form id="fb"><textarea id="fbt" rows="6" placeholder="${T.fb_ph}"></textarea><button class="btn" type="submit">${T.send}</button></form>`;
+    const P = window.AIWPrivacy, on = !!(P && P.endpoint());
+    return `<h1>${T.feedback}</h1><form id="fb"><p class="muted">${T.fb_noid}</p><textarea id="fbt" rows="6" placeholder="${T.fb_ph}"></textarea>
+      <label class="chk"><input type="checkbox" id="fbshare"> ${T.fb_share}</label><button class="btn" type="submit">${T.send}</button></form>
+      <h2>${T.data_title}</h2><p class="notice" id="collectStatus">${on ? T.connected : T.not_connected}</p>
+      <label class="chk"><input type="checkbox" id="consent" ${P && P.consent() ? "checked" : ""}> ${T.consent}</label>
+      <details><summary>${T.preview}</summary><pre class="code" id="sendPreview"></pre></details>`;
+  }
+  function bindFeedback() {
+    const P = window.AIWPrivacy;
+    const preview = () => { if (P) $("#sendPreview").textContent = JSON.stringify(P.summarize(store.get("events", []), LANG, store.get("sent_until", null)), null, 1); };
+    preview();
+    $("#consent").onchange = (e) => { if (P) P.setConsent(e.target.checked); preview(); };
+    $("#fb").onsubmit = (e) => {
+      e.preventDefault();
+      const text = $("#fbt").value, share = $("#fbshare").checked;
+      if (!text.trim()) return;
+      const fb = store.get("feedback", []); fb.push({ t: new Date().toISOString(), lang: LANG, text, share }); store.set("feedback", fb);
+      if (share && P) P.sendFeedback(LANG, text);
+      track("feedback"); $("#fbt").value = ""; $("#fbshare").checked = false; alertBox(T.fb_saved); preview();
+    };
   }
   function route() {
     const h = location.hash || "#/";
@@ -247,10 +272,11 @@
       const ne = document.querySelector(`[data-f="${el.dataset.f}"]`);
       if (ne && ne.tagName === "INPUT") { ne.focus(); try { ne.setSelectionRange(pos, pos); } catch (e) { /* ignore */ } }
     }));
-    if (parts[0] === "feedback") $("#fb").onsubmit = (e) => { e.preventDefault(); const fb = store.get("feedback", []); fb.push({ t: new Date().toISOString(), lang: LANG, text: $("#fbt").value }); store.set("feedback", fb); track("feedback"); $("#fbt").value = ""; alertBox(T.fb_saved); };
+    if (parts[0] === "feedback") bindFeedback();
     window.scrollTo(0, 0);
   }
   if (new URLSearchParams(location.search).get("demo") === "1") store.set("unlock", true); // QA 用（本番の購入判定はサーバー側で実装予定）
   window.addEventListener("hashchange", route);
   route();
+  if (window.AIWPrivacy) window.AIWPrivacy.flush(LANG); // 同意かつ送信先設定時のみ。未接続なら何もしない
 })();

@@ -264,7 +264,7 @@ def build_webapp(b, all_langs):
         f'<!DOCTYPE html><html lang="{lang}" dir="{d}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         f'<title>{E(title)} | AI WORKS</title><meta name="description" content="{E(b["curriculum"]["audience"])}">{hreflang}'
         f'<link rel="stylesheet" href="../assets/app.css"></head><body><div id="app"></div>'
-        f'<noscript>JavaScript is required.</noscript><script src="../assets/data/{lang}.js"></script><script src="../assets/app.js"></script></body></html>',
+        f'<noscript>JavaScript is required.</noscript><script src="../assets/data/{lang}.js"></script><script src="../assets/privacy.js"></script><script src="../assets/app.js"></script></body></html>',
         encoding="utf-8")
     return data
 

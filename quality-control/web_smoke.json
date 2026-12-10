@@ -49,6 +49,38 @@
    true
   ],
   [
+   "ja/pc privacy module loaded, endpoint empty",
+   true
+  ],
+  [
+   "ja/pc consent default off",
+   true
+  ],
+  [
+   "ja/pc not-connected notice",
+   true
+  ],
+  [
+   "ja/pc summary counts only (no search words)",
+   true
+  ],
+  [
+   "ja/pc feedback PII masked",
+   true
+  ],
+  [
+   "ja/pc feedback saved locally",
+   true
+  ],
+  [
+   "ja/pc consent persisted",
+   true
+  ],
+  [
+   "ja/pc no network while endpoint unset",
+   true
+  ],
+  [
    "ja/pc no JS errors",
    true
   ],
@@ -106,6 +138,38 @@
   ],
   [
    "ja/mobile analytics events",
+   true
+  ],
+  [
+   "ja/mobile privacy module loaded, endpoint empty",
+   true
+  ],
+  [
+   "ja/mobile consent default off",
+   true
+  ],
+  [
+   "ja/mobile not-connected notice",
+   true
+  ],
+  [
+   "ja/mobile summary counts only (no search words)",
+   true
+  ],
+  [
+   "ja/mobile feedback PII masked",
+   true
+  ],
+  [
+   "ja/mobile feedback saved locally",
+   true
+  ],
+  [
+   "ja/mobile consent persisted",
+   true
+  ],
+  [
+   "ja/mobile no network while endpoint unset",
    true
   ],
   [
@@ -169,6 +233,38 @@
    true
   ],
   [
+   "en/pc privacy module loaded, endpoint empty",
+   true
+  ],
+  [
+   "en/pc consent default off",
+   true
+  ],
+  [
+   "en/pc not-connected notice",
+   true
+  ],
+  [
+   "en/pc summary counts only (no search words)",
+   true
+  ],
+  [
+   "en/pc feedback PII masked",
+   true
+  ],
+  [
+   "en/pc feedback saved locally",
+   true
+  ],
+  [
+   "en/pc consent persisted",
+   true
+  ],
+  [
+   "en/pc no network while endpoint unset",
+   true
+  ],
+  [
    "en/pc no JS errors",
    true
   ],
@@ -229,6 +325,38 @@
    true
   ],
   [
+   "en/mobile privacy module loaded, endpoint empty",
+   true
+  ],
+  [
+   "en/mobile consent default off",
+   true
+  ],
+  [
+   "en/mobile not-connected notice",
+   true
+  ],
+  [
+   "en/mobile summary counts only (no search words)",
+   true
+  ],
+  [
+   "en/mobile feedback PII masked",
+   true
+  ],
+  [
+   "en/mobile feedback saved locally",
+   true
+  ],
+  [
+   "en/mobile consent persisted",
+   true
+  ],
+  [
+   "en/mobile no network while endpoint unset",
+   true
+  ],
+  [
    "en/mobile no JS errors",
    true
   ],
@@ -254,6 +382,14 @@
   ],
   [
    "site robots disallow all (preview)",
+   true
+  ],
+  [
+   "site privacy.js shipped + loaded",
+   true
+  ],
+  [
+   "site privacy endpoint empty (A-011 pending)",
    true
   ],
   [
