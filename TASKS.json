@@ -41,7 +41,7 @@
       "id": "T-006",
       "priority": 2,
       "category": "research",
-      "title": "世界市場スコアの未確認項目を一次情報で埋める（済：ITUネット利用率・AI3社提供国・Stripe対応国・人口・越境決済＝Managed Payments / 残：PPP・職業人口・Google Trends・生成AI利用率・法規制）",
+      "title": "世界市場スコアの未確認項目を一次情報で埋める（済：ITUネット利用率・AI3社提供国・Stripe対応国・人口・越境決済＝Managed Payments・生成AI利用率＝Microsoft AI Diffusion 2026 Q1 / 残：PPP（IMF WEO統計付録PDFを試す）・15〜64歳人口・職業人口・Google Trends・法規制）",
       "status": "doing"
     },
     {

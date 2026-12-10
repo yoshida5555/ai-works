@@ -33,3 +33,4 @@
 - 2026-12-10 17:49 JST `web` → **succeeded** T-009 利用状況・フィードバックの匿名集計：件数のみの要約（privacy.js・同意初期オフ・送信内容表示・伏せ字・未接続時は通信ゼロ）、admin書き出し、scripts/usage_aggregate.py（厳密検査・少数セル非表示）、テスト追加（Webスモーク+11項目×4、単体4件）、A-011追加
 - 2026-12-10 21:53 JST `metrics` → **succeeded** 日次レポート 2026-12-10：Day5・ACC-020まで、動画7本/言語合格、承認待ち11件、支出0円
 - 2026-12-11 00:20 JST `video` → **failed** 動画再生成4本中3本合格（ja/en explainer-d02、en explainer-d05）、ja explainer-d05 は尺超過(350.6秒>330秒)で不合格→T-016追加
+- 2026-12-11 05:54 JST `research` → **succeeded** T-006 一次データ第3回：国別の生成AI利用率（Microsoft AI Diffusion 2026 Q1・Q2公表分、11か国）と推定利用者数の目安、スコア表のAI教育需要欄に補助指標として反映
