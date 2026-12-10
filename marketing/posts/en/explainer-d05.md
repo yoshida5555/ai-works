@@ -8,7 +8,7 @@
 
 ## 投稿本文 / Caption
 
-Describe the totals you need in plain words and get ready-to-paste formulas plus a way to check them without formulas. You use a formula only after its answer matches the status-bar sum.
+Describe the totals you need in plain words and get ready-to-paste formulas plus a way to check them without formulas. Use a formula only after it matches the status-bar sum.
 
 
 

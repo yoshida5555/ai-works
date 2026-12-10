@@ -282,6 +282,31 @@ class TestDay5AndAcc016to020(unittest.TestCase):
             self.assertIn("=B4-B9", out)
 
 
+class TestDay6(unittest.TestCase):
+    """Day 6 教材（銀行明細の表記ゆれ整形）のチェックリストの数値を、サンプルの銀行明細から再計算した値と照合する。"""
+    def test_lesson_day6(self):
+        for lang in LANGS:
+            l = next(x for x in C.bundle(lang)["lessons"] if x["day"] == 6)
+            self.assertEqual(l["main_prompt"], "ACC-013")
+            self.assertIn("bank_statement_2026-10.csv", l["sample_data"])
+            bank = list(csv.reader(open(ROOT / "sample-data" / lang / "bank_statement_2026-10.csv", encoding="utf-8-sig")))[1:]
+            body = bank[1:]
+            dep = sum(Decimal(r[2]) for r in body); wd = sum(Decimal(r[3]) for r in body)
+            opening, closing = Decimal(bank[0][4]), Decimal(bank[-1][4])
+            self.assertEqual(opening + dep - wd, closing)
+            txt = json.dumps(l["checklist"], ensure_ascii=False)
+            for v in (opening, dep, wd, closing):
+                self.assertIn(fmt(v, lang), txt)
+            self.assertIn(str(len(body)), txt)
+            steps = json.dumps(l["steps"], ensure_ascii=False)
+            self.assertIn(str(len(body)), steps)  # 「取引は8行」
+            self.assertFalse(l["expert_review"]["required"])
+            # 10/28 の候補が2社ある（ACC-013 の入力例と一致）
+            P = {p["id"]: p for p in C.bundle(lang)["prompts"]}
+            self.assertEqual(len(P["ACC-013"]["input_example"]["partners"].split("\n")), 5)
+            self.assertIn("10-28" if lang == "en" else "10/28", P["ACC-013"]["output_example"])
+
+
 class TestLessons(unittest.TestCase):
     def test_lessons_complete(self):
         for lang in LANGS:

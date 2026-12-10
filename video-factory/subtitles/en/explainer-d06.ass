@@ -1,0 +1,87 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,DejaVu Sans,48,&H00FFFFFF,&H00FFFFFF,&H00000000,&HB0202A3A,1,0,0,0,100,100,0,0,3,12,0,2,70,70,50,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.41,Default,,0,0,0,,Day 6.
+Dialogue: 0,0:00:00.41,0:00:05.11,Default,,0,0,0,,Organizing accounting data (clean\Nup inconsistent bank descriptions).
+Dialogue: 0,0:00:05.11,0:00:09.41,Default,,0,0,0,,The goal of this lesson is to\Nfinish: Cleaned transaction data.
+Dialogue: 0,0:00:09.41,0:00:11.18,Default,,0,0,0,,It takes about 15 minutes.
+Dialogue: 0,0:00:11.53,0:00:13.17,Default,,0,0,0,,Does this sound familiar?
+Dialogue: 0,0:00:13.17,0:00:17.11,Default,,0,0,0,,Bank statement descriptions are\Nabbreviated or inconsistent,
+Dialogue: 0,0:00:17.11,0:00:21.70,Default,,0,0,0,,so you can't total them by customer\Nor match them to invoices. Before:
+Dialogue: 0,0:00:21.70,0:00:24.07,Default,,0,0,0,,You read the statement line by line,
+Dialogue: 0,0:00:24.07,0:00:27.55,Default,,0,0,0,,work out which customer\N"TRANSFER AOZORA TRADING" is,
+Dialogue: 0,0:00:27.55,0:00:29.45,Default,,0,0,0,,and retype the names by hand.
+Dialogue: 0,0:00:29.80,0:00:33.62,Default,,0,0,0,,After this lesson: Paste the\Nstatement and your customer list,
+Dialogue: 0,0:00:33.62,0:00:36.52,Default,,0,0,0,,and you get a table with\Nreadable descriptions,
+Dialogue: 0,0:00:36.52,0:00:39.41,Default,,0,0,0,,official customer names\Nand a confidence level.
+Dialogue: 0,0:00:39.41,0:00:42.62,Default,,0,0,0,,A balance check confirms\Nthat no amount was changed.
+Dialogue: 0,0:00:42.97,0:00:45.64,Default,,0,0,0,,First, a few key terms.\NInconsistent naming:
+Dialogue: 0,0:00:45.64,0:00:48.56,Default,,0,0,0,,The same counterparty\Nwritten in different ways,
+Dialogue: 0,0:00:48.56,0:00:51.59,Default,,0,0,0,,such as "AOZORA TRADING"\Nand "Aozora Trading Co.".
+Dialogue: 0,0:00:51.59,0:00:54.57,Default,,0,0,0,,It makes totals come out\Nwrong. Bank description:
+Dialogue: 0,0:00:54.57,0:00:59.06,Default,,0,0,0,,The short text on each statement line\Nthat says who paid or what was paid.
+Dialogue: 0,0:00:59.06,0:01:02.04,Default,,0,0,0,,Banks often shorten or\Ncapitalize it. Confidence:
+Dialogue: 0,0:01:02.04,0:01:05.14,Default,,0,0,0,,How sure the AI is about\Nthe counterparty it chose.
+Dialogue: 0,0:01:05.14,0:01:07.57,Default,,0,0,0,,A person checks the\Nmedium and low rows.
+Dialogue: 0,0:01:07.92,0:01:11.48,Default,,0,0,0,,Here are 3 key points. The\NAI may change only the text.
+Dialogue: 0,0:01:11.48,0:01:13.62,Default,,0,0,0,,Tell it not to change any amount,
+Dialogue: 0,0:01:13.62,0:01:18.23,Default,,0,0,0,,and confirm with the balance check\NHave the AI pick counterparties from
+Dialogue: 0,0:01:18.23,0:01:19.14,Default,,0,0,0,,your own list.
+Dialogue: 0,0:01:19.14,0:01:23.29,Default,,0,0,0,,Don't let it invent new ones A\Nperson decides the medium and low
+Dialogue: 0,0:01:23.29,0:01:25.88,Default,,0,0,0,,confidence rows by\Nchecking the invoices
+Dialogue: 0,0:01:26.23,0:01:29.80,Default,,0,0,0,,You'll use Any one of\NChatGPT, Claude or Gemini,
+Dialogue: 0,0:01:29.80,0:01:32.70,Default,,0,0,0,,Excel or Google Sheets\N(for the check).
+Dialogue: 0,0:01:32.70,0:01:37.82,Default,,0,0,0,,Can be completed on a free plan (the\Nsample has 9 rows; in real work,
+Dialogue: 0,0:01:37.82,0:01:40.20,Default,,0,0,0,,paste about 100 rows at a time).
+Dialogue: 0,0:01:40.55,0:01:44.74,Default,,0,0,0,,Now, step by step. Step 1.\NOpen the sample bank statement.
+Dialogue: 0,0:01:44.74,0:01:49.58,Default,,0,0,0,,Open bank_statement_2026-10.csv\Nfrom "Sample files" in the web app.
+Dialogue: 0,0:01:49.58,0:01:54.92,Default,,0,0,0,,Row 1 is the opening balance, followed\Nby 8 transactions (fictional data).
+Dialogue: 0,0:01:54.92,0:01:59.47,Default,,0,0,0,,Step 2. Open ACC-013 in the web\Napp and fill in the two fields.
+Dialogue: 0,0:01:59.47,0:02:04.02,Default,,0,0,0,,Enter the 5 official names, one\Nper line, in the customer list,
+Dialogue: 0,0:02:04.02,0:02:08.79,Default,,0,0,0,,and paste the CSV contents into\Nthe statement field. In real work,
+Dialogue: 0,0:02:08.79,0:02:12.83,Default,,0,0,0,,remove account numbers and\Npersonal names first. Step 3.
+Dialogue: 0,0:02:12.83,0:02:17.24,Default,,0,0,0,,Click "Build prompt" -> "Copy"\N-> paste into the AI and send.
+Dialogue: 0,0:02:17.24,0:02:18.97,Default,,0,0,0,,Follow the common steps.
+Dialogue: 0,0:02:19.32,0:02:22.75,Default,,0,0,0,,Step 4. Check the returned\Ntable and the balance check.
+Dialogue: 0,0:02:22.75,0:02:27.43,Default,,0,0,0,,Check that there are 8 rows, that the\Namounts match the original statement,
+Dialogue: 0,0:02:27.43,0:02:29.93,Default,,0,0,0,,and that the check\Nsays "match". Step 5.
+Dialogue: 0,0:02:29.93,0:02:32.55,Default,,0,0,0,,Decide the medium-confidence\Nrow and save.
+Dialogue: 0,0:02:32.55,0:02:35.36,Default,,0,0,0,,The deposit on October\N28 has two candidates.
+Dialogue: 0,0:02:35.36,0:02:39.16,Default,,0,0,0,,Check it against the invoice\Namount, decide the counterparty,
+Dialogue: 0,0:02:39.16,0:02:41.91,Default,,0,0,0,,then paste the table\Ninto Excel and save it.
+Dialogue: 0,0:02:42.26,0:02:45.72,Default,,0,0,0,,Here is the actual prompt\Nand an example of the output.
+Dialogue: 0,0:02:45.72,0:02:49.04,Default,,0,0,0,,Just copy the prompt, paste\Nit into the AI, and send.
+Dialogue: 0,0:02:49.39,0:02:54.78,Default,,0,0,0,,Never use the AI's answer as\Nis. Here are 5 things to check.
+Dialogue: 0,0:02:54.78,0:02:58.74,Default,,0,0,0,,The table has 8 rows\N(same as the statement,
+Dialogue: 0,0:02:58.74,0:03:04.93,Default,,0,0,0,,without the opening balance) Deposits\Ntotal 11,000.12 and withdrawals
+Dialogue: 0,0:03:04.93,0:03:05.83,Default,,0,0,0,,18,556.60,
+Dialogue: 0,0:03:05.83,0:03:11.85,Default,,0,0,0,,matching your own SUM (sample)\N32,000.00 + deposits - withdrawals =
+Dialogue: 0,0:03:11.85,0:03:12.75,Default,,0,0,0,,24,443.52,
+Dialogue: 0,0:03:12.75,0:03:19.31,Default,,0,0,0,,matching the last row's balance You\Ndecided the medium and low confidence
+Dialogue: 0,0:03:19.31,0:03:20.56,Default,,0,0,0,,rows yourself,
+Dialogue: 0,0:03:20.56,0:03:27.03,Default,,0,0,0,,using invoices No account numbers or\Npersonal names were pasted into the
+Dialogue: 0,0:03:27.03,0:03:27.21,Default,,0,0,0,,AI
+Dialogue: 0,0:03:27.56,0:03:29.87,Default,,0,0,0,,Common mistakes, and how to fix them.
+Dialogue: 0,0:03:29.87,0:03:34.16,Default,,0,0,0,,The AI's table has fewer rows than\Nthe statement. In that case: Send:
+Dialogue: 0,0:03:34.16,0:03:36.34,Default,,0,0,0,,"The original statement has 8 rows.
+Dialogue: 0,0:03:36.34,0:03:40.64,Default,,0,0,0,,Please redo the table including the\Nmissing rows." The check says "no
+Dialogue: 0,0:03:40.64,0:03:41.95,Default,,0,0,0,,match". In that case:
+Dialogue: 0,0:03:41.95,0:03:46.43,Default,,0,0,0,,Compare the amounts in the AI's table\Nwith the original statement row by
+Dialogue: 0,0:03:46.43,0:03:49.23,Default,,0,0,0,,row. If any differ,\Ndon't use the AI's table;
+Dialogue: 0,0:03:49.23,0:03:51.28,Default,,0,0,0,,the original amounts are correct.
+Dialogue: 0,0:03:51.63,0:03:56.76,Default,,0,0,0,,One last important point. Do not enter\Nreal customer names, personal names,
+Dialogue: 0,0:03:56.76,0:03:59.77,Default,,0,0,0,,bank account numbers\Nor unpublished results.
+Dialogue: 0,0:03:59.77,0:04:02.98,Default,,0,0,0,,Always practice with the\Nfictional sample data,
+Dialogue: 0,0:04:02.98,0:04:07.36,Default,,0,0,0,,and check your company's AI policy\Nbefore using AI on real work.
+Dialogue: 0,0:04:07.71,0:04:11.70,Default,,0,0,0,,The practice data and prompts are\Nin the web app and the lesson PDF.
+Dialogue: 0,0:04:11.70,0:04:13.70,Default,,0,0,0,,When you've finished today's work,
+Dialogue: 0,0:04:13.70,0:04:16.75,Default,,0,0,0,,mark the lesson as done in\Nyour progress. Great job.

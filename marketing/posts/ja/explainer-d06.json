@@ -1,0 +1,21 @@
+{
+ "id": "explainer-d06",
+ "lang": "ja",
+ "title": "Day 6｜会計データの整理・加工（銀行明細の表記ゆれをそろえる）",
+ "caption": "明細と取引先一覧を貼ると、読みやすく整えた摘要と正式な取引先名、確信度が付いた表が返る。残高の検算で、金額が変わっていないことも確かめられる。",
+ "hashtags": [],
+ "cta": "",
+ "target": "",
+ "purpose": "教材内の解説動画",
+ "hypothesis": "",
+ "credit": "音声合成: Open JTalk / HTS Voice \"Mei\" (CC BY 3.0, 名古屋工業大学)",
+ "video": "video-factory/renders/ja/explainer-d06.mp4",
+ "thumbnail": "video-factory/renders/ja/explainer-d06.jpg",
+ "publish_status": "not_published (requires owner approval: APPROVALS.json A-004)",
+ "platforms": [
+  "Instagram",
+  "TikTok",
+  "YouTube Shorts",
+  "X"
+ ]
+}

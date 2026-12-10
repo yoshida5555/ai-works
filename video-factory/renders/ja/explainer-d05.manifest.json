@@ -2,24 +2,24 @@
  "id": "explainer-d05",
  "lang": "ja",
  "kind": "explainer",
- "input_hash": "22c18e3a6758b942",
- "status": "qc_failed",
- "started": "2026-12-10T15:12:49+0000",
- "finished": "2026-12-10T15:14:58+0000",
- "duration_sec": 350.62,
+ "input_hash": "8d4743da02f81b02",
+ "status": "passed",
+ "started": "2026-12-10T21:56:31+0000",
+ "finished": "2026-12-10T21:58:00+0000",
+ "duration_sec": 317.18,
  "scenes": 13,
  "frames": 30,
- "wall_sec": 128.75,
- "cpu_sec_process": 21.0,
+ "wall_sec": 89.7,
+ "cpu_sec_process": 9.72,
  "timings": {
   "script_storyboard": 0.0,
-  "narration": 10.92,
-  "frames": 2.23,
-  "render": 102.05,
-  "qc": 12.5
+  "narration": 8.99,
+  "frames": 2.85,
+  "render": 70.05,
+  "qc": 7.15
  },
  "qc": {
-  "pass": false,
+  "pass": true,
   "checks": {
    "resolution": {
     "ok": true,
@@ -34,8 +34,8 @@
     "value": "aac"
    },
    "duration": {
-    "ok": false,
-    "value": 350.96,
+    "ok": true,
+    "value": 317.52,
     "range": [
      120.0,
      330.0
@@ -44,8 +44,8 @@
    "subtitle_audio_sync": {
     "ok": true,
     "value": {
-     "last_cue_end": 350.62,
-     "audio_end": 350.62
+     "last_cue_end": 317.18,
+     "audio_end": 317.18
     }
    },
    "subtitle_line_length": {

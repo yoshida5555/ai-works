@@ -1,0 +1,283 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:00.409
+Day 6.
+
+00:00:00.409 --> 00:00:05.112
+Organizing accounting data (clean
+up inconsistent bank descriptions).
+
+00:00:05.112 --> 00:00:09.406
+The goal of this lesson is to
+finish: Cleaned transaction data.
+
+00:00:09.406 --> 00:00:11.179
+It takes about 15 minutes.
+
+00:00:11.529 --> 00:00:13.170
+Does this sound familiar?
+
+00:00:13.170 --> 00:00:17.108
+Bank statement descriptions are
+abbreviated or inconsistent,
+
+00:00:17.108 --> 00:00:21.703
+so you can't total them by customer
+or match them to invoices. Before:
+
+00:00:21.703 --> 00:00:24.066
+You read the statement line by line,
+
+00:00:24.066 --> 00:00:27.545
+work out which customer
+"TRANSFER AOZORA TRADING" is,
+
+00:00:27.545 --> 00:00:29.449
+and retype the names by hand.
+
+00:00:29.799 --> 00:00:33.620
+After this lesson: Paste the
+statement and your customer list,
+
+00:00:33.620 --> 00:00:36.518
+and you get a table with
+readable descriptions,
+
+00:00:36.518 --> 00:00:39.415
+official customer names
+and a confidence level.
+
+00:00:39.415 --> 00:00:42.620
+A balance check confirms
+that no amount was changed.
+
+00:00:42.970 --> 00:00:45.642
+First, a few key terms.
+Inconsistent naming:
+
+00:00:45.642 --> 00:00:48.558
+The same counterparty
+written in different ways,
+
+00:00:48.558 --> 00:00:51.594
+such as "AOZORA TRADING"
+and "Aozora Trading Co.".
+
+00:00:51.594 --> 00:00:54.570
+It makes totals come out
+wrong. Bank description:
+
+00:00:54.570 --> 00:00:59.065
+The short text on each statement line
+that says who paid or what was paid.
+
+00:00:59.065 --> 00:01:02.041
+Banks often shorten or
+capitalize it. Confidence:
+
+00:01:02.041 --> 00:01:05.138
+How sure the AI is about
+the counterparty it chose.
+
+00:01:05.138 --> 00:01:07.567
+A person checks the
+medium and low rows.
+
+00:01:07.917 --> 00:01:11.484
+Here are 3 key points. The
+AI may change only the text.
+
+00:01:11.484 --> 00:01:13.624
+Tell it not to change any amount,
+
+00:01:13.624 --> 00:01:18.228
+and confirm with the balance check
+Have the AI pick counterparties from
+
+00:01:18.228 --> 00:01:19.136
+your own list.
+
+00:01:19.136 --> 00:01:23.286
+Don't let it invent new ones A
+person decides the medium and low
+
+00:01:23.286 --> 00:01:25.880
+confidence rows by
+checking the invoices
+
+00:01:26.230 --> 00:01:29.798
+You'll use Any one of
+ChatGPT, Claude or Gemini,
+
+00:01:29.798 --> 00:01:32.696
+Excel or Google Sheets
+(for the check).
+
+00:01:32.696 --> 00:01:37.825
+Can be completed on a free plan (the
+sample has 9 rows; in real work,
+
+00:01:37.825 --> 00:01:40.203
+paste about 100 rows at a time).
+
+00:01:40.553 --> 00:01:44.741
+Now, step by step. Step 1.
+Open the sample bank statement.
+
+00:01:44.741 --> 00:01:49.579
+Open bank_statement_2026-10.csv
+from "Sample files" in the web app.
+
+00:01:49.579 --> 00:01:54.923
+Row 1 is the opening balance, followed
+by 8 transactions (fictional data).
+
+00:01:54.923 --> 00:01:59.472
+Step 2. Open ACC-013 in the web
+app and fill in the two fields.
+
+00:01:59.472 --> 00:02:04.021
+Enter the 5 official names, one
+per line, in the customer list,
+
+00:02:04.021 --> 00:02:08.787
+and paste the CSV contents into
+the statement field. In real work,
+
+00:02:08.787 --> 00:02:12.831
+remove account numbers and
+personal names first. Step 3.
+
+00:02:12.831 --> 00:02:17.236
+Click "Build prompt" -> "Copy"
+-> paste into the AI and send.
+
+00:02:17.236 --> 00:02:18.969
+Follow the common steps.
+
+00:02:19.319 --> 00:02:22.751
+Step 4. Check the returned
+table and the balance check.
+
+00:02:22.751 --> 00:02:27.432
+Check that there are 8 rows, that the
+amounts match the original statement,
+
+00:02:27.432 --> 00:02:29.928
+and that the check
+says "match". Step 5.
+
+00:02:29.928 --> 00:02:32.549
+Decide the medium-confidence
+row and save.
+
+00:02:32.549 --> 00:02:35.358
+The deposit on October
+28 has two candidates.
+
+00:02:35.358 --> 00:02:39.165
+Check it against the invoice
+amount, decide the counterparty,
+
+00:02:39.165 --> 00:02:41.911
+then paste the table
+into Excel and save it.
+
+00:02:42.261 --> 00:02:45.715
+Here is the actual prompt
+and an example of the output.
+
+00:02:45.715 --> 00:02:49.045
+Just copy the prompt, paste
+it into the AI, and send.
+
+00:02:49.395 --> 00:02:54.784
+Never use the AI's answer as
+is. Here are 5 things to check.
+
+00:02:54.784 --> 00:02:58.737
+The table has 8 rows
+(same as the statement,
+
+00:02:58.737 --> 00:03:04.935
+without the opening balance) Deposits
+total 11,000.12 and withdrawals
+
+00:03:04.935 --> 00:03:05.833
+18,556.60,
+
+00:03:05.833 --> 00:03:11.852
+matching your own SUM (sample)
+32,000.00 + deposits - withdrawals =
+
+00:03:11.852 --> 00:03:12.750
+24,443.52,
+
+00:03:12.750 --> 00:03:19.307
+matching the last row's balance You
+decided the medium and low confidence
+
+00:03:19.307 --> 00:03:20.565
+rows yourself,
+
+00:03:20.565 --> 00:03:27.032
+using invoices No account numbers or
+personal names were pasted into the
+
+00:03:27.032 --> 00:03:27.212
+AI
+
+00:03:27.562 --> 00:03:29.866
+Common mistakes, and how to fix them.
+
+00:03:29.866 --> 00:03:34.162
+The AI's table has fewer rows than
+the statement. In that case: Send:
+
+00:03:34.162 --> 00:03:36.341
+"The original statement has 8 rows.
+
+00:03:36.341 --> 00:03:40.637
+Please redo the table including the
+missing rows." The check says "no
+
+00:03:40.637 --> 00:03:41.945
+match". In that case:
+
+00:03:41.945 --> 00:03:46.428
+Compare the amounts in the AI's table
+with the original statement row by
+
+00:03:46.428 --> 00:03:49.230
+row. If any differ,
+don't use the AI's table;
+
+00:03:49.230 --> 00:03:51.285
+the original amounts are correct.
+
+00:03:51.635 --> 00:03:56.762
+One last important point. Do not enter
+real customer names, personal names,
+
+00:03:56.762 --> 00:03:59.769
+bank account numbers
+or unpublished results.
+
+00:03:59.769 --> 00:04:02.982
+Always practice with the
+fictional sample data,
+
+00:04:02.982 --> 00:04:07.357
+and check your company's AI policy
+before using AI on real work.
+
+00:04:07.707 --> 00:04:11.701
+The practice data and prompts are
+in the web app and the lesson PDF.
+
+00:04:11.701 --> 00:04:13.698
+When you've finished today's work,
+
+00:04:13.698 --> 00:04:16.753
+mark the lesson as done in
+your progress. Great job.

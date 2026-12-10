@@ -1,0 +1,122 @@
+{
+  "id": "ACC28-D06",
+  "title": "Organizing accounting data (clean up inconsistent bank descriptions)",
+  "problem": "Bank statement descriptions are abbreviated or inconsistent, so you can't total them by customer or match them to invoices.",
+  "before": "You read the statement line by line, work out which customer \"TRANSFER AOZORA TRADING\" is, and retype the names by hand.",
+  "after": "Paste the statement and your customer list, and you get a table with readable descriptions, official customer names and a confidence level. A balance check confirms that no amount was changed.",
+  "deliverable": "Cleaned transaction data",
+  "tools": [
+    "Any one of ChatGPT, Claude or Gemini",
+    "Excel or Google Sheets (for the check)"
+  ],
+  "plan": "Can be completed on a free plan (the sample has 9 rows; in real work, paste about 100 rows at a time).",
+  "glossary": [
+    {
+      "term": "Inconsistent naming",
+      "plain": "The same counterparty written in different ways, such as \"AOZORA TRADING\" and \"Aozora Trading Co.\". It makes totals come out wrong."
+    },
+    {
+      "term": "Bank description",
+      "plain": "The short text on each statement line that says who paid or what was paid. Banks often shorten or capitalize it."
+    },
+    {
+      "term": "Confidence",
+      "plain": "How sure the AI is about the counterparty it chose. A person checks the medium and low rows."
+    }
+  ],
+  "key_points": [
+    "The AI may change only the text. Tell it not to change any amount, and confirm with the balance check",
+    "Have the AI pick counterparties from your own list. Don't let it invent new ones",
+    "A person decides the medium and low confidence rows by checking the invoices"
+  ],
+  "steps": [
+    {
+      "action": "Open the sample bank statement",
+      "detail": "Open bank_statement_2026-10.csv from \"Sample files\" in the web app. Row 1 is the opening balance, followed by 8 transactions (fictional data)."
+    },
+    {
+      "action": "Open ACC-013 in the web app and fill in the two fields",
+      "detail": "Enter the 5 official names, one per line, in the customer list, and paste the CSV contents into the statement field. In real work, remove account numbers and personal names first."
+    },
+    {
+      "action": "Click \"Build prompt\" -> \"Copy\" -> paste into the AI and send",
+      "detail": "Follow the common steps."
+    },
+    {
+      "action": "Check the returned table and the balance check",
+      "detail": "Check that there are 8 rows, that the amounts match the original statement, and that the check says \"match\"."
+    },
+    {
+      "action": "Decide the medium-confidence row and save",
+      "detail": "The deposit on October 28 has two candidates. Check it against the invoice amount, decide the counterparty, then paste the table into Excel and save it."
+    }
+  ],
+  "checklist": [
+    "The table has 8 rows (same as the statement, without the opening balance)",
+    "Deposits total 11,000.12 and withdrawals 18,556.60, matching your own SUM (sample)",
+    "32,000.00 + deposits - withdrawals = 24,443.52, matching the last row's balance",
+    "You decided the medium and low confidence rows yourself, using invoices",
+    "No account numbers or personal names were pasted into the AI"
+  ],
+  "mistakes": [
+    {
+      "problem": "The AI's table has fewer rows than the statement",
+      "fix": "Send: \"The original statement has 8 rows. Please redo the table including the missing rows.\""
+    },
+    {
+      "problem": "The check says \"no match\"",
+      "fix": "Compare the amounts in the AI's table with the original statement row by row. If any differ, don't use the AI's table; the original amounts are correct."
+    },
+    {
+      "problem": "The AI made up a counterparty name that is not in your list",
+      "fix": "Send: \"Use only names from the list. If there is no match, leave the column blank.\""
+    },
+    {
+      "problem": "The table is misaligned and won't paste into Excel",
+      "fix": "Send: \"Please output the table again as tab-separated text I can paste into Excel.\""
+    }
+  ],
+  "advanced_prompts": [
+    {
+      "title": "Total deposits and withdrawals by counterparty",
+      "prompt": "Using the table you just cleaned up, make a table of total deposits, total withdrawals and number of entries for each counterparty (for rows not in the list, use what they are for). Finally, write the overall deposit and withdrawal totals and check that they match the original table."
+    },
+    {
+      "title": "Build a lookup table for next month",
+      "prompt": "From the table above, make a lookup table of \"bank description (as written) -> official counterparty name\". Leave out medium and low confidence rows and list them separately. Output it as tab-separated text I can paste into Excel."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "When you ask an AI to clean up a bank statement, which instruction must you always include?",
+      "choices": [
+        "Do not change any amount",
+        "Make the descriptions as short as possible",
+        "Choose counterparty names freely"
+      ],
+      "explain": "Only the text may change. You confirm the amounts are unchanged with the balance check."
+    },
+    {
+      "q": "Two names in your list look like \"KOGERA TRADING\". What do you do?",
+      "choices": [
+        "Accept whichever one the AI chose",
+        "Mark it medium confidence and decide it yourself against the invoice amount",
+        "Delete that row"
+      ],
+      "explain": "When there are several candidates, don't let the AI decide. A person confirms it using the supporting document."
+    },
+    {
+      "q": "How do you check that the AI's cleaned table has no amount errors?",
+      "choices": [
+        "Ask the AI \"Is this correct?\"",
+        "Check that opening balance + deposits - withdrawals equals the last row's balance",
+        "Just count the rows"
+      ],
+      "explain": "The balance check reliably catches copied amounts that changed and rows that went missing."
+    }
+  ],
+  "expert_review": {
+    "reason": "It only cleans up text and matches names; it involves no accounting or tax judgment (a person confirms the matching). Lesson quality is checked by the regular quality checks."
+  },
+  "_source_hash": "3407beedf877ef22"
+}

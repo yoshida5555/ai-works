@@ -3,7 +3,7 @@
  "kind": "explainer",
  "lesson": "ACC28-D05",
  "title": "Day 5｜Working with Excel and spreadsheets (let AI write formulas, then check them)",
- "version": "1.0.0",
+ "version": "1.0.1",
  "scenes": [
   {
    "type": "title",
@@ -27,24 +27,24 @@
   },
   {
    "type": "result",
-   "narration": "After this lesson: Describe the totals you need in plain words and get ready-to-paste formulas plus a way to check them without formulas. You use a formula only after its answer matches the status-bar sum.",
+   "narration": "After this lesson: Describe the totals you need in plain words and get ready-to-paste formulas plus a way to check them without formulas. Use a formula only after it matches the status-bar sum.",
    "screen": {
     "headline": "Before -> After",
     "bullets": [
-     "Describe the totals you need in plain words and get ready-to-paste formulas plus a way to check them without formulas. You use a formula only after its answer matches the status-bar sum."
+     "Describe the totals you need in plain words and get ready-to-paste formulas plus a way to check them without formulas. Use a formula only after it matches the status-bar sum."
     ]
    }
   },
   {
    "type": "before",
-   "narration": "First, a few key terms. Function / formula: A ready-made calculation such as \"=SUM(C2:C21)\" that you type into a cell. Cell range: The first and last cells used in a calculation, such as \"C2:C21\": column C from row 2 to row 21. SUMIFS: A function that adds only the rows that meet a condition. Example: add amounts only where the account is \"Travel\". Status bar: The strip at the very bottom of the Excel window. When you select cells it shows their sum and count, which you can use to check without formulas.",
+   "narration": "First, a few key terms. Function / formula: A ready-made calculation such as \"=SUM(C2:C21)\". Cell range: The first and last cells used in a calculation, such as \"C2:C21\". SUMIFS: A function that adds only the rows that meet a condition. Example: add amounts only where the account is \"Travel\". Status bar: The strip at the bottom of the Excel window. Select cells to see their sum and count, which you can use to check.",
    "screen": {
     "headline": "Key terms",
     "bullets": [
-     "Function / formula: A ready-made calculation such as \"=SUM(C2:C21)\" that you type into a cell.",
-     "Cell range: The first and last cells used in a calculation, such as \"C2:C21\": column C from row 2 to row 21.",
+     "Function / formula: A ready-made calculation such as \"=SUM(C2:C21)\".",
+     "Cell range: The first and last cells used in a calculation, such as \"C2:C21\".",
      "SUMIFS: A function that adds only the rows that meet a condition. Example: add amounts only where the account is \"Travel\".",
-     "Status bar: The strip at the very bottom of the Excel window. When you select cells it shows their sum and count, which you can use to check without formulas."
+     "Status bar: The strip at the bottom of the Excel window. Select cells to see their sum and count, which you can use to check."
     ]
    }
   },
@@ -74,7 +74,7 @@
   },
   {
    "type": "steps",
-   "narration": "Now, step by step. Step 1. Open the sample expense list. In the web app, open Sample files, download expenses_2026-10_answer.csv and open it in Excel (or Google Sheets). Column A is Date, B Description, C Amount, D Account; data is in rows 2-21 (fictional data). Step 2. Open ACC-012 in the web app and fill in the form. Enter your app, the table layout (column letters, headings, row range) and the totals you need (total amount, total for Travel, number of entries, entries of 100.00 or more). Don't enter the amounts themselves. Step 3. Click Build prompt -> Copy -> paste into the AI and send. Same as the common steps.",
+   "narration": "Now, step by step. Step 1. Open the sample expense list. Open expenses_2026-10_answer.csv from \"Sample files\" in the web app. Column A is the date, B the description, C the amount and D the account; data is in rows 2-21 (fictional data). Step 2. Open ACC-012 in the web app and fill in the form. Enter the app you use, the column layout and the totals you need (total, Travel total, count, count of 100.00 or more). Do not enter the amounts themselves. Step 3. Click Build prompt -> Copy -> paste into the AI and send. Same as the common steps.",
    "screen": {
     "headline": "Step by step",
     "bullets": [
@@ -86,7 +86,7 @@
   },
   {
    "type": "steps",
-   "narration": "Step 4. Paste the formulas into F2-F5. Copy the formula column and paste into empty cells (such as F2). If numbers appear, it worked. If you see an error, check Common mistakes. Step 5. Check without formulas and save the test table. Select C2:C21 and read the sum in the status bar, then filter column D to \"Travel\" and read the sum. Confirm each matches the formula, and save the results as a table.",
+   "narration": "Step 4. Paste the formulas into F2-F5. Paste the formulas starting at F2. If you see an error, check \"Common mistakes\". Step 5. Check without formulas and save the test table. Compare the formula results with the status-bar sum for C2:C21 and with the sum after filtering column D to \"Travel\". Save the results as a table.",
    "screen": {
     "headline": "Step by step",
     "bullets": [
@@ -127,12 +127,12 @@
   },
   {
    "type": "before",
-   "narration": "Common mistakes, and how to fix them. Pasting the formula shows #NAME?. In that case: Check the function name, commas and brackets for typos or non-standard characters and retype them. If it still appears, tell the AI \"I get #NAME?. My app is ...\". The Travel total is 0. In that case: Check that the condition text matches the account name in the table exactly. If there are leading or trailing spaces, ask the AI \"Also show me how to remove spaces in column D\".",
+   "narration": "Common mistakes, and how to fix them. Pasting the formula shows #NAME?. In that case: Check the function name, commas and brackets for typos or non-standard characters and retype them. If it still fails, tell the AI which app you use. The Travel total is 0. In that case: Check that the condition text exactly matches the account name in the table. If there are extra spaces, ask the AI how to remove them.",
    "screen": {
     "headline": "Common mistakes",
     "bullets": [
-     "Pasting the formula shows #NAME? → Check the function name, commas and brackets for typos or non-standard characters and retype them. If it still appears, tell the AI \"I get #NAME?. My app is ...\".",
-     "The Travel total is 0 → Check that the condition text matches the account name in the table exactly. If there are leading or trailing spaces, ask the AI \"Also show me how to remove spaces in column D\"."
+     "Pasting the formula shows #NAME? → Check the function name, commas and brackets for typos or non-standard characters and retype them. If it still fails, tell the AI which app you use.",
+     "The Travel total is 0 → Check that the condition text exactly matches the account name in the table. If there are extra spaces, ask the AI how to remove them."
     ]
    }
   },
@@ -156,7 +156,7 @@
    }
   }
  ],
- "caption": "Describe the totals you need in plain words and get ready-to-paste formulas plus a way to check them without formulas. You use a formula only after its answer matches the status-bar sum.",
+ "caption": "Describe the totals you need in plain words and get ready-to-paste formulas plus a way to check them without formulas. Use a formula only after it matches the status-bar sum.",
  "hashtags": [],
  "cta": "",
  "target": "",

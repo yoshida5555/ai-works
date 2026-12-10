@@ -1,6 +1,6 @@
 # Day 5｜Working with Excel and spreadsheets (let AI write formulas, then check them)
 
-- Version: 1.0.0（2026-12-10） / Time: 15min / Paid
+- Version: 1.0.1（2026-12-11） / Time: 15min / Paid
 - Expert review: Not required (no accounting, tax or audit judgments)
 
 ## 1. The problem this solves
@@ -8,7 +8,7 @@ You don't know functions like SUMIFS or COUNTIF, so you total accounts and count
 
 ## 2. Before / After
 - **Before**: You filter the expense list and add up each account with a calculator. You repeat this every month, and it's hard to notice a missed line.
-- **After**: Describe the totals you need in plain words and get ready-to-paste formulas plus a way to check them without formulas. You use a formula only after its answer matches the status-bar sum.
+- **After**: Describe the totals you need in plain words and get ready-to-paste formulas plus a way to check them without formulas. Use a formula only after it matches the status-bar sum.
 
 ## 3. What you'll make
 AI-written formulas and a test table
@@ -20,10 +20,10 @@ Any one of ChatGPT, Claude or Gemini / Excel or Google Sheets
 Can be completed on a free plan (you share only the column layout with the AI, not the data).
 
 ## Key terms
-- **Function / formula**: A ready-made calculation such as "=SUM(C2:C21)" that you type into a cell.
-- **Cell range**: The first and last cells used in a calculation, such as "C2:C21": column C from row 2 to row 21.
+- **Function / formula**: A ready-made calculation such as "=SUM(C2:C21)".
+- **Cell range**: The first and last cells used in a calculation, such as "C2:C21".
 - **SUMIFS**: A function that adds only the rows that meet a condition. Example: add amounts only where the account is "Travel".
-- **Status bar**: The strip at the very bottom of the Excel window. When you select cells it shows their sum and count, which you can use to check without formulas.
+- **Status bar**: The strip at the bottom of the Excel window. Select cells to see their sum and count, which you can use to check.
 
 ## Key points
 - Give the AI only the column layout and what you want. It can write formulas without your amounts or names
@@ -34,11 +34,11 @@ Can be completed on a free plan (you share only the column layout with the AI, n
 1. **Open a web browser on your computer (Chrome, Edge, Safari, etc.)** — A phone works too, but tables are easier to read on a computer.
 2. **Open the AI service you will use** — ChatGPT: chatgpt.com / Claude: claude.ai / Gemini: gemini.google.com. If you have no account, click "Sign up" or "Start for free" (the free plan is enough).
 3. **Start a new chat** — Click "New chat" (pencil or + icon) at the top left, so earlier conversations do not affect the answer.
-4. **Open the sample expense list** — In the web app, open Sample files, download expenses_2026-10_answer.csv and open it in Excel (or Google Sheets). Column A is Date, B Description, C Amount, D Account; data is in rows 2-21 (fictional data).
-5. **Open ACC-012 in the web app and fill in the form** — Enter your app, the table layout (column letters, headings, row range) and the totals you need (total amount, total for Travel, number of entries, entries of 100.00 or more). Don't enter the amounts themselves.
+4. **Open the sample expense list** — Open expenses_2026-10_answer.csv from "Sample files" in the web app. Column A is the date, B the description, C the amount and D the account; data is in rows 2-21 (fictional data).
+5. **Open ACC-012 in the web app and fill in the form** — Enter the app you use, the column layout and the totals you need (total, Travel total, count, count of 100.00 or more). Do not enter the amounts themselves.
 6. **Click Build prompt -> Copy -> paste into the AI and send** — Same as the common steps.
-7. **Paste the formulas into F2-F5** — Copy the formula column and paste into empty cells (such as F2). If numbers appear, it worked. If you see an error, check Common mistakes.
-8. **Check without formulas and save the test table** — Select C2:C21 and read the sum in the status bar, then filter column D to "Travel" and read the sum. Confirm each matches the formula, and save the results as a table.
+7. **Paste the formulas into F2-F5** — Paste the formulas starting at F2. If you see an error, check "Common mistakes".
+8. **Check without formulas and save the test table** — Compare the formula results with the status-bar sum for C2:C21 and with the sum after filtering column D to "Travel". Save the results as a table.
 9. **Click the "Copy" button below to copy the prompt** — In the web app use the Copy button. In the PDF, select all text in the box and press Ctrl+C (Cmd+C on Mac).
 10. **Click the AI's message box and paste** — Click the box at the bottom of the screen and press Ctrl+V (Cmd+V on Mac).
 11. **Replace [PASTE HERE] with your data** — For practice, paste the contents of the sample file.
@@ -101,8 +101,8 @@ Write formulas for [PASTE HERE]. I am not familiar with formulas.
 - [ ] You did not paste real amounts, customer names or personal names into the AI
 
 ## 11. Common mistakes and fixes
-- **Pasting the formula shows #NAME?** → Check the function name, commas and brackets for typos or non-standard characters and retype them. If it still appears, tell the AI "I get #NAME?. My app is ...".
-- **The Travel total is 0** → Check that the condition text matches the account name in the table exactly. If there are leading or trailing spaces, ask the AI "Also show me how to remove spaces in column D".
+- **Pasting the formula shows #NAME?** → Check the function name, commas and brackets for typos or non-standard characters and retype them. If it still fails, tell the AI which app you use.
+- **The Travel total is 0** → Check that the condition text exactly matches the account name in the table. If there are extra spaces, ask the AI how to remove them.
 - **You added rows but the total didn't change** → The range (C2:C21) doesn't include the new rows. Widen it, or ask the AI "How can the range grow automatically when rows are added?" (it will suggest using a Table).
 - **The AI wrote the values you should see, and they differ from your sheet** → The AI hasn't seen your sheet. Ignore its numbers and trust the values you checked with filters and the status bar.
 - **The answer stopped halfway** → Type "Please continue" and send.
@@ -122,7 +122,7 @@ Explain what this formula does, piece by piece, for someone who doesn't know fun
 ```
 
 ## 13. Videos
-- Explainer video: explainer-d05 (not yet produced)
+- Explainer video: `video-factory/renders/en/explainer-d05.mp4`
 - Short video: short-d05 (not yet produced)
 
 ## 14. Quick quiz

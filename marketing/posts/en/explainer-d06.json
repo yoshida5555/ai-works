@@ -1,0 +1,21 @@
+{
+ "id": "explainer-d06",
+ "lang": "en",
+ "title": "Day 6｜Organizing accounting data (clean up inconsistent bank descriptions)",
+ "caption": "Paste the statement and your customer list, and you get a table with readable descriptions, official customer names and a confidence level. A balance check confirms that no amount was changed.",
+ "hashtags": [],
+ "cta": "",
+ "target": "",
+ "purpose": "Lesson explainer",
+ "hypothesis": "",
+ "credit": "Voice: Kokoro-82M (Apache-2.0)",
+ "video": "video-factory/renders/en/explainer-d06.mp4",
+ "thumbnail": "video-factory/renders/en/explainer-d06.jpg",
+ "publish_status": "not_published (requires owner approval: APPROVALS.json A-004)",
+ "platforms": [
+  "YouTube Shorts",
+  "Instagram",
+  "TikTok",
+  "LinkedIn"
+ ]
+}

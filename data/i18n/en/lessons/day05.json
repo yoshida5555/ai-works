@@ -3,7 +3,7 @@
   "title": "Working with Excel and spreadsheets (let AI write formulas, then check them)",
   "problem": "You don't know functions like SUMIFS or COUNTIF, so you total accounts and count entries with a calculator or by hand, which takes time.",
   "before": "You filter the expense list and add up each account with a calculator. You repeat this every month, and it's hard to notice a missed line.",
-  "after": "Describe the totals you need in plain words and get ready-to-paste formulas plus a way to check them without formulas. You use a formula only after its answer matches the status-bar sum.",
+  "after": "Describe the totals you need in plain words and get ready-to-paste formulas plus a way to check them without formulas. Use a formula only after it matches the status-bar sum.",
   "deliverable": "AI-written formulas and a test table",
   "tools": [
     "Any one of ChatGPT, Claude or Gemini",
@@ -13,11 +13,11 @@
   "glossary": [
     {
       "term": "Function / formula",
-      "plain": "A ready-made calculation such as \"=SUM(C2:C21)\" that you type into a cell."
+      "plain": "A ready-made calculation such as \"=SUM(C2:C21)\"."
     },
     {
       "term": "Cell range",
-      "plain": "The first and last cells used in a calculation, such as \"C2:C21\": column C from row 2 to row 21."
+      "plain": "The first and last cells used in a calculation, such as \"C2:C21\"."
     },
     {
       "term": "SUMIFS",
@@ -25,7 +25,7 @@
     },
     {
       "term": "Status bar",
-      "plain": "The strip at the very bottom of the Excel window. When you select cells it shows their sum and count, which you can use to check without formulas."
+      "plain": "The strip at the bottom of the Excel window. Select cells to see their sum and count, which you can use to check."
     }
   ],
   "key_points": [
@@ -36,11 +36,11 @@
   "steps": [
     {
       "action": "Open the sample expense list",
-      "detail": "In the web app, open Sample files, download expenses_2026-10_answer.csv and open it in Excel (or Google Sheets). Column A is Date, B Description, C Amount, D Account; data is in rows 2-21 (fictional data)."
+      "detail": "Open expenses_2026-10_answer.csv from \"Sample files\" in the web app. Column A is the date, B the description, C the amount and D the account; data is in rows 2-21 (fictional data)."
     },
     {
       "action": "Open ACC-012 in the web app and fill in the form",
-      "detail": "Enter your app, the table layout (column letters, headings, row range) and the totals you need (total amount, total for Travel, number of entries, entries of 100.00 or more). Don't enter the amounts themselves."
+      "detail": "Enter the app you use, the column layout and the totals you need (total, Travel total, count, count of 100.00 or more). Do not enter the amounts themselves."
     },
     {
       "action": "Click Build prompt -> Copy -> paste into the AI and send",
@@ -48,11 +48,11 @@
     },
     {
       "action": "Paste the formulas into F2-F5",
-      "detail": "Copy the formula column and paste into empty cells (such as F2). If numbers appear, it worked. If you see an error, check Common mistakes."
+      "detail": "Paste the formulas starting at F2. If you see an error, check \"Common mistakes\"."
     },
     {
       "action": "Check without formulas and save the test table",
-      "detail": "Select C2:C21 and read the sum in the status bar, then filter column D to \"Travel\" and read the sum. Confirm each matches the formula, and save the results as a table."
+      "detail": "Compare the formula results with the status-bar sum for C2:C21 and with the sum after filtering column D to \"Travel\". Save the results as a table."
     }
   ],
   "checklist": [
@@ -65,11 +65,11 @@
   "mistakes": [
     {
       "problem": "Pasting the formula shows #NAME?",
-      "fix": "Check the function name, commas and brackets for typos or non-standard characters and retype them. If it still appears, tell the AI \"I get #NAME?. My app is ...\"."
+      "fix": "Check the function name, commas and brackets for typos or non-standard characters and retype them. If it still fails, tell the AI which app you use."
     },
     {
       "problem": "The Travel total is 0",
-      "fix": "Check that the condition text matches the account name in the table exactly. If there are leading or trailing spaces, ask the AI \"Also show me how to remove spaces in column D\"."
+      "fix": "Check that the condition text exactly matches the account name in the table. If there are extra spaces, ask the AI how to remove them."
     },
     {
       "problem": "You added rows but the total didn't change",
@@ -122,5 +122,5 @@
   "expert_review": {
     "reason": "Spreadsheet operations only; no accounting or tax judgments. Checked through the normal quality checks."
   },
-  "_source_hash": "b281e743e44a6b86"
+  "_source_hash": "c65535487b4beb21"
 }
