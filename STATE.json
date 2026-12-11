@@ -41,17 +41,24 @@
   "repo": "https://github.com/yoshida5555/ai-works (public; owner approved 2026-12-08)",
   "runs": {
     "video": {
-      "started": "2026-12-11T00:10:57.811968+09:00",
-      "status": "failed",
+      "started": "2026-12-12T00:12:46.835452+09:00",
+      "status": "succeeded",
       "steps": [
         {
           "step": "videos",
-          "status": "failed",
-          "output": "\"ja\", \"status\": \"passed\", \"duration_sec\": 302.47, \"wall_sec\": 109.75, \"failed_checks\": []}\n{\"id\": \"explainer-d03\", \"lang\": \"ja\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"explainer-d04\", \"lang\": \"ja\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"explainer-d05\", \"lang\": \"ja\", \"status\": \"qc_failed\", \"duration_sec\": 350.62, \"wall_sec\": 128.75, \"failed_checks\": [\"duration\"]}\n{\"id\": \"short-d01\", \"lang\": \"en\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"short-d02\", \"lang\": \"en\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"short-d03\", \"lang\": \"en\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"explainer-d01\", \"lang\": \"en\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"explainer-d02\", \"lang\": \"en\", \"status\": \"passed\", \"duration_sec\": 242.13, \"wall_sec\": 143.67, \"failed_checks\": []}\n{\"id\": \"explainer-d03\", \"lang\": \"en\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"explainer-d04\", \"lang\": \"en\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"explainer-d05\", \"lang\": \"en\", \"status\": \"passed\", \"duration_sec\": 288.6, \"wall_sec\": 151.37, \"failed_checks\": []}\n\nWARNING: convert_pos() in njd2jpcommon.c: 記号 サ変接続 * * are not appropriate POS."
+          "status": "ok",
+          "attempt": 1,
+          "sec": 0.2
+        },
+        {
+          "step": "build",
+          "status": "ok",
+          "attempt": 1,
+          "sec": 0.3
         }
       ],
-      "deterministic_ok": false,
-      "finished": "2026-12-11T00:20:31.787705+09:00"
+      "deterministic_ok": true,
+      "finished": "2026-12-12T00:12:56.380532+09:00"
     },
     "web": {
       "started": "2026-12-11T17:45:47.583407+09:00",
@@ -164,14 +171,14 @@
   "consecutive_failures": {
     "web": 0,
     "qc": 0,
-    "video": 1,
+    "video": 0,
     "metrics": 0,
     "research": 0,
     "content": 0
   },
   "last_run": {
-    "job": "metrics",
+    "job": "video",
     "status": "succeeded",
-    "at": "2026-12-11T21:53:10.877176+09:00"
+    "at": "2026-12-12T00:12:56.380546+09:00"
   }
 }
