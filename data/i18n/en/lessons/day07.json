@@ -1,0 +1,122 @@
+{
+  "id": "ACC28-D07",
+  "title": "Checking AI output and preventing hallucinations (verify numbers and causes against the source)",
+  "problem": "The monthly commentary the AI wrote sounds plausible, but you can't tell whether its numbers and explanations are right.",
+  "before": "You either paste the AI's text straight into your report or rewrite all of it yourself.",
+  "after": "Paste the source data and the AI's answer, and you get a table that gives a recalculation and a verdict (correct / wrong / cannot be confirmed) for each statement. You check the wrong items yourself and keep a personal verification checklist you can reuse.",
+  "deliverable": "Your own verification checklist",
+  "tools": [
+    "Any one of ChatGPT, Claude or Gemini",
+    "Excel or Google Sheets (for recalculation)"
+  ],
+  "plan": "Can be completed on a free plan (run the check in a new chat).",
+  "glossary": [
+    {
+      "term": "Hallucination",
+      "plain": "When an AI writes something untrue in a convincing way. Wrong numbers and unsupported explanations of causes are typical."
+    },
+    {
+      "term": "Source data",
+      "plain": "A table or document you know is correct. You check the AI's answer against it."
+    },
+    {
+      "term": "Month-on-month change",
+      "plain": "How much this month rose or fell compared with last month: (this month - last month) / last month."
+    }
+  ],
+  "key_points": [
+    "Recalculate numbers from the source data. Asking the AI \"Is this right?\" is not a check",
+    "For any explanation of a cause, find the row in the source data that supports it",
+    "Run the check in a new chat, and let a person make the final call using the source data"
+  ],
+  "steps": [
+    {
+      "action": "Open the sample monthly P&L",
+      "detail": "In the web app, open monthly_pl_2026.csv from Sample files and copy the header and the September and October rows (fictional data)."
+    },
+    {
+      "action": "Open ACC-010 in the web app and fill in both fields",
+      "detail": "Put the three copied rows in Source data and the input example text as the AI answer to check."
+    },
+    {
+      "action": "Build the prompt, copy it and send it in a new chat",
+      "detail": "Open a new chat so the earlier conversation does not influence the check."
+    },
+    {
+      "action": "Recalculate the rows marked wrong yourself",
+      "detail": "Work out the growth rate and the fall in operating profit, and check in the source whether payroll went up."
+    },
+    {
+      "action": "Write and save your own verification checklist",
+      "detail": "Sum up what you checked today in five items or fewer and keep it where you see it before using AI text."
+    }
+  ],
+  "checklist": [
+    "Revenue rose 6.25% ((93,500.00-88,000.00)/88,000.00), not 7.2%",
+    "Operating profit fell 4,605.00 (5,100.00-495.00)",
+    "Payroll was 19,000.00 in both months, so it was not the cause",
+    "Advertising rose from 2,200.00 to 6,100.00 (up 3,900.00)",
+    "I saved my own verification checklist"
+  ],
+  "mistakes": [
+    {
+      "problem": "The payroll row was marked \"cannot be confirmed\"",
+      "fix": "The source data is missing the payroll column. Paste the header and both month rows again as they are."
+    },
+    {
+      "problem": "The AI's recalculation does not match yours",
+      "fix": "Trust your own calculation and send: \"Recheck each formula one by one.\""
+    },
+    {
+      "problem": "The checking AI guessed a cause that is not in the source data",
+      "fix": "Send: \"Mark anything not in the source data as 'cannot be confirmed'.\""
+    },
+    {
+      "problem": "You checked in the same chat and the earlier answer influenced it",
+      "fix": "Open a new chat and paste the prompt again."
+    }
+  ],
+  "advanced_prompts": [
+    {
+      "title": "Rewrite the commentary without the errors",
+      "prompt": "Fix every item you marked 'wrong' or 'cannot be confirmed' in the table above, and write a three-sentence monthly comment based only on the source data. When you give a cause, put the line item and amount you relied on in brackets."
+    },
+    {
+      "title": "Draft your own verification checklist",
+      "prompt": "Turn the things an accountant should check before using AI-written text into a five-item checklist. Include recalculating numbers, checking totals, evidence for causes, information not in the source, and who makes the final check."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "How do you check whether the numbers in an AI answer are right?",
+      "choices": [
+        "Ask the same AI \"Is this right?\"",
+        "Recalculate them yourself from the source data",
+        "Ask again in different words"
+      ],
+      "explain": "An AI checking itself can miss errors. Recalculate numbers from the source data."
+    },
+    {
+      "q": "The AI wrote that operating profit fell mainly because payroll increased. What do you do first?",
+      "choices": [
+        "Use it in the report as is",
+        "Check in the source data whether payroll went up",
+        "Delete just the cause"
+      ],
+      "explain": "Check the row behind any cause. In the sample, payroll did not change, so the statement was wrong."
+    },
+    {
+      "q": "Where should you send the verification prompt?",
+      "choices": [
+        "In the chat that wrote the answer",
+        "In a new chat",
+        "Either is fine"
+      ],
+      "explain": "The same chat tends to repeat its earlier answer, so check in a new chat."
+    }
+  ],
+  "expert_review": {
+    "reason": "Includes an accounting interpretation of what drove the change in operating profit (cost of sales, advertising). Awaiting review by the owner (accounting experience) or a qualified professional (A-002)."
+  },
+  "_source_hash": "5d96f176f2e60e14"
+}

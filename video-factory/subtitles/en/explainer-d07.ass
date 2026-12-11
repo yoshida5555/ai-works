@@ -1,0 +1,76 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,DejaVu Sans,48,&H00FFFFFF,&H00FFFFFF,&H00000000,&HB0202A3A,1,0,0,0,100,100,0,0,3,12,0,2,70,70,50,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.41,Default,,0,0,0,,Day 7.
+Dialogue: 0,0:00:00.41,0:00:05.09,Default,,0,0,0,,Checking AI output and preventing\Nhallucinations (verify numbers and
+Dialogue: 0,0:00:05.09,0:00:09.55,Default,,0,0,0,,causes against the source). The\Ngoal of this lesson is to finish:
+Dialogue: 0,0:00:09.55,0:00:13.61,Default,,0,0,0,,Your own verification checklist.\NIt takes about 15 minutes.
+Dialogue: 0,0:00:13.96,0:00:15.51,Default,,0,0,0,,Does this sound familiar?
+Dialogue: 0,0:00:15.51,0:00:18.78,Default,,0,0,0,,The monthly commentary the\NAI wrote sounds plausible,
+Dialogue: 0,0:00:18.78,0:00:23.36,Default,,0,0,0,,but you can't tell whether its numbers\Nand explanations are right. Before:
+Dialogue: 0,0:00:23.36,0:00:27.75,Default,,0,0,0,,You either paste the AI's text straight\Ninto your report or rewrite all
+Dialogue: 0,0:00:27.75,0:00:28.68,Default,,0,0,0,,of it yourself.
+Dialogue: 0,0:00:29.03,0:00:32.93,Default,,0,0,0,,After this lesson: Paste the\Nsource data and the AI's answer,
+Dialogue: 0,0:00:32.93,0:00:37.48,Default,,0,0,0,,and you get a table that gives a\Nrecalculation and a verdict (correct /
+Dialogue: 0,0:00:37.48,0:00:40.55,Default,,0,0,0,,wrong / cannot be confirmed)\Nfor each statement.
+Dialogue: 0,0:00:40.55,0:00:44.84,Default,,0,0,0,,You check the wrong items yourself\Nand keep a personal verification
+Dialogue: 0,0:00:44.84,0:00:46.37,Default,,0,0,0,,checklist you can reuse.
+Dialogue: 0,0:00:46.72,0:00:49.19,Default,,0,0,0,,First, a few key\Nterms. Hallucination:
+Dialogue: 0,0:00:49.19,0:00:52.76,Default,,0,0,0,,When an AI writes something\Nuntrue in a convincing way.
+Dialogue: 0,0:00:52.76,0:00:56.98,Default,,0,0,0,,Wrong numbers and unsupported\Nexplanations of causes are typical.
+Dialogue: 0,0:00:56.98,0:01:00.42,Default,,0,0,0,,Source data: A table or\Ndocument you know is correct.
+Dialogue: 0,0:01:00.42,0:01:04.32,Default,,0,0,0,,You check the AI's answer against\Nit. Month-on-month change:
+Dialogue: 0,0:01:04.32,0:01:08.09,Default,,0,0,0,,How much this month rose or\Nfell compared with last month:
+Dialogue: 0,0:01:08.09,0:01:10.62,Default,,0,0,0,,(this month - last\Nmonth) / last month.
+Dialogue: 0,0:01:10.97,0:01:14.97,Default,,0,0,0,,Here are 3 key points. Recalculate\Nnumbers from the source data.
+Dialogue: 0,0:01:14.97,0:01:19.35,Default,,0,0,0,,Asking the AI "Is this right?" is\Nnot a check For any explanation of a
+Dialogue: 0,0:01:19.35,0:01:19.72,Default,,0,0,0,,cause,
+Dialogue: 0,0:01:19.72,0:01:24.16,Default,,0,0,0,,find the row in the source data that\Nsupports it Run the check in a new
+Dialogue: 0,0:01:24.16,0:01:28.16,Default,,0,0,0,,chat, and let a person make the\Nfinal call using the source data
+Dialogue: 0,0:01:28.51,0:01:31.89,Default,,0,0,0,,You'll use Any one of\NChatGPT, Claude or Gemini,
+Dialogue: 0,0:01:31.89,0:01:34.91,Default,,0,0,0,,Excel or Google Sheets\N(for recalculation).
+Dialogue: 0,0:01:34.91,0:01:39.26,Default,,0,0,0,,Can be completed on a free plan\N(run the check in a new chat).
+Dialogue: 0,0:01:39.61,0:01:44.94,Default,,0,0,0,,Now, step by step. Step 1. Open the\Nsample monthly P&L. In the web app,
+Dialogue: 0,0:01:44.94,0:01:50.19,Default,,0,0,0,,open monthly_pl_2026.csv from Sample\Nfiles and copy the header and the
+Dialogue: 0,0:01:50.19,0:01:54.09,Default,,0,0,0,,September and October rows\N(fictional data). Step 2.
+Dialogue: 0,0:01:54.09,0:01:57.99,Default,,0,0,0,,Open ACC-010 in the web app\Nand fill in both fields.
+Dialogue: 0,0:01:57.99,0:02:03.24,Default,,0,0,0,,Put the three copied rows in Source\Ndata and the input example text as
+Dialogue: 0,0:02:03.24,0:02:06.91,Default,,0,0,0,,the AI answer to check.\NStep 3. Build the prompt,
+Dialogue: 0,0:02:06.91,0:02:09.46,Default,,0,0,0,,copy it and send it in a new chat.
+Dialogue: 0,0:02:09.46,0:02:14.94,Default,,0,0,0,,Open a new chat so the earlier\Nconversation does not influence the check.
+Dialogue: 0,0:02:15.29,0:02:18.49,Default,,0,0,0,,Step 4. Recalculate the\Nrows marked wrong yourself.
+Dialogue: 0,0:02:18.49,0:02:22.13,Default,,0,0,0,,Work out the growth rate and\Nthe fall in operating profit,
+Dialogue: 0,0:02:22.13,0:02:25.64,Default,,0,0,0,,and check in the source whether\Npayroll went up. Step 5.
+Dialogue: 0,0:02:25.64,0:02:28.60,Default,,0,0,0,,Write and save your own\Nverification checklist.
+Dialogue: 0,0:02:28.60,0:02:32.99,Default,,0,0,0,,Sum up what you checked today in\Nfive items or fewer and keep it where
+Dialogue: 0,0:02:32.99,0:02:35.00,Default,,0,0,0,,you see it before using AI text.
+Dialogue: 0,0:02:35.35,0:02:38.80,Default,,0,0,0,,Here is the actual prompt\Nand an example of the output.
+Dialogue: 0,0:02:38.80,0:02:42.13,Default,,0,0,0,,Just copy the prompt, paste\Nit into the AI, and send.
+Dialogue: 0,0:02:42.48,0:02:51.33,Default,,0,0,0,,Never use the AI's answer as\Nis. Here are 5 things to check.
+Dialogue: 0,0:02:51.33,0:02:59.14,Default,,0,0,0,,Revenue rose 6.25%\N((93,500.00-88,000.00)/88,000.00),
+Dialogue: 0,0:02:59.14,0:03:09.32,Default,,0,0,0,,not 7.2% Operating profit fell\N4,605.00 (5,100.00-495.00) Payroll was
+Dialogue: 0,0:03:09.32,0:03:13.00,Default,,0,0,0,,19,000.00 in both months,
+Dialogue: 0,0:03:13.00,0:03:23.33,Default,,0,0,0,,so it was not the cause Advertising\Nrose from 2,200.00 to 6,100.00 (up
+Dialogue: 0,0:03:23.33,0:03:30.26,Default,,0,0,0,,3,900.00) I saved my own\Nverification checklist
+Dialogue: 0,0:03:30.61,0:03:32.94,Default,,0,0,0,,Common mistakes, and how to fix them.
+Dialogue: 0,0:03:32.94,0:03:36.91,Default,,0,0,0,,The payroll row was marked "cannot\Nbe confirmed". In that case:
+Dialogue: 0,0:03:36.91,0:03:39.81,Default,,0,0,0,,The source data is missing\Nthe payroll column.
+Dialogue: 0,0:03:39.81,0:03:43.28,Default,,0,0,0,,Paste the header and both\Nmonth rows again as they are.
+Dialogue: 0,0:03:43.28,0:03:46.93,Default,,0,0,0,,The AI's recalculation does\Nnot match yours. In that case:
+Dialogue: 0,0:03:46.93,0:03:51.41,Default,,0,0,0,,Trust your own calculation and send:\N"Recheck each formula one by one."
+Dialogue: 0,0:03:51.76,0:03:56.88,Default,,0,0,0,,One last important point. Do not enter\Nreal customer names, personal names,
+Dialogue: 0,0:03:56.88,0:03:59.89,Default,,0,0,0,,bank account numbers\Nor unpublished results.
+Dialogue: 0,0:03:59.89,0:04:03.10,Default,,0,0,0,,Always practice with the\Nfictional sample data,
+Dialogue: 0,0:04:03.10,0:04:07.48,Default,,0,0,0,,and check your company's AI policy\Nbefore using AI on real work.
+Dialogue: 0,0:04:07.83,0:04:11.82,Default,,0,0,0,,The practice data and prompts are\Nin the web app and the lesson PDF.
+Dialogue: 0,0:04:11.82,0:04:13.82,Default,,0,0,0,,When you've finished today's work,
+Dialogue: 0,0:04:13.82,0:04:16.87,Default,,0,0,0,,mark the lesson as done in\Nyour progress. Great job.

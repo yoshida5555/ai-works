@@ -1,0 +1,21 @@
+{
+ "id": "explainer-d07",
+ "lang": "en",
+ "title": "Day 7｜Checking AI output and preventing hallucinations (verify numbers and causes against the source)",
+ "caption": "Paste the source data and the AI's answer, and you get a table that gives a recalculation and a verdict (correct / wrong / cannot be confirmed) for each statement. You check the wrong items yourself and keep a personal verification checklist you can reuse.",
+ "hashtags": [],
+ "cta": "",
+ "target": "",
+ "purpose": "Lesson explainer",
+ "hypothesis": "",
+ "credit": "Voice: Kokoro-82M (Apache-2.0)",
+ "video": "video-factory/renders/en/explainer-d07.mp4",
+ "thumbnail": "video-factory/renders/en/explainer-d07.jpg",
+ "publish_status": "not_published (requires owner approval: APPROVALS.json A-004)",
+ "platforms": [
+  "YouTube Shorts",
+  "Instagram",
+  "TikTok",
+  "LinkedIn"
+ ]
+}

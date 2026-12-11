@@ -307,6 +307,41 @@ class TestDay6(unittest.TestCase):
             self.assertIn("10-28" if lang == "en" else "10/28", P["ACC-013"]["output_example"])
 
 
+class TestDay7(unittest.TestCase):
+    """Day 7 教材（AI出力の検証）のチェックリストの数値を、サンプルの月次損益（9月・10月）から再計算した値と照合する。"""
+    def test_lesson_day7(self):
+        for lang in LANGS:
+            l = next(x for x in C.bundle(lang)["lessons"] if x["day"] == 7)
+            self.assertEqual(l["main_prompt"], "ACC-010")
+            self.assertIn("monthly_pl_2026.csv", l["sample_data"])
+            rows = list(csv.reader(open(ROOT / "sample-data" / lang / "monthly_pl_2026.csv", encoding="utf-8-sig")))
+            head = rows[0]
+            sep = dict(zip(head, rows[6])); octo = dict(zip(head, rows[7]))
+            self.assertTrue(sep[head[0]].endswith("09") and octo[head[0]].endswith("10"))
+            col = lambda r, i: Decimal(r[head[i]])
+            sales_s, sales_o = col(sep, 1), col(octo, 1)
+            op_s, op_o = col(sep, 9), col(octo, 9)
+            pay_s, pay_o = col(sep, 4), col(octo, 4)
+            ad_s, ad_o = col(sep, 6), col(octo, 6)
+            txt = json.dumps(l["checklist"], ensure_ascii=False)
+            pct = ((sales_o - sales_s) / sales_s * 100).quantize(Decimal("0.01"))
+            self.assertEqual(str(pct), "6.25")
+            self.assertIn("6.25%", txt)
+            for v in (sales_s, sales_o, op_s, op_o, op_s - op_o, pay_s, ad_s, ad_o, ad_o - ad_s):
+                self.assertIn(fmt(v, lang), txt, f"{lang} {v}")
+            self.assertEqual(pay_s, pay_o, "人件費は9月・10月で同額（「人件費が原因」は誤り）")
+            self.assertGreater(col(octo, 2), col(sep, 2), "売上原価は増加")
+            # 営業利益の減少 = 売上総利益の減少 + 販管費の増加
+            self.assertEqual(op_s - op_o, (col(sep, 3) - col(octo, 3)) + (col(octo, 8) - col(sep, 8)))
+            # ACC-010 の入力例（検証対象のAI回答）と同じ数値を扱う
+            P = {p["id"]: p for p in C.bundle(lang)["prompts"]}
+            ex = P["ACC-010"]["input_example"]
+            self.assertIn("7.2%", ex["output"])
+            self.assertIn(fmt(sales_o, lang) if lang == "en" else "935万円", ex["output"])
+            self.assertTrue(l["expert_review"]["required"])
+            self.assertEqual(l["expert_review"]["status"], "pending")
+
+
 class TestLessons(unittest.TestCase):
     def test_lessons_complete(self):
         for lang in LANGS:
