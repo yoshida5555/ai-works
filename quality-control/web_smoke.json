@@ -85,6 +85,46 @@
    true
   ],
   [
+   "ja/pc export file content",
+   true
+  ],
+  [
+   "ja/pc reset asks in-page first",
+   true
+  ],
+  [
+   "ja/pc reset cancel keeps data",
+   true
+  ],
+  [
+   "ja/pc reset clears record",
+   true
+  ],
+  [
+   "ja/pc bad file rejected, nothing changed",
+   true
+  ],
+  [
+   "ja/pc import restores record",
+   true
+  ],
+  [
+   "ja/pc re-import does not duplicate",
+   true
+  ],
+  [
+   "ja/pc import ignores unlock/logs, skips invalid items",
+   true
+  ],
+  [
+   "ja/pc paid lesson still locked after import",
+   true
+  ],
+  [
+   "ja/pc my-data page no overflow / no network / no JS errors",
+   true
+  ],
+  [
    "ja/pc LP no overflow",
    true
   ],
@@ -174,6 +214,46 @@
   ],
   [
    "ja/mobile no JS errors",
+   true
+  ],
+  [
+   "ja/mobile export file content",
+   true
+  ],
+  [
+   "ja/mobile reset asks in-page first",
+   true
+  ],
+  [
+   "ja/mobile reset cancel keeps data",
+   true
+  ],
+  [
+   "ja/mobile reset clears record",
+   true
+  ],
+  [
+   "ja/mobile bad file rejected, nothing changed",
+   true
+  ],
+  [
+   "ja/mobile import restores record",
+   true
+  ],
+  [
+   "ja/mobile re-import does not duplicate",
+   true
+  ],
+  [
+   "ja/mobile import ignores unlock/logs, skips invalid items",
+   true
+  ],
+  [
+   "ja/mobile paid lesson still locked after import",
+   true
+  ],
+  [
+   "ja/mobile my-data page no overflow / no network / no JS errors",
    true
   ],
   [
@@ -269,6 +349,46 @@
    true
   ],
   [
+   "en/pc export file content",
+   true
+  ],
+  [
+   "en/pc reset asks in-page first",
+   true
+  ],
+  [
+   "en/pc reset cancel keeps data",
+   true
+  ],
+  [
+   "en/pc reset clears record",
+   true
+  ],
+  [
+   "en/pc bad file rejected, nothing changed",
+   true
+  ],
+  [
+   "en/pc import restores record",
+   true
+  ],
+  [
+   "en/pc re-import does not duplicate",
+   true
+  ],
+  [
+   "en/pc import ignores unlock/logs, skips invalid items",
+   true
+  ],
+  [
+   "en/pc paid lesson still locked after import",
+   true
+  ],
+  [
+   "en/pc my-data page no overflow / no network / no JS errors",
+   true
+  ],
+  [
    "en/pc LP no overflow",
    true
   ],
@@ -358,6 +478,46 @@
   ],
   [
    "en/mobile no JS errors",
+   true
+  ],
+  [
+   "en/mobile export file content",
+   true
+  ],
+  [
+   "en/mobile reset asks in-page first",
+   true
+  ],
+  [
+   "en/mobile reset cancel keeps data",
+   true
+  ],
+  [
+   "en/mobile reset clears record",
+   true
+  ],
+  [
+   "en/mobile bad file rejected, nothing changed",
+   true
+  ],
+  [
+   "en/mobile import restores record",
+   true
+  ],
+  [
+   "en/mobile re-import does not duplicate",
+   true
+  ],
+  [
+   "en/mobile import ignores unlock/logs, skips invalid items",
+   true
+  ],
+  [
+   "en/mobile paid lesson still locked after import",
+   true
+  ],
+  [
+   "en/mobile my-data page no overflow / no network / no JS errors",
    true
   ],
   [

@@ -24,7 +24,13 @@
       lang_label: "言語", min: "分", day: "Day", buy: "購入（準備中）", openlp: "商品案内を見る", sample_dl: "ダウンロード", noresult: "該当するプロンプトがありません。",
       data_title: "データの扱い", consent: "利用状況の匿名集計に協力する（件数のみ。検索語・ご意見の本文・端末IDは含みません）",
       not_connected: "現在は送信先が未接続のため、どの情報も外部へ送信されません（この端末にだけ保存されます）。", connected: "同意した場合だけ、1日1回、下の内容を送信します。",
-      preview: "送信される内容を見る", fb_share: "このご意見を匿名で送る（メールアドレス・電話番号・URL・長い数字は自動で伏せ字になります）", fb_noid: "お名前・会社名・顧客情報は書かないでください。"
+      preview: "送信される内容を見る", fb_share: "このご意見を匿名で送る（メールアドレス・電話番号・URL・長い数字は自動で伏せ字になります）", fb_noid: "お名前・会社名・顧客情報は書かないでください。",
+      mydata: "学習データ", md_intro: "学習の記録はこの端末のブラウザにだけ保存されています。機種変更・ブラウザの履歴削除の前に「書き出す」でファイルに保存し、新しい端末で「読み込む」と続きから再開できます。",
+      md_has: "この端末の記録", md_fb: "ご意見", md_export: "ファイルに書き出す", md_import: "ファイルから読み込む",
+      md_import_note: "読み込むと今の記録に追加されます（完了済み・お気に入りは消えません）。購入状態・利用状況ログ・同意設定は読み込みません。",
+      md_ok: "読み込みました：完了 {p} 件・お気に入り {f} 件・ご意見 {b} 件を追加しました。", md_bad: "読み込めませんでした。AI WORKS で書き出したファイル（.json）を選んでください。この端末の記録は変更していません。",
+      md_skip: "（不明な項目 {n} 件は読み飛ばしました）", md_reset: "この端末の記録を消す", md_reset_q: "完了・お気に入り・ご意見・利用状況ログを消します。先に書き出すことをおすすめします。本当に消しますか？",
+      md_reset_yes: "消す", md_reset_no: "やめる", md_reset_done: "この端末の記録を消しました。", md_file_note: "書き出したファイルにはご意見の本文が含まれます。他人に送らないでください。"
     },
     en: {
       brand: "AI WORKS", tagline: "No AI expertise needed. Copy, paste, get the work done.", home: "Home", prompts: "Prompts", course: "28-day course",
@@ -43,7 +49,13 @@
       lang_label: "Language", min: "min", day: "Day", buy: "Buy (coming soon)", openlp: "See the product page", sample_dl: "Download", noresult: "No prompts found.",
       data_title: "How your data is handled", consent: "Help us with anonymous usage counts (counts only; no search words, feedback text or device ID)",
       not_connected: "No destination is connected yet, so nothing is sent anywhere (data stays on this device only).", connected: "Only if you agree, the content below is sent once a day.",
-      preview: "See exactly what would be sent", fb_share: "Send this feedback anonymously (emails, phone numbers, URLs and long numbers are masked automatically)", fb_noid: "Please do not include names, company names or client details."
+      preview: "See exactly what would be sent", fb_share: "Send this feedback anonymously (emails, phone numbers, URLs and long numbers are masked automatically)", fb_noid: "Please do not include names, company names or client details.",
+      mydata: "My data", md_intro: "Your learning record is saved only in this browser on this device. Before changing devices or clearing your browser history, use Export to save it to a file, then Import it on the new device to continue where you left off.",
+      md_has: "Saved on this device", md_fb: "Feedback", md_export: "Export to a file", md_import: "Import from a file",
+      md_import_note: "Importing adds to your current record (finished days and favorites are kept). Purchase status, usage logs and consent settings are never imported.",
+      md_ok: "Imported: added {p} finished days, {f} favorites and {b} feedback notes.", md_bad: "Could not import. Please choose a file (.json) exported from AI WORKS. Nothing on this device was changed.",
+      md_skip: "({n} unknown items were skipped)", md_reset: "Delete the record on this device", md_reset_q: "This deletes finished days, favorites, feedback and usage logs. We recommend exporting first. Delete now?",
+      md_reset_yes: "Delete", md_reset_no: "Cancel", md_reset_done: "The record on this device was deleted.", md_file_note: "The exported file includes your feedback text. Do not send it to other people."
     }
   };
   const T = UI[LANG] || UI.en;
@@ -90,7 +102,7 @@
   // ---- 画面 ----
   function nav() {
     const r = location.hash || "#/";
-    const items = [["#/", T.home], ["#/prompts", T.prompts], ["#/course", T.course], ["#/samples", T.samples], ["#/favorites", T.favorites], ["#/feedback", T.feedback]];
+    const items = [["#/", T.home], ["#/prompts", T.prompts], ["#/course", T.course], ["#/samples", T.samples], ["#/favorites", T.favorites], ["#/feedback", T.feedback], ["#/mydata", T.mydata]];
     const langs = D.langs.map((l) => `<a href="../${l.code}/${location.hash}" hreflang="${l.code}" ${l.code === LANG ? 'aria-current="true"' : ""}>${esc(l.name)}</a>`).join(" ");
     return `<header><a class="logo" href="#/">${T.brand}</a><nav>${items.map(([h, t]) => `<a href="${h}" ${r.startsWith(h) && (h !== "#/" || r === "#/") ? 'class="on"' : ""}>${t}</a>`).join("")}</nav><div class="langs" aria-label="${T.lang_label}">${langs}</div></header>`;
   }
@@ -244,6 +256,77 @@
       track("feedback"); $("#fbt").value = ""; $("#fbshare").checked = false; alertBox(T.fb_saved); preview();
     };
   }
+  // ---- T-017 学習データの書き出し・読み込み・消去（端末内だけで完結。通信なし） ----
+  // 書き出すもの：進捗・お気に入り・ご意見。購入状態（unlock）・利用ログ・同意は対象外（読み込みでも無視）
+  const BK_SCHEMA = "aiw-backup/1", MAX_DAY = 28, MAX_FB = 500, MAX_FB_LEN = 4000;
+  function exportData() {
+    return { schema: BK_SCHEMA, exported_at: new Date().toISOString(), lang: LANG, progress: prog(), favorites: favs(), feedback: store.get("feedback", []) };
+  }
+  // 検査してから取り込む。1つでも形が違えば何も変更しない（null を返す）。中身の個別要素は不正なら読み飛ばす
+  function importData(obj) {
+    if (!obj || typeof obj !== "object" || Array.isArray(obj) || obj.schema !== BK_SCHEMA) return null;
+    const pr = obj.progress == null ? {} : obj.progress, fv = obj.favorites == null ? [] : obj.favorites, fb = obj.feedback == null ? [] : obj.feedback;
+    if (typeof pr !== "object" || Array.isArray(pr) || !Array.isArray(fv) || !Array.isArray(fb)) return null;
+    const ids = new Set(D.prompts.map((p) => p.id));
+    let skipped = 0;
+    const p = prog(), f = favs(), cur = store.get("feedback", []), seen = new Set(cur.map((x) => x.t + "|" + x.text));
+    const add = { p: 0, f: 0, b: 0 };
+    Object.keys(pr).forEach((k) => {
+      const d = Number(k);
+      if (!(Number.isInteger(d) && d >= 1 && d <= MAX_DAY && String(d) === k) || typeof pr[k] !== "boolean") { skipped++; return; }
+      if (pr[k] && !p[d]) { p[d] = true; add.p++; }
+    });
+    fv.forEach((id) => { if (typeof id !== "string" || !ids.has(id)) { skipped++; return; } if (!f.includes(id)) { f.push(id); add.f++; } });
+    fb.slice(0, MAX_FB).forEach((x) => {
+      if (!x || typeof x.text !== "string" || !x.text.trim() || x.text.length > MAX_FB_LEN || typeof x.t !== "string" || isNaN(Date.parse(x.t))) { skipped++; return; }
+      const key = x.t + "|" + x.text;
+      if (seen.has(key)) return;
+      seen.add(key); cur.push({ t: x.t, lang: typeof x.lang === "string" ? x.lang.slice(0, 8) : LANG, text: x.text, share: false }); add.b++;
+    });
+    skipped += Math.max(0, fb.length - MAX_FB);
+    store.set("progress", p); store.set("fav", f); store.set("feedback", cur);
+    track("import", { added: add.p + add.f + add.b });
+    return { ...add, skipped };
+  }
+  function resetData() { ["progress", "fav", "feedback", "events", "sent_until"].forEach((k) => { try { localStorage.removeItem("aiw:" + k); } catch (e) { /* ignore */ } }); }
+  function myDataView() {
+    const p = prog(), done = Object.keys(p).filter((k) => p[k]).length;
+    return `<h1>${T.mydata}</h1><p>${T.md_intro}</p>
+      <dl class="meta" id="mdCounts"><dt>${T.md_has}</dt><dd>${T.progress} ${done} / ${MAX_DAY} ・ ${T.favorites} ${favs().length} ・ ${T.md_fb} ${store.get("feedback", []).length}</dd></dl>
+      <p><button class="btn" id="mdExport">${T.md_export}</button></p><p class="muted">${T.md_file_note}</p>
+      <h2>${T.md_import}</h2><p class="muted">${T.md_import_note}</p>
+      <label class="btn ghost" for="mdFile">${T.md_import}</label><input type="file" id="mdFile" accept="application/json,.json" class="vh">
+      <p id="mdMsg" role="status" aria-live="polite"></p>
+      <h2>${T.md_reset}</h2><p><button class="btn ghost" id="mdReset">${T.md_reset}</button></p>
+      <div id="mdConfirm" class="notice" hidden><p>${T.md_reset_q}</p><button class="btn" id="mdResetYes">${T.md_reset_yes}</button> <button class="btn ghost" id="mdResetNo">${T.md_reset_no}</button></div>`;
+  }
+  function bindMyData() {
+    const msg = (t, ok) => { const m = $("#mdMsg"); m.textContent = t; m.className = ok ? "res ok" : "res ng"; };
+    $("#mdExport").onclick = () => {
+      const blob = new Blob([JSON.stringify(exportData(), null, 1)], { type: "application/json" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+      a.download = `aiworks-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      track("export");
+    };
+    $("#mdFile").onchange = (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (file.size > 2 * 1024 * 1024) { msg(T.md_bad, false); return; }
+      const rd = new FileReader();
+      rd.onload = () => {
+        let r = null;
+        try { r = importData(JSON.parse(rd.result)); } catch (err) { r = null; }
+        const keep = r ? T.md_ok.replace("{p}", r.p).replace("{f}", r.f).replace("{b}", r.b) + (r.skipped ? " " + T.md_skip.replace("{n}", r.skipped) : "") : T.md_bad;
+        if (r) { route(); }
+        msg(keep, !!r);
+      };
+      rd.readAsText(file);
+    };
+    $("#mdReset").onclick = () => { $("#mdConfirm").hidden = false; $("#mdResetYes").focus(); };
+    $("#mdResetNo").onclick = () => { $("#mdConfirm").hidden = true; $("#mdReset").focus(); };
+    $("#mdResetYes").onclick = () => { resetData(); route(); msg(T.md_reset_done, true); };
+  }
   function route() {
     const h = location.hash || "#/";
     const [path, qs] = h.slice(1).split("?");
@@ -258,6 +341,7 @@
     else if (parts[0] === "samples") html = samplesView();
     else if (parts[0] === "favorites") html = favView();
     else if (parts[0] === "feedback") html = fbView();
+    else if (parts[0] === "mydata") html = myDataView();
     else html = home();
     $("#app").innerHTML = nav() + `<main>${html}</main><footer>${esc(D.footer)}</footer>`;
     track("page", { path: path || "/" });
@@ -273,6 +357,7 @@
       if (ne && ne.tagName === "INPUT") { ne.focus(); try { ne.setSelectionRange(pos, pos); } catch (e) { /* ignore */ } }
     }));
     if (parts[0] === "feedback") bindFeedback();
+    if (parts[0] === "mydata") bindMyData();
     window.scrollTo(0, 0);
   }
   if (new URLSearchParams(location.search).get("demo") === "1") store.set("unlock", true); // QA 用（本番の購入判定はサーバー側で実装予定）

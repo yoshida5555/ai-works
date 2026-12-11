@@ -8,24 +8,28 @@
   "en": [
    3,
    4,
-   5
+   5,
+   6
   ],
   "ja": [
    3,
    4,
-   5
+   5,
+   6
   ]
  },
  "paid_videos_excluded": {
   "en": [
    "explainer-d03",
    "explainer-d04",
-   "explainer-d05"
+   "explainer-d05",
+   "explainer-d06"
   ],
   "ja": [
    "explainer-d03",
    "explainer-d04",
-   "explainer-d05"
+   "explainer-d05",
+   "explainer-d06"
   ]
  },
  "paid_prompts_visible": {
@@ -59,7 +63,7 @@
   ]
  },
  "files": 78,
- "size_mb": 45.0,
+ "size_mb": 45.1,
  "largest": [
   {
    "path": "web-app/media/ja/explainer-d02.mp4",
@@ -71,7 +75,7 @@
   },
   {
    "path": "web-app/media/en/explainer-d02.mp4",
-   "mb": 8.1
+   "mb": 8.2
   }
  ],
  "broken_links": [],

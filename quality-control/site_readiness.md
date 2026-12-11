@@ -3,9 +3,9 @@
 自動生成：`python3 scripts/build_site.py`。このファイルは公開を意味しません。
 
 - 技術チェック：合格（壊れたリンク 0 / サイト外リンク 0 / 非公開ファイル混入 0）
-- 容量：45.0 MB・78 ファイル（上限 1GB／1ファイル 50MB 目安）
-- 有料 Day の本文を除外：{'en': [3, 4, 5], 'ja': [3, 4, 5]}
-- 有料 Day の解説動画を除外：{'en': ['explainer-d03', 'explainer-d04', 'explainer-d05'], 'ja': ['explainer-d03', 'explainer-d04', 'explainer-d05']}
+- 容量：45.1 MB・78 ファイル（上限 1GB／1ファイル 50MB 目安）
+- 有料 Day の本文を除外：{'en': [3, 4, 5, 6], 'ja': [3, 4, 5, 6]}
+- 有料 Day の解説動画を除外：{'en': ['explainer-d03', 'explainer-d04', 'explainer-d05', 'explainer-d06'], 'ja': ['explainer-d03', 'explainer-d04', 'explainer-d05', 'explainer-d06']}
 - 有料プロンプトの本文を除外（D-2026-12-09-01）：{'en': ['ACC-011', 'ACC-012', 'ACC-013', 'ACC-014', 'ACC-015', 'ACC-016', 'ACC-017', 'ACC-018', 'ACC-019', 'ACC-020'], 'ja': ['ACC-011', 'ACC-012', 'ACC-013', 'ACC-014', 'ACC-015', 'ACC-016', 'ACC-017', 'ACC-018', 'ACC-019', 'ACC-020']}／本文が残っている有料プロンプト：{'en': [], 'ja': []}
 - 公開前に必要な承認（未承認）：A-002, A-005, A-006, A-007
 

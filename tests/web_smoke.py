@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Webアプリ・LPのスモークテスト（実ブラウザ）。PC と スマートフォン幅で主要機能を確認する。"""
-import json, os, subprocess, sys
+import json, os, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
@@ -69,6 +69,45 @@ with sync_playwright() as p:
             pg.reload(); pg.wait_for_selector("#consent")
             check(f"{lang}/{tag} no network while endpoint unset", not net)
             check(f"{lang}/{tag} no JS errors", not js_err)
+            # ---- T-017 学習データの書き出し・読み込み・消去（端末内で完結・購入状態は読み込まない） ----
+            tmp = Path(tempfile.mkdtemp(prefix="aiw-md-"))
+            pg.goto(base + "#/mydata"); pg.wait_for_selector("#mdExport")
+            with pg.expect_download() as dl:
+                pg.click("#mdExport")
+            bk_path = tmp / "backup.json"; dl.value.save_as(str(bk_path))
+            bk = json.loads(bk_path.read_text(encoding="utf-8"))
+            check(f"{lang}/{tag} export file content", bk.get("schema") == "aiw-backup/1" and bk["progress"].get("1") is True
+                  and "ACC-008" in bk["favorites"] and any(x["text"] == "TEST-FEEDBACK" for x in bk["feedback"])
+                  and set(bk) == {"schema", "exported_at", "lang", "progress", "favorites", "feedback"}
+                  and dl.value.suggested_filename.startswith("aiworks-backup-"))
+            pg.click("#mdReset")
+            check(f"{lang}/{tag} reset asks in-page first", pg.is_visible("#mdConfirm") and pg.evaluate("localStorage.getItem('aiw:progress')") is not None)
+            pg.click("#mdResetNo")
+            check(f"{lang}/{tag} reset cancel keeps data", not pg.is_visible("#mdConfirm") and pg.evaluate("localStorage.getItem('aiw:progress')") is not None)
+            pg.click("#mdReset"); pg.click("#mdResetYes"); pg.wait_for_timeout(100)
+            check(f"{lang}/{tag} reset clears record", pg.evaluate("['progress','fav','feedback'].every(k=>localStorage.getItem('aiw:'+k)===null) && JSON.parse(localStorage.getItem('aiw:events')||'[]').length<=1")
+                  and "0 / 28" in pg.inner_text("#mdCounts"))
+            bad = tmp / "bad.json"; bad.write_text("{not json", encoding="utf-8")
+            pg.set_input_files("#mdFile", str(bad)); pg.wait_for_timeout(150)
+            check(f"{lang}/{tag} bad file rejected, nothing changed", "ng" in (pg.get_attribute("#mdMsg", "class") or "")
+                  and pg.evaluate("localStorage.getItem('aiw:progress')") is None)
+            pg.set_input_files("#mdFile", str(bk_path)); pg.wait_for_timeout(150)
+            check(f"{lang}/{tag} import restores record", "ok" in (pg.get_attribute("#mdMsg", "class") or "")
+                  and pg.evaluate("JSON.parse(localStorage.getItem('aiw:progress'))['1']===true && JSON.parse(localStorage.getItem('aiw:fav')).includes('ACC-008')")
+                  and pg.evaluate("JSON.parse(localStorage.getItem('aiw:feedback')).some(x=>x.text==='TEST-FEEDBACK' && x.share===false)"))
+            pg.set_input_files("#mdFile", str(bk_path)); pg.wait_for_timeout(150)
+            check(f"{lang}/{tag} re-import does not duplicate", pg.evaluate("JSON.parse(localStorage.getItem('aiw:feedback')).filter(x=>x.text==='TEST-FEEDBACK').length===1"))
+            evil = tmp / "evil.json"
+            evil.write_text(json.dumps({"schema": "aiw-backup/1", "unlock": True, "events": [{"ev": "x"}], "progress": {"3": True, "99": True, "2": "yes"},
+                                        "favorites": ["ACC-001", "<img src=x onerror=alert(1)>"], "feedback": [{"t": "bad", "text": "x"}]}), encoding="utf-8")
+            pg.set_input_files("#mdFile", str(evil)); pg.wait_for_timeout(150)
+            check(f"{lang}/{tag} import ignores unlock/logs, skips invalid items", pg.evaluate("localStorage.getItem('aiw:unlock')") is None
+                  and pg.evaluate("JSON.parse(localStorage.getItem('aiw:progress'))['3']===true && !('99' in JSON.parse(localStorage.getItem('aiw:progress')))")
+                  and pg.evaluate("!JSON.parse(localStorage.getItem('aiw:fav')).some(x=>x.includes('<'))") and "4" in pg.inner_text("#mdMsg"))
+            pg.goto(base + "#/lesson/3"); pg.wait_for_timeout(100)
+            check(f"{lang}/{tag} paid lesson still locked after import", pg.locator("#quiz").count() == 0)
+            check(f"{lang}/{tag} my-data page no overflow / no network / no JS errors", not net and not js_err
+                  and (pg.goto(base + "#/mydata") or True) and pg.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
             lp = (ROOT / "landing-page" / lang / "index.html").as_uri()
             pg.goto(lp); pg.wait_for_timeout(100)
             check(f"{lang}/{tag} LP no overflow", pg.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
