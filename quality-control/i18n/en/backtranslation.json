@@ -607,6 +607,39 @@
    "loc_hash": "5ddbd1d74fd0"
   },
   {
+   "id": "ACC28-D06",
+   "field": "title",
+   "back": "会計データの整理（銀行明細の一貫しない摘要をきれいにする）",
+   "verdict": "match",
+   "note": "「表記ゆれをそろえる」＝inconsistent を整える、で意味一致",
+   "checked": "2026-12-11",
+   "checked_by": "Claude（qc ジョブ）",
+   "ja_hash": "eaf32f6ae7ec",
+   "loc_hash": "e942aa7351bd"
+  },
+  {
+   "id": "ACC28-D06",
+   "field": "problem",
+   "back": "銀行明細の摘要が略されていたり表記が一貫していなかったりするため、顧客ごとに合計したり請求書と突き合わせたりできない。",
+   "verdict": "adapted",
+   "note": "「半角カナ」は日本固有の表記問題のため英語版では『表記が一貫しない』に一般化（意図的な現地化）。取引先→customer は入金照合の文脈で妥当",
+   "checked": "2026-12-11",
+   "checked_by": "Claude（qc ジョブ）",
+   "ja_hash": "505cee2e1aa5",
+   "loc_hash": "590ef403f916"
+  },
+  {
+   "id": "ACC28-D06",
+   "field": "deliverable",
+   "back": "整形済みの取引データ",
+   "verdict": "match",
+   "note": "",
+   "checked": "2026-12-11",
+   "checked_by": "Claude（qc ジョブ）",
+   "ja_hash": "2918ca6e6a81",
+   "loc_hash": "b0e5891ed041"
+  },
+  {
    "id": "landing.json",
    "field": "hero.lead",
    "back": "AIの知識は不要。プロンプトをコピーして普段使っているAIに貼り付け、前月比コメント・手順書・銀行残高照合を下書き。1日5〜15分、架空データで安全に練習",

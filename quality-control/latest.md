@@ -1,4 +1,4 @@
-# 品質検査レポート（2026-12-10 11:53 JST）
+# 品質検査レポート（2026-12-11 11:50 JST）
 
 自動検査の総合判定：**合格**
 
@@ -7,24 +7,28 @@
 |---|---|---|
 | unit_tests（構造・数値照合・禁止事項） | ✅ | OK |
 | translation_qa_en（プレースホルダー・数値・未翻訳・文字化け） | ✅ | [] |
-| web_smoke（PC/スマホ・主要機能） | ✅ | 85/85 passed; failed=[] |
-| backtranslation_en（逆翻訳による意味チェック） | ✅ | checked 56/56; stale=0; missing=0; needs_fix=0 |
+| web_smoke（PC/スマホ・主要機能） | ✅ | 119/119 passed; failed=[] |
+| backtranslation_en（逆翻訳による意味チェック） | ✅ | checked 59/59; stale=0; missing=0; needs_fix=0 |
 | field_test_log（実地検証の記録様式） | ✅ | OK |
 
 ## 動画
 | ID | 言語 | 判定 | 尺(秒) | 制作時間(秒) | 不合格項目 |
 |---|---|---|---|---|---|
 | explainer-d01 | ja | passed | 276.58 | 93.05 |  |
-| explainer-d02 | ja | passed | 302.12 | 106.69 |  |
+| explainer-d02 | ja | passed | 302.47 | 109.75 |  |
 | explainer-d03 | ja | passed | 235.58 | 81.33 |  |
 | explainer-d04 | ja | passed | 291.56 | 108.17 |  |
+| explainer-d05 | ja | passed | 317.18 | 89.7 |  |
+| explainer-d06 | ja | passed | 282.22 | 78.86 |  |
 | short-d01 | ja | passed | 42.27 | 17.7 |  |
 | short-d02 | ja | passed | 46.01 | 19.01 |  |
 | short-d03 | ja | passed | 37.61 | 16.56 |  |
 | explainer-d01 | en | passed | 227.96 | 135.02 |  |
-| explainer-d02 | en | passed | 241.79 | 141.95 |  |
+| explainer-d02 | en | passed | 242.13 | 143.67 |  |
 | explainer-d03 | en | passed | 194.96 | 118.9 |  |
 | explainer-d04 | en | passed | 247.2 | 129.65 |  |
+| explainer-d05 | en | passed | 268.25 | 127.32 |  |
+| explainer-d06 | en | passed | 256.75 | 123.21 |  |
 | short-d01 | en | passed | 31.86 | 24.19 |  |
 | short-d02 | en | passed | 37.54 | 26.04 |  |
 | short-d03 | en | passed | 34.42 | 23.27 |  |

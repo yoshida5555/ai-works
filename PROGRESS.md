@@ -35,3 +35,4 @@
 - 2026-12-11 00:20 JST `video` → **failed** 動画再生成4本中3本合格（ja/en explainer-d02、en explainer-d05）、ja explainer-d05 は尺超過(350.6秒>330秒)で不合格→T-016追加
 - 2026-12-11 05:54 JST `research` → **succeeded** T-006 一次データ第3回：国別の生成AI利用率（Microsoft AI Diffusion 2026 Q1・Q2公表分、11か国）と推定利用者数の目安、スコア表のAI教育需要欄に補助指標として反映
 - 2026-12-11 07:06 JST `content` → **succeeded** Day 6 教材（銀行明細の表記ゆれ整形・日英、ACC-013連携、チェックリスト数値テスト追加）と T-016 修正（Day 5 文短縮で ja explainer-d05 317.2秒・合格、explainer-d06 ja/en も事前生成し合格）
+- 2026-12-11 11:50 JST `qc` → **succeeded** Day 6 の逆翻訳チェック3項目を記録（59/59・要修正0）。自動検査すべて合格（Webスモーク119/119、動画 ja/en explainer-d05・d06 合格）。Day 5・6 は会計判断を含まないため専門家レビュー対象外を確認、新規承認事項なし
