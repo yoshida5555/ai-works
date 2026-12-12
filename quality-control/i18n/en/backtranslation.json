@@ -640,6 +640,39 @@
    "loc_hash": "b0e5891ed041"
   },
   {
+   "id": "ACC28-D07",
+   "field": "title",
+   "back": "AI出力の確認とハルシネーションの防止（数字と原因を元データと照らして確かめる）",
+   "verdict": "match",
+   "note": "",
+   "checked": "2026-12-12",
+   "checked_by": "Claude（qc ジョブ）",
+   "ja_hash": "e4ccadb1f750",
+   "loc_hash": "6703691d2cf8"
+  },
+  {
+   "id": "ACC28-D07",
+   "field": "problem",
+   "back": "AIが書いた月次コメントはもっともらしく聞こえるが、その数字や説明が正しいかどうか判断できない。",
+   "verdict": "match",
+   "note": "原文『原因』を英語は explanations（説明）と訳出。月次コメント上の原因説明を指すため意味は一致",
+   "checked": "2026-12-12",
+   "checked_by": "Claude（qc ジョブ）",
+   "ja_hash": "f89ce3ecf0e2",
+   "loc_hash": "a9c49e08befc"
+  },
+  {
+   "id": "ACC28-D07",
+   "field": "deliverable",
+   "back": "自分用の検証チェックリスト",
+   "verdict": "match",
+   "note": "",
+   "checked": "2026-12-12",
+   "checked_by": "Claude（qc ジョブ）",
+   "ja_hash": "e27ac185d890",
+   "loc_hash": "6ab6f4823650"
+  },
+  {
    "id": "landing.json",
    "field": "hero.lead",
    "back": "AIの知識は不要。プロンプトをコピーして普段使っているAIに貼り付け、前月比コメント・手順書・銀行残高照合を下書き。1日5〜15分、架空データで安全に練習",
