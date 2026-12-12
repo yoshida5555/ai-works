@@ -17,7 +17,13 @@ def numbers(s):
 def qa(lang):
     """マスターと言語版の機械的な整合性検査。数値は通貨換算（ja→en は 1/100）を考慮。"""
     issues = []
-    scale = {"en": 0.01}.get(lang, 1)
+    lc = C.locales()["locales"].get(lang, {})
+    # 金額の換算率（ja→en等は 1/100：架空の金額を現地の桁感にそろえる）と小数点記号（pt-BR・id は「1.210,00」）
+    scale = lc.get("amount_scale", {"en": 0.01}.get(lang, 1))
+    dec = lc.get("decimal_sep", ".")
+    def fmt(v):
+        t = f"{v:,.2f}" if scale != 1 else f"{int(v):,}"
+        return t.translate(str.maketrans(",.", ".,")) if dec == "," else t
     for rel, iid, m in C.master_units():
         loc = C.load_local(lang, rel, iid)
         if loc is None:
@@ -39,9 +45,14 @@ def qa(lang):
             # 金額（4桁以上）がスケール換算後に言語版に存在するか
             for n in re.findall(r"\d{1,3}(?:,\d{3})+", m["output_example"]):
                 v = int(n.replace(",", "")) * scale
-                cand = f"{v:,.2f}" if scale != 1 else f"{int(v):,}"
+                cand = fmt(v)
                 if cand not in r["output_example"] and not any(x.startswith(f"number_mismatch:{n}") for x in loc.get("_qa_ignore", [])):
                     issues.append({"id": iid, "check": "number_mismatch", "detail": f"{n} -> expected {cand}"})
+            # 率（%）は換算しない。小数点記号だけ置き換えて言語版に存在するか
+            for n in re.findall(r"\d+\.\d+(?=%)", m["output_example"]):
+                cand = n.replace(".", dec)
+                if cand not in r["output_example"]:
+                    issues.append({"id": iid, "check": "percent_mismatch", "detail": f"{n}% -> expected {cand}%"})
             ratio = len(r["output_example"]) / max(1, len(m["output_example"]))
             if lang != "ja" and not (0.8 <= ratio <= 4.0):
                 issues.append({"id": iid, "check": "length_ratio", "detail": round(ratio, 2)})

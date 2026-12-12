@@ -1,0 +1,244 @@
+[
+  {
+    "id": "ACC-001",
+    "title": "Clasifica tus tareas según cuánto puede ayudarte la IA",
+    "job": [
+      "Contador/a",
+      "Analista de finanzas"
+    ],
+    "task": "Inventario de tareas",
+    "category": "Fundamentos de IA",
+    "purpose": "Dividir tus tareas en «la IA hace el borrador / la IA solo ayuda / lo hace una persona» y elegir la primera tarea para probar",
+    "inputs": [
+      "Una lista de tus tareas (solo los nombres)"
+    ],
+    "plan": "Basta con el plan gratuito",
+    "form_fields": [
+      {
+        "key": "tasks",
+        "label": "Tus tareas (una por línea)",
+        "placeholder": "Ej.: Revisar rendiciones de gastos\nEmitir facturas a clientes"
+      },
+      {
+        "key": "role",
+        "label": "Tu puesto",
+        "options": [
+          "Contador/a",
+          "Analista de finanzas",
+          "Personal de un estudio contable",
+          "Dueño/a de negocio o independiente"
+        ]
+      }
+    ],
+    "template": "Eres un asesor que conoce tanto el trabajo contable como las herramientas de IA.\nSoy {{role}}. Clasifica las tareas de abajo en tres grupos según cómo conviene usar la IA generativa.\n\nA: la IA puede escribir el primer borrador (una persona lo revisa y lo termina)\nB: la IA solo ayuda a investigar u ordenar información\nC: lo hace una persona sin IA (decisiones, aprobaciones, trabajo muy confidencial)\n\n# Formato de salida\nUna tabla con estas columnas: Tarea | Grupo (A/B/C) | Motivo (máx. 12 palabras) | Información que puedes dar a la IA | Información que NO debes dar a la IA\nDespués de la tabla, elige UNA tarea para probar primero y explica por qué en dos líneas.\n\n# Reglas\n- Las decisiones contables o tributarias finales deben ir en el grupo C.\n- Si no estás seguro, escribe «por confirmar» en lugar de adivinar.\n\n# Mis tareas\n{{tasks}}",
+    "input_example": {
+      "role": "Contador/a",
+      "tasks": "Revisar rendiciones de gastos contra comprobantes\nEmitir y enviar facturas a clientes\nConciliar cobros de clientes con facturas pendientes\nPreparar el balance de comprobación mensual y comentarios frente al mes anterior\nPreparar pagos a proveedores (archivos de transferencia)\nResponder consultas del personal sobre reglas de gastos\nDecidir el tratamiento contable de operaciones nuevas\nRedactar preguntas para nuestro contador externo\nActualizar el registro de activos fijos\nPreparar el informe mensual para mi jefe"
+    },
+    "output_example": "| Tarea | Grupo | Motivo | Información que puedes dar | Información que NO debes dar |\n|---|---|---|---|---|\n| Revisar rendiciones de gastos | B | El cotejo debe revisarlo una persona | Texto general de la política | Nombres de empleados, datos bancarios |\n| Emitir facturas a clientes | A | Sirve para redactar correos de envío | Plantillas, ejemplos ficticios | Importes reales facturados |\n| Conciliar cobros de clientes | B | Puede sugerir coincidencias de nombres | Nombres de pagadores anonimizados | Extractos bancarios reales |\n| Comentarios mensuales del balance | A | Sirve para redactar comentarios | Totales por cuenta sin nombre de empresa | Resultados no publicados |\n| Pagos a proveedores | C | Los errores son costosos y difíciles de revertir | Ninguna | Cualquier archivo de pagos |\n| Consultas sobre reglas de gastos | A | Sirve para redactar respuestas | El texto de la política aplicable | Rendiciones individuales |\n| Tratamiento contable de operaciones nuevas | C | La decisión final es de personas y expertos | Solo un resumen del tema | Contratos |\n| Preguntas al contador externo | A | Sirve para ordenar las preguntas | Resumen anonimizado de la operación | Nombres de clientes, importes |\n| Registro de activos fijos | B | Las vidas útiles deben confirmarse | Clases generales de activos | El registro en sí |\n| Informe mensual para el jefe | A | Sirve para la estructura y la redacción | Cifras anonimizadas | Información de RR. HH. o no publicada |\n\nProbar primero: comentarios mensuales del balance frente al mes anterior.\nPor qué: se repite cada mes, toma tiempo y las cifras son fáciles de verificar.",
+    "verification": [
+      "Los pagos y las decisiones contables están en el grupo C",
+      "La columna «NO debes dar» incluye datos personales, datos bancarios y resultados no publicados",
+      "Los motivos coinciden con cómo funciona realmente tu empresa (la IA no conoce tus reglas internas)"
+    ],
+    "cautions": [
+      "Escribe solo los nombres de las tareas. No ingreses nombres reales de clientes ni importes.",
+      "La clasificación es orientativa. La política de IA de tu empresa siempre tiene prioridad."
+    ],
+    "verification_status": "Revisado en el entorno de producción (Claude). Aún no probado en las apps de consumo. Traducción de validación: sin revisión de hablante nativo",
+    "_source_hash": "ad5b2ea38271719f"
+  },
+  {
+    "id": "ACC-003",
+    "title": "Convierte tus notas en un procedimiento con puntos de uso de IA",
+    "job": [
+      "Contador/a",
+      "Analista de finanzas"
+    ],
+    "task": "Mapeo de procesos",
+    "category": "Flujo de trabajo",
+    "purpose": "Convertir un proceso que solo está en tu cabeza en un procedimiento que cualquiera pueda seguir, y marcar dónde ayuda la IA",
+    "inputs": [
+      "Notas sobre cómo haces el trabajo (viñetas está bien)",
+      "Problemas actuales"
+    ],
+    "plan": "Basta con el plan gratuito",
+    "form_fields": [
+      {
+        "key": "work",
+        "label": "Nombre del proceso",
+        "placeholder": "Ej.: Cierre mensual"
+      },
+      {
+        "key": "memo",
+        "label": "Cómo lo haces hoy (viñetas está bien)",
+        "placeholder": "Ej.: Día 1: descargar el extracto bancario en CSV..."
+      },
+      {
+        "key": "pain",
+        "label": "Problemas actuales",
+        "placeholder": "Ej.: los comentarios frente al mes anterior toman 2 horas"
+      }
+    ],
+    "template": "Eres un consultor que mejora procesos contables.\nConvierte las notas de abajo sobre «{{work}}» en un procedimiento que pueda seguir una persona recién contratada.\n\n# Formato de salida\n1. Tabla de procedimiento con columnas: N.º | Cuándo | Tarea | Herramientas | Tiempo (estimado) | Uso de IA (◎ la IA hace el borrador / ○ la IA ayuda / × sin IA) | Cómo usar la IA (una línea)\n2. Los 3 pasos donde la IA ayudaría más, y por qué\n3. Puntos que una persona siempre debe revisar (3 a 5)\n\n# Reglas\n- No agregues tareas que no estén en las notas. Pon cualquier idea adicional en una sección aparte llamada «Sugerencias».\n- Si las notas no indican un tiempo, escribe «desconocido».\n- Las aprobaciones, la ejecución de pagos y las decisiones contables finales deben ser ×.\n\n# Problemas actuales\n{{pain}}\n\n# Notas\n{{memo}}",
+    "input_example": {
+      "work": "Cierre mensual",
+      "memo": "(contenido de sample-data/es/monthly_close_memo.txt)",
+      "pain": "Los comentarios frente al mes anterior toman 2 horas cada mes y la conciliación de cobros toma 3 horas. El procedimiento solo está en mi cabeza"
+    },
+    "output_example": "1. Procedimiento\n| N.º | Cuándo | Tarea | Herramientas | Tiempo | Uso de IA | Cómo usar la IA |\n|---|---|---|---|---|---|---|\n| 1 | Día 1 | Descargar el extracto bancario en CSV | Banca en línea | desconocido | × | - |\n| 2 | Día 1 | Importar y registrar movimientos sin asignar | Software contable | desconocido | ○ | Sugerir cuentas a partir de la descripción |\n| 3 | Día 1 | Totalizar rendiciones de gastos y cotejar comprobantes | Excel, comprobantes | desconocido | ○ | Ayudar a escribir fórmulas |\n| 4 | Día 2 | Conciliar cobros de clientes | Extracto bancario, lista de facturas | 3 horas | ○ | Sugerir coincidencias entre pagador y cliente |\n| 5 | Día 2 | Registrar ventas desde facturas en PDF | Facturas en PDF | desconocido | ○ | Extraer los campos de la factura |\n| 6 | Día 3 | Comparar el balance con el mes anterior | Balance de comprobación | 2 horas (comentarios) | ◎ | Redactar comentarios de variaciones |\n| 7 | Día 3 | Enviar el informe al jefe por correo | Correo | desconocido | ◎ | Redactar el correo |\n| 8 | Día 4 | Responder preguntas, corregir y volver a ejecutar | Balance de comprobación | desconocido | ○ | Redactar respuestas |\n\n2. Los 3 principales\n1) Paso 6, comentarios: 2 horas cada mes, y la IA puede redactarlos a partir de las cifras\n2) Paso 4, conciliación: 3 horas, y la IA puede ayudar a armar una tabla de nombres de pagadores\n3) Paso 7, correo: se escribe desde cero cada mes, fácil de convertir en plantilla\n\n3. Revisar siempre\n- Que el resultado de la conciliación coincida con el saldo del software contable\n- Que las cifras de los comentarios coincidan con el balance de comprobación\n- El momento y el importe de las ventas registradas (decisión final del contador)\n\nSugerencias: guardar el procedimiento en una carpeta compartida y registrar el tiempo de cada paso",
+    "verification": [
+      "No se agregaron tareas que no estén en tus notas",
+      "Los tiempos coinciden con tus notas («desconocido» donde falten)",
+      "Las aprobaciones, los pagos y las decisiones contables están marcados con ×"
+    ],
+    "cautions": [
+      "Reemplaza los nombres de sistemas internos y de personas por palabras genéricas antes de ingresarlos."
+    ],
+    "verification_status": "Revisado en el entorno de producción (Claude). Aún no probado en las apps de consumo. Traducción de validación: sin revisión de hablante nativo",
+    "_source_hash": "2ee697ae045b0f6b"
+  },
+  {
+    "id": "ACC-008",
+    "title": "Escribe un correo cortés sobre un tema de dinero incómodo",
+    "job": [
+      "Contador/a",
+      "Administrativo/a"
+    ],
+    "task": "Redacción de correos",
+    "category": "Trabajo diario",
+    "purpose": "Redactar recordatorios de pago, pedidos de reemisión de documentos y solicitudes internas de papeles sin sonar descortés",
+    "inputs": [
+      "Destinatario",
+      "Lo que necesitas decir",
+      "Plazo"
+    ],
+    "plan": "Basta con el plan gratuito",
+    "form_fields": [
+      {
+        "key": "to",
+        "label": "Destinatario (no hace falta el nombre real de la empresa)",
+        "placeholder": "Ej.: el responsable de cuentas por pagar del cliente"
+      },
+      {
+        "key": "type",
+        "label": "Tipo de correo",
+        "options": [
+          "Recordatorio de pago",
+          "Pedido de reemisión de factura",
+          "Solicitud interna de documentos",
+          "Confirmación de condiciones de pago"
+        ]
+      },
+      {
+        "key": "facts",
+        "label": "Hechos (fechas, importes, nombres de documentos)",
+        "placeholder": "Ej.: factura con vencimiento 31/10 (1,210.00) sin cobrar al 5/11"
+      },
+      {
+        "key": "deadline",
+        "label": "Plazo que pides",
+        "placeholder": "Ej.: jueves 12 de noviembre"
+      }
+    ],
+    "template": "Escribes correos de negocios claros y corteses para un equipo de contabilidad.\nEscribe dos borradores del correo de abajo (Borrador A: cálido; Borrador B: formal y directo).\n\nDestinatario: {{to}}\nTipo: {{type}}\nHechos: {{facts}}\nPlazo: {{deadline}}\n\n# Reglas\n- Incluye asunto y cuerpo. Cuerpo de menos de 120 palabras.\n- No culpes al destinatario; considera que el pago pudo haberse cruzado con este correo (por ejemplo: «Si ya realizó el pago, por favor ignore este mensaje»).\n- No inventes importes ni fechas que no estén en los hechos.",
+    "input_example": {
+      "to": "el responsable de cuentas por pagar del cliente",
+      "type": "Recordatorio de pago",
+      "facts": "Al 5 de noviembre no se ha recibido el pago de la factura con vencimiento el 31 de octubre (1,210.00)",
+      "deadline": "jueves 12 de noviembre"
+    },
+    "output_example": "[Borrador A]\nAsunto: Factura con vencimiento el 31 de octubre - consulta breve\n\nHola:\nEspero que se encuentre bien. Al 5 de noviembre aún no hemos recibido el pago de 1,210.00 correspondiente a la factura con vencimiento el 31 de octubre.\n¿Podría revisar el estado y avisarnos a más tardar el jueves 12 de noviembre?\nSi ya realizó el pago, por favor ignore este mensaje. Muchas gracias.\n\n[Borrador B]\nAsunto: Estado de pago - factura con vencimiento el 31 de octubre (1,210.00)\n\nHola:\nAl 5 de noviembre no hemos recibido el pago de la factura indicada. Le pedimos confirmar la fecha prevista de pago a más tardar el jueves 12 de noviembre. Si el pago ya se realizó, por favor ignore este mensaje.",
+    "verification": [
+      "Los importes y las fechas coinciden con los hechos que ingresaste",
+      "Agregaste tú mismo el nombre del destinatario antes de enviar",
+      "Sigue el proceso de cobranza de tu empresa"
+    ],
+    "cautions": [
+      "Envíalo siempre desde tu propio correo después de revisar el contenido."
+    ],
+    "verification_status": "Revisado en el entorno de producción (Claude). Aún no probado en las apps de consumo. Traducción de validación: sin revisión de hablante nativo",
+    "_source_hash": "142adeeede5e36df"
+  },
+  {
+    "id": "ACC-009",
+    "title": "Convierte notas de reunión en una lista de tareas con responsables y plazos",
+    "job": [
+      "Contador/a",
+      "Administrativo/a",
+      "Planificación financiera (FP&A)"
+    ],
+    "task": "Actas de reunión",
+    "category": "Trabajo diario",
+    "purpose": "Extraer las decisiones y las tareas pendientes (responsable, plazo) de notas de reunión desordenadas",
+    "inputs": [
+      "Notas de la reunión"
+    ],
+    "plan": "Basta con el plan gratuito",
+    "form_fields": [
+      {
+        "key": "memo",
+        "label": "Notas de la reunión (pueden estar desordenadas)",
+        "placeholder": "Asistentes, de qué se habló..."
+      }
+    ],
+    "template": "Organiza las notas de reunión de abajo.\n\n# Formato de salida\n1. Decisiones (viñetas)\n2. Tabla de tareas: N.º | Tarea | Responsable | Plazo | Fuente (cita breve de las notas)\n3. Temas abiertos (por decidir la próxima vez)\n4. Fecha y hora de la próxima reunión\n\n# Reglas\n- Si las notas no indican responsable o plazo, escribe «sin definir». No adivines.\n- Copia los plazos vagos como «este mes» tal como están escritos.\n\n# Notas\n{{memo}}",
+    "input_example": {
+      "memo": "(sample-data/es/meeting_notes_2026-11-04.txt)"
+    },
+    "output_example": "1. Decisiones\n- Crear una tabla de correspondencia de nombres de pagadores\n- Verificar los números de identificación tributaria de todos los proveedores en el maestro\n\n2. Tareas\n| N.º | Tarea | Responsable | Plazo | Fuente |\n|---|---|---|---|---|\n| 1 | Crear la tabla de nombres de pagadores | Tanaka | 14/11 | «Tanaka creará una tabla de nombres de pagadores. Para el 14/11.» |\n| 2 | Verificar los números tributarios de todos los proveedores | Suzuki | Este mes | «Suzuki verificará los números tributarios... Este mes.» |\n| 3 | Preguntar a Ventas por qué subió la publicidad | Sato (gerente) | Reunión de gerentes de la próxima semana | «Responsable: Sato, en la reunión de gerentes de la próxima semana.» |\n| 4 | Pensar en la propuesta de fecha de corte de gastos | Todos | Próxima reunión (18/11) | «Todos lo piensan antes de la próxima reunión.» |\n\n3. Temas abiertos\n- Si fijar el corte de rendiciones de gastos el día 25\n\n4. Próxima reunión: 18/11 (miércoles) 10:00",
+    "verification": [
+      "Los responsables y plazos coinciden con las notas (nada adivinado)",
+      "Releíste las notas desde el principio para no omitir tareas"
+    ],
+    "cautions": [
+      "No ingreses notas que incluyan temas sensibles de RR. HH. o de evaluación del desempeño."
+    ],
+    "verification_status": "Revisado en el entorno de producción (Claude). Aún no probado en las apps de consumo. Traducción de validación: sin revisión de hablante nativo",
+    "_source_hash": "8b33ca72239f1bf3"
+  },
+  {
+    "id": "ACC-015",
+    "title": "Crea KPI candidatos para tu empresa, con fórmulas, a partir del estado de resultados mensual",
+    "job": [
+      "Contador/a",
+      "Analista de finanzas"
+    ],
+    "task": "Diseño de KPI",
+    "category": "Análisis financiero",
+    "purpose": "A partir de los datos mensuales del estado de resultados, listar los indicadores (KPI) que vale la pena seguir cada mes, con fórmulas de Excel y los valores más recientes",
+    "inputs": [
+      "Datos mensuales del estado de resultados (CSV)",
+      "Tu sector y para qué miras las cifras"
+    ],
+    "plan": "Funciona con los planes gratuitos",
+    "form_fields": [
+      {
+        "key": "business",
+        "label": "Sector y para qué miras las cifras",
+        "placeholder": "Ej.: Mayorista de artículos para el hogar. Quiero saber rápido por qué bajó la utilidad"
+      },
+      {
+        "key": "data",
+        "label": "Datos mensuales del estado de resultados (contenido del CSV, con la fila de encabezados)",
+        "placeholder": "Mes,Ventas,Costo de ventas,..."
+      }
+    ],
+    "template": "Con los datos mensuales del estado de resultados de abajo, sugiere hasta 5 KPI (indicadores clave) que valga la pena seguir cada mes.\n\n# Empresa y propósito\n{{business}}\n\n# Salida\n1. Tabla de KPI: KPI | Qué te dice (una línea sencilla) | Fórmula (en palabras) | Fórmula de Excel (referencias de celda de la tabla pegada) | Valores de los últimos 2 meses\n2. Lo que muestran los datos (solo hechos)\n3. Lo que hay que averiguar (todo lo que implique suposiciones va aquí)\n\n# Reglas\n- Los KPI que necesiten datos no incluidos (cantidad de clientes, inventario, etc.) van en una lista aparte marcada «requiere más datos».\n- Redondea los porcentajes a 2 decimales y muestra la fórmula.\n- Escribe las fórmulas de Excel suponiendo que los datos, con encabezados, se pegaron a partir de la celda A1.\n\n# Datos\n{{data}}",
+    "input_example": {
+      "business": "Mayorista de artículos para el hogar (empresa ficticia). Quiero saber rápido por qué bajó la utilidad en octubre",
+      "data": "(sample-data/es/monthly_pl_2026.csv. Pegado en A1, septiembre queda en la fila 7 y octubre en la fila 8)"
+    },
+    "output_example": "1. KPI candidatos\n| KPI | Qué te dice | Fórmula | Excel (octubre) | Sep | Oct |\n|---|---|---|---|---|---|\n| Margen bruto | Parte de las ventas que queda después del costo de ventas | Utilidad bruta / Ventas | =D8/B8 | 40.00% | 37.00% |\n| Ratio de publicidad | Cuánto de las ventas se destinó a publicidad | Publicidad / Ventas | =G8/B8 | 2.50% | 6.52% |\n| Ratio de gastos de operación | Peso de todos los gastos operativos frente a las ventas | Total de gastos de operación / Ventas | =I8/B8 | 34.20% | 36.47% |\n| Margen operativo | Cuánta utilidad conserva el negocio principal | Utilidad operativa / Ventas | =J8/B8 | 5.80% | 0.53% |\n| Crecimiento de ventas (mensual) | Qué tan rápido crecen las ventas | Este mes / Mes anterior - 1 | =B8/B7-1 | - | 6.25% |\n\nRequiere más datos: ticket promedio, días de inventario (no hay datos de clientes ni de inventario)\n\n2. Lo que muestran los datos\n- En octubre las ventas crecieron 6.25% frente a septiembre, pero el margen bruto bajó de 40.00% a 37.00%\n- El ratio de publicidad subió de 2.50% a 6.52%\n- Como resultado, el margen operativo bajó de 5.80% a 0.53%\n\n3. Lo que hay que averiguar\n- Por qué bajó el margen bruto (¿descuentos, precios de compra más altos, mezcla de productos? Son suposiciones; preguntar a Ventas y a Compras)\n- Si la publicidad se refleja en las ventas a partir de noviembre",
+    "verification": [
+      "Recalculaste cada KPI con la fórmula de Excel y obtuviste el mismo valor",
+      "Las referencias de celda (como B8) coinciden con las filas y columnas de tu hoja",
+      "«Lo que muestran los datos» no incluye causas que no estén en los datos"
+    ],
+    "cautions": [
+      "Estos KPI son un punto de partida. Define el conjunto final con tu jefe según las metas de la empresa y las prácticas del sector."
+    ],
+    "verification_status": "Ejemplo de salida escrito por el productor (Claude). Cifras verificadas automáticamente con los datos de muestra. Aún no probado en las apps de consumo. Traducción de validación: sin revisión de hablante nativo",
+    "_source_hash": "2f2d68ee50912db6"
+  }
+]

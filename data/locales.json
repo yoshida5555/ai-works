@@ -13,9 +13,9 @@
            "sns": ["YouTube Shorts", "Instagram", "TikTok", "LinkedIn"],
            "prices": {"free": 0, "starter": 19, "core": 49, "pro": 149}, "price_status": "hypothesis (not FX conversion; set from competitor range: CPA Ontario 2h course USD 116-138; needs validation)",
            "review": {"native": "required", "expert_accounting": "required_local"}},
-    "es": {"name": "Español", "dir": "ltr", "status": "planned", "currency": "USD", "tts": {"engine": "kokoro", "voice": "ef_dora", "lang": "es"}},
-    "pt-BR": {"name": "Português (Brasil)", "dir": "ltr", "status": "planned", "currency": "BRL", "tts": {"engine": "kokoro", "voice": "pf_dora", "lang": "pt-br"}},
-    "id": {"name": "Bahasa Indonesia", "dir": "ltr", "status": "planned", "currency": "IDR", "tts": {"engine": "unverified", "note": "Kokoroは未対応。商用可TTSの選定が必要"}},
+    "es": {"name": "Español", "dir": "ltr", "status": "planned", "currency": "USD", "amount_scale": 0.01, "decimal_sep": ".", "tts": {"engine": "kokoro", "voice": "ef_dora", "lang": "es"}},
+    "pt-BR": {"name": "Português (Brasil)", "dir": "ltr", "status": "planned", "currency": "BRL", "amount_scale": 0.01, "decimal_sep": ",", "amount_note": "検証用：金額は英語版（1/100）の数値を流用。BRL建ての金額設定は未決", "tts": {"engine": "kokoro", "voice": "pf_dora", "lang": "pt-br"}},
+    "id": {"name": "Bahasa Indonesia", "dir": "ltr", "status": "planned", "currency": "IDR", "amount_scale": 0.01, "decimal_sep": ",", "amount_note": "検証用：金額は英語版（1/100）の数値を流用。IDR建ての金額設定は未決（桁が大きく変わる）", "tts": {"engine": "unverified", "note": "Kokoroは未対応。商用可TTSの選定が必要"}},
     "ar": {"name": "العربية", "dir": "rtl", "status": "planned", "currency": "USD", "tts": {"engine": "unverified"}}
   },
   "region_dependent_content": {

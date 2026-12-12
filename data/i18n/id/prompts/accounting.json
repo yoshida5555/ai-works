@@ -1,0 +1,244 @@
+[
+  {
+    "id": "ACC-001",
+    "title": "Kelompokkan pekerjaan Anda berdasarkan seberapa besar AI bisa membantu",
+    "job": [
+      "Staf akuntansi",
+      "Staf keuangan"
+    ],
+    "task": "Inventarisasi pekerjaan",
+    "category": "Dasar-dasar AI",
+    "purpose": "Membagi pekerjaan Anda menjadi \"AI membuat draf / AI hanya membantu / dikerjakan manusia\" lalu memilih pekerjaan pertama untuk dicoba",
+    "inputs": [
+      "Daftar pekerjaan Anda (cukup namanya)"
+    ],
+    "plan": "Paket gratis sudah cukup",
+    "form_fields": [
+      {
+        "key": "tasks",
+        "label": "Pekerjaan Anda (satu per baris)",
+        "placeholder": "Contoh: Memeriksa klaim biaya\nMenerbitkan faktur ke pelanggan"
+      },
+      {
+        "key": "role",
+        "label": "Posisi Anda",
+        "options": [
+          "Staf akuntansi",
+          "Staf keuangan",
+          "Staf kantor akuntan",
+          "Pemilik usaha / pekerja lepas"
+        ]
+      }
+    ],
+    "template": "Anda adalah penasihat yang memahami pekerjaan akuntansi sekaligus alat AI.\nSaya adalah {{role}}. Kelompokkan pekerjaan di bawah ini ke dalam tiga kelompok berdasarkan cara AI generatif sebaiknya digunakan.\n\nA: AI bisa menulis draf pertama (manusia memeriksa dan menyelesaikannya)\nB: AI hanya membantu mencari atau merapikan informasi\nC: dikerjakan manusia tanpa AI (keputusan, persetujuan, pekerjaan yang sangat rahasia)\n\n# Format keluaran\nTabel dengan kolom berikut: Pekerjaan | Kelompok (A/B/C) | Alasan (maks. 12 kata) | Informasi yang boleh diberikan ke AI | Informasi yang TIDAK boleh diberikan ke AI\nSetelah tabel, pilih SATU pekerjaan untuk dicoba pertama dan jelaskan alasannya dalam dua baris.\n\n# Aturan\n- Keputusan akhir akuntansi atau perpajakan harus masuk kelompok C.\n- Jika tidak yakin, tulis \"perlu dicek\" alih-alih menebak.\n\n# Pekerjaan saya\n{{tasks}}",
+    "input_example": {
+      "role": "Staf akuntansi",
+      "tasks": "Memeriksa klaim biaya dengan bukti pembayaran\nMenerbitkan dan mengirim faktur ke pelanggan\nMencocokkan penerimaan dari pelanggan dengan faktur terbuka\nMenyiapkan neraca saldo bulanan dan komentar dibanding bulan lalu\nMenyiapkan pembayaran ke pemasok (file transfer bank)\nMenjawab pertanyaan karyawan tentang aturan biaya\nMemutuskan perlakuan akuntansi untuk transaksi baru\nMenulis pertanyaan untuk akuntan eksternal kami\nMemperbarui daftar aset tetap\nMenyiapkan laporan bulanan untuk atasan saya"
+    },
+    "output_example": "| Pekerjaan | Kelompok | Alasan | Boleh diberikan | TIDAK boleh diberikan |\n|---|---|---|---|---|\n| Memeriksa klaim biaya | B | Pencocokan harus dicek manusia | Teks umum kebijakan | Nama karyawan, data rekening |\n| Menerbitkan faktur ke pelanggan | A | Cocok untuk draf email pengantar | Templat, contoh fiktif | Nilai faktur sebenarnya |\n| Mencocokkan penerimaan pelanggan | B | Bisa menyarankan kecocokan nama | Nama pembayar yang dianonimkan | Rekening koran asli |\n| Komentar bulanan neraca saldo | A | Cocok untuk draf komentar | Total per akun tanpa nama perusahaan | Hasil yang belum diumumkan |\n| Pembayaran ke pemasok | C | Kesalahan mahal dan sulit dibatalkan | Tidak ada | File pembayaran apa pun |\n| Pertanyaan aturan biaya | A | Cocok untuk draf jawaban | Teks kebijakan yang relevan | Klaim individu |\n| Perlakuan akuntansi transaksi baru | C | Keputusan akhir ada pada manusia dan ahli | Hanya ringkasan masalah | Kontrak |\n| Pertanyaan ke akuntan eksternal | A | Cocok untuk menyusun pertanyaan | Ringkasan transaksi yang dianonimkan | Nama klien, nilai |\n| Daftar aset tetap | B | Masa manfaat perlu dicek | Golongan aset secara umum | Daftar itu sendiri |\n| Laporan bulanan untuk atasan | A | Cocok untuk kerangka dan kalimat | Angka yang dianonimkan | Informasi SDM atau yang belum diumumkan |\n\nCoba pertama: komentar bulanan neraca saldo dibanding bulan lalu.\nAlasan: berulang setiap bulan, memakan waktu, dan angkanya mudah dicek.",
+    "verification": [
+      "Pembayaran dan keputusan akuntansi ada di kelompok C",
+      "Kolom \"TIDAK boleh diberikan\" memuat data pribadi, data rekening, dan hasil yang belum diumumkan",
+      "Alasannya sesuai dengan cara kerja perusahaan Anda yang sebenarnya (AI tidak tahu aturan internal Anda)"
+    ],
+    "cautions": [
+      "Masukkan nama pekerjaan saja. Jangan masukkan nama pelanggan atau nilai yang sebenarnya.",
+      "Pengelompokan ini hanya panduan. Kebijakan AI perusahaan Anda selalu didahulukan."
+    ],
+    "verification_status": "Sudah dicek di lingkungan produksi (Claude). Belum diuji di aplikasi konsumen. Terjemahan validasi: belum ditinjau penutur asli",
+    "_source_hash": "ad5b2ea38271719f"
+  },
+  {
+    "id": "ACC-003",
+    "title": "Ubah catatan kasar menjadi prosedur dengan titik penggunaan AI",
+    "job": [
+      "Staf akuntansi",
+      "Staf keuangan"
+    ],
+    "task": "Pemetaan proses",
+    "category": "Alur kerja",
+    "purpose": "Mengubah proses yang hanya ada di kepala Anda menjadi prosedur yang bisa diikuti siapa saja, dan menandai bagian yang bisa dibantu AI",
+    "inputs": [
+      "Catatan cara Anda bekerja (poin-poin saja tidak apa-apa)",
+      "Kendala saat ini"
+    ],
+    "plan": "Paket gratis sudah cukup",
+    "form_fields": [
+      {
+        "key": "work",
+        "label": "Nama proses",
+        "placeholder": "Contoh: Tutup buku bulanan"
+      },
+      {
+        "key": "memo",
+        "label": "Cara Anda mengerjakannya sekarang (poin-poin saja tidak apa-apa)",
+        "placeholder": "Contoh: Hari 1: unduh rekening koran dalam format CSV..."
+      },
+      {
+        "key": "pain",
+        "label": "Kendala saat ini",
+        "placeholder": "Contoh: komentar dibanding bulan lalu memakan 2 jam"
+      }
+    ],
+    "template": "Anda adalah konsultan yang memperbaiki proses akuntansi.\nUbah catatan di bawah tentang \"{{work}}\" menjadi prosedur yang bisa diikuti karyawan baru.\n\n# Format keluaran\n1. Tabel prosedur dengan kolom: No | Kapan | Pekerjaan | Alat | Waktu (perkiraan) | Penggunaan AI (◎ AI membuat draf / ○ AI membantu / × tanpa AI) | Cara memakai AI (satu baris)\n2. 3 langkah teratas yang paling terbantu oleh AI, dan alasannya\n3. Hal yang selalu harus dicek manusia (3 sampai 5)\n\n# Aturan\n- Jangan menambahkan pekerjaan yang tidak ada di catatan. Tulis ide tambahan di bagian terpisah bernama \"Saran\".\n- Jika catatan tidak menyebutkan waktu, tulis \"tidak diketahui\".\n- Persetujuan, eksekusi pembayaran, dan keputusan akhir akuntansi harus ×.\n\n# Kendala saat ini\n{{pain}}\n\n# Catatan\n{{memo}}",
+    "input_example": {
+      "work": "Tutup buku bulanan",
+      "memo": "(isi sample-data/id/monthly_close_memo.txt)",
+      "pain": "Komentar dibanding bulan lalu memakan 2 jam setiap bulan, pencocokan penerimaan memakan 3 jam. Prosedurnya hanya ada di kepala saya"
+    },
+    "output_example": "1. Prosedur\n| No | Kapan | Pekerjaan | Alat | Waktu | Penggunaan AI | Cara memakai AI |\n|---|---|---|---|---|---|---|\n| 1 | Hari 1 | Mengunduh rekening koran CSV | Internet banking | tidak diketahui | × | - |\n| 2 | Hari 1 | Mengimpor dan mencatat transaksi yang belum terpetakan | Software akuntansi | tidak diketahui | ○ | Menyarankan akun dari keterangan |\n| 3 | Hari 1 | Menjumlahkan klaim biaya, mencocokkan bukti | Excel, bukti pembayaran | tidak diketahui | ○ | Membantu menulis rumus |\n| 4 | Hari 2 | Mencocokkan penerimaan dari pelanggan | Rekening koran, daftar faktur | 3 jam | ○ | Menyarankan kecocokan pembayar dengan pelanggan |\n| 5 | Hari 2 | Mencatat penjualan dari faktur PDF | Faktur PDF | tidak diketahui | ○ | Mengambil isian faktur |\n| 6 | Hari 3 | Membandingkan neraca saldo dengan bulan lalu | Neraca saldo | 2 jam (komentar) | ◎ | Membuat draf komentar selisih |\n| 7 | Hari 3 | Mengirim laporan ke atasan lewat email | Email | tidak diketahui | ◎ | Membuat draf email |\n| 8 | Hari 4 | Menjawab pertanyaan, memperbaiki, dan menjalankan ulang | Neraca saldo | tidak diketahui | ○ | Membuat draf jawaban |\n\n2. 3 teratas\n1) Langkah 6, komentar: 2 jam setiap bulan, dan AI bisa membuat draf dari angka\n2) Langkah 4, pencocokan: 3 jam, dan AI bisa membantu menyusun tabel nama pembayar\n3) Langkah 7, email: ditulis dari nol setiap bulan, mudah dijadikan templat\n\n3. Selalu cek\n- Hasil pencocokan sama dengan saldo di software akuntansi\n- Angka di komentar sama dengan neraca saldo\n- Waktu dan nilai penjualan yang dicatat (keputusan akhir oleh akuntan)\n\nSaran: simpan prosedur di folder bersama dan catat waktu setiap langkah",
+    "verification": [
+      "Tidak ada pekerjaan tambahan yang tidak ada di catatan Anda",
+      "Waktu sesuai catatan Anda (\"tidak diketahui\" jika tidak ada)",
+      "Persetujuan, pembayaran, dan keputusan akuntansi ditandai ×"
+    ],
+    "cautions": [
+      "Ganti nama sistem internal dan nama orang dengan istilah umum sebelum dimasukkan."
+    ],
+    "verification_status": "Sudah dicek di lingkungan produksi (Claude). Belum diuji di aplikasi konsumen. Terjemahan validasi: belum ditinjau penutur asli",
+    "_source_hash": "2ee697ae045b0f6b"
+  },
+  {
+    "id": "ACC-008",
+    "title": "Tulis email yang sopan untuk urusan uang yang canggung",
+    "job": [
+      "Staf akuntansi",
+      "Staf administrasi"
+    ],
+    "task": "Penulisan email",
+    "category": "Pekerjaan harian",
+    "purpose": "Menulis pengingat pembayaran, permintaan penerbitan ulang dokumen, dan permintaan dokumen internal tanpa terdengar kasar",
+    "inputs": [
+      "Penerima",
+      "Hal yang perlu disampaikan",
+      "Tenggat"
+    ],
+    "plan": "Paket gratis sudah cukup",
+    "form_fields": [
+      {
+        "key": "to",
+        "label": "Penerima (tidak perlu nama perusahaan sebenarnya)",
+        "placeholder": "Contoh: bagian utang usaha di perusahaan klien"
+      },
+      {
+        "key": "type",
+        "label": "Jenis email",
+        "options": [
+          "Pengingat pembayaran",
+          "Permintaan penerbitan ulang faktur",
+          "Permintaan dokumen internal",
+          "Konfirmasi syarat pembayaran"
+        ]
+      },
+      {
+        "key": "facts",
+        "label": "Fakta (tanggal, nilai, nama dokumen)",
+        "placeholder": "Contoh: faktur jatuh tempo 31/10 (1.210,00) belum diterima per 5/11"
+      },
+      {
+        "key": "deadline",
+        "label": "Tenggat yang Anda minta",
+        "placeholder": "Contoh: Kamis, 12 November"
+      }
+    ],
+    "template": "Anda menulis email bisnis yang jelas dan sopan untuk tim akuntansi.\nTulis dua draf untuk email di bawah ini (Draf A: hangat; Draf B: formal dan lugas).\n\nPenerima: {{to}}\nJenis: {{type}}\nFakta: {{facts}}\nTenggat: {{deadline}}\n\n# Aturan\n- Sertakan subjek dan isi. Isi kurang dari 120 kata.\n- Jangan menyalahkan penerima; pertimbangkan kemungkinan pembayaran sudah dilakukan bersamaan dengan email ini (misalnya: \"Apabila pembayaran sudah dilakukan, mohon abaikan email ini\").\n- Jangan mengarang nilai atau tanggal yang tidak ada di fakta.",
+    "input_example": {
+      "to": "bagian utang usaha di perusahaan klien",
+      "type": "Pengingat pembayaran",
+      "facts": "Per 5 November, pembayaran untuk faktur yang jatuh tempo 31 Oktober (1.210,00) belum kami terima",
+      "deadline": "Kamis, 12 November"
+    },
+    "output_example": "[Draf A]\nSubjek: Faktur jatuh tempo 31 Oktober - mohon dicek\n\nSelamat siang,\nSemoga Bapak/Ibu dalam keadaan baik. Per 5 November, kami belum menerima pembayaran sebesar 1.210,00 untuk faktur yang jatuh tempo pada 31 Oktober.\nMohon kiranya Bapak/Ibu dapat mengecek statusnya dan mengabari kami paling lambat Kamis, 12 November.\nApabila pembayaran sudah dilakukan, mohon abaikan email ini. Terima kasih.\n\n[Draf B]\nSubjek: Status pembayaran - faktur jatuh tempo 31 Oktober (1.210,00)\n\nSelamat siang,\nPer 5 November, kami belum menerima pembayaran untuk faktur di atas. Mohon konfirmasi tanggal rencana pembayaran paling lambat Kamis, 12 November. Apabila pembayaran sudah dilakukan, mohon abaikan email ini.",
+    "verification": [
+      "Nilai dan tanggal sesuai dengan fakta yang Anda masukkan",
+      "Anda sendiri menambahkan nama penerima sebelum mengirim",
+      "Sesuai dengan proses penagihan di perusahaan Anda"
+    ],
+    "cautions": [
+      "Selalu kirim dari email Anda sendiri setelah memeriksa isinya."
+    ],
+    "verification_status": "Sudah dicek di lingkungan produksi (Claude). Belum diuji di aplikasi konsumen. Terjemahan validasi: belum ditinjau penutur asli",
+    "_source_hash": "142adeeede5e36df"
+  },
+  {
+    "id": "ACC-009",
+    "title": "Ubah catatan rapat menjadi daftar tugas dengan penanggung jawab dan tenggat",
+    "job": [
+      "Staf akuntansi",
+      "Staf administrasi",
+      "Perencanaan keuangan (FP&A)"
+    ],
+    "task": "Notulen rapat",
+    "category": "Pekerjaan harian",
+    "purpose": "Mengambil keputusan dan tugas (penanggung jawab, tenggat) dari catatan rapat yang berantakan",
+    "inputs": [
+      "Catatan rapat"
+    ],
+    "plan": "Paket gratis sudah cukup",
+    "form_fields": [
+      {
+        "key": "memo",
+        "label": "Catatan rapat (berantakan tidak apa-apa)",
+        "placeholder": "Peserta, apa yang dibahas..."
+      }
+    ],
+    "template": "Rapikan catatan rapat di bawah ini.\n\n# Format keluaran\n1. Keputusan (poin-poin)\n2. Tabel tugas: No | Tugas | Penanggung jawab | Tenggat | Sumber (kutipan singkat dari catatan)\n3. Hal yang belum diputuskan (diputuskan lain kali)\n4. Tanggal dan jam rapat berikutnya\n\n# Aturan\n- Jika catatan tidak menyebutkan penanggung jawab atau tenggat, tulis \"belum ditentukan\". Jangan menebak.\n- Salin tenggat yang samar seperti \"bulan ini\" persis seperti tertulis.\n\n# Catatan\n{{memo}}",
+    "input_example": {
+      "memo": "(sample-data/id/meeting_notes_2026-11-04.txt)"
+    },
+    "output_example": "1. Keputusan\n- Membuat tabel padanan nama pembayar\n- Mengecek nomor identitas pajak semua pemasok di data induk\n\n2. Tugas\n| No | Tugas | Penanggung jawab | Tenggat | Sumber |\n|---|---|---|---|---|\n| 1 | Membuat tabel nama pembayar | Tanaka | 14/11 | \"Tanaka akan membuat tabel nama pembayar. Paling lambat 14/11.\" |\n| 2 | Mengecek nomor pajak semua pemasok | Suzuki | Bulan ini | \"Suzuki akan mengecek nomor pajak... Bulan ini.\" |\n| 3 | Menanyakan ke bagian Penjualan mengapa biaya iklan naik | Sato (manajer) | Rapat manajer minggu depan | \"Penanggung jawab: Sato, di rapat manajer minggu depan.\" |\n| 4 | Memikirkan usulan tanggal tutup klaim biaya | Semua | Rapat berikutnya (18/11) | \"Semua memikirkannya sebelum rapat berikutnya.\" |\n\n3. Belum diputuskan\n- Apakah tanggal tutup klaim biaya ditetapkan setiap tanggal 25\n\n4. Rapat berikutnya: 18/11 (Rabu) 10.00",
+    "verification": [
+      "Penanggung jawab dan tenggat sesuai dengan catatan (tidak ada yang ditebak)",
+      "Anda membaca ulang catatan dari awal agar tidak ada tugas yang terlewat"
+    ],
+    "cautions": [
+      "Jangan memasukkan catatan yang berisi topik SDM atau penilaian kinerja yang sensitif."
+    ],
+    "verification_status": "Sudah dicek di lingkungan produksi (Claude). Belum diuji di aplikasi konsumen. Terjemahan validasi: belum ditinjau penutur asli",
+    "_source_hash": "8b33ca72239f1bf3"
+  },
+  {
+    "id": "ACC-015",
+    "title": "Susun kandidat KPI untuk perusahaan Anda, lengkap dengan rumus, dari laporan laba rugi bulanan",
+    "job": [
+      "Staf akuntansi",
+      "Staf keuangan"
+    ],
+    "task": "Perancangan KPI",
+    "category": "Analisis keuangan",
+    "purpose": "Dari data laba rugi bulanan, menyusun daftar indikator (KPI) yang layak dipantau setiap bulan, beserta rumus Excel dan nilai terbaru",
+    "inputs": [
+      "Data laba rugi bulanan (CSV)",
+      "Bidang usaha Anda dan tujuan melihat angka"
+    ],
+    "plan": "Bisa dengan paket gratis",
+    "form_fields": [
+      {
+        "key": "business",
+        "label": "Bidang usaha dan tujuan melihat angka",
+        "placeholder": "Contoh: Grosir barang rumah tangga. Ingin cepat tahu mengapa laba turun"
+      },
+      {
+        "key": "data",
+        "label": "Data laba rugi bulanan (isi CSV, termasuk baris judul)",
+        "placeholder": "Bulan,Pendapatan,Harga pokok penjualan,..."
+      }
+    ],
+    "template": "Dengan data laba rugi bulanan di bawah ini, usulkan maksimal 5 KPI (indikator kunci) yang layak dipantau setiap bulan.\n\n# Perusahaan dan tujuan\n{{business}}\n\n# Keluaran\n1. Tabel KPI: KPI | Apa yang ditunjukkan (satu baris sederhana) | Rumus (dalam kata) | Rumus Excel (alamat sel pada tabel yang ditempel) | Nilai 2 bulan terakhir\n2. Apa yang ditunjukkan data (fakta saja)\n3. Yang perlu dicari tahu (semua yang mengandung dugaan ditulis di sini)\n\n# Aturan\n- KPI yang memerlukan data yang tidak tersedia (jumlah pelanggan, persediaan, dll.) ditulis di daftar terpisah dengan tanda \"perlu data tambahan\".\n- Bulatkan persentase hingga 2 angka desimal dan tunjukkan rumusnya.\n- Tulis rumus Excel dengan anggapan data, termasuk judul, ditempel mulai dari sel A1.\n\n# Data\n{{data}}",
+    "input_example": {
+      "business": "Grosir barang rumah tangga (perusahaan fiktif). Ingin cepat tahu mengapa laba turun di bulan Oktober",
+      "data": "(sample-data/id/monthly_pl_2026.csv. Ditempel di A1, September ada di baris 7 dan Oktober di baris 8)"
+    },
+    "output_example": "1. Kandidat KPI\n| KPI | Apa yang ditunjukkan | Rumus | Excel (Oktober) | Sep | Okt |\n|---|---|---|---|---|---|\n| Margin laba kotor | Bagian pendapatan yang tersisa setelah harga pokok penjualan | Laba kotor / Pendapatan | =D8/B8 | 40,00% | 37,00% |\n| Rasio iklan | Berapa bagian pendapatan yang dipakai untuk iklan | Biaya iklan / Pendapatan | =G8/B8 | 2,50% | 6,52% |\n| Rasio beban operasional | Bobot seluruh beban operasional dibanding pendapatan | Total beban operasional / Pendapatan | =I8/B8 | 34,20% | 36,47% |\n| Margin laba usaha | Berapa laba yang tersisa dari usaha utama | Laba usaha / Pendapatan | =J8/B8 | 5,80% | 0,53% |\n| Pertumbuhan pendapatan (bulanan) | Seberapa cepat pendapatan tumbuh | Bulan ini / Bulan lalu - 1 | =B8/B7-1 | - | 6,25% |\n\nPerlu data tambahan: nilai rata-rata per pesanan, hari persediaan (tidak ada data pelanggan maupun persediaan)\n\n2. Apa yang ditunjukkan data\n- Pendapatan Oktober naik 6,25% dibanding September, tetapi margin laba kotor turun dari 40,00% menjadi 37,00%\n- Rasio iklan naik dari 2,50% menjadi 6,52%\n- Akibatnya, margin laba usaha turun dari 5,80% menjadi 0,53%\n\n3. Yang perlu dicari tahu\n- Mengapa margin laba kotor turun (diskon, harga beli naik, komposisi produk? Ini dugaan; tanyakan ke bagian Penjualan dan Pembelian)\n- Apakah iklan berdampak pada penjualan mulai November",
+    "verification": [
+      "Anda menghitung ulang setiap KPI dengan rumus Excel dan hasilnya sama",
+      "Alamat sel (seperti B8) sesuai dengan baris dan kolom di lembar kerja Anda",
+      "\"Apa yang ditunjukkan data\" tidak memuat penyebab yang tidak ada di data"
+    ],
+    "cautions": [
+      "KPI ini adalah titik awal. Tentukan set akhirnya bersama atasan Anda sesuai target perusahaan dan kebiasaan industri."
+    ],
+    "verification_status": "Contoh keluaran ditulis oleh produsen (Claude). Angka dicek otomatis terhadap data contoh. Belum diuji di aplikasi konsumen. Terjemahan validasi: belum ditinjau penutur asli",
+    "_source_hash": "2f2d68ee50912db6"
+  }
+]
