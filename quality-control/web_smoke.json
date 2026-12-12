@@ -33,6 +33,30 @@
    true
   ],
   [
+   "ja/pc checklist counter starts at 0",
+   true
+  ],
+  [
+   "ja/pc checklist counter updates",
+   true
+  ],
+  [
+   "ja/pc checklist ticks persist after reload",
+   true
+  ],
+  [
+   "ja/pc checklist all done suggests completion",
+   true
+  ],
+  [
+   "ja/pc checklist clear",
+   true
+  ],
+  [
+   "ja/pc checklist cleared when lesson revised",
+   true
+  ],
+  [
    "ja/pc progress tracked",
    true
   ],
@@ -162,6 +186,30 @@
   ],
   [
    "ja/mobile quiz feedback",
+   true
+  ],
+  [
+   "ja/mobile checklist counter starts at 0",
+   true
+  ],
+  [
+   "ja/mobile checklist counter updates",
+   true
+  ],
+  [
+   "ja/mobile checklist ticks persist after reload",
+   true
+  ],
+  [
+   "ja/mobile checklist all done suggests completion",
+   true
+  ],
+  [
+   "ja/mobile checklist clear",
+   true
+  ],
+  [
+   "ja/mobile checklist cleared when lesson revised",
    true
   ],
   [
@@ -297,6 +345,30 @@
    true
   ],
   [
+   "en/pc checklist counter starts at 0",
+   true
+  ],
+  [
+   "en/pc checklist counter updates",
+   true
+  ],
+  [
+   "en/pc checklist ticks persist after reload",
+   true
+  ],
+  [
+   "en/pc checklist all done suggests completion",
+   true
+  ],
+  [
+   "en/pc checklist clear",
+   true
+  ],
+  [
+   "en/pc checklist cleared when lesson revised",
+   true
+  ],
+  [
    "en/pc progress tracked",
    true
   ],
@@ -426,6 +498,30 @@
   ],
   [
    "en/mobile quiz feedback",
+   true
+  ],
+  [
+   "en/mobile checklist counter starts at 0",
+   true
+  ],
+  [
+   "en/mobile checklist counter updates",
+   true
+  ],
+  [
+   "en/mobile checklist ticks persist after reload",
+   true
+  ],
+  [
+   "en/mobile checklist all done suggests completion",
+   true
+  ],
+  [
+   "en/mobile checklist clear",
+   true
+  ],
+  [
+   "en/mobile checklist cleared when lesson revised",
    true
   ],
   [

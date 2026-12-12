@@ -29,8 +29,9 @@
       md_has: "この端末の記録", md_fb: "ご意見", md_export: "ファイルに書き出す", md_import: "ファイルから読み込む",
       md_import_note: "読み込むと今の記録に追加されます（完了済み・お気に入りは消えません）。購入状態・利用状況ログ・同意設定は読み込みません。",
       md_ok: "読み込みました：完了 {p} 件・お気に入り {f} 件・ご意見 {b} 件を追加しました。", md_bad: "読み込めませんでした。AI WORKS で書き出したファイル（.json）を選んでください。この端末の記録は変更していません。",
-      md_skip: "（不明な項目 {n} 件は読み飛ばしました）", md_reset: "この端末の記録を消す", md_reset_q: "完了・お気に入り・ご意見・利用状況ログを消します。先に書き出すことをおすすめします。本当に消しますか？",
-      md_reset_yes: "消す", md_reset_no: "やめる", md_reset_done: "この端末の記録を消しました。", md_file_note: "書き出したファイルにはご意見の本文が含まれます。他人に送らないでください。"
+      md_skip: "（不明な項目 {n} 件は読み飛ばしました）", md_reset: "この端末の記録を消す", md_reset_q: "完了・チェック・お気に入り・ご意見・利用状況ログを消します。先に書き出すことをおすすめします。本当に消しますか？",
+      md_reset_yes: "消す", md_reset_no: "やめる", md_reset_done: "この端末の記録を消しました。", md_file_note: "書き出したファイルにはご意見の本文が含まれます。他人に送らないでください。",
+      ck_count: "{n} / {N} 項目を確認済み", ck_all: "すべて確認できました。問題がなければ下の「完了にする」で記録しましょう。", ck_note: "チェックはこの端末に保存され、あとで続きから確認できます。教材が改訂されるとチェックは外れます。", ck_reset: "チェックを外す", md_ck: "チェックのある日"
     },
     en: {
       brand: "AI WORKS", tagline: "No AI expertise needed. Copy, paste, get the work done.", home: "Home", prompts: "Prompts", course: "28-day course",
@@ -54,8 +55,9 @@
       md_has: "Saved on this device", md_fb: "Feedback", md_export: "Export to a file", md_import: "Import from a file",
       md_import_note: "Importing adds to your current record (finished days and favorites are kept). Purchase status, usage logs and consent settings are never imported.",
       md_ok: "Imported: added {p} finished days, {f} favorites and {b} feedback notes.", md_bad: "Could not import. Please choose a file (.json) exported from AI WORKS. Nothing on this device was changed.",
-      md_skip: "({n} unknown items were skipped)", md_reset: "Delete the record on this device", md_reset_q: "This deletes finished days, favorites, feedback and usage logs. We recommend exporting first. Delete now?",
-      md_reset_yes: "Delete", md_reset_no: "Cancel", md_reset_done: "The record on this device was deleted.", md_file_note: "The exported file includes your feedback text. Do not send it to other people."
+      md_skip: "({n} unknown items were skipped)", md_reset: "Delete the record on this device", md_reset_q: "This deletes finished days, checklist ticks, favorites, feedback and usage logs. We recommend exporting first. Delete now?",
+      md_reset_yes: "Delete", md_reset_no: "Cancel", md_reset_done: "The record on this device was deleted.", md_file_note: "The exported file includes your feedback text. Do not send it to other people.",
+      ck_count: "{n} / {N} items checked", ck_all: "All items checked. If everything looks right, record it with \"Mark as done\" below.", ck_note: "Your ticks are saved on this device so you can continue later. They are cleared when the lesson is revised.", ck_reset: "Clear ticks", md_ck: "Days with ticks"
     }
   };
   const T = UI[LANG] || UI.en;
@@ -96,6 +98,11 @@
   }
   const favs = () => store.get("fav", []);
   const prog = () => store.get("progress", {});
+  // T-018 検証チェックリストの保存：{ day: { v: 教材バージョン, c: [チェック済みの番号] } }。版が変われば外す
+  const MAX_CK = 50;
+  const checks = () => store.get("checks", {});
+  function ckOf(l) { const e = checks()[l.day]; return e && e.v === l.version && Array.isArray(e.c) ? e.c.filter((i) => Number.isInteger(i) && i >= 0 && i < l.checklist.length) : []; }
+  function ckSave(l, c) { const all = checks(); if (c.length) all[l.day] = { v: l.version, c: [...new Set(c)].sort((a, b) => a - b) }; else delete all[l.day]; store.set("checks", all); }
   const fill = (tpl, vals, keepEmpty) => tpl.replace(/\{\{(\w+)\}\}/g, (_, k) => (vals[k] != null && vals[k] !== "" ? vals[k] : keepEmpty ? (LANG === "ja" ? "【ここに入力】" : "[PASTE HERE]") : ""));
   const level1 = (p) => fill(p.template, {}, true);
 
@@ -206,7 +213,8 @@
       ${mp && !mp._stub ? `<h2>${T.full}｜${mp.id}</h2><pre class="code">${esc(level1(mp))}</pre><button class="btn" id="copyMain">${T.copy}</button> <a href="#/p/${mp.id}">${T.form} →</a>
       <h2>${T.output_ex}</h2><div class="out">${md(mp.output_example)}</div>` : ""}
       <h2>${T.samples}</h2><ul>${l.sample_data.map((f) => `<li><a href="${D.sample_base}${f}" download>${esc(f)}</a></li>`).join("")}</ul>
-      <h2>${T.checklist}</h2><ul>${l.checklist.map((c) => `<li><label><input type="checkbox"> ${esc(c)}</label></li>`).join("")}</ul>
+      <h2>${T.checklist}</h2>${(() => { const c = ckOf(l); return `<p class="muted">${T.ck_note}</p><ul class="ck" id="ck">${l.checklist.map((x, i) => `<li><label><input type="checkbox" data-ck="${i}"${c.includes(i) ? " checked" : ""}> ${esc(x)}</label></li>`).join("")}</ul>
+      <p id="ckCount" role="status" aria-live="polite"></p><p><button class="btn ghost" id="ckReset" type="button">${T.ck_reset}</button></p>`; })()}
       <h2>${T.mistakes}</h2><dl class="gl">${[...l.mistakes, ...st.recover].map((m) => `<dt>${esc(m.problem)}</dt><dd>${esc(m.fix)}</dd>`).join("")}</dl>
       <h2>${T.advanced}</h2>${l.advanced_prompts.map((a, i) => `<h3>${esc(a.title)}</h3><pre class="code">${esc(a.prompt)}</pre><button class="btn ghost" data-adv="${i}">${T.copy}</button>`).join("")}
       ${videoTag(l.videos.short, "short")}
@@ -219,6 +227,19 @@
     const mp = D.prompts.find((p) => p.id === l.main_prompt);
     if ($("#copyMain")) $("#copyMain").onclick = (e) => copyText(level1(mp), e.target, { id: mp.id, level: 1, day: l.day });
     document.querySelectorAll("[data-adv]").forEach((b) => (b.onclick = (e) => copyText(l.advanced_prompts[+b.dataset.adv].prompt, e.target, { day: l.day, adv: b.dataset.adv })));
+    const ckUpd = () => {
+      const c = ckOf(l), n = c.length, N = l.checklist.length, el = $("#ckCount");
+      el.textContent = T.ck_count.replace("{n}", n).replace("{N}", N) + (n === N && !prog()[l.day] ? " " + T.ck_all : "");
+      el.className = n === N ? "res ok" : "muted";
+    };
+    document.querySelectorAll("[data-ck]").forEach((b) => (b.onchange = () => {
+      const i = +b.dataset.ck, c = ckOf(l).filter((x) => x !== i);
+      if (b.checked) c.push(i);
+      ckSave(l, c); ckUpd();
+      if (c.length === l.checklist.length) track("checklist_all", { day: l.day });
+    }));
+    $("#ckReset").onclick = () => { ckSave(l, []); document.querySelectorAll("[data-ck]").forEach((b) => (b.checked = false)); ckUpd(); };
+    ckUpd();
     $("#done").onclick = () => { const p = prog(); p[l.day] = !p[l.day]; store.set("progress", p); track("progress", { day: l.day, done: p[l.day] }); route(); };
     $("#quiz").onsubmit = (e) => {
       e.preventDefault();
@@ -260,11 +281,13 @@
   // 書き出すもの：進捗・お気に入り・ご意見。購入状態（unlock）・利用ログ・同意は対象外（読み込みでも無視）
   const BK_SCHEMA = "aiw-backup/1", MAX_DAY = 28, MAX_FB = 500, MAX_FB_LEN = 4000;
   function exportData() {
-    return { schema: BK_SCHEMA, exported_at: new Date().toISOString(), lang: LANG, progress: prog(), favorites: favs(), feedback: store.get("feedback", []) };
+    return { schema: BK_SCHEMA, exported_at: new Date().toISOString(), lang: LANG, progress: prog(), checks: checks(), favorites: favs(), feedback: store.get("feedback", []) };
   }
   // 検査してから取り込む。1つでも形が違えば何も変更しない（null を返す）。中身の個別要素は不正なら読み飛ばす
   function importData(obj) {
     if (!obj || typeof obj !== "object" || Array.isArray(obj) || obj.schema !== BK_SCHEMA) return null;
+    const ck = obj.checks == null ? {} : obj.checks;
+    if (typeof ck !== "object" || Array.isArray(ck)) return null;
     const pr = obj.progress == null ? {} : obj.progress, fv = obj.favorites == null ? [] : obj.favorites, fb = obj.feedback == null ? [] : obj.feedback;
     if (typeof pr !== "object" || Array.isArray(pr) || !Array.isArray(fv) || !Array.isArray(fb)) return null;
     const ids = new Set(D.prompts.map((p) => p.id));
@@ -276,6 +299,15 @@
       if (!(Number.isInteger(d) && d >= 1 && d <= MAX_DAY && String(d) === k) || typeof pr[k] !== "boolean") { skipped++; return; }
       if (pr[k] && !p[d]) { p[d] = true; add.p++; }
     });
+    const cks = checks(); // チェックは同じ版どうしなら和集合、版が違えば読み込んだ側（新しい端末の記録がない場合のみ）
+    Object.keys(ck).forEach((k) => {
+      const d = Number(k), e = ck[k];
+      if (!(Number.isInteger(d) && d >= 1 && d <= MAX_DAY && String(d) === k) || !e || typeof e.v !== "string" || e.v.length > 20 || !Array.isArray(e.c)
+        || !e.c.every((i) => Number.isInteger(i) && i >= 0 && i < MAX_CK)) { skipped++; return; }
+      const cur0 = cks[d], base = cur0 && cur0.v === e.v ? cur0.c : cur0 ? null : [];
+      if (base === null) return;
+      cks[d] = { v: e.v, c: [...new Set([...base, ...e.c])].sort((a, b) => a - b) };
+    });
     fv.forEach((id) => { if (typeof id !== "string" || !ids.has(id)) { skipped++; return; } if (!f.includes(id)) { f.push(id); add.f++; } });
     fb.slice(0, MAX_FB).forEach((x) => {
       if (!x || typeof x.text !== "string" || !x.text.trim() || x.text.length > MAX_FB_LEN || typeof x.t !== "string" || isNaN(Date.parse(x.t))) { skipped++; return; }
@@ -284,15 +316,15 @@
       seen.add(key); cur.push({ t: x.t, lang: typeof x.lang === "string" ? x.lang.slice(0, 8) : LANG, text: x.text, share: false }); add.b++;
     });
     skipped += Math.max(0, fb.length - MAX_FB);
-    store.set("progress", p); store.set("fav", f); store.set("feedback", cur);
+    store.set("progress", p); store.set("checks", cks); store.set("fav", f); store.set("feedback", cur);
     track("import", { added: add.p + add.f + add.b });
     return { ...add, skipped };
   }
-  function resetData() { ["progress", "fav", "feedback", "events", "sent_until"].forEach((k) => { try { localStorage.removeItem("aiw:" + k); } catch (e) { /* ignore */ } }); }
+  function resetData() { ["progress", "checks", "fav", "feedback", "events", "sent_until"].forEach((k) => { try { localStorage.removeItem("aiw:" + k); } catch (e) { /* ignore */ } }); }
   function myDataView() {
     const p = prog(), done = Object.keys(p).filter((k) => p[k]).length;
     return `<h1>${T.mydata}</h1><p>${T.md_intro}</p>
-      <dl class="meta" id="mdCounts"><dt>${T.md_has}</dt><dd>${T.progress} ${done} / ${MAX_DAY} ・ ${T.favorites} ${favs().length} ・ ${T.md_fb} ${store.get("feedback", []).length}</dd></dl>
+      <dl class="meta" id="mdCounts"><dt>${T.md_has}</dt><dd>${T.progress} ${done} / ${MAX_DAY} ・ ${T.md_ck} ${Object.keys(checks()).length} ・ ${T.favorites} ${favs().length} ・ ${T.md_fb} ${store.get("feedback", []).length}</dd></dl>
       <p><button class="btn" id="mdExport">${T.md_export}</button></p><p class="muted">${T.md_file_note}</p>
       <h2>${T.md_import}</h2><p class="muted">${T.md_import_note}</p>
       <label class="btn ghost" for="mdFile">${T.md_import}</label><input type="file" id="mdFile" accept="application/json,.json" class="vh">
