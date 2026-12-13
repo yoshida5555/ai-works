@@ -1,0 +1,450 @@
+﻿file,item_id,path,japanese_source,pt-BR,reviewer_verdict(ok/fix),suggested_text,comment
+prompts/accounting.json,ACC-001,title,自分の業務をAI活用度で仕分ける,Classifique suas tarefas pelo quanto a IA pode ajudar,,,
+prompts/accounting.json,ACC-001,job[0],経理担当者,Contador(a),,,
+prompts/accounting.json,ACC-001,job[1],財務担当者,Analista financeiro(a),,,
+prompts/accounting.json,ACC-001,task,業務棚卸し,Inventário de tarefas,,,
+prompts/accounting.json,ACC-001,category,AI活用の基礎,Fundamentos de IA,,,
+prompts/accounting.json,ACC-001,purpose,担当業務を『AIに下書きを任せる／AIは補助のみ／人が行う』に分け、最初に試す業務を決める,"Dividir suas tarefas em ""a IA faz o rascunho / a IA só ajuda / uma pessoa faz"" e escolher a primeira tarefa para testar",,,
+prompts/accounting.json,ACC-001,inputs[0],担当業務の一覧（業務名だけでよい）,Uma lista das suas tarefas (só os nomes),,,
+prompts/accounting.json,ACC-001,plan,無料プランで可,O plano gratuito é suficiente,,,
+prompts/accounting.json,ACC-001,form_fields[0].label,あなたの担当業務（1行に1つ）,Suas tarefas (uma por linha),,,
+prompts/accounting.json,ACC-001,form_fields[0].placeholder,"例：経費精算のチェック
+請求書の発行と送付","Ex.: Conferir prestações de contas de despesas
+Emitir notas e faturas para clientes",,,
+prompts/accounting.json,ACC-001,form_fields[1].label,あなたの立場,Seu cargo,,,
+prompts/accounting.json,ACC-001,form_fields[1].options[0],経理担当者,Contador(a),,,
+prompts/accounting.json,ACC-001,form_fields[1].options[1],財務担当者,Analista financeiro(a),,,
+prompts/accounting.json,ACC-001,form_fields[1].options[2],会計事務所スタッフ,Equipe de escritório de contabilidade,,,
+prompts/accounting.json,ACC-001,form_fields[1].options[3],経営者・個人事業主,Empresário(a) ou autônomo(a),,,
+prompts/accounting.json,ACC-001,template,"あなたは経理実務とAI活用に詳しいアドバイザーです。
+私は{{role}}です。以下の担当業務を、生成AIの使い方で3つに分類してください。
+
+A：AIに下書きを任せられる（人が確認して仕上げる）
+B：AIは調べ物や整理の補助にとどめる
+C：AIを使わず人が行う（判断・承認・機密性が高いもの）
+
+# 出力形式
+次の列の表にしてください：業務名｜分類（A/B/C）｜理由（30字以内）｜AIに渡してよい情報｜渡してはいけない情報
+表のあとに、最初に試すべき業務を1つだけ選び、その理由を2行で書いてください。
+
+# 守ること
+・会計処理や税務の最終判断はCにしてください。
+・分からない点は推測せず「要確認」と書いてください。
+
+# 担当業務
+{{tasks}}","Você é um consultor que conhece tanto a rotina contábil quanto as ferramentas de IA.
+Eu sou {{role}}. Classifique as tarefas abaixo em três grupos, de acordo com como a IA generativa deve ser usada.
+
+A: a IA pode escrever o primeiro rascunho (uma pessoa revisa e finaliza)
+B: a IA só ajuda a pesquisar ou organizar informações
+C: uma pessoa faz sem IA (decisões, aprovações, trabalho muito confidencial)
+
+# Formato de saída
+Uma tabela com estas colunas: Tarefa | Grupo (A/B/C) | Motivo (máx. 12 palavras) | Informações que você pode passar para a IA | Informações que você NÃO deve passar para a IA
+Depois da tabela, escolha UMA tarefa para testar primeiro e explique por quê em duas linhas.
+
+# Regras
+- Decisões contábeis ou tributárias finais devem ficar no grupo C.
+- Se não tiver certeza, escreva ""a confirmar"" em vez de adivinhar.
+
+# Minhas tarefas
+{{tasks}}",,,
+prompts/accounting.json,ACC-001,input_example.role,経理担当者,Contador(a),,,
+prompts/accounting.json,ACC-001,input_example.tasks,"経費精算のチェック（領収書と申請内容の突合）
+請求書の発行と送付
+売掛金の入金消込
+月次試算表の作成と前月比コメント
+取引先への支払い（振込データ作成）
+社内からの経費ルールの問い合わせ対応
+新しい取引の会計処理の判断
+税理士への質問メールの作成
+固定資産台帳の更新
+部長向け月次報告資料の作成","Conferir prestações de contas de despesas com os comprovantes
+Emitir e enviar faturas para clientes
+Conciliar recebimentos de clientes com faturas em aberto
+Preparar o balancete mensal e comentários em relação ao mês anterior
+Preparar pagamentos a fornecedores (arquivos de remessa bancária)
+Responder dúvidas da equipe sobre regras de despesas
+Decidir o tratamento contábil de operações novas
+Escrever perguntas para o nosso contador externo
+Atualizar o controle do ativo imobilizado
+Preparar o relatório mensal para meu gestor",,,
+prompts/accounting.json,ACC-001,output_example,"| 業務名 | 分類 | 理由 | AIに渡してよい情報 | 渡してはいけない情報 |
+|---|---|---|---|---|
+| 経費精算のチェック | B | 突合は人の確認が必須 | 社内規程の一般的な文面 | 社員名・口座番号 |
+| 請求書の発行と送付 | A | 送付文の下書きに向く | 定型文・架空の例 | 取引先の請求金額 |
+| 売掛金の入金消込 | B | 名義の照合補助なら可 | 匿名化した入金名義 | 実際の入金明細 |
+| 月次試算表の作成と前月比コメント | A | コメント下書きに向く | 社名を伏せた科目別数値 | 未公表の業績 |
+| 取引先への支払い | C | 送金ミスの影響が大きい | なし | 振込データ全般 |
+| 経費ルールの問い合わせ対応 | A | 回答文の下書きに向く | 社内規程の該当条文 | 個人の申請内容 |
+| 新しい取引の会計処理の判断 | C | 最終判断は専門家と人 | 論点の整理のみ | 契約書原本 |
+| 税理士への質問メールの作成 | A | 論点整理と文面に向く | 匿名化した取引概要 | 顧客名・金額の詳細 |
+| 固定資産台帳の更新 | B | 耐用年数は要確認 | 一般的な資産区分 | 台帳データそのもの |
+| 部長向け月次報告資料の作成 | A | 構成案と文章に向く | 匿名化した数値 | 人事・未公表情報 |
+
+最初に試す業務：月次試算表の前月比コメント
+理由：毎月繰り返し時間がかかり、数字の確認方法が明確なので効果を測りやすいため。","| Tarefa | Grupo | Motivo | Pode passar | NÃO deve passar |
+|---|---|---|---|---|
+| Conferir prestações de contas | B | A conferência precisa ser feita por uma pessoa | Texto geral da política | Nomes de funcionários, dados bancários |
+| Emitir faturas para clientes | A | Bom para redigir e-mails de envio | Modelos, exemplos fictícios | Valores reais faturados |
+| Conciliar recebimentos de clientes | B | Pode sugerir correspondência de nomes | Nomes de pagadores anonimizados | Extratos bancários reais |
+| Comentários mensuais do balancete | A | Bom para redigir comentários | Totais por conta sem o nome da empresa | Resultados não divulgados |
+| Pagamentos a fornecedores | C | Erros custam caro e são difíceis de desfazer | Nenhuma | Qualquer arquivo de pagamento |
+| Dúvidas sobre regras de despesas | A | Bom para redigir respostas | O texto da política aplicável | Prestações de contas individuais |
+| Tratamento contábil de operações novas | C | A decisão final é de pessoas e especialistas | Só um resumo da questão | Contratos |
+| Perguntas ao contador externo | A | Bom para organizar as perguntas | Resumo anonimizado da operação | Nomes de clientes, valores |
+| Controle do ativo imobilizado | B | A vida útil precisa ser confirmada | Classes gerais de ativos | O controle em si |
+| Relatório mensal para o gestor | A | Bom para estrutura e redação | Números anonimizados | Informações de RH ou não divulgadas |
+
+Testar primeiro: comentários mensuais do balancete em relação ao mês anterior.
+Por quê: repete todo mês, toma tempo e os números são fáceis de conferir.",,,
+prompts/accounting.json,ACC-001,verification[0],C（人が行う）に支払い・会計処理の判断が入っているか,Pagamentos e decisões contábeis estão no grupo C,,,
+prompts/accounting.json,ACC-001,verification[1],『渡してはいけない情報』に個人情報・口座・未公表情報が入っているか,"A coluna ""NÃO deve passar"" inclui dados pessoais, dados bancários e resultados não divulgados",,,
+prompts/accounting.json,ACC-001,verification[2],分類理由が自社の実態と合っているか（AIは社内事情を知らない）,Os motivos batem com o funcionamento real da sua empresa (a IA não conhece suas regras internas),,,
+prompts/accounting.json,ACC-001,cautions[0],業務名だけ入力し、実際の取引先名や金額は入力しないでください。,Digite só os nomes das tarefas. Não informe nomes reais de clientes nem valores.,,,
+prompts/accounting.json,ACC-001,cautions[1],分類は目安です。社内のAI利用ルールがある場合はそちらを優先してください。,A classificação é uma orientação. A política de IA da sua empresa sempre vem primeiro.,,,
+prompts/accounting.json,ACC-001,verification_status,制作環境で動作確認済み（Claude）。ChatGPT・Gemini・各社アプリでの実地確認は未実施,Verificado no ambiente de produção (Claude). Ainda não testado nos apps para consumidores. Tradução de validação: sem revisão de falante nativo,,,
+prompts/accounting.json,ACC-003,title,業務メモから手順書とAI活用ポイントを作る,Transforme anotações soltas em um procedimento com pontos de uso de IA,,,
+prompts/accounting.json,ACC-003,job[0],経理担当者,Contador(a),,,
+prompts/accounting.json,ACC-003,job[1],財務担当者,Analista financeiro(a),,,
+prompts/accounting.json,ACC-003,task,業務フロー整理,Mapeamento de processos,,,
+prompts/accounting.json,ACC-003,category,業務フロー,Fluxo de trabalho,,,
+prompts/accounting.json,ACC-003,purpose,頭の中にある手順を、誰でも読める手順書に変え、AIを使える工程を示す,"Transformar um processo que só existe na sua cabeça em um procedimento que qualquer pessoa consiga seguir, e marcar onde a IA ajuda",,,
+prompts/accounting.json,ACC-003,inputs[0],業務の進め方のメモ（箇条書きでよい）,Anotações sobre como você faz o trabalho (tópicos servem),,,
+prompts/accounting.json,ACC-003,inputs[1],困っていること,Dificuldades atuais,,,
+prompts/accounting.json,ACC-003,plan,無料プランで可,O plano gratuito é suficiente,,,
+prompts/accounting.json,ACC-003,form_fields[0].label,業務名,Nome do processo,,,
+prompts/accounting.json,ACC-003,form_fields[0].placeholder,例：月次決算,Ex.: Fechamento mensal,,,
+prompts/accounting.json,ACC-003,form_fields[1].label,今の進め方メモ（箇条書きでOK）,Como você faz hoje (tópicos servem),,,
+prompts/accounting.json,ACC-003,form_fields[1].placeholder,例：1営業日目に銀行明細をCSVでダウンロード…,Ex.: Dia 1: baixar o extrato bancário em CSV...,,,
+prompts/accounting.json,ACC-003,form_fields[2].label,困っていること,Dificuldades atuais,,,
+prompts/accounting.json,ACC-003,form_fields[2].placeholder,例：前月比コメントに毎月2時間かかる,Ex.: os comentários em relação ao mês anterior levam 2 horas,,,
+prompts/accounting.json,ACC-003,template,"あなたは経理の業務改善に詳しいコンサルタントです。
+以下の「{{work}}」のメモを、新人でも読める手順書に整理してください。
+
+# 出力形式
+1. 手順表：列は「No｜タイミング｜作業｜使うもの｜所要時間の目安｜AI活用（◎下書きを任せる／○補助／×使わない）｜AIの使い方（1行）」
+2. AI活用で効果が大きい工程トップ3と、その理由
+3. 人が必ず確認すべきポイント（3〜5個）
+
+# 守ること
+・メモに書かれていない作業を勝手に追加しないでください。必要そうな作業は「追加の提案」として分けて書いてください。
+・所要時間がメモにない場合は「不明」と書いてください。
+・承認・支払実行・会計処理の最終判断は「×」にしてください。
+
+# 困っていること
+{{pain}}
+
+# メモ
+{{memo}}","Você é um consultor que melhora processos contábeis.
+Transforme as anotações abaixo sobre ""{{work}}"" em um procedimento que uma pessoa recém-contratada consiga seguir.
+
+# Formato de saída
+1. Tabela de procedimento com as colunas: N.º | Quando | Tarefa | Ferramentas | Tempo (estimado) | Uso de IA (◎ a IA faz o rascunho / ○ a IA ajuda / × sem IA) | Como usar a IA (uma linha)
+2. As 3 etapas em que a IA mais ajudaria, e por quê
+3. Pontos que uma pessoa sempre deve conferir (3 a 5)
+
+# Regras
+- Não acrescente tarefas que não estejam nas anotações. Coloque ideias extras em uma seção separada chamada ""Sugestões"".
+- Se as anotações não informarem um tempo, escreva ""desconhecido"".
+- Aprovações, execução de pagamentos e decisões contábeis finais devem ser ×.
+
+# Dificuldades atuais
+{{pain}}
+
+# Anotações
+{{memo}}",,,
+prompts/accounting.json,ACC-003,input_example.work,月次決算,Fechamento mensal,,,
+prompts/accounting.json,ACC-003,input_example.memo,（sample-data/monthly_close_memo.txt の中身）,(conteúdo de sample-data/pt-BR/monthly_close_memo.txt),,,
+prompts/accounting.json,ACC-003,input_example.pain,前月比コメントに毎月2時間、消込に3時間かかる。手順が自分の頭の中にしかない,Os comentários em relação ao mês anterior levam 2 horas todo mês e a conciliação de recebimentos leva 3 horas. O procedimento só existe na minha cabeça,,,
+prompts/accounting.json,ACC-003,output_example,"1. 手順表
+| No | タイミング | 作業 | 使うもの | 所要時間 | AI活用 | AIの使い方 |
+|---|---|---|---|---|---|---|
+| 1 | 1営業日目 | 銀行明細CSVのダウンロード | ネットバンキング | 不明 | × | — |
+| 2 | 1営業日目 | 会計ソフトへ取込・未登録取引の入力 | 会計ソフト | 不明 | ○ | 摘要から科目候補を出す |
+| 3 | 1営業日目 | 経費精算の集計と領収書突合 | Excel・領収書 | 不明 | ○ | 集計式の作成補助 |
+| 4 | 2営業日目 | 売掛金の入金消込 | 入金明細・請求一覧 | 3時間 | ○ | カナ名義と取引先名の対応候補を出す |
+| 5 | 2営業日目 | 請求書PDFから売上計上 | 請求書PDF | 不明 | ○ | 請求書の項目抽出 |
+| 6 | 3営業日目 | 試算表の前月比較 | 試算表 | 2時間（コメント作成） | ◎ | 増減コメントの下書き |
+| 7 | 3営業日目 | 部長への報告メール | メール | 不明 | ◎ | 報告文の下書き |
+| 8 | 4営業日目 | 質問への回答・修正 | 試算表 | 不明 | ○ | 回答文の下書き |
+
+2. 効果が大きい工程トップ3
+① No.6 前月比コメント：毎月2時間かかっており、数値を渡せば下書きを作れる
+② No.4 入金消込：3時間かかっており、名義の対応表づくりをAIが補助できる
+③ No.7 報告メール：毎回ゼロから書いており、ひな形化できる
+
+3. 人が必ず確認すべきポイント
+・消込結果と会計ソフトの残高が一致しているか
+・前月比コメントの数字が試算表と一致しているか
+・売上計上の時期と金額（最終判断は担当者）
+
+追加の提案：手順書を共有フォルダに置き、毎月の所要時間を記録する","1. Procedimento
+| N.º | Quando | Tarefa | Ferramentas | Tempo | Uso de IA | Como usar a IA |
+|---|---|---|---|---|---|---|
+| 1 | Dia 1 | Baixar o extrato bancário em CSV | Internet banking | desconhecido | × | - |
+| 2 | Dia 1 | Importar e lançar itens não identificados | Sistema contábil | desconhecido | ○ | Sugerir contas a partir do histórico |
+| 3 | Dia 1 | Totalizar despesas e conferir comprovantes | Excel, comprovantes | desconhecido | ○ | Ajudar a escrever fórmulas |
+| 4 | Dia 2 | Conciliar recebimentos de clientes | Extrato bancário, lista de faturas | 3 horas | ○ | Sugerir correspondência entre pagador e cliente |
+| 5 | Dia 2 | Lançar vendas a partir de faturas em PDF | Faturas em PDF | desconhecido | ○ | Extrair os campos da fatura |
+| 6 | Dia 3 | Comparar o balancete com o mês anterior | Balancete | 2 horas (comentários) | ◎ | Redigir comentários de variação |
+| 7 | Dia 3 | Enviar o relatório ao gestor por e-mail | E-mail | desconhecido | ◎ | Redigir o e-mail |
+| 8 | Dia 4 | Responder perguntas, corrigir e refazer | Balancete | desconhecido | ○ | Redigir respostas |
+
+2. As 3 principais
+1) Etapa 6, comentários: 2 horas todo mês, e a IA consegue redigir a partir dos números
+2) Etapa 4, conciliação: 3 horas, e a IA pode ajudar a montar uma tabela de nomes de pagadores
+3) Etapa 7, e-mail: escrito do zero todo mês, fácil de virar modelo
+
+3. Conferir sempre
+- Se o resultado da conciliação bate com o saldo no sistema contábil
+- Se os números dos comentários batem com o balancete
+- O momento e o valor das vendas lançadas (decisão final do contador)
+
+Sugestões: guardar o procedimento em uma pasta compartilhada e registrar o tempo de cada etapa",,,
+prompts/accounting.json,ACC-003,verification[0],メモにない作業が手順表に混ざっていないか,Nenhuma tarefa que não está nas suas anotações foi acrescentada,,,
+prompts/accounting.json,ACC-003,verification[1],所要時間がメモ通りか（ないものは『不明』か）,"Os tempos batem com as suas anotações (""desconhecido"" onde faltar)",,,
+prompts/accounting.json,ACC-003,verification[2],承認・支払・会計判断が × になっているか,"Aprovações, pagamentos e decisões contábeis estão marcados com ×",,,
+prompts/accounting.json,ACC-003,cautions[0],社内システム名や担当者名は伏せて入力してください。,Troque nomes de sistemas internos e de pessoas por termos genéricos antes de digitar.,,,
+prompts/accounting.json,ACC-003,verification_status,制作環境で動作確認済み（Claude）。各社アプリでの実地確認は未実施,Verificado no ambiente de produção (Claude). Ainda não testado nos apps para consumidores. Tradução de validação: sem revisão de falante nativo,,,
+prompts/accounting.json,ACC-008,title,言いにくい経理メールを丁寧に書く,Escreva um e-mail educado sobre um assunto de dinheiro delicado,,,
+prompts/accounting.json,ACC-008,job[0],経理担当者,Contador(a),,,
+prompts/accounting.json,ACC-008,job[1],一般事務,Assistente administrativo(a),,,
+prompts/accounting.json,ACC-008,task,メール作成,Redação de e-mails,,,
+prompts/accounting.json,ACC-008,category,日常業務,Rotina diária,,,
+prompts/accounting.json,ACC-008,purpose,入金催促・書類再発行の依頼・社内への提出依頼などを、角が立たない文面にする,"Escrever cobranças, pedidos de reemissão de documentos e solicitações internas de papéis sem soar indelicado",,,
+prompts/accounting.json,ACC-008,inputs[0],相手,Destinatário,,,
+prompts/accounting.json,ACC-008,inputs[1],伝えたいこと,O que você precisa dizer,,,
+prompts/accounting.json,ACC-008,inputs[2],期限,Prazo,,,
+prompts/accounting.json,ACC-008,plan,無料プランで可,O plano gratuito é suficiente,,,
+prompts/accounting.json,ACC-008,form_fields[0].label,相手（社名は伏せてOK）,Destinatário (não precisa do nome real da empresa),,,
+prompts/accounting.json,ACC-008,form_fields[0].placeholder,例：取引先の経理ご担当者,Ex.: o responsável pelo contas a pagar do cliente,,,
+prompts/accounting.json,ACC-008,form_fields[1].label,メールの種類,Tipo de e-mail,,,
+prompts/accounting.json,ACC-008,form_fields[1].options[0],入金の確認・催促,Lembrete de pagamento,,,
+prompts/accounting.json,ACC-008,form_fields[1].options[1],請求書の再発行依頼,Pedido de reemissão de fatura,,,
+prompts/accounting.json,ACC-008,form_fields[1].options[2],社内への書類提出依頼,Solicitação interna de documentos,,,
+prompts/accounting.json,ACC-008,form_fields[1].options[3],支払条件の確認,Confirmação de condições de pagamento,,,
+prompts/accounting.json,ACC-008,form_fields[2].label,伝えたい事実（日付・金額・書類名など）,"Fatos (datas, valores, nomes de documentos)",,,
+prompts/accounting.json,ACC-008,form_fields[2].placeholder,"例：10/31期限の請求書（121,000円）の入金が11/5時点で確認できない","Ex.: fatura com vencimento em 31/10 (1.210,00) não recebida até 05/11",,,
+prompts/accounting.json,ACC-008,form_fields[3].label,お願いしたい期限,Prazo que você pede,,,
+prompts/accounting.json,ACC-008,form_fields[3].placeholder,例：11月12日（木）,"Ex.: quinta-feira, 12 de novembro",,,
+prompts/accounting.json,ACC-008,template,"あなたは丁寧で簡潔なビジネスメールを書く経理担当者です。
+次の条件でメールの下書きを2案作ってください（案A：やわらかめ、案B：事務的）。
+
+相手：{{to}}
+種類：{{type}}
+伝えたい事実：{{facts}}
+お願いしたい期限：{{deadline}}
+
+# 守ること
+・件名と本文を書いてください。本文は300字以内。
+・相手を責める表現を使わず、行き違いの可能性に配慮してください（例：「すでにお手続き済みでしたら失礼をお許しください」）。
+・事実に書かれていない金額や日付を作らないでください。","Você escreve e-mails corporativos claros e educados para uma equipe de contabilidade.
+Escreva dois rascunhos do e-mail abaixo (Rascunho A: acolhedor; Rascunho B: formal e direto).
+
+Destinatário: {{to}}
+Tipo: {{type}}
+Fatos: {{facts}}
+Prazo: {{deadline}}
+
+# Regras
+- Inclua assunto e corpo. Corpo com menos de 120 palavras.
+- Não culpe o destinatário; considere que o pagamento pode ter se cruzado com este e-mail (por exemplo: ""Caso o pagamento já tenha sido feito, por favor desconsidere esta mensagem"").
+- Não invente valores nem datas que não estejam nos fatos.",,,
+prompts/accounting.json,ACC-008,input_example.to,取引先の経理ご担当者,o responsável pelo contas a pagar do cliente,,,
+prompts/accounting.json,ACC-008,input_example.type,入金の確認・催促,Lembrete de pagamento,,,
+prompts/accounting.json,ACC-008,input_example.facts,"10月31日期限の請求書（請求額121,000円）のご入金が、11月5日時点で確認できていない","Até 5 de novembro não recebemos o pagamento da fatura com vencimento em 31 de outubro (1.210,00)",,,
+prompts/accounting.json,ACC-008,input_example.deadline,11月12日（木）,"quinta-feira, 12 de novembro",,,
+prompts/accounting.json,ACC-008,output_example,"【案A】
+件名：10月31日期限のご請求分について（ご確認のお願い）
+
+いつも大変お世話になっております。
+10月31日をお支払期限としてご請求いたしました121,000円につきまして、11月5日時点で弊社にてご入金を確認できておりません。
+お手数ですが、ご状況をご確認いただき、11月12日（木）までにご連絡いただけますと幸いです。
+なお、すでにお手続き済みでしたら、行き違いをお詫び申し上げます。
+
+【案B】
+件名：ご入金状況のご確認（10月31日期限 121,000円）
+
+お世話になっております。標記のご請求につき、11月5日現在ご入金を確認できておりません。11月12日（木）までにお支払予定日をお知らせください。行き違いの際はご容赦ください。","[Rascunho A]
+Assunto: Fatura com vencimento em 31 de outubro - verificação rápida
+
+Olá,
+Espero que esteja tudo bem. Até 5 de novembro ainda não identificamos o pagamento de 1.210,00 referente à fatura com vencimento em 31 de outubro.
+Poderia verificar a situação e nos avisar até quinta-feira, 12 de novembro?
+Caso o pagamento já tenha sido feito, por favor desconsidere esta mensagem. Obrigado.
+
+[Rascunho B]
+Assunto: Situação do pagamento - fatura com vencimento em 31 de outubro (1.210,00)
+
+Olá,
+Até 5 de novembro não identificamos o pagamento da fatura acima. Pedimos que confirme a data prevista de pagamento até quinta-feira, 12 de novembro. Caso o pagamento já tenha sido feito, por favor desconsidere esta mensagem.",,,
+prompts/accounting.json,ACC-008,verification[0],金額・日付が事実の入力と一致するか,Valores e datas batem com os fatos que você informou,,,
+prompts/accounting.json,ACC-008,verification[1],相手の社名・担当者名を送信前に自分で入れたか,Você mesmo incluiu o nome do destinatário antes de enviar,,,
+prompts/accounting.json,ACC-008,verification[2],社内の督促ルール（段階・送信者）に合っているか,Segue o processo de cobrança da sua empresa,,,
+prompts/accounting.json,ACC-008,cautions[0],送信は必ず自分のメールソフトから、内容を確認してから行ってください。,"Envie sempre do seu próprio e-mail, depois de conferir o conteúdo.",,,
+prompts/accounting.json,ACC-008,verification_status,制作環境で動作確認済み（Claude）。各社アプリでの実地確認は未実施,Verificado no ambiente de produção (Claude). Ainda não testado nos apps para consumidores. Tradução de validação: sem revisão de falante nativo,,,
+prompts/accounting.json,ACC-009,title,会議メモから担当・期限つきの宿題一覧を作る,Transforme anotações de reunião em uma lista de tarefas com responsáveis e prazos,,,
+prompts/accounting.json,ACC-009,job[0],経理担当者,Contador(a),,,
+prompts/accounting.json,ACC-009,job[1],一般事務,Assistente administrativo(a),,,
+prompts/accounting.json,ACC-009,job[2],経営企画,Planejamento financeiro (FP&A),,,
+prompts/accounting.json,ACC-009,task,議事録,Ata de reunião,,,
+prompts/accounting.json,ACC-009,category,日常業務,Rotina diária,,,
+prompts/accounting.json,ACC-009,purpose,走り書きの会議メモから、決定事項と宿題（担当・期限）を抜き出す,"Extrair as decisões e as tarefas (responsável, prazo) de anotações de reunião bagunçadas",,,
+prompts/accounting.json,ACC-009,inputs[0],会議メモ,Anotações da reunião,,,
+prompts/accounting.json,ACC-009,plan,無料プランで可,O plano gratuito é suficiente,,,
+prompts/accounting.json,ACC-009,form_fields[0].label,会議メモ（走り書きでOK）,Anotações da reunião (podem estar bagunçadas),,,
+prompts/accounting.json,ACC-009,form_fields[0].placeholder,参加者、話したこと…,"Participantes, o que foi discutido...",,,
+prompts/accounting.json,ACC-009,template,"以下の会議メモを整理してください。
+
+# 出力形式
+1. 決定事項（箇条書き）
+2. 宿題一覧の表：No｜やること｜担当｜期限｜メモの該当箇所（原文を短く引用）
+3. 未決事項（次回までに決めること）
+4. 次回の日時
+
+# 守ること
+・メモに担当や期限が書かれていない場合は「未定」と書き、推測で埋めないでください。
+・「今月中」などあいまいな期限は、原文のまま書いてください。
+
+# 会議メモ
+{{memo}}","Organize as anotações de reunião abaixo.
+
+# Formato de saída
+1. Decisões (tópicos)
+2. Tabela de tarefas: N.º | Tarefa | Responsável | Prazo | Fonte (citação curta das anotações)
+3. Pendências (a decidir na próxima vez)
+4. Data e horário da próxima reunião
+
+# Regras
+- Se as anotações não informarem responsável ou prazo, escreva ""não definido"". Não adivinhe.
+- Copie prazos vagos como ""este mês"" exatamente como foram escritos.
+
+# Anotações
+{{memo}}",,,
+prompts/accounting.json,ACC-009,input_example.memo,（sample-data/meeting_notes_2026-11-04.txt）,(sample-data/pt-BR/meeting_notes_2026-11-04.txt),,,
+prompts/accounting.json,ACC-009,output_example,"1. 決定事項
+・入金名義の対応表を作る
+・取引先マスタの登録番号を全件確認する
+
+2. 宿題一覧
+| No | やること | 担当 | 期限 | 該当箇所 |
+|---|---|---|---|---|
+| 1 | 入金名義の対応表を作成 | 田中 | 11/14 | 「田中さんが入金名義の対応表を作ることに。11/14までに」 |
+| 2 | 取引先マスタの登録番号を全件確認 | 鈴木 | 今月中 | 「鈴木さんが…全件確認する。今月中」 |
+| 3 | 広告宣伝費増加の理由を営業部に確認 | 佐藤（部長） | 来週の部長会 | 「担当は佐藤部長、来週の部長会で」 |
+| 4 | 経費精算の締め日統一案への意見を考える | 各自 | 次回（11/18） | 「次回までに各自意見を考えておく」 |
+
+3. 未決事項
+・経費精算の締め日を毎月25日に統一するか
+
+4. 次回：11/18（水）10時から","1. Decisões
+- Criar uma tabela de correspondência de nomes de pagadores
+- Conferir o número fiscal de todos os fornecedores no cadastro
+
+2. Tarefas
+| N.º | Tarefa | Responsável | Prazo | Fonte |
+|---|---|---|---|---|
+| 1 | Criar a tabela de nomes de pagadores | Tanaka | 14/11 | ""Tanaka vai criar uma tabela de nomes de pagadores. Até 14/11."" |
+| 2 | Conferir os números fiscais de todos os fornecedores | Suzuki | Este mês | ""Suzuki vai conferir os números fiscais... Este mês."" |
+| 3 | Perguntar a Vendas por que a publicidade subiu | Sato (gerente) | Reunião de gerentes da próxima semana | ""Responsável: Sato, na reunião de gerentes da próxima semana."" |
+| 4 | Pensar na proposta de data de corte das despesas | Todos | Próxima reunião (18/11) | ""Todos pensam nisso antes da próxima reunião."" |
+
+3. Pendências
+- Se a data de corte das prestações de contas será o dia 25
+
+4. Próxima reunião: 18/11 (quarta-feira) 10:00",,,
+prompts/accounting.json,ACC-009,verification[0],担当・期限がメモの原文と一致するか（推測で埋めていないか）,Responsáveis e prazos batem com as anotações (nada adivinhado),,,
+prompts/accounting.json,ACC-009,verification[1],抜けている宿題がないか、メモを上から読み直したか,Você releu as anotações do início para não deixar tarefas de fora,,,
+prompts/accounting.json,ACC-009,cautions[0],人事・評価など機微な話題を含むメモは入力しないでください。,Não digite anotações com assuntos sensíveis de RH ou de avaliação de desempenho.,,,
+prompts/accounting.json,ACC-009,verification_status,制作環境で動作確認済み（Claude）。各社アプリでの実地確認は未実施,Verificado no ambiente de produção (Claude). Ainda não testado nos apps para consumidores. Tradução de validação: sem revisão de falante nativo,,,
+prompts/accounting.json,ACC-015,title,月次損益から自社向けKPIの候補と計算式を作る,"Monte KPIs candidatos para sua empresa, com fórmulas, a partir da DRE mensal",,,
+prompts/accounting.json,ACC-015,job[0],経理担当者,Contador(a),,,
+prompts/accounting.json,ACC-015,job[1],財務担当者,Analista financeiro(a),,,
+prompts/accounting.json,ACC-015,task,KPI設計,Desenho de KPIs,,,
+prompts/accounting.json,ACC-015,category,財務分析,Análise financeira,,,
+prompts/accounting.json,ACC-015,purpose,月次の損益データから、毎月追いかけると役に立つ指標（KPI）の候補と、Excelでの計算式・直近の値を一覧にする,"A partir dos dados mensais da DRE, listar os indicadores (KPIs) que vale a pena acompanhar todo mês, com fórmulas do Excel e os valores mais recentes",,,
+prompts/accounting.json,ACC-015,inputs[0],月次損益データ（CSV）,Dados mensais da DRE (CSV),,,
+prompts/accounting.json,ACC-015,inputs[1],会社の業種と、数字を見る目的,Seu setor e para que você olha os números,,,
+prompts/accounting.json,ACC-015,plan,無料プランで可,Funciona nos planos gratuitos,,,
+prompts/accounting.json,ACC-015,form_fields[0].label,業種と、数字を見る目的,Setor e para que você olha os números,,,
+prompts/accounting.json,ACC-015,form_fields[0].placeholder,例：雑貨の卸売。利益が減った理由を早く知りたい,Ex.: Atacado de utilidades domésticas. Quero saber rápido por que o lucro caiu,,,
+prompts/accounting.json,ACC-015,form_fields[1].label,月次損益データ（CSVの中身。見出し行を含める）,"Dados mensais da DRE (conteúdo do CSV, com a linha de cabeçalho)",,,
+prompts/accounting.json,ACC-015,form_fields[1].placeholder,"月,売上高,売上原価,…",Mês;Receita;Custo das vendas;...,,,
+prompts/accounting.json,ACC-015,template,"以下の月次損益データを使って、毎月追いかけるとよいKPI（重要な指標）の候補を5つ以内で提案してください。
+
+# 会社と目的
+{{business}}
+
+# 出力の形
+1. KPI候補の表：KPI名｜何が分かるか（平易に1行）｜計算式（言葉）｜Excelの式（データを貼った表のセル番地で）｜直近2か月の値
+2. 読み取れること（データから言える事実だけ）
+3. 確認したいこと（推測を含むものはここに書く）
+
+# 守ること
+・データにない数字（客数・在庫など）を使うKPIは「追加データが必要」と分けて書いてください。
+・率は小数第2位まで（四捨五入）、計算式も書いてください。
+・Excelの式は、A1セルから見出し行ごと貼り付けた前提で書いてください。
+
+# データ
+{{data}}","Usando os dados mensais da DRE abaixo, sugira até 5 KPIs (indicadores-chave) que vale a pena acompanhar todo mês.
+
+# Empresa e objetivo
+{{business}}
+
+# Saída
+1. Tabela de KPIs: KPI | O que ele mostra (uma linha simples) | Fórmula (em palavras) | Fórmula do Excel (referências de célula da tabela colada) | Valores dos últimos 2 meses
+2. O que os dados mostram (só fatos)
+3. O que é preciso descobrir (tudo que envolve suposições vai aqui)
+
+# Regras
+- KPIs que precisem de dados não fornecidos (número de clientes, estoque etc.) vão em uma lista separada marcada ""precisa de mais dados"".
+- Arredonde as porcentagens para 2 casas decimais e mostre a fórmula.
+- Escreva as fórmulas do Excel supondo que os dados, com cabeçalhos, foram colados a partir da célula A1.
+
+# Dados
+{{data}}",,,
+prompts/accounting.json,ACC-015,input_example.business,雑貨の卸売（架空企業）。10月に利益が減った理由を早く知りたい,Atacado de utilidades domésticas (empresa fictícia). Quero saber rápido por que o lucro caiu em outubro,,,
+prompts/accounting.json,ACC-015,input_example.data,（sample-data/monthly_pl_2026.csv。A1から貼り付けると9月が7行目、10月が8行目）,"(sample-data/pt-BR/monthly_pl_2026.csv. Colado em A1, setembro fica na linha 7 e outubro na linha 8)",,,
+prompts/accounting.json,ACC-015,output_example,"1. KPI候補
+| KPI | 何が分かるか | 計算式 | Excelの式（10月） | 9月 | 10月 |
+|---|---|---|---|---|---|
+| 売上総利益率 | 売上のうち、仕入れを引いて残る割合 | 売上総利益÷売上高 | =D8/B8 | 40.00% | 37.00% |
+| 広告宣伝費率 | 売上に対して広告にいくら使ったか | 広告宣伝費÷売上高 | =G8/B8 | 2.50% | 6.52% |
+| 販管費率 | 売上に対する経費全体の重さ | 販管費合計÷売上高 | =I8/B8 | 34.20% | 36.47% |
+| 営業利益率 | 本業でどれだけ利益が残るか | 営業利益÷売上高 | =J8/B8 | 5.80% | 0.53% |
+| 売上高前月比 | 売上の伸び | 当月売上÷前月売上−1 | =B8/B7-1 | ― | 6.25% |
+
+追加データが必要なKPI：客単価・在庫回転日数（客数・在庫のデータがないため）
+
+2. 読み取れること
+・10月は売上高が前月比6.25%増えたが、売上総利益率が40.00%から37.00%に下がった
+・広告宣伝費率が2.50%から6.52%に上がった
+・その結果、営業利益率は5.80%から0.53%に下がった
+
+3. 確認したいこと
+・売上総利益率が下がった理由（値引き・仕入値の上昇・商品構成の変化など。推測のため営業部と仕入担当に確認）
+・広告の効果が11月以降の売上に出るか","1. KPIs candidatos
+| KPI | O que mostra | Fórmula | Excel (outubro) | Set | Out |
+|---|---|---|---|---|---|
+| Margem bruta | Parte da receita que sobra depois do custo das vendas | Lucro bruto / Receita | =D8/B8 | 40,00% | 37,00% |
+| Índice de publicidade | Quanto da receita foi para publicidade | Publicidade / Receita | =G8/B8 | 2,50% | 6,52% |
+| Índice de despesas operacionais | Peso de todas as despesas operacionais em relação à receita | Total de despesas operacionais / Receita | =I8/B8 | 34,20% | 36,47% |
+| Margem operacional | Quanto lucro o negócio principal mantém | Lucro operacional / Receita | =J8/B8 | 5,80% | 0,53% |
+| Crescimento da receita (mensal) | Com que velocidade a receita cresce | Este mês / Mês anterior - 1 | =B8/B7-1 | - | 6,25% |
+
+Precisa de mais dados: tíquete médio, dias de estoque (não há dados de clientes nem de estoque)
+
+2. O que os dados mostram
+- Em outubro a receita cresceu 6,25% em relação a setembro, mas a margem bruta caiu de 40,00% para 37,00%
+- O índice de publicidade subiu de 2,50% para 6,52%
+- Com isso, a margem operacional caiu de 5,80% para 0,53%
+
+3. O que é preciso descobrir
+- Por que a margem bruta caiu (descontos, preços de compra mais altos, mix de produtos? São suposições; perguntar a Vendas e Compras)
+- Se a publicidade aparece nas vendas a partir de novembro",,,
+prompts/accounting.json,ACC-015,verification[0],各KPIの値を、Excelの式で自分でも計算して一致したか,Você recalculou cada KPI com a fórmula do Excel e chegou ao mesmo valor,,,
+prompts/accounting.json,ACC-015,verification[1],セル番地（B8など）が自分の表の行・列と合っているか,As referências de célula (como B8) batem com as linhas e colunas da sua planilha,,,
+prompts/accounting.json,ACC-015,verification[2],「読み取れること」にデータにない原因が混ざっていないか,"""O que os dados mostram"" não inclui causas que não estão nos dados",,,
+prompts/accounting.json,ACC-015,cautions[0],KPIの候補は出発点です。会社の目標や業界の慣習に合わせて、上司と相談して決めてください。,"Esses KPIs são um ponto de partida. Defina o conjunto final com seu gestor, de acordo com as metas da empresa e as práticas do setor.",,,
+prompts/accounting.json,ACC-015,verification_status,制作者（Claude）が出力例を作成。数値は自動テストでサンプルデータと照合済み。各社アプリでの実地確認は未実施,Exemplo de saída escrito pelo produtor (Claude). Números verificados automaticamente com os dados de amostra. Ainda não testado nos apps para consumidores. Tradução de validação: sem revisão de falante nativo,,,

@@ -1,0 +1,450 @@
+﻿file,item_id,path,japanese_source,id,reviewer_verdict(ok/fix),suggested_text,comment
+prompts/accounting.json,ACC-001,title,自分の業務をAI活用度で仕分ける,Kelompokkan pekerjaan Anda berdasarkan seberapa besar AI bisa membantu,,,
+prompts/accounting.json,ACC-001,job[0],経理担当者,Staf akuntansi,,,
+prompts/accounting.json,ACC-001,job[1],財務担当者,Staf keuangan,,,
+prompts/accounting.json,ACC-001,task,業務棚卸し,Inventarisasi pekerjaan,,,
+prompts/accounting.json,ACC-001,category,AI活用の基礎,Dasar-dasar AI,,,
+prompts/accounting.json,ACC-001,purpose,担当業務を『AIに下書きを任せる／AIは補助のみ／人が行う』に分け、最初に試す業務を決める,"Membagi pekerjaan Anda menjadi ""AI membuat draf / AI hanya membantu / dikerjakan manusia"" lalu memilih pekerjaan pertama untuk dicoba",,,
+prompts/accounting.json,ACC-001,inputs[0],担当業務の一覧（業務名だけでよい）,Daftar pekerjaan Anda (cukup namanya),,,
+prompts/accounting.json,ACC-001,plan,無料プランで可,Paket gratis sudah cukup,,,
+prompts/accounting.json,ACC-001,form_fields[0].label,あなたの担当業務（1行に1つ）,Pekerjaan Anda (satu per baris),,,
+prompts/accounting.json,ACC-001,form_fields[0].placeholder,"例：経費精算のチェック
+請求書の発行と送付","Contoh: Memeriksa klaim biaya
+Menerbitkan faktur ke pelanggan",,,
+prompts/accounting.json,ACC-001,form_fields[1].label,あなたの立場,Posisi Anda,,,
+prompts/accounting.json,ACC-001,form_fields[1].options[0],経理担当者,Staf akuntansi,,,
+prompts/accounting.json,ACC-001,form_fields[1].options[1],財務担当者,Staf keuangan,,,
+prompts/accounting.json,ACC-001,form_fields[1].options[2],会計事務所スタッフ,Staf kantor akuntan,,,
+prompts/accounting.json,ACC-001,form_fields[1].options[3],経営者・個人事業主,Pemilik usaha / pekerja lepas,,,
+prompts/accounting.json,ACC-001,template,"あなたは経理実務とAI活用に詳しいアドバイザーです。
+私は{{role}}です。以下の担当業務を、生成AIの使い方で3つに分類してください。
+
+A：AIに下書きを任せられる（人が確認して仕上げる）
+B：AIは調べ物や整理の補助にとどめる
+C：AIを使わず人が行う（判断・承認・機密性が高いもの）
+
+# 出力形式
+次の列の表にしてください：業務名｜分類（A/B/C）｜理由（30字以内）｜AIに渡してよい情報｜渡してはいけない情報
+表のあとに、最初に試すべき業務を1つだけ選び、その理由を2行で書いてください。
+
+# 守ること
+・会計処理や税務の最終判断はCにしてください。
+・分からない点は推測せず「要確認」と書いてください。
+
+# 担当業務
+{{tasks}}","Anda adalah penasihat yang memahami pekerjaan akuntansi sekaligus alat AI.
+Saya adalah {{role}}. Kelompokkan pekerjaan di bawah ini ke dalam tiga kelompok berdasarkan cara AI generatif sebaiknya digunakan.
+
+A: AI bisa menulis draf pertama (manusia memeriksa dan menyelesaikannya)
+B: AI hanya membantu mencari atau merapikan informasi
+C: dikerjakan manusia tanpa AI (keputusan, persetujuan, pekerjaan yang sangat rahasia)
+
+# Format keluaran
+Tabel dengan kolom berikut: Pekerjaan | Kelompok (A/B/C) | Alasan (maks. 12 kata) | Informasi yang boleh diberikan ke AI | Informasi yang TIDAK boleh diberikan ke AI
+Setelah tabel, pilih SATU pekerjaan untuk dicoba pertama dan jelaskan alasannya dalam dua baris.
+
+# Aturan
+- Keputusan akhir akuntansi atau perpajakan harus masuk kelompok C.
+- Jika tidak yakin, tulis ""perlu dicek"" alih-alih menebak.
+
+# Pekerjaan saya
+{{tasks}}",,,
+prompts/accounting.json,ACC-001,input_example.role,経理担当者,Staf akuntansi,,,
+prompts/accounting.json,ACC-001,input_example.tasks,"経費精算のチェック（領収書と申請内容の突合）
+請求書の発行と送付
+売掛金の入金消込
+月次試算表の作成と前月比コメント
+取引先への支払い（振込データ作成）
+社内からの経費ルールの問い合わせ対応
+新しい取引の会計処理の判断
+税理士への質問メールの作成
+固定資産台帳の更新
+部長向け月次報告資料の作成","Memeriksa klaim biaya dengan bukti pembayaran
+Menerbitkan dan mengirim faktur ke pelanggan
+Mencocokkan penerimaan dari pelanggan dengan faktur terbuka
+Menyiapkan neraca saldo bulanan dan komentar dibanding bulan lalu
+Menyiapkan pembayaran ke pemasok (file transfer bank)
+Menjawab pertanyaan karyawan tentang aturan biaya
+Memutuskan perlakuan akuntansi untuk transaksi baru
+Menulis pertanyaan untuk akuntan eksternal kami
+Memperbarui daftar aset tetap
+Menyiapkan laporan bulanan untuk atasan saya",,,
+prompts/accounting.json,ACC-001,output_example,"| 業務名 | 分類 | 理由 | AIに渡してよい情報 | 渡してはいけない情報 |
+|---|---|---|---|---|
+| 経費精算のチェック | B | 突合は人の確認が必須 | 社内規程の一般的な文面 | 社員名・口座番号 |
+| 請求書の発行と送付 | A | 送付文の下書きに向く | 定型文・架空の例 | 取引先の請求金額 |
+| 売掛金の入金消込 | B | 名義の照合補助なら可 | 匿名化した入金名義 | 実際の入金明細 |
+| 月次試算表の作成と前月比コメント | A | コメント下書きに向く | 社名を伏せた科目別数値 | 未公表の業績 |
+| 取引先への支払い | C | 送金ミスの影響が大きい | なし | 振込データ全般 |
+| 経費ルールの問い合わせ対応 | A | 回答文の下書きに向く | 社内規程の該当条文 | 個人の申請内容 |
+| 新しい取引の会計処理の判断 | C | 最終判断は専門家と人 | 論点の整理のみ | 契約書原本 |
+| 税理士への質問メールの作成 | A | 論点整理と文面に向く | 匿名化した取引概要 | 顧客名・金額の詳細 |
+| 固定資産台帳の更新 | B | 耐用年数は要確認 | 一般的な資産区分 | 台帳データそのもの |
+| 部長向け月次報告資料の作成 | A | 構成案と文章に向く | 匿名化した数値 | 人事・未公表情報 |
+
+最初に試す業務：月次試算表の前月比コメント
+理由：毎月繰り返し時間がかかり、数字の確認方法が明確なので効果を測りやすいため。","| Pekerjaan | Kelompok | Alasan | Boleh diberikan | TIDAK boleh diberikan |
+|---|---|---|---|---|
+| Memeriksa klaim biaya | B | Pencocokan harus dicek manusia | Teks umum kebijakan | Nama karyawan, data rekening |
+| Menerbitkan faktur ke pelanggan | A | Cocok untuk draf email pengantar | Templat, contoh fiktif | Nilai faktur sebenarnya |
+| Mencocokkan penerimaan pelanggan | B | Bisa menyarankan kecocokan nama | Nama pembayar yang dianonimkan | Rekening koran asli |
+| Komentar bulanan neraca saldo | A | Cocok untuk draf komentar | Total per akun tanpa nama perusahaan | Hasil yang belum diumumkan |
+| Pembayaran ke pemasok | C | Kesalahan mahal dan sulit dibatalkan | Tidak ada | File pembayaran apa pun |
+| Pertanyaan aturan biaya | A | Cocok untuk draf jawaban | Teks kebijakan yang relevan | Klaim individu |
+| Perlakuan akuntansi transaksi baru | C | Keputusan akhir ada pada manusia dan ahli | Hanya ringkasan masalah | Kontrak |
+| Pertanyaan ke akuntan eksternal | A | Cocok untuk menyusun pertanyaan | Ringkasan transaksi yang dianonimkan | Nama klien, nilai |
+| Daftar aset tetap | B | Masa manfaat perlu dicek | Golongan aset secara umum | Daftar itu sendiri |
+| Laporan bulanan untuk atasan | A | Cocok untuk kerangka dan kalimat | Angka yang dianonimkan | Informasi SDM atau yang belum diumumkan |
+
+Coba pertama: komentar bulanan neraca saldo dibanding bulan lalu.
+Alasan: berulang setiap bulan, memakan waktu, dan angkanya mudah dicek.",,,
+prompts/accounting.json,ACC-001,verification[0],C（人が行う）に支払い・会計処理の判断が入っているか,Pembayaran dan keputusan akuntansi ada di kelompok C,,,
+prompts/accounting.json,ACC-001,verification[1],『渡してはいけない情報』に個人情報・口座・未公表情報が入っているか,"Kolom ""TIDAK boleh diberikan"" memuat data pribadi, data rekening, dan hasil yang belum diumumkan",,,
+prompts/accounting.json,ACC-001,verification[2],分類理由が自社の実態と合っているか（AIは社内事情を知らない）,Alasannya sesuai dengan cara kerja perusahaan Anda yang sebenarnya (AI tidak tahu aturan internal Anda),,,
+prompts/accounting.json,ACC-001,cautions[0],業務名だけ入力し、実際の取引先名や金額は入力しないでください。,Masukkan nama pekerjaan saja. Jangan masukkan nama pelanggan atau nilai yang sebenarnya.,,,
+prompts/accounting.json,ACC-001,cautions[1],分類は目安です。社内のAI利用ルールがある場合はそちらを優先してください。,Pengelompokan ini hanya panduan. Kebijakan AI perusahaan Anda selalu didahulukan.,,,
+prompts/accounting.json,ACC-001,verification_status,制作環境で動作確認済み（Claude）。ChatGPT・Gemini・各社アプリでの実地確認は未実施,Sudah dicek di lingkungan produksi (Claude). Belum diuji di aplikasi konsumen. Terjemahan validasi: belum ditinjau penutur asli,,,
+prompts/accounting.json,ACC-003,title,業務メモから手順書とAI活用ポイントを作る,Ubah catatan kasar menjadi prosedur dengan titik penggunaan AI,,,
+prompts/accounting.json,ACC-003,job[0],経理担当者,Staf akuntansi,,,
+prompts/accounting.json,ACC-003,job[1],財務担当者,Staf keuangan,,,
+prompts/accounting.json,ACC-003,task,業務フロー整理,Pemetaan proses,,,
+prompts/accounting.json,ACC-003,category,業務フロー,Alur kerja,,,
+prompts/accounting.json,ACC-003,purpose,頭の中にある手順を、誰でも読める手順書に変え、AIを使える工程を示す,"Mengubah proses yang hanya ada di kepala Anda menjadi prosedur yang bisa diikuti siapa saja, dan menandai bagian yang bisa dibantu AI",,,
+prompts/accounting.json,ACC-003,inputs[0],業務の進め方のメモ（箇条書きでよい）,Catatan cara Anda bekerja (poin-poin saja tidak apa-apa),,,
+prompts/accounting.json,ACC-003,inputs[1],困っていること,Kendala saat ini,,,
+prompts/accounting.json,ACC-003,plan,無料プランで可,Paket gratis sudah cukup,,,
+prompts/accounting.json,ACC-003,form_fields[0].label,業務名,Nama proses,,,
+prompts/accounting.json,ACC-003,form_fields[0].placeholder,例：月次決算,Contoh: Tutup buku bulanan,,,
+prompts/accounting.json,ACC-003,form_fields[1].label,今の進め方メモ（箇条書きでOK）,Cara Anda mengerjakannya sekarang (poin-poin saja tidak apa-apa),,,
+prompts/accounting.json,ACC-003,form_fields[1].placeholder,例：1営業日目に銀行明細をCSVでダウンロード…,Contoh: Hari 1: unduh rekening koran dalam format CSV...,,,
+prompts/accounting.json,ACC-003,form_fields[2].label,困っていること,Kendala saat ini,,,
+prompts/accounting.json,ACC-003,form_fields[2].placeholder,例：前月比コメントに毎月2時間かかる,Contoh: komentar dibanding bulan lalu memakan 2 jam,,,
+prompts/accounting.json,ACC-003,template,"あなたは経理の業務改善に詳しいコンサルタントです。
+以下の「{{work}}」のメモを、新人でも読める手順書に整理してください。
+
+# 出力形式
+1. 手順表：列は「No｜タイミング｜作業｜使うもの｜所要時間の目安｜AI活用（◎下書きを任せる／○補助／×使わない）｜AIの使い方（1行）」
+2. AI活用で効果が大きい工程トップ3と、その理由
+3. 人が必ず確認すべきポイント（3〜5個）
+
+# 守ること
+・メモに書かれていない作業を勝手に追加しないでください。必要そうな作業は「追加の提案」として分けて書いてください。
+・所要時間がメモにない場合は「不明」と書いてください。
+・承認・支払実行・会計処理の最終判断は「×」にしてください。
+
+# 困っていること
+{{pain}}
+
+# メモ
+{{memo}}","Anda adalah konsultan yang memperbaiki proses akuntansi.
+Ubah catatan di bawah tentang ""{{work}}"" menjadi prosedur yang bisa diikuti karyawan baru.
+
+# Format keluaran
+1. Tabel prosedur dengan kolom: No | Kapan | Pekerjaan | Alat | Waktu (perkiraan) | Penggunaan AI (◎ AI membuat draf / ○ AI membantu / × tanpa AI) | Cara memakai AI (satu baris)
+2. 3 langkah teratas yang paling terbantu oleh AI, dan alasannya
+3. Hal yang selalu harus dicek manusia (3 sampai 5)
+
+# Aturan
+- Jangan menambahkan pekerjaan yang tidak ada di catatan. Tulis ide tambahan di bagian terpisah bernama ""Saran"".
+- Jika catatan tidak menyebutkan waktu, tulis ""tidak diketahui"".
+- Persetujuan, eksekusi pembayaran, dan keputusan akhir akuntansi harus ×.
+
+# Kendala saat ini
+{{pain}}
+
+# Catatan
+{{memo}}",,,
+prompts/accounting.json,ACC-003,input_example.work,月次決算,Tutup buku bulanan,,,
+prompts/accounting.json,ACC-003,input_example.memo,（sample-data/monthly_close_memo.txt の中身）,(isi sample-data/id/monthly_close_memo.txt),,,
+prompts/accounting.json,ACC-003,input_example.pain,前月比コメントに毎月2時間、消込に3時間かかる。手順が自分の頭の中にしかない,"Komentar dibanding bulan lalu memakan 2 jam setiap bulan, pencocokan penerimaan memakan 3 jam. Prosedurnya hanya ada di kepala saya",,,
+prompts/accounting.json,ACC-003,output_example,"1. 手順表
+| No | タイミング | 作業 | 使うもの | 所要時間 | AI活用 | AIの使い方 |
+|---|---|---|---|---|---|---|
+| 1 | 1営業日目 | 銀行明細CSVのダウンロード | ネットバンキング | 不明 | × | — |
+| 2 | 1営業日目 | 会計ソフトへ取込・未登録取引の入力 | 会計ソフト | 不明 | ○ | 摘要から科目候補を出す |
+| 3 | 1営業日目 | 経費精算の集計と領収書突合 | Excel・領収書 | 不明 | ○ | 集計式の作成補助 |
+| 4 | 2営業日目 | 売掛金の入金消込 | 入金明細・請求一覧 | 3時間 | ○ | カナ名義と取引先名の対応候補を出す |
+| 5 | 2営業日目 | 請求書PDFから売上計上 | 請求書PDF | 不明 | ○ | 請求書の項目抽出 |
+| 6 | 3営業日目 | 試算表の前月比較 | 試算表 | 2時間（コメント作成） | ◎ | 増減コメントの下書き |
+| 7 | 3営業日目 | 部長への報告メール | メール | 不明 | ◎ | 報告文の下書き |
+| 8 | 4営業日目 | 質問への回答・修正 | 試算表 | 不明 | ○ | 回答文の下書き |
+
+2. 効果が大きい工程トップ3
+① No.6 前月比コメント：毎月2時間かかっており、数値を渡せば下書きを作れる
+② No.4 入金消込：3時間かかっており、名義の対応表づくりをAIが補助できる
+③ No.7 報告メール：毎回ゼロから書いており、ひな形化できる
+
+3. 人が必ず確認すべきポイント
+・消込結果と会計ソフトの残高が一致しているか
+・前月比コメントの数字が試算表と一致しているか
+・売上計上の時期と金額（最終判断は担当者）
+
+追加の提案：手順書を共有フォルダに置き、毎月の所要時間を記録する","1. Prosedur
+| No | Kapan | Pekerjaan | Alat | Waktu | Penggunaan AI | Cara memakai AI |
+|---|---|---|---|---|---|---|
+| 1 | Hari 1 | Mengunduh rekening koran CSV | Internet banking | tidak diketahui | × | - |
+| 2 | Hari 1 | Mengimpor dan mencatat transaksi yang belum terpetakan | Software akuntansi | tidak diketahui | ○ | Menyarankan akun dari keterangan |
+| 3 | Hari 1 | Menjumlahkan klaim biaya, mencocokkan bukti | Excel, bukti pembayaran | tidak diketahui | ○ | Membantu menulis rumus |
+| 4 | Hari 2 | Mencocokkan penerimaan dari pelanggan | Rekening koran, daftar faktur | 3 jam | ○ | Menyarankan kecocokan pembayar dengan pelanggan |
+| 5 | Hari 2 | Mencatat penjualan dari faktur PDF | Faktur PDF | tidak diketahui | ○ | Mengambil isian faktur |
+| 6 | Hari 3 | Membandingkan neraca saldo dengan bulan lalu | Neraca saldo | 2 jam (komentar) | ◎ | Membuat draf komentar selisih |
+| 7 | Hari 3 | Mengirim laporan ke atasan lewat email | Email | tidak diketahui | ◎ | Membuat draf email |
+| 8 | Hari 4 | Menjawab pertanyaan, memperbaiki, dan menjalankan ulang | Neraca saldo | tidak diketahui | ○ | Membuat draf jawaban |
+
+2. 3 teratas
+1) Langkah 6, komentar: 2 jam setiap bulan, dan AI bisa membuat draf dari angka
+2) Langkah 4, pencocokan: 3 jam, dan AI bisa membantu menyusun tabel nama pembayar
+3) Langkah 7, email: ditulis dari nol setiap bulan, mudah dijadikan templat
+
+3. Selalu cek
+- Hasil pencocokan sama dengan saldo di software akuntansi
+- Angka di komentar sama dengan neraca saldo
+- Waktu dan nilai penjualan yang dicatat (keputusan akhir oleh akuntan)
+
+Saran: simpan prosedur di folder bersama dan catat waktu setiap langkah",,,
+prompts/accounting.json,ACC-003,verification[0],メモにない作業が手順表に混ざっていないか,Tidak ada pekerjaan tambahan yang tidak ada di catatan Anda,,,
+prompts/accounting.json,ACC-003,verification[1],所要時間がメモ通りか（ないものは『不明』か）,"Waktu sesuai catatan Anda (""tidak diketahui"" jika tidak ada)",,,
+prompts/accounting.json,ACC-003,verification[2],承認・支払・会計判断が × になっているか,"Persetujuan, pembayaran, dan keputusan akuntansi ditandai ×",,,
+prompts/accounting.json,ACC-003,cautions[0],社内システム名や担当者名は伏せて入力してください。,Ganti nama sistem internal dan nama orang dengan istilah umum sebelum dimasukkan.,,,
+prompts/accounting.json,ACC-003,verification_status,制作環境で動作確認済み（Claude）。各社アプリでの実地確認は未実施,Sudah dicek di lingkungan produksi (Claude). Belum diuji di aplikasi konsumen. Terjemahan validasi: belum ditinjau penutur asli,,,
+prompts/accounting.json,ACC-008,title,言いにくい経理メールを丁寧に書く,Tulis email yang sopan untuk urusan uang yang canggung,,,
+prompts/accounting.json,ACC-008,job[0],経理担当者,Staf akuntansi,,,
+prompts/accounting.json,ACC-008,job[1],一般事務,Staf administrasi,,,
+prompts/accounting.json,ACC-008,task,メール作成,Penulisan email,,,
+prompts/accounting.json,ACC-008,category,日常業務,Pekerjaan harian,,,
+prompts/accounting.json,ACC-008,purpose,入金催促・書類再発行の依頼・社内への提出依頼などを、角が立たない文面にする,"Menulis pengingat pembayaran, permintaan penerbitan ulang dokumen, dan permintaan dokumen internal tanpa terdengar kasar",,,
+prompts/accounting.json,ACC-008,inputs[0],相手,Penerima,,,
+prompts/accounting.json,ACC-008,inputs[1],伝えたいこと,Hal yang perlu disampaikan,,,
+prompts/accounting.json,ACC-008,inputs[2],期限,Tenggat,,,
+prompts/accounting.json,ACC-008,plan,無料プランで可,Paket gratis sudah cukup,,,
+prompts/accounting.json,ACC-008,form_fields[0].label,相手（社名は伏せてOK）,Penerima (tidak perlu nama perusahaan sebenarnya),,,
+prompts/accounting.json,ACC-008,form_fields[0].placeholder,例：取引先の経理ご担当者,Contoh: bagian utang usaha di perusahaan klien,,,
+prompts/accounting.json,ACC-008,form_fields[1].label,メールの種類,Jenis email,,,
+prompts/accounting.json,ACC-008,form_fields[1].options[0],入金の確認・催促,Pengingat pembayaran,,,
+prompts/accounting.json,ACC-008,form_fields[1].options[1],請求書の再発行依頼,Permintaan penerbitan ulang faktur,,,
+prompts/accounting.json,ACC-008,form_fields[1].options[2],社内への書類提出依頼,Permintaan dokumen internal,,,
+prompts/accounting.json,ACC-008,form_fields[1].options[3],支払条件の確認,Konfirmasi syarat pembayaran,,,
+prompts/accounting.json,ACC-008,form_fields[2].label,伝えたい事実（日付・金額・書類名など）,"Fakta (tanggal, nilai, nama dokumen)",,,
+prompts/accounting.json,ACC-008,form_fields[2].placeholder,"例：10/31期限の請求書（121,000円）の入金が11/5時点で確認できない","Contoh: faktur jatuh tempo 31/10 (1.210,00) belum diterima per 5/11",,,
+prompts/accounting.json,ACC-008,form_fields[3].label,お願いしたい期限,Tenggat yang Anda minta,,,
+prompts/accounting.json,ACC-008,form_fields[3].placeholder,例：11月12日（木）,"Contoh: Kamis, 12 November",,,
+prompts/accounting.json,ACC-008,template,"あなたは丁寧で簡潔なビジネスメールを書く経理担当者です。
+次の条件でメールの下書きを2案作ってください（案A：やわらかめ、案B：事務的）。
+
+相手：{{to}}
+種類：{{type}}
+伝えたい事実：{{facts}}
+お願いしたい期限：{{deadline}}
+
+# 守ること
+・件名と本文を書いてください。本文は300字以内。
+・相手を責める表現を使わず、行き違いの可能性に配慮してください（例：「すでにお手続き済みでしたら失礼をお許しください」）。
+・事実に書かれていない金額や日付を作らないでください。","Anda menulis email bisnis yang jelas dan sopan untuk tim akuntansi.
+Tulis dua draf untuk email di bawah ini (Draf A: hangat; Draf B: formal dan lugas).
+
+Penerima: {{to}}
+Jenis: {{type}}
+Fakta: {{facts}}
+Tenggat: {{deadline}}
+
+# Aturan
+- Sertakan subjek dan isi. Isi kurang dari 120 kata.
+- Jangan menyalahkan penerima; pertimbangkan kemungkinan pembayaran sudah dilakukan bersamaan dengan email ini (misalnya: ""Apabila pembayaran sudah dilakukan, mohon abaikan email ini"").
+- Jangan mengarang nilai atau tanggal yang tidak ada di fakta.",,,
+prompts/accounting.json,ACC-008,input_example.to,取引先の経理ご担当者,bagian utang usaha di perusahaan klien,,,
+prompts/accounting.json,ACC-008,input_example.type,入金の確認・催促,Pengingat pembayaran,,,
+prompts/accounting.json,ACC-008,input_example.facts,"10月31日期限の請求書（請求額121,000円）のご入金が、11月5日時点で確認できていない","Per 5 November, pembayaran untuk faktur yang jatuh tempo 31 Oktober (1.210,00) belum kami terima",,,
+prompts/accounting.json,ACC-008,input_example.deadline,11月12日（木）,"Kamis, 12 November",,,
+prompts/accounting.json,ACC-008,output_example,"【案A】
+件名：10月31日期限のご請求分について（ご確認のお願い）
+
+いつも大変お世話になっております。
+10月31日をお支払期限としてご請求いたしました121,000円につきまして、11月5日時点で弊社にてご入金を確認できておりません。
+お手数ですが、ご状況をご確認いただき、11月12日（木）までにご連絡いただけますと幸いです。
+なお、すでにお手続き済みでしたら、行き違いをお詫び申し上げます。
+
+【案B】
+件名：ご入金状況のご確認（10月31日期限 121,000円）
+
+お世話になっております。標記のご請求につき、11月5日現在ご入金を確認できておりません。11月12日（木）までにお支払予定日をお知らせください。行き違いの際はご容赦ください。","[Draf A]
+Subjek: Faktur jatuh tempo 31 Oktober - mohon dicek
+
+Selamat siang,
+Semoga Bapak/Ibu dalam keadaan baik. Per 5 November, kami belum menerima pembayaran sebesar 1.210,00 untuk faktur yang jatuh tempo pada 31 Oktober.
+Mohon kiranya Bapak/Ibu dapat mengecek statusnya dan mengabari kami paling lambat Kamis, 12 November.
+Apabila pembayaran sudah dilakukan, mohon abaikan email ini. Terima kasih.
+
+[Draf B]
+Subjek: Status pembayaran - faktur jatuh tempo 31 Oktober (1.210,00)
+
+Selamat siang,
+Per 5 November, kami belum menerima pembayaran untuk faktur di atas. Mohon konfirmasi tanggal rencana pembayaran paling lambat Kamis, 12 November. Apabila pembayaran sudah dilakukan, mohon abaikan email ini.",,,
+prompts/accounting.json,ACC-008,verification[0],金額・日付が事実の入力と一致するか,Nilai dan tanggal sesuai dengan fakta yang Anda masukkan,,,
+prompts/accounting.json,ACC-008,verification[1],相手の社名・担当者名を送信前に自分で入れたか,Anda sendiri menambahkan nama penerima sebelum mengirim,,,
+prompts/accounting.json,ACC-008,verification[2],社内の督促ルール（段階・送信者）に合っているか,Sesuai dengan proses penagihan di perusahaan Anda,,,
+prompts/accounting.json,ACC-008,cautions[0],送信は必ず自分のメールソフトから、内容を確認してから行ってください。,Selalu kirim dari email Anda sendiri setelah memeriksa isinya.,,,
+prompts/accounting.json,ACC-008,verification_status,制作環境で動作確認済み（Claude）。各社アプリでの実地確認は未実施,Sudah dicek di lingkungan produksi (Claude). Belum diuji di aplikasi konsumen. Terjemahan validasi: belum ditinjau penutur asli,,,
+prompts/accounting.json,ACC-009,title,会議メモから担当・期限つきの宿題一覧を作る,Ubah catatan rapat menjadi daftar tugas dengan penanggung jawab dan tenggat,,,
+prompts/accounting.json,ACC-009,job[0],経理担当者,Staf akuntansi,,,
+prompts/accounting.json,ACC-009,job[1],一般事務,Staf administrasi,,,
+prompts/accounting.json,ACC-009,job[2],経営企画,Perencanaan keuangan (FP&A),,,
+prompts/accounting.json,ACC-009,task,議事録,Notulen rapat,,,
+prompts/accounting.json,ACC-009,category,日常業務,Pekerjaan harian,,,
+prompts/accounting.json,ACC-009,purpose,走り書きの会議メモから、決定事項と宿題（担当・期限）を抜き出す,"Mengambil keputusan dan tugas (penanggung jawab, tenggat) dari catatan rapat yang berantakan",,,
+prompts/accounting.json,ACC-009,inputs[0],会議メモ,Catatan rapat,,,
+prompts/accounting.json,ACC-009,plan,無料プランで可,Paket gratis sudah cukup,,,
+prompts/accounting.json,ACC-009,form_fields[0].label,会議メモ（走り書きでOK）,Catatan rapat (berantakan tidak apa-apa),,,
+prompts/accounting.json,ACC-009,form_fields[0].placeholder,参加者、話したこと…,"Peserta, apa yang dibahas...",,,
+prompts/accounting.json,ACC-009,template,"以下の会議メモを整理してください。
+
+# 出力形式
+1. 決定事項（箇条書き）
+2. 宿題一覧の表：No｜やること｜担当｜期限｜メモの該当箇所（原文を短く引用）
+3. 未決事項（次回までに決めること）
+4. 次回の日時
+
+# 守ること
+・メモに担当や期限が書かれていない場合は「未定」と書き、推測で埋めないでください。
+・「今月中」などあいまいな期限は、原文のまま書いてください。
+
+# 会議メモ
+{{memo}}","Rapikan catatan rapat di bawah ini.
+
+# Format keluaran
+1. Keputusan (poin-poin)
+2. Tabel tugas: No | Tugas | Penanggung jawab | Tenggat | Sumber (kutipan singkat dari catatan)
+3. Hal yang belum diputuskan (diputuskan lain kali)
+4. Tanggal dan jam rapat berikutnya
+
+# Aturan
+- Jika catatan tidak menyebutkan penanggung jawab atau tenggat, tulis ""belum ditentukan"". Jangan menebak.
+- Salin tenggat yang samar seperti ""bulan ini"" persis seperti tertulis.
+
+# Catatan
+{{memo}}",,,
+prompts/accounting.json,ACC-009,input_example.memo,（sample-data/meeting_notes_2026-11-04.txt）,(sample-data/id/meeting_notes_2026-11-04.txt),,,
+prompts/accounting.json,ACC-009,output_example,"1. 決定事項
+・入金名義の対応表を作る
+・取引先マスタの登録番号を全件確認する
+
+2. 宿題一覧
+| No | やること | 担当 | 期限 | 該当箇所 |
+|---|---|---|---|---|
+| 1 | 入金名義の対応表を作成 | 田中 | 11/14 | 「田中さんが入金名義の対応表を作ることに。11/14までに」 |
+| 2 | 取引先マスタの登録番号を全件確認 | 鈴木 | 今月中 | 「鈴木さんが…全件確認する。今月中」 |
+| 3 | 広告宣伝費増加の理由を営業部に確認 | 佐藤（部長） | 来週の部長会 | 「担当は佐藤部長、来週の部長会で」 |
+| 4 | 経費精算の締め日統一案への意見を考える | 各自 | 次回（11/18） | 「次回までに各自意見を考えておく」 |
+
+3. 未決事項
+・経費精算の締め日を毎月25日に統一するか
+
+4. 次回：11/18（水）10時から","1. Keputusan
+- Membuat tabel padanan nama pembayar
+- Mengecek nomor identitas pajak semua pemasok di data induk
+
+2. Tugas
+| No | Tugas | Penanggung jawab | Tenggat | Sumber |
+|---|---|---|---|---|
+| 1 | Membuat tabel nama pembayar | Tanaka | 14/11 | ""Tanaka akan membuat tabel nama pembayar. Paling lambat 14/11."" |
+| 2 | Mengecek nomor pajak semua pemasok | Suzuki | Bulan ini | ""Suzuki akan mengecek nomor pajak... Bulan ini."" |
+| 3 | Menanyakan ke bagian Penjualan mengapa biaya iklan naik | Sato (manajer) | Rapat manajer minggu depan | ""Penanggung jawab: Sato, di rapat manajer minggu depan."" |
+| 4 | Memikirkan usulan tanggal tutup klaim biaya | Semua | Rapat berikutnya (18/11) | ""Semua memikirkannya sebelum rapat berikutnya."" |
+
+3. Belum diputuskan
+- Apakah tanggal tutup klaim biaya ditetapkan setiap tanggal 25
+
+4. Rapat berikutnya: 18/11 (Rabu) 10.00",,,
+prompts/accounting.json,ACC-009,verification[0],担当・期限がメモの原文と一致するか（推測で埋めていないか）,Penanggung jawab dan tenggat sesuai dengan catatan (tidak ada yang ditebak),,,
+prompts/accounting.json,ACC-009,verification[1],抜けている宿題がないか、メモを上から読み直したか,Anda membaca ulang catatan dari awal agar tidak ada tugas yang terlewat,,,
+prompts/accounting.json,ACC-009,cautions[0],人事・評価など機微な話題を含むメモは入力しないでください。,Jangan memasukkan catatan yang berisi topik SDM atau penilaian kinerja yang sensitif.,,,
+prompts/accounting.json,ACC-009,verification_status,制作環境で動作確認済み（Claude）。各社アプリでの実地確認は未実施,Sudah dicek di lingkungan produksi (Claude). Belum diuji di aplikasi konsumen. Terjemahan validasi: belum ditinjau penutur asli,,,
+prompts/accounting.json,ACC-015,title,月次損益から自社向けKPIの候補と計算式を作る,"Susun kandidat KPI untuk perusahaan Anda, lengkap dengan rumus, dari laporan laba rugi bulanan",,,
+prompts/accounting.json,ACC-015,job[0],経理担当者,Staf akuntansi,,,
+prompts/accounting.json,ACC-015,job[1],財務担当者,Staf keuangan,,,
+prompts/accounting.json,ACC-015,task,KPI設計,Perancangan KPI,,,
+prompts/accounting.json,ACC-015,category,財務分析,Analisis keuangan,,,
+prompts/accounting.json,ACC-015,purpose,月次の損益データから、毎月追いかけると役に立つ指標（KPI）の候補と、Excelでの計算式・直近の値を一覧にする,"Dari data laba rugi bulanan, menyusun daftar indikator (KPI) yang layak dipantau setiap bulan, beserta rumus Excel dan nilai terbaru",,,
+prompts/accounting.json,ACC-015,inputs[0],月次損益データ（CSV）,Data laba rugi bulanan (CSV),,,
+prompts/accounting.json,ACC-015,inputs[1],会社の業種と、数字を見る目的,Bidang usaha Anda dan tujuan melihat angka,,,
+prompts/accounting.json,ACC-015,plan,無料プランで可,Bisa dengan paket gratis,,,
+prompts/accounting.json,ACC-015,form_fields[0].label,業種と、数字を見る目的,Bidang usaha dan tujuan melihat angka,,,
+prompts/accounting.json,ACC-015,form_fields[0].placeholder,例：雑貨の卸売。利益が減った理由を早く知りたい,Contoh: Grosir barang rumah tangga. Ingin cepat tahu mengapa laba turun,,,
+prompts/accounting.json,ACC-015,form_fields[1].label,月次損益データ（CSVの中身。見出し行を含める）,"Data laba rugi bulanan (isi CSV, termasuk baris judul)",,,
+prompts/accounting.json,ACC-015,form_fields[1].placeholder,"月,売上高,売上原価,…","Bulan,Pendapatan,Harga pokok penjualan,...",,,
+prompts/accounting.json,ACC-015,template,"以下の月次損益データを使って、毎月追いかけるとよいKPI（重要な指標）の候補を5つ以内で提案してください。
+
+# 会社と目的
+{{business}}
+
+# 出力の形
+1. KPI候補の表：KPI名｜何が分かるか（平易に1行）｜計算式（言葉）｜Excelの式（データを貼った表のセル番地で）｜直近2か月の値
+2. 読み取れること（データから言える事実だけ）
+3. 確認したいこと（推測を含むものはここに書く）
+
+# 守ること
+・データにない数字（客数・在庫など）を使うKPIは「追加データが必要」と分けて書いてください。
+・率は小数第2位まで（四捨五入）、計算式も書いてください。
+・Excelの式は、A1セルから見出し行ごと貼り付けた前提で書いてください。
+
+# データ
+{{data}}","Dengan data laba rugi bulanan di bawah ini, usulkan maksimal 5 KPI (indikator kunci) yang layak dipantau setiap bulan.
+
+# Perusahaan dan tujuan
+{{business}}
+
+# Keluaran
+1. Tabel KPI: KPI | Apa yang ditunjukkan (satu baris sederhana) | Rumus (dalam kata) | Rumus Excel (alamat sel pada tabel yang ditempel) | Nilai 2 bulan terakhir
+2. Apa yang ditunjukkan data (fakta saja)
+3. Yang perlu dicari tahu (semua yang mengandung dugaan ditulis di sini)
+
+# Aturan
+- KPI yang memerlukan data yang tidak tersedia (jumlah pelanggan, persediaan, dll.) ditulis di daftar terpisah dengan tanda ""perlu data tambahan"".
+- Bulatkan persentase hingga 2 angka desimal dan tunjukkan rumusnya.
+- Tulis rumus Excel dengan anggapan data, termasuk judul, ditempel mulai dari sel A1.
+
+# Data
+{{data}}",,,
+prompts/accounting.json,ACC-015,input_example.business,雑貨の卸売（架空企業）。10月に利益が減った理由を早く知りたい,Grosir barang rumah tangga (perusahaan fiktif). Ingin cepat tahu mengapa laba turun di bulan Oktober,,,
+prompts/accounting.json,ACC-015,input_example.data,（sample-data/monthly_pl_2026.csv。A1から貼り付けると9月が7行目、10月が8行目）,"(sample-data/id/monthly_pl_2026.csv. Ditempel di A1, September ada di baris 7 dan Oktober di baris 8)",,,
+prompts/accounting.json,ACC-015,output_example,"1. KPI候補
+| KPI | 何が分かるか | 計算式 | Excelの式（10月） | 9月 | 10月 |
+|---|---|---|---|---|---|
+| 売上総利益率 | 売上のうち、仕入れを引いて残る割合 | 売上総利益÷売上高 | =D8/B8 | 40.00% | 37.00% |
+| 広告宣伝費率 | 売上に対して広告にいくら使ったか | 広告宣伝費÷売上高 | =G8/B8 | 2.50% | 6.52% |
+| 販管費率 | 売上に対する経費全体の重さ | 販管費合計÷売上高 | =I8/B8 | 34.20% | 36.47% |
+| 営業利益率 | 本業でどれだけ利益が残るか | 営業利益÷売上高 | =J8/B8 | 5.80% | 0.53% |
+| 売上高前月比 | 売上の伸び | 当月売上÷前月売上−1 | =B8/B7-1 | ― | 6.25% |
+
+追加データが必要なKPI：客単価・在庫回転日数（客数・在庫のデータがないため）
+
+2. 読み取れること
+・10月は売上高が前月比6.25%増えたが、売上総利益率が40.00%から37.00%に下がった
+・広告宣伝費率が2.50%から6.52%に上がった
+・その結果、営業利益率は5.80%から0.53%に下がった
+
+3. 確認したいこと
+・売上総利益率が下がった理由（値引き・仕入値の上昇・商品構成の変化など。推測のため営業部と仕入担当に確認）
+・広告の効果が11月以降の売上に出るか","1. Kandidat KPI
+| KPI | Apa yang ditunjukkan | Rumus | Excel (Oktober) | Sep | Okt |
+|---|---|---|---|---|---|
+| Margin laba kotor | Bagian pendapatan yang tersisa setelah harga pokok penjualan | Laba kotor / Pendapatan | =D8/B8 | 40,00% | 37,00% |
+| Rasio iklan | Berapa bagian pendapatan yang dipakai untuk iklan | Biaya iklan / Pendapatan | =G8/B8 | 2,50% | 6,52% |
+| Rasio beban operasional | Bobot seluruh beban operasional dibanding pendapatan | Total beban operasional / Pendapatan | =I8/B8 | 34,20% | 36,47% |
+| Margin laba usaha | Berapa laba yang tersisa dari usaha utama | Laba usaha / Pendapatan | =J8/B8 | 5,80% | 0,53% |
+| Pertumbuhan pendapatan (bulanan) | Seberapa cepat pendapatan tumbuh | Bulan ini / Bulan lalu - 1 | =B8/B7-1 | - | 6,25% |
+
+Perlu data tambahan: nilai rata-rata per pesanan, hari persediaan (tidak ada data pelanggan maupun persediaan)
+
+2. Apa yang ditunjukkan data
+- Pendapatan Oktober naik 6,25% dibanding September, tetapi margin laba kotor turun dari 40,00% menjadi 37,00%
+- Rasio iklan naik dari 2,50% menjadi 6,52%
+- Akibatnya, margin laba usaha turun dari 5,80% menjadi 0,53%
+
+3. Yang perlu dicari tahu
+- Mengapa margin laba kotor turun (diskon, harga beli naik, komposisi produk? Ini dugaan; tanyakan ke bagian Penjualan dan Pembelian)
+- Apakah iklan berdampak pada penjualan mulai November",,,
+prompts/accounting.json,ACC-015,verification[0],各KPIの値を、Excelの式で自分でも計算して一致したか,Anda menghitung ulang setiap KPI dengan rumus Excel dan hasilnya sama,,,
+prompts/accounting.json,ACC-015,verification[1],セル番地（B8など）が自分の表の行・列と合っているか,Alamat sel (seperti B8) sesuai dengan baris dan kolom di lembar kerja Anda,,,
+prompts/accounting.json,ACC-015,verification[2],「読み取れること」にデータにない原因が混ざっていないか,"""Apa yang ditunjukkan data"" tidak memuat penyebab yang tidak ada di data",,,
+prompts/accounting.json,ACC-015,cautions[0],KPIの候補は出発点です。会社の目標や業界の慣習に合わせて、上司と相談して決めてください。,KPI ini adalah titik awal. Tentukan set akhirnya bersama atasan Anda sesuai target perusahaan dan kebiasaan industri.,,,
+prompts/accounting.json,ACC-015,verification_status,制作者（Claude）が出力例を作成。数値は自動テストでサンプルデータと照合済み。各社アプリでの実地確認は未実施,Contoh keluaran ditulis oleh produsen (Claude). Angka dicek otomatis terhadap data contoh. Belum diuji di aplikasi konsumen. Terjemahan validasi: belum ditinjau penutur asli,,,

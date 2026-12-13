@@ -1,0 +1,115 @@
+{
+ "lang": "pt-BR",
+ "items": [
+  {
+   "id": "ACC-001",
+   "field": "title",
+   "back": "AIがどれだけ助けになるかで自分の業務を分類する",
+   "verdict": "match",
+   "note": "",
+   "checked": "2026-12-13",
+   "checked_by": "Claude（qc ジョブ）",
+   "ja_hash": "7dd29ba8e143",
+   "loc_hash": "a319e36dbf65"
+  },
+  {
+   "id": "ACC-001",
+   "field": "purpose",
+   "back": "業務を「AIが下書き／AIは手伝うだけ／人が行う」に分け、最初に試す業務を選ぶ",
+   "verdict": "match",
+   "note": "",
+   "checked": "2026-12-13",
+   "checked_by": "Claude（qc ジョブ）",
+   "ja_hash": "e96beae9a826",
+   "loc_hash": "ea52787832c4"
+  },
+  {
+   "id": "ACC-003",
+   "field": "title",
+   "back": "ばらばらのメモを、AIの使いどころつきの手順書に変える",
+   "verdict": "match",
+   "note": "",
+   "checked": "2026-12-13",
+   "checked_by": "Claude（qc ジョブ）",
+   "ja_hash": "7efe252c9d41",
+   "loc_hash": "fdde81dc6d26"
+  },
+  {
+   "id": "ACC-003",
+   "field": "purpose",
+   "back": "頭の中にしかない手順を、誰でもたどれる手順書に変え、AIが役立つ所に印をつける",
+   "verdict": "match",
+   "note": "",
+   "checked": "2026-12-13",
+   "checked_by": "Claude（qc ジョブ）",
+   "ja_hash": "3b4189b06034",
+   "loc_hash": "64d7f6eef602"
+  },
+  {
+   "id": "ACC-008",
+   "field": "title",
+   "back": "お金に関するデリケートな話題について丁寧なメールを書く",
+   "verdict": "adapted",
+   "note": "「経理メール」を「お金の話題」と言い換え",
+   "checked": "2026-12-13",
+   "checked_by": "Claude（qc ジョブ）",
+   "ja_hash": "093be24d6428",
+   "loc_hash": "8e3ab72cfb5c"
+  },
+  {
+   "id": "ACC-008",
+   "field": "purpose",
+   "back": "支払いの催促、書類の再発行依頼、社内への書類提出依頼を、失礼に聞こえないように書く",
+   "verdict": "match",
+   "note": "",
+   "checked": "2026-12-13",
+   "checked_by": "Claude（qc ジョブ）",
+   "ja_hash": "015b43782d21",
+   "loc_hash": "8dc12b7dcb9b"
+  },
+  {
+   "id": "ACC-009",
+   "field": "title",
+   "back": "会議メモを、担当者と期限つきのタスク一覧に変える",
+   "verdict": "match",
+   "note": "",
+   "checked": "2026-12-13",
+   "checked_by": "Claude（qc ジョブ）",
+   "ja_hash": "4ec61bf6e7fa",
+   "loc_hash": "245d23c612f2"
+  },
+  {
+   "id": "ACC-009",
+   "field": "purpose",
+   "back": "散らかった会議メモから、決定事項とタスク（担当・期限）を抜き出す",
+   "verdict": "match",
+   "note": "",
+   "checked": "2026-12-13",
+   "checked_by": "Claude（qc ジョブ）",
+   "ja_hash": "c759018dd2cd",
+   "loc_hash": "038f0743018c"
+  },
+  {
+   "id": "ACC-015",
+   "field": "title",
+   "back": "月次のDRE（損益計算書）から、自社向けのKPI候補を計算式つきで作る",
+   "verdict": "adapted",
+   "note": "「損益」をブラジルの一般的な呼び方 DRE に置き換え",
+   "checked": "2026-12-13",
+   "checked_by": "Claude（qc ジョブ）",
+   "ja_hash": "f09073c0609b",
+   "loc_hash": "5d71d1d1043d"
+  },
+  {
+   "id": "ACC-015",
+   "field": "purpose",
+   "back": "月次のDREのデータから、毎月追う価値のある指標（KPI）を、Excelの式と直近の値つきで一覧にする",
+   "verdict": "adapted",
+   "note": "「損益」→ DRE（同上）",
+   "checked": "2026-12-13",
+   "checked_by": "Claude（qc ジョブ）",
+   "ja_hash": "45ec59ab81c0",
+   "loc_hash": "35d27a93df18"
+  }
+ ]
+}

@@ -1,4 +1,4 @@
-# 品質検査レポート（2026-12-12 11:50 JST）
+# 品質検査レポート（2026-12-13 11:50 JST）
 
 自動検査の総合判定：**合格**
 
@@ -7,7 +7,7 @@
 |---|---|---|
 | unit_tests（構造・数値照合・禁止事項） | ✅ | OK |
 | translation_qa_en（プレースホルダー・数値・未翻訳・文字化け） | ✅ | [] |
-| web_smoke（PC/スマホ・主要機能） | ✅ | 159/159 passed; failed=[] |
+| web_smoke（PC/スマホ・主要機能） | ✅ | 183/183 passed; failed=[] |
 | backtranslation_en（逆翻訳による意味チェック） | ✅ | checked 62/62; stale=0; missing=0; needs_fix=0 |
 | field_test_log（実地検証の記録様式） | ✅ | OK |
 
