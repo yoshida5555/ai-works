@@ -51,3 +51,4 @@ fieldset{border:1px solid var(--line);border-radius:8px;margin:.6rem 0;backgroun
 .chk{display:flex;gap:.5em;align-items:flex-start;margin:.6em 0;font-size:.95em}.chk input{margin-top:.3em;flex:none}details{margin:.6em 0}details pre{max-height:240px;overflow:auto}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}label.btn{font-weight:600;display:inline-flex;align-items:center}label.btn:focus-within{outline:3px solid var(--amber);outline-offset:2px}
 ul.ck{list-style:none;padding-left:0}ul.ck li{margin:.35em 0}ul.ck input{width:1.15em;height:1.15em;vertical-align:-.15em}
+.resume{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem;margin:1rem 0}.resume h2{margin-top:0}.resume h3{margin:.4rem 0;overflow-wrap:anywhere}.rs-bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}.rs-bar progress{flex:1 1 160px;min-width:0;height:.8rem}

@@ -27,6 +27,26 @@ with sync_playwright() as p:
             pg.goto(base + "#/"); pg.wait_for_selector("main")
             check(f"{lang}/{tag} home renders", pg.locator(".card").count() >= 6)
             check(f"{lang}/{tag} no horizontal overflow", pg.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
+            # ---- T-020 ホームの「続きから学ぶ」：次の未完了Day・チェック途中の数・進捗バー（端末内の記録だけ） ----
+            check(f"{lang}/{tag} resume box starts at Day 1", pg.locator("#resume").count() == 1 and pg.get_attribute("#rsGo", "href") == "#/lesson/1"
+                  and pg.evaluate("document.querySelector('#rsBar').value") == 0 and pg.evaluate("document.querySelector('#rsBar').max") == 28)
+            pg.evaluate("localStorage.setItem('aiw:progress', JSON.stringify({'1': true, '99': true, '5': 'yes'})); localStorage.setItem('aiw:checks', JSON.stringify({'2': {v: AIW.lessons.find(l=>l.day===2).version, c: [0, 1]}}))")
+            pg.reload(); pg.wait_for_selector("#resume")
+            check(f"{lang}/{tag} resume shows next unfinished day with checklist count", pg.get_attribute("#rsGo", "href") == "#/lesson/2"
+                  and pg.inner_text("#rsCk").find("2 / ") >= 0 and pg.evaluate("document.querySelector('#rsBar').value") == 1
+                  and pg.locator("#resume .notice").count() == 0)
+            pg.evaluate("localStorage.setItem('aiw:progress', JSON.stringify({'1': true, '2': true})); localStorage.removeItem('aiw:checks')")
+            pg.reload(); pg.wait_for_selector("#resume")
+            check(f"{lang}/{tag} resume marks paid next day as locked", pg.get_attribute("#rsGo", "href") == "#/lesson/3"
+                  and pg.locator("#resume .notice").count() == 1 and pg.locator("#resume .tag.paid").count() == 1)
+            pg.evaluate("localStorage.setItem('aiw:progress', JSON.stringify(Object.fromEntries(AIW.lessons.map(l=>[l.day, true]))))")
+            pg.reload(); pg.wait_for_selector("#resume")
+            check(f"{lang}/{tag} resume all available days done", pg.locator("#rsGo").count() == 0 and pg.locator("#resume .res.ok").count() == 1
+                  and pg.evaluate("document.querySelector('#rsBar').value") == pg.evaluate("AIW.lessons.length")
+                  and pg.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
+            pg.evaluate("localStorage.removeItem('aiw:progress'); localStorage.removeItem('aiw:checks')"); pg.reload(); pg.wait_for_selector("#resume")
+            pg.click("#rsGo"); pg.wait_for_selector("#quiz")
+            check(f"{lang}/{tag} resume button opens lesson", pg.evaluate("location.hash") == "#/lesson/1")
             pg.goto(base + "#/prompts?q=" + word); pg.wait_for_timeout(200)
             check(f"{lang}/{tag} search finds bank prompt", "ACC-005" in pg.inner_text("main"))
             pg.goto(base + "#/prompts?level=2"); pg.wait_for_timeout(200)

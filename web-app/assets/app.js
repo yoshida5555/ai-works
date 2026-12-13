@@ -31,6 +31,8 @@
       md_ok: "読み込みました：完了 {p} 件・お気に入り {f} 件・ご意見 {b} 件を追加しました。", md_bad: "読み込めませんでした。AI WORKS で書き出したファイル（.json）を選んでください。この端末の記録は変更していません。",
       md_skip: "（不明な項目 {n} 件は読み飛ばしました）", md_reset: "この端末の記録を消す", md_reset_q: "完了・チェック・お気に入り・ご意見・利用状況ログを消します。先に書き出すことをおすすめします。本当に消しますか？",
       md_reset_yes: "消す", md_reset_no: "やめる", md_reset_done: "この端末の記録を消しました。", md_file_note: "書き出したファイルにはご意見の本文が含まれます。他人に送らないでください。",
+      rs_title: "続きから学ぶ", rs_start: "Day 1 から始める", rs_next: "次の教材", rs_go: "この教材を開く", rs_ck: "検証チェック {n} / {N} 項目済み",
+      rs_locked: "この Day は有料版に収録されています（販売開始前のため現在は購入できません）。", rs_alldone: "公開中の {n} 日分はすべて完了しました。続きの Day は準備中です。", rs_bar: "28日講座の進捗",
       ck_count: "{n} / {N} 項目を確認済み", ck_all: "すべて確認できました。問題がなければ下の「完了にする」で記録しましょう。", ck_note: "チェックはこの端末に保存され、あとで続きから確認できます。教材が改訂されるとチェックは外れます。", ck_reset: "チェックを外す", md_ck: "チェックのある日"
     },
     en: {
@@ -57,6 +59,8 @@
       md_ok: "Imported: added {p} finished days, {f} favorites and {b} feedback notes.", md_bad: "Could not import. Please choose a file (.json) exported from AI WORKS. Nothing on this device was changed.",
       md_skip: "({n} unknown items were skipped)", md_reset: "Delete the record on this device", md_reset_q: "This deletes finished days, checklist ticks, favorites, feedback and usage logs. We recommend exporting first. Delete now?",
       md_reset_yes: "Delete", md_reset_no: "Cancel", md_reset_done: "The record on this device was deleted.", md_file_note: "The exported file includes your feedback text. Do not send it to other people.",
+      rs_title: "Continue learning", rs_start: "Start with Day 1", rs_next: "Next lesson", rs_go: "Open this lesson", rs_ck: "Checklist: {n} / {N} items checked",
+      rs_locked: "This day is in the paid edition (not on sale yet).", rs_alldone: "You have finished all {n} days available so far. The next days are coming soon.", rs_bar: "28-day course progress",
       ck_count: "{n} / {N} items checked", ck_all: "All items checked. If everything looks right, record it with \"Mark as done\" below.", ck_note: "Your ticks are saved on this device so you can continue later. They are cleared when the lesson is revised.", ck_reset: "Clear ticks", md_ck: "Days with ticks"
     }
   };
@@ -113,11 +117,28 @@
     const langs = D.langs.map((l) => `<a href="../${l.code}/${location.hash}" hreflang="${l.code}" ${l.code === LANG ? 'aria-current="true"' : ""}>${esc(l.name)}</a>`).join(" ");
     return `<header><a class="logo" href="#/">${T.brand}</a><nav>${items.map(([h, t]) => `<a href="${h}" ${r.startsWith(h) && (h !== "#/" || r === "#/") ? 'class="on"' : ""}>${t}</a>`).join("")}</nav><div class="langs" aria-label="${T.lang_label}">${langs}</div></header>`;
   }
+  // T-020 ホームの「続きから学ぶ」：次の未完了Day・チェック途中の数・28日の進捗バー（端末内の記録だけを使う）
+  const doneDays = () => { const p = prog(); return D.curriculum.days.filter((d) => p[d.day] === true).length; };
+  function resumeBox() {
+    const p = prog(), done = doneDays(), total = D.curriculum.days.length;
+    const ls = [...D.lessons].sort((a, b) => a.day - b.day);
+    const next = ls.find((l) => p[l.day] !== true);
+    const bar = `<p class="rs-bar"><label for="rsBar">${T.rs_bar}: ${done} / ${total}</label> <progress id="rsBar" max="${total}" value="${done}">${done} / ${total}</progress></p>`;
+    if (!next) return `<section class="resume" id="resume"><h2>${T.rs_title}</h2>${bar}<p class="res ok">${T.rs_alldone.replace("{n}", ls.length)}</p></section>`;
+    const open = (next.access === "free" || store.get("unlock", false)) && !next._stub;
+    const c = ckOf(next).length, N = (next.checklist || []).length;
+    return `<section class="resume" id="resume"><h2>${done ? T.rs_title : T.rs_start}</h2>${bar}
+      <div class="row"><span class="muted">${T.rs_next}</span><span class="tag ${next.access === "free" ? "free" : "paid"}">${next.access === "free" ? T.free : T.paid}</span><span class="tag">${next.minutes}${T.min}</span></div>
+      <h3>${T.day} ${next.day}｜${esc(next.title)}</h3><p class="muted">${T.deliverable}: ${esc(next.deliverable)}</p>
+      ${open && c ? `<p class="muted" id="rsCk">${T.rs_ck.replace("{n}", c).replace("{N}", N)}</p>` : ""}
+      ${open ? "" : `<p class="notice">${T.rs_locked}</p>`}
+      <a class="btn" id="rsGo" href="#/lesson/${next.day}">${T.rs_go}</a></section>`;
+  }
   function home() {
-    const p = prog(), done = Object.keys(p).filter((k) => p[k]).length;
+    const done = doneDays();
     return `<section class="hero"><h1>${esc(D.curriculum.title)}</h1><p>${T.tagline}</p>
       <div class="cta"><a class="btn" href="#/course">${T.course}</a><a class="btn ghost" href="#/prompts">${T.prompts}</a><a class="btn ghost" href="../../landing-page/${LANG}/index.html">${T.openlp}</a></div>
-      <p class="muted">${T.progress}: ${done} / 28 ・ ${T.demo_note}</p></section>
+      <p class="muted">${T.progress}: ${done} / ${D.curriculum.days.length} ・ ${T.demo_note}</p></section>${resumeBox()}
       <h2>${T.prompts}</h2><div class="cards">${D.prompts.slice(0, 6).map(card).join("")}</div>`;
   }
   function card(p) {

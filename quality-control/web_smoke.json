@@ -9,6 +9,26 @@
    true
   ],
   [
+   "ja/pc resume box starts at Day 1",
+   true
+  ],
+  [
+   "ja/pc resume shows next unfinished day with checklist count",
+   true
+  ],
+  [
+   "ja/pc resume marks paid next day as locked",
+   true
+  ],
+  [
+   "ja/pc resume all available days done",
+   true
+  ],
+  [
+   "ja/pc resume button opens lesson",
+   true
+  ],
+  [
    "ja/pc search finds bank prompt",
    true
   ],
@@ -162,6 +182,26 @@
   ],
   [
    "ja/mobile no horizontal overflow",
+   true
+  ],
+  [
+   "ja/mobile resume box starts at Day 1",
+   true
+  ],
+  [
+   "ja/mobile resume shows next unfinished day with checklist count",
+   true
+  ],
+  [
+   "ja/mobile resume marks paid next day as locked",
+   true
+  ],
+  [
+   "ja/mobile resume all available days done",
+   true
+  ],
+  [
+   "ja/mobile resume button opens lesson",
    true
   ],
   [
@@ -321,6 +361,26 @@
    true
   ],
   [
+   "en/pc resume box starts at Day 1",
+   true
+  ],
+  [
+   "en/pc resume shows next unfinished day with checklist count",
+   true
+  ],
+  [
+   "en/pc resume marks paid next day as locked",
+   true
+  ],
+  [
+   "en/pc resume all available days done",
+   true
+  ],
+  [
+   "en/pc resume button opens lesson",
+   true
+  ],
+  [
    "en/pc search finds bank prompt",
    true
   ],
@@ -474,6 +534,26 @@
   ],
   [
    "en/mobile no horizontal overflow",
+   true
+  ],
+  [
+   "en/mobile resume box starts at Day 1",
+   true
+  ],
+  [
+   "en/mobile resume shows next unfinished day with checklist count",
+   true
+  ],
+  [
+   "en/mobile resume marks paid next day as locked",
+   true
+  ],
+  [
+   "en/mobile resume all available days done",
+   true
+  ],
+  [
+   "en/mobile resume button opens lesson",
    true
   ],
   [

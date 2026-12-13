@@ -135,6 +135,13 @@
       "category": "content",
       "title": "追加言語（es/pt-BR/id）のサンプルデータ作成（gen_sample_data.py の多言語化。通貨・小数点・CSV区切りの現地化を含む）。展開する言語を決めてから着手（T-004 報告参照）",
       "status": "todo"
+    },
+    {
+      "id": "T-020",
+      "priority": 2,
+      "category": "web",
+      "title": "ホームに「続きから学ぶ」：次の未完了Day・検証チェック途中の数・28日の進捗バー・有料Dayは販売前の表示・公開中Day全完了の案内（端末内の記録のみ・通信なし）",
+      "status": "done"
     }
   ]
 }
