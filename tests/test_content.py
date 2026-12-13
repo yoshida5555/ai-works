@@ -342,6 +342,44 @@ class TestDay7(unittest.TestCase):
             self.assertEqual(l["expert_review"]["status"], "pending")
 
 
+class TestDay8(unittest.TestCase):
+    """Day 8 教材（請求書からの項目抽出）のチェックリストの数値を、サンプルの請求書から再計算した値と照合する。"""
+    def test_lesson_day8(self):
+        num = lambda t: Decimal(t.replace(",", ""))  # noqa: E731
+        for lang in LANGS:
+            l = next(x for x in C.bundle(lang)["lessons"] if x["day"] == 8)
+            self.assertEqual(l["main_prompt"], "ACC-006")
+            self.assertIn("invoice_kawasemi_2026-10.txt", l["sample_data"])
+            text = (ROOT / "sample-data" / lang / "invoice_kawasemi_2026-10.txt").read_text(encoding="utf-8")
+            exp = json.loads((ROOT / "sample-data" / lang / "expected.json").read_text(encoding="utf-8"))["invoice"]
+            items = re.findall(r"^\S.*?\s+(\d+)\s+([\d,]+(?:\.\d+)?)\s+([\d,]+(?:\.\d+)?)\s*$", text, re.M)
+            self.assertEqual(len(items), 2, "明細は2行")
+            for q, u, a in items:
+                self.assertEqual(int(q) * num(u), num(a), "数量×単価＝金額")
+            sub = sum(num(a) for _, _, a in items)
+            self.assertEqual(sub, Decimal(str(exp["subtotal"])))
+            self.assertEqual(sub + Decimal(str(exp["tax"])), Decimal(str(exp["total"])))
+            txt = json.dumps(l["checklist"], ensure_ascii=False)
+            for v in (exp["subtotal"], exp["tax"], exp["total"]):
+                self.assertIn(fmt(v, lang), txt, f"{lang} {v}")
+            for _, u, a in items:
+                self.assertIn(fmt(num(a), lang), txt)
+            multi = [(q, u) for q, u, _ in items if int(q) > 1]
+            self.assertTrue(multi and all(fmt(num(u), lang) in txt for _, u in multi), "数量2以上の行の単価")
+            self.assertIn(exp["number"], txt)
+            self.assertIn(exp["number"], json.dumps(l["steps"], ensure_ascii=False))
+            due = "November 30, 2026" if lang == "en" else "2026年11月30日"
+            self.assertEqual(exp["due"], "2026-11-30")
+            self.assertIn(due, txt)
+            # ACC-006 の出力例（教材で使うプロンプト）と同じ数値・計算チェックを扱う
+            P = {p["id"]: p for p in C.bundle(lang)["prompts"]}
+            out = P["ACC-006"]["output_example"]
+            for v in (exp["subtotal"], exp["tax"], exp["total"]):
+                self.assertIn(fmt(v, lang), out)
+            self.assertIn(due, out)
+            self.assertFalse(l["expert_review"]["required"])
+
+
 class TestLessons(unittest.TestCase):
     def test_lessons_complete(self):
         for lang in LANGS:

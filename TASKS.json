@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "tasks": [
     {
       "id": "T-001",
@@ -142,6 +142,20 @@
       "category": "web",
       "title": "ホームに「続きから学ぶ」：次の未完了Day・検証チェック途中の数・28日の進捗バー・有料Dayは販売前の表示・公開中Day全完了の案内（端末内の記録のみ・通信なし）",
       "status": "done"
+    },
+    {
+      "id": "T-021",
+      "priority": 1,
+      "category": "content",
+      "title": "Day 8 教材「請求書からの情報抽出」（ACC-006）を日英で作成し、チェックリストの数値をサンプル請求書から再計算する自動テストを追加",
+      "status": "done"
+    },
+    {
+      "id": "T-022",
+      "priority": 1,
+      "category": "content",
+      "title": "第2週の教材 Day 9〜14 を1日1本ずつ作成（Day 9 仕訳案・Day 10 銀行残高照合など会計判断を含むDayは expert_review=pending で作成し A-002 に追加。数値はサンプルデータから再計算するテストを付ける）",
+      "status": "todo"
     }
   ]
 }

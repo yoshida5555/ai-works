@@ -1,0 +1,127 @@
+{
+  "id": "ACC28-D08",
+  "title": "Extracting information from invoices (build a field table for data entry)",
+  "problem": "You type the invoice number, amounts, due date and bank details into your accounting software or payment list by hand while looking at each invoice. It takes time and typing errors slip in.",
+  "before": "You open invoices one by one, find each field and type it in. A wrong digit or a misread due date goes unnoticed until just before payment.",
+  "after": "Paste the invoice text and you get a table of the 10 fields you need, plus a \"subtotal + tax = total\" calculation check. You only need to compare the table with the original.",
+  "deliverable": "Invoice field table (ready to paste)",
+  "tools": [
+    "Any one of ChatGPT, Claude or Gemini",
+    "Excel or Google Sheets (for your payment list)"
+  ],
+  "plan": "Can be completed on a free plan (when pasting text). If you attach a PDF or photo, check each service's free-plan limits shown on screen.",
+  "glossary": [
+    {
+      "term": "Data entry",
+      "plain": "Copying what a document says into another ledger or table. It is easy to make typing errors."
+    },
+    {
+      "term": "Tax ID",
+      "plain": "The supplier's tax registration number printed on the invoice. Formats and rules differ by country; where your tax authority has a public registry, check the number there (the sample number is fictional)."
+    },
+    {
+      "term": "Calculation check",
+      "plain": "Adding up the invoice's own numbers, such as subtotal + tax = total, to see whether they agree. It catches both AI copying errors and mistakes on the invoice itself."
+    }
+  ],
+  "key_points": [
+    "Tell the AI to write \"not shown\" for any field that is not on the invoice, so it does not guess",
+    "Have it copy numbers exactly as written and always add the subtotal + tax = total check",
+    "A person confirms the amounts, due date and bank details against the original, not the AI's table"
+  ],
+  "steps": [
+    {
+      "action": "Open the sample invoice",
+      "detail": "Open invoice_kawasemi_2026-10.txt from \"Sample files\" in the web app. It has 2 line items and the invoice number is KS-2026-1031 (fictional company and numbers)."
+    },
+    {
+      "action": "Open ACC-006 in the web app and paste the invoice text",
+      "detail": "Copy the whole file and paste it into the \"Invoice text\" field. For real PDFs, copying the text (if you can select it) is the most reliable way."
+    },
+    {
+      "action": "Click \"Build prompt\" -> \"Copy\" -> paste into the AI and send",
+      "detail": "Follow the common steps."
+    },
+    {
+      "action": "Compare the table with the original",
+      "detail": "Check that all 10 fields are there, that the amounts, due date and bank details match the original, and that the final calculation check says \"match\"."
+    },
+    {
+      "action": "Paste the table into your payment list and save",
+      "detail": "Paste the table into Excel or a spreadsheet. If the columns shift, send \"Please give it again as tab-separated text\"."
+    }
+  ],
+  "checklist": [
+    "The invoice number is KS-2026-1031 and the due date is November 30, 2026, matching the original (sample)",
+    "You calculated subtotal 1,100.00 + tax 110.00 = total 1,210.00 yourself and got the same result as the AI's check",
+    "The line amounts 800.00 + 300.00 (150.00 × 2) match the subtotal of 1,100.00",
+    "No missing field was filled in by guessing (it is blank or says \"not shown\")",
+    "You checked the bank name and account number against the original, not the AI's table"
+  ],
+  "mistakes": [
+    {
+      "problem": "The AI's table has a wrong number of digits (e.g. 1,210.00 became 121.00)",
+      "fix": "Don't use the AI's table; the original's numbers are correct. Send \"Copy numbers exactly as written on the invoice\" and ask for the table again."
+    },
+    {
+      "problem": "The AI filled in a field that isn't on the invoice (such as the tax ID)",
+      "fix": "Send \"Write 'not shown' for any field that is not on the invoice. Do not guess.\""
+    },
+    {
+      "problem": "The calculation check says \"no match\"",
+      "fix": "Check the original to see whether the AI copied wrongly or the invoice itself is wrong. If the invoice is wrong, contact the supplier before paying."
+    },
+    {
+      "problem": "Pasting from a PDF gave garbled or partial text",
+      "fix": "Try selecting and copying the text in the PDF. If that doesn't work, type the fields by hand or attach the image instead, and always compare the result with the original."
+    }
+  ],
+  "advanced_prompts": [
+    {
+      "title": "Table the line items and check quantity × unit price",
+      "prompt": "Make a table of the line items on the invoice above with the columns Item | Qty | Unit price | Amount. For each row, check that qty × unit price = amount, and check that the line amounts add up to the subtotal. Finish with \"Line check: match / no match\". Copy numbers exactly as written on the invoice."
+    },
+    {
+      "title": "Combine several invoices into one payment list",
+      "prompt": "Turn the invoices I paste next into a payment list with one row per invoice. Columns: Supplier | Invoice number | Due date | Total | Bank details. Sort by earliest due date and give the grand total of the Total column at the end. Write \"not shown\" for missing fields, and output tab-separated text I can paste into Excel."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "The invoice has no tax ID. What should you tell the AI?",
+      "choices": [
+        "Fill in a plausible number",
+        "Write \"not shown\"",
+        "Use the number from last month's invoice"
+      ],
+      "answer": 1,
+      "explain": "If the AI guesses missing fields, wrong information ends up in your books. Mark it \"not shown\" and ask the supplier if you need it."
+    },
+    {
+      "q": "The AI's total differs from the original invoice. Which is correct?",
+      "choices": [
+        "The AI's table",
+        "The original invoice",
+        "Whichever is larger"
+      ],
+      "answer": 1,
+      "explain": "The AI's table is a draft. The original's numbers are always correct; ask the AI to redo the table."
+    },
+    {
+      "q": "Subtotal + tax does not equal the total. What could be the cause?",
+      "choices": [
+        "An AI copying error, or a mistake on the invoice itself",
+        "Tax never adds up exactly",
+        "Ignore it and pay the total"
+      ],
+      "answer": 0,
+      "explain": "A failed calculation check points to either a copying error or an invoice error. Check the original, and if the invoice is wrong, contact the supplier before paying."
+    }
+  ],
+  "expert_review": {
+    "required": false,
+    "status": "not_required",
+    "reason": "The lesson only extracts fields printed on the invoice and checks additions. It contains no bookkeeping or tax judgment (journal entries are covered in Day 9, which needs expert review). Lesson quality is checked by the normal quality checks"
+  },
+  "_source_hash": "5372c8f93d39716e"
+}

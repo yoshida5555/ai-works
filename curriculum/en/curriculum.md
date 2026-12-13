@@ -20,7 +20,7 @@
 
 | Day | Title | Deliverable | Status |
 |---|---|---|---|
-| 8 | Extracting data from invoices | Invoice field table ready to paste | planned |
+| 8 | Extracting data from invoices | Invoice field table ready to paste | draft_complete |
 | 9 | Drafting journal entries | Draft entries and open questions (a person decides) | planned |
 | 10 | Bank reconciliation | Draft bank reconciliation | planned |
 | 11 | Categorizing expenses | Expense list with suggested accounts and a review list | planned |
