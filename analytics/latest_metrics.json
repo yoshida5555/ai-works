@@ -1,10 +1,10 @@
 {
- "date": "2026-12-13",
+ "date": "2026-12-14",
  "kpi": {
   "ja": {
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "lang": "ja",
-   "lessons_done": 7,
+   "lessons_done": 8,
    "prompts": 20,
    "prompts_verified_consumer_app": 0,
    "prompts_env_checked": 20,
@@ -20,9 +20,9 @@
    "note": ""
   },
   "en": {
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "lang": "en",
-   "lessons_done": 7,
+   "lessons_done": 8,
    "prompts": 20,
    "prompts_verified_consumer_app": 0,
    "prompts_env_checked": 20,
