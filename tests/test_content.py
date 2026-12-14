@@ -380,6 +380,36 @@ class TestDay8(unittest.TestCase):
             self.assertFalse(l["expert_review"]["required"])
 
 
+class TestDay9(unittest.TestCase):
+    """Day 9 教材（仕訳案）のチェックリストの数値を、サンプルの請求書から再計算した仕訳（税抜経理）と照合する。"""
+    def test_lesson_day9(self):
+        num = lambda t: Decimal(t.replace(",", ""))  # noqa: E731
+        for lang in LANGS:
+            l = next(x for x in C.bundle(lang)["lessons"] if x["day"] == 9)
+            self.assertEqual(l["main_prompt"], "ACC-014")
+            self.assertIn("invoice_kawasemi_2026-10.txt", l["sample_data"])
+            text = (ROOT / "sample-data" / lang / "invoice_kawasemi_2026-10.txt").read_text(encoding="utf-8")
+            exp = json.loads((ROOT / "sample-data" / lang / "expected.json").read_text(encoding="utf-8"))["invoice"]
+            items = re.findall(r"^\S.*?\s+(\d+)\s+([\d,]+(?:\.\d+)?)\s+([\d,]+(?:\.\d+)?)\s*$", text, re.M)
+            self.assertEqual(len(items), 2, "明細は2行")
+            lines = [num(a) for _, _, a in items]
+            tax, total = Decimal(str(exp["tax"])), Decimal(str(exp["total"]))
+            debit = sum(lines) + tax  # 税抜経理：明細ごとの費用＋仮払消費税等
+            self.assertEqual(debit, total, "借方合計＝請求書の合計")
+            txt = json.dumps(l["checklist"], ensure_ascii=False)
+            for v in lines + [tax, total]:
+                self.assertIn(fmt(v, lang), txt, f"{lang} {v}")
+            self.assertIn(exp["number"], json.dumps(l["steps"], ensure_ascii=False))
+            # ACC-014 の出力例と同じ仕訳・検算の数値
+            out = {p["id"]: p for p in C.bundle(lang)["prompts"]}["ACC-014"]["output_example"]
+            for v in lines + [tax, total]:
+                self.assertIn(fmt(v, lang), out)
+            m = re.findall(r"\|\s*2026-10-31\s*\|[^|]*\|\s*([\d,.]+)\s*\|", out)
+            self.assertEqual(sum(num(x) for x in m), total, "出力例の借方合計")
+            self.assertTrue(l["expert_review"]["required"])
+            self.assertEqual(l["expert_review"]["status"], "pending")
+
+
 class TestLessons(unittest.TestCase):
     def test_lessons_complete(self):
         for lang in LANGS:
@@ -395,6 +425,12 @@ class TestLessons(unittest.TestCase):
                 for f in l["sample_data"]:
                     self.assertTrue((ROOT / "sample-data" / lang / f).exists(), f)
                 self.assertLessEqual(l["minutes"], 15)
+
+    def test_checklist_fits_video(self):
+        # 解説動画のチェックリスト画面（自動縮小の下限70%）に収まる長さ。実績：英語版 Day 5 の391文字は合格、Day 8 の454文字は text_overflow（T-024）
+        for lang in LANGS:
+            for l in C.bundle(lang)["lessons"]:
+                self.assertLessEqual(sum(len(c) for c in l["checklist"]), 400, f"{lang} day{l['day']}")
 
     def test_expert_review_flag(self):
         for l in C.bundle("ja")["lessons"]:

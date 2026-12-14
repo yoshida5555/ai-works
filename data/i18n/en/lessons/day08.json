@@ -52,11 +52,11 @@
     }
   ],
   "checklist": [
-    "The invoice number is KS-2026-1031 and the due date is November 30, 2026, matching the original (sample)",
-    "You calculated subtotal 1,100.00 + tax 110.00 = total 1,210.00 yourself and got the same result as the AI's check",
-    "The line amounts 800.00 + 300.00 (150.00 × 2) match the subtotal of 1,100.00",
-    "No missing field was filled in by guessing (it is blank or says \"not shown\")",
-    "You checked the bank name and account number against the original, not the AI's table"
+    "Invoice KS-2026-1031, due November 30, 2026, matches the original",
+    "Your sum: 1,100.00 + tax 110.00 = 1,210.00, same as the AI's check",
+    "Lines 800.00 + 300.00 (150.00 × 2) = 1,100.00",
+    "No missing field was guessed (blank or \"not shown\")",
+    "Bank details checked against the original"
   ],
   "mistakes": [
     {

@@ -81,11 +81,11 @@ Fields: Supplier | Invoice number | Invoice date | Due date | Tax ID | Subtotal 
 Calculation check: 1,100.00 + 110.00 = 1,210.00 -> match
 
 ## 10. Output checklist
-- [ ] The invoice number is KS-2026-1031 and the due date is November 30, 2026, matching the original (sample)
-- [ ] You calculated subtotal 1,100.00 + tax 110.00 = total 1,210.00 yourself and got the same result as the AI's check
-- [ ] The line amounts 800.00 + 300.00 (150.00 × 2) match the subtotal of 1,100.00
-- [ ] No missing field was filled in by guessing (it is blank or says "not shown")
-- [ ] You checked the bank name and account number against the original, not the AI's table
+- [ ] Invoice KS-2026-1031, due November 30, 2026, matches the original
+- [ ] Your sum: 1,100.00 + tax 110.00 = 1,210.00, same as the AI's check
+- [ ] Lines 800.00 + 300.00 (150.00 × 2) = 1,100.00
+- [ ] No missing field was guessed (blank or "not shown")
+- [ ] Bank details checked against the original
 
 ## 11. Common mistakes and fixes
 - **The AI's table has a wrong number of digits (e.g. 1,210.00 became 121.00)** → Don't use the AI's table; the original's numbers are correct. Send "Copy numbers exactly as written on the invoice" and ask for the table again.
@@ -107,7 +107,7 @@ Turn the invoices I paste next into a payment list with one row per invoice. Col
 ```
 
 ## 13. Videos
-- Explainer video: explainer-d08 (not yet produced)
+- Explainer video: `video-factory/renders/en/explainer-d08.mp4`
 - Short video: short-d08 (not yet produced)
 
 ## 14. Quick quiz

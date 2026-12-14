@@ -1,0 +1,127 @@
+{
+  "id": "ACC28-D09",
+  "title": "Drafting journal entries (a draft and a list of points to check from an invoice)",
+  "problem": "When you receive an invoice, you get stuck choosing the account or the posting date. Posting while unsure leads to corrections and extra checking later.",
+  "before": "You look at the invoice, think about the account, search for past examples and sort out your questions in your head before asking your manager. Just working out what to ask takes time.",
+  "after": "Enter the invoice text and how your company records sales tax, and you get a draft entry table, a debit/credit check and a memo of who to ask about what. You only need to settle the points and finalize the entry.",
+  "deliverable": "Draft journal entry and a memo of points to check (a person makes the final decision)",
+  "tools": [
+    "Any one of ChatGPT, Claude or Gemini",
+    "Your company's chart of accounts (if you have one)"
+  ],
+  "plan": "Can be completed on a free plan (when pasting text).",
+  "glossary": [
+    {
+      "term": "Journal entry",
+      "plain": "A record of a transaction split into debits (left) and credits (right), each with an account and an amount. The two sides always add up to the same total."
+    },
+    {
+      "term": "Input tax",
+      "plain": "Sales tax or VAT you paid on purchases, recorded separately from the expense when your company can reclaim it. Whether and how you do this depends on your country and company."
+    },
+    {
+      "term": "Accounts payable",
+      "plain": "An account for amounts you owe but have not paid yet. It goes down when you pay."
+    }
+  ],
+  "key_points": [
+    "Tell the AI up front that it is making a draft and that a person (your manager or accountant) decides",
+    "Always have it check that total debits = total credits = the invoice total, and add them up yourself too",
+    "When the account is unclear, have it mark \"to confirm\" and say who to ask about what"
+  ],
+  "steps": [
+    {
+      "action": "Open the same sample invoice as Day 8",
+      "detail": "Open invoice_kawasemi_2026-10.txt from \"Sample files\" in the web app. Invoice number KS-2026-1031, 2 line items (fictional company and numbers)."
+    },
+    {
+      "action": "Open ACC-014 in the web app and fill in the 3 fields",
+      "detail": "Enter \"Sales tax recorded separately (input tax)\" for the tax method, \"Outsourcing, Advertising, Accounts payable, Input tax\" for common accounts, and paste the whole file as the invoice text. At work, use your own method and accounts."
+    },
+    {
+      "action": "Click \"Build prompt\" -> \"Copy\" -> paste into the AI and send",
+      "detail": "Follow the common steps."
+    },
+    {
+      "action": "Check the amounts and the totals",
+      "detail": "Check that each amount matches the invoice and that total debits, total credits and the invoice total all match. Add them up yourself."
+    },
+    {
+      "action": "Sort the points by who will settle them and save",
+      "detail": "Split the \"to confirm\" points into company rules, your manager and your accountant. Do not enter anything into your accounting software until they are settled."
+    }
+  ],
+  "checklist": [
+    "Debits 800.00 + 300.00 + 110.00 = 1,210.00",
+    "Credit 1,210.00 = invoice total 1,210.00",
+    "Only invoice amounts, nothing guessed",
+    "Unclear accounts say \"to confirm\" and who to ask",
+    "Not posted until the points are settled"
+  ],
+  "mistakes": [
+    {
+      "problem": "The AI states one account as certain (e.g. \"design fees are always advertising\")",
+      "fix": "Send \"If more than one account could apply, list the candidates and mark 'to confirm'.\" Even when it sounds certain, your company rules and your manager come first."
+    },
+    {
+      "problem": "Total debits and total credits do not match",
+      "fix": "Check against the invoice whether the tax line is missing or an amount was copied wrongly, then send \"Redo it so total debits equal total credits. Use only the amounts on the invoice.\""
+    },
+    {
+      "problem": "The tax is included in the expense even though you record it separately",
+      "fix": "Check that the tax method field says \"Sales tax recorded separately (input tax)\", then send \"Put the tax on its own input tax line.\""
+    },
+    {
+      "problem": "The AI quoted a tax rule or standard as fact",
+      "fix": "Quoted rules may be outdated or wrong. Do not rely on them until you check the current version with your tax authority's website or your accountant."
+    }
+  ],
+  "advanced_prompts": [
+    {
+      "title": "Also draft the entry for the payment",
+      "prompt": "Draft the entry for paying the invoice above from our bank account on the due date, in the same table format. Bank fees are unknown, so do not add a line for them; instead add the point \"who pays the bank fee and which account: to confirm\". My manager and I make the final decision."
+    },
+    {
+      "title": "Compare with recording tax as part of the cost",
+      "prompt": "For the same invoice, put two draft entries side by side: one with tax recorded separately as input tax and one with tax included in the expense. Mark the lines that differ, and make \"confirm which method our company uses\" the first point to check. Use only the amounts on the invoice."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "What should you do with the AI's draft entry?",
+      "choices": [
+        "Enter it into the accounting software as is",
+        "Settle the points, then a person finalizes it",
+        "No need to check accounts the AI was sure about"
+      ],
+      "answer": 1,
+      "explain": "The AI's entry is a draft. Settle the points with company rules, your manager or your accountant, then a person finalizes and posts it."
+    },
+    {
+      "q": "Which 3 numbers must match when you check the draft?",
+      "choices": [
+        "Total debits, total credits and the invoice total",
+        "Subtotal, unit price and quantity",
+        "Invoice number, invoice date and due date"
+      ],
+      "answer": 0,
+      "explain": "If debits equal credits and both equal the invoice total, you will catch copying errors and missing lines."
+    },
+    {
+      "q": "You can't decide between outsourcing and advertising. What do you tell the AI?",
+      "choices": [
+        "Pick one",
+        "List the candidates and mark \"to confirm\"",
+        "Choose the account with the larger amount"
+      ],
+      "answer": 1,
+      "explain": "How accounts are chosen depends on your company's rules. Have the AI list candidates and who to ask, and a person decides."
+    }
+  ],
+  "expert_review": {
+    "required": true,
+    "status": "pending",
+    "reason": "Includes accounting and tax judgment: account choice (outsourcing vs. advertising), posting date and input tax treatment. Waiting for review by a qualified expert (A-002). Treatment differs by country, so the English edition is not sold until a qualified local expert reviews it"
+  },
+  "_source_hash": "10b67939b22de90c"
+}
