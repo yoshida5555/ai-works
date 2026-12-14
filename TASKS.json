@@ -42,7 +42,7 @@
       "id": "T-006",
       "priority": 2,
       "category": "research",
-      "title": "世界市場スコアの未確認項目を一次情報で埋める（済：ITUネット利用率・AI3社提供国・Stripe対応国・人口・越境決済＝Managed Payments・生成AI利用率＝Microsoft AI Diffusion 2026 Q1・購買力PPP＝IMF WEO 2026年10月版（二次出典2件一致、原本未照合）・15〜64歳人口＝国連WPP 2024（JILPT転載＋世銀WDI、国連原本未照合）・会計職業人口＝日本 国勢調査2020（会計事務従事者152万人）・米国 BLS 2025（会計士・監査人160万人＋記帳・会計事務員153万人） / 残：職業人口（英国＝ONS取得不可・他8か国＝ILOSTAT）・Google Trends・法規制・PPPのIMF原本照合）",
+      "title": "世界市場スコアの未確認項目を一次情報で埋める（済：ITUネット利用率・AI3社提供国・Stripe対応国・人口・越境決済＝Managed Payments・生成AI利用率＝Microsoft AI Diffusion 2026 Q1・購買力PPP＝IMF WEO 2026年10月版（二次出典2件一致、原本未照合）・15〜64歳人口＝国連WPP 2024（JILPT転載＋世銀WDI、国連原本未照合）・会計職業人口＝日本 国勢調査2020（会計事務従事者152万人）・米国 BLS 2025（会計士・監査人160万人＋記帳・会計事務員153万人）・法規制（一部）＝EU AI法4条AIリテラシー（Omnibus 2026/1744で緩和、証明書不要）・日本 特商法の返品特約/最終確認画面・EU 14日撤回権とデジタル例外（CJEU C-234/25） / 残：職業人口（英国＝ONS取得不可・他8か国＝ILOSTAT取得不可）・Google Trends・法規制（英国・ブラジル・インド・インドネシア・アラブ3か国）・PPPのIMF原本照合）",
       "status": "doing"
     },
     {
