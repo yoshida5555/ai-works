@@ -52,3 +52,10 @@ fieldset{border:1px solid var(--line);border-radius:8px;margin:.6rem 0;backgroun
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}label.btn{font-weight:600;display:inline-flex;align-items:center}label.btn:focus-within{outline:3px solid var(--amber);outline-offset:2px}
 ul.ck{list-style:none;padding-left:0}ul.ck li{margin:.35em 0}ul.ck input{width:1.15em;height:1.15em;vertical-align:-.15em}
 .resume{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem;margin:1rem 0}.resume h2{margin-top:0}.resume h3{margin:.4rem 0;overflow-wrap:anywhere}.rs-bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}.rs-bar progress{flex:1 1 160px;min-width:0;height:.8rem}
+/* T-023 教材の前後移動 */
+.lnav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:28px 0 8px;padding-top:16px;border-top:1px solid #ddd;align-items:start}
+.lnav .btn{display:block;text-align:left;white-space:normal;overflow-wrap:anywhere;margin:0}
+.lnav #lnNext{text-align:right}
+.lnav .lnc{grid-column:1/-1;text-align:center}
+.lnav #lnSoon{text-align:right;margin:0}
+@media(max-width:600px){.lnav{grid-template-columns:1fr}.lnav #lnNext,.lnav #lnSoon{text-align:left}}

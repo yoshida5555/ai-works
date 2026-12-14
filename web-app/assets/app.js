@@ -33,7 +33,8 @@
       md_reset_yes: "消す", md_reset_no: "やめる", md_reset_done: "この端末の記録を消しました。", md_file_note: "書き出したファイルにはご意見の本文が含まれます。他人に送らないでください。",
       rs_title: "続きから学ぶ", rs_start: "Day 1 から始める", rs_next: "次の教材", rs_go: "この教材を開く", rs_ck: "検証チェック {n} / {N} 項目済み",
       rs_locked: "この Day は有料版に収録されています（販売開始前のため現在は購入できません）。", rs_alldone: "公開中の {n} 日分はすべて完了しました。続きの Day は準備中です。", rs_bar: "28日講座の進捗",
-      ck_count: "{n} / {N} 項目を確認済み", ck_all: "すべて確認できました。問題がなければ下の「完了にする」で記録しましょう。", ck_note: "チェックはこの端末に保存され、あとで続きから確認できます。教材が改訂されるとチェックは外れます。", ck_reset: "チェックを外す", md_ck: "チェックのある日"
+      ck_count: "{n} / {N} 項目を確認済み", ck_all: "すべて確認できました。問題がなければ下の「完了にする」で記録しましょう。", ck_note: "チェックはこの端末に保存され、あとで続きから確認できます。教材が改訂されるとチェックは外れます。", ck_reset: "チェックを外す", md_ck: "チェックのある日",
+      ln_label: "教材の移動", ln_prev: "前の教材", ln_next: "次の教材", ln_soon: "Day {d} は準備中です。", ln_last: "28日講座の最終日です。", ln_course: "28日講座の一覧へ", ln_paid: "有料"
     },
     en: {
       brand: "AI WORKS", tagline: "No AI expertise needed. Copy, paste, get the work done.", home: "Home", prompts: "Prompts", course: "28-day course",
@@ -61,7 +62,8 @@
       md_reset_yes: "Delete", md_reset_no: "Cancel", md_reset_done: "The record on this device was deleted.", md_file_note: "The exported file includes your feedback text. Do not send it to other people.",
       rs_title: "Continue learning", rs_start: "Start with Day 1", rs_next: "Next lesson", rs_go: "Open this lesson", rs_ck: "Checklist: {n} / {N} items checked",
       rs_locked: "This day is in the paid edition (not on sale yet).", rs_alldone: "You have finished all {n} days available so far. The next days are coming soon.", rs_bar: "28-day course progress",
-      ck_count: "{n} / {N} items checked", ck_all: "All items checked. If everything looks right, record it with \"Mark as done\" below.", ck_note: "Your ticks are saved on this device so you can continue later. They are cleared when the lesson is revised.", ck_reset: "Clear ticks", md_ck: "Days with ticks"
+      ck_count: "{n} / {N} items checked", ck_all: "All items checked. If everything looks right, record it with \"Mark as done\" below.", ck_note: "Your ticks are saved on this device so you can continue later. They are cleared when the lesson is revised.", ck_reset: "Clear ticks", md_ck: "Days with ticks",
+      ln_label: "Lesson navigation", ln_prev: "Previous lesson", ln_next: "Next lesson", ln_soon: "Day {d} is coming soon.", ln_last: "This is the last day of the 28-day course.", ln_course: "All 28 days", ln_paid: "Paid"
     }
   };
   const T = UI[LANG] || UI.en;
@@ -213,6 +215,18 @@
     if (!v) return "";
     return `<h2>${kind === "short" ? T.short : T.video}</h2><video controls preload="none" playsinline poster="${v.poster}" class="${kind}"><source src="${v.src}" type="video/mp4">${v.vtt ? `<track kind="subtitles" src="${v.vtt}" srclang="${LANG}" default>` : ""}</video>`;
   }
+  // T-023 教材ページの前後移動：前の教材・次の教材（有料Dayは表示を付ける）・未作成Dayは準備中・講座一覧へ。完了済みなら「次の教材」を強調
+  function lessonNav(l) {
+    const ls = [...D.lessons].sort((a, b) => a.day - b.day), i = ls.findIndex((x) => x.day === l.day);
+    const prev = ls[i - 1], next = ls[i + 1], total = D.curriculum.days.length;
+    const paid = (x) => x.access === "free" ? "" : ` <span class="tag paid">${T.ln_paid}</span>`;
+    const link = (x, id, label, cls) => `<a class="btn ${cls}" id="${id}" href="#/lesson/${x.day}" rel="${id === "lnPrev" ? "prev" : "next"}"><small>${label}</small><br>${T.day} ${x.day}｜${esc(x.title)}${paid(x)}</a>`;
+    return `<nav class="lnav" id="lnav" aria-label="${T.ln_label}">
+      ${prev ? link(prev, "lnPrev", "← " + T.ln_prev, "ghost") : "<span></span>"}
+      ${next ? link(next, "lnNext", T.ln_next + " →", prog()[l.day] === true ? "" : "ghost")
+        : `<p class="muted" id="lnSoon">${l.day < total ? T.ln_soon.replace("{d}", l.day + 1) : T.ln_last}</p>`}
+      <a class="lnc" id="lnCourse" href="#/course">${T.ln_course}</a></nav>`;
+  }
   function lessonView(day) {
     const l = D.lessons.find((x) => x.day === +day);
     if (!l) return "<p>Not found</p>";
@@ -223,7 +237,7 @@
       <h1>${T.day} ${l.day}｜${esc(l.title)}</h1><p>${esc(l.problem)}</p>
       <div class="ba"><div><h3>${T.before}</h3><p>${esc(l.before)}</p></div><div><h3>${T.after}</h3><p>${esc(l.after)}</p></div></div>
       <dl class="meta"><dt>${T.deliverable}</dt><dd>${esc(l.deliverable)}</dd><dt>${T.tools}</dt><dd>${esc(l.tools.join(" / "))}</dd><dt>${T.plan}</dt><dd>${esc(l.plan)}</dd></dl>`;
-    if (!unlocked) return head + `<p class="notice">${T.locked}</p><a class="btn ghost" href="../../landing-page/${LANG}/index.html">${T.openlp}</a>`;
+    if (!unlocked) return head + `<p class="notice">${T.locked}</p><a class="btn ghost" href="../../landing-page/${LANG}/index.html">${T.openlp}</a>` + lessonNav(l);
     const mp = D.prompts.find((p) => p.id === l.main_prompt);
     const done = !!prog()[l.day];
     return head + videoTag(l.videos.explainer, "explainer") +
@@ -240,7 +254,7 @@
       <h2>${T.advanced}</h2>${l.advanced_prompts.map((a, i) => `<h3>${esc(a.title)}</h3><pre class="code">${esc(a.prompt)}</pre><button class="btn ghost" data-adv="${i}">${T.copy}</button>`).join("")}
       ${videoTag(l.videos.short, "short")}
       <h2>${T.quiz}</h2><form id="quiz">${l.quiz.map((q, i) => `<fieldset><legend>${i + 1}. ${esc(q.q)}</legend>${q.choices.map((c, j) => `<label><input type="radio" name="q${i}" value="${j}"> ${esc(c)}</label>`).join("<br>")}<p class="res" id="r${i}"></p></fieldset>`).join("")}<button class="btn" type="submit">${T.answer}</button></form>
-      <p><button class="btn" id="done">${done ? T.undone : T.done}</button></p>`;
+      <p><button class="btn" id="done">${done ? T.undone : T.done}</button></p>` + lessonNav(l);
   }
   function bindLesson(day) {
     const l = D.lessons.find((x) => x.day === +day);
@@ -414,7 +428,8 @@
     window.scrollTo(0, 0);
   }
   if (new URLSearchParams(location.search).get("demo") === "1") store.set("unlock", true); // QA 用（本番の購入判定はサーバー側で実装予定）
-  window.addEventListener("hashchange", route);
+  // T-023 画面移動（リンク・戻る）では先頭から表示する。完了ボタン・絞り込みなど同じ画面の再描画では位置を保つ
+  window.addEventListener("hashchange", () => { route(); window.scrollTo(0, 0); });
   route();
   if (window.AIWPrivacy) window.AIWPrivacy.flush(LANG); // 同意かつ送信先設定時のみ。未接続なら何もしない
 })();

@@ -83,6 +83,27 @@ with sync_playwright() as p:
             check(f"{lang}/{tag} progress tracked", pg.locator("li.done").count() >= 1)
             pg.goto(base + "#/lesson/3"); pg.wait_for_timeout(100)
             check(f"{lang}/{tag} paid lesson locked", pg.locator(".notice").count() >= 1 and pg.locator("#quiz").count() == 0)
+            # ---- T-023 教材の前後移動：前/次の教材・有料表示・未作成Dayは準備中・完了済みなら次を強調・移動後は先頭から表示 ----
+            check(f"{lang}/{tag} locked lesson has prev/next nav", pg.get_attribute("#lnPrev", "href") == "#/lesson/2"
+                  and pg.get_attribute("#lnNext", "href") == "#/lesson/4" and pg.locator("#lnNext .tag.paid").count() == 1
+                  and pg.get_attribute("#lnCourse", "href") == "#/course")
+            pg.evaluate("localStorage.setItem('aiw:progress', JSON.stringify({}))")
+            pg.goto(base + "#/lesson/1"); pg.wait_for_selector("#lnav")
+            check(f"{lang}/{tag} first lesson: no prev, next is Day 2", pg.locator("#lnPrev").count() == 0
+                  and pg.get_attribute("#lnNext", "href") == "#/lesson/2" and pg.locator("#lnNext .tag.paid").count() == 0
+                  and "ghost" in pg.get_attribute("#lnNext", "class"))
+            pg.click("#done"); pg.wait_for_selector("#lnav")
+            check(f"{lang}/{tag} next lesson emphasized after done", "ghost" not in pg.get_attribute("#lnNext", "class"))
+            check(f"{lang}/{tag} lesson nav no overflow", pg.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
+            pg.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+            pg.click("#lnNext"); pg.wait_for_selector("#lnPrev[href='#/lesson/1']")
+            check(f"{lang}/{tag} next link opens Day 2 at top", pg.evaluate("scrollY") == 0 and pg.get_attribute("#lnPrev", "href") == "#/lesson/1")
+            last = pg.evaluate("Math.max(...AIW.lessons.map(l=>l.day))")
+            pg.goto(base + f"#/lesson/{last}"); pg.wait_for_selector("#lnav")
+            check(f"{lang}/{tag} last lesson shows next day coming soon", pg.locator("#lnNext").count() == 0
+                  and f"Day {last + 1}" in pg.inner_text("#lnSoon") and pg.get_attribute("#lnPrev", "href") == f"#/lesson/{last - 1}")
+            pg.click("#lnCourse"); pg.wait_for_function("location.hash === '#/course' && !document.querySelector('#lnav')")
+            check(f"{lang}/{tag} lesson nav links to course", pg.locator("li.done").count() >= 1)
             pg.goto(base + "#/samples"); pg.wait_for_timeout(100)
             check(f"{lang}/{tag} sample files listed", pg.locator("main a[download]").count() >= 8)
             ev = pg.evaluate("JSON.parse(localStorage.getItem('aiw:events')||'[]').map(e=>e.ev)")
@@ -188,6 +209,7 @@ with sync_playwright() as p:
         pg.evaluate("localStorage.setItem('aiw:unlock','true')")  # 端末側の解除フラグがあっても本文は出ない
         pg.goto(pg.url.split("#")[0] + f"#/lesson/{paid_text[lang][0]}"); pg.wait_for_timeout(150)
         check(f"site {lang} paid lesson locked even if unlocked flag", pg.locator(".notice").count() >= 1 and pg.locator("#quiz").count() == 0)
+        check(f"site {lang} stub lesson keeps prev/next nav", pg.locator("#lnav").count() == 1 and pg.get_attribute("#lnPrev", "href") == f"#/lesson/{paid_text[lang][0] - 1}")
         pg.goto(pg.url.split("#")[0] + "#/lesson/1"); pg.wait_for_selector("#quiz")
         check(f"site {lang} free lesson + video works", pg.locator("video source").count() >= 1)
         pg.evaluate("localStorage.removeItem('aiw:unlock')")

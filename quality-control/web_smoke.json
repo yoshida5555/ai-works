@@ -85,6 +85,34 @@
    true
   ],
   [
+   "ja/pc locked lesson has prev/next nav",
+   true
+  ],
+  [
+   "ja/pc first lesson: no prev, next is Day 2",
+   true
+  ],
+  [
+   "ja/pc next lesson emphasized after done",
+   true
+  ],
+  [
+   "ja/pc lesson nav no overflow",
+   true
+  ],
+  [
+   "ja/pc next link opens Day 2 at top",
+   true
+  ],
+  [
+   "ja/pc last lesson shows next day coming soon",
+   true
+  ],
+  [
+   "ja/pc lesson nav links to course",
+   true
+  ],
+  [
    "ja/pc sample files listed",
    true
   ],
@@ -258,6 +286,34 @@
   ],
   [
    "ja/mobile paid lesson locked",
+   true
+  ],
+  [
+   "ja/mobile locked lesson has prev/next nav",
+   true
+  ],
+  [
+   "ja/mobile first lesson: no prev, next is Day 2",
+   true
+  ],
+  [
+   "ja/mobile next lesson emphasized after done",
+   true
+  ],
+  [
+   "ja/mobile lesson nav no overflow",
+   true
+  ],
+  [
+   "ja/mobile next link opens Day 2 at top",
+   true
+  ],
+  [
+   "ja/mobile last lesson shows next day coming soon",
+   true
+  ],
+  [
+   "ja/mobile lesson nav links to course",
    true
   ],
   [
@@ -437,6 +493,34 @@
    true
   ],
   [
+   "en/pc locked lesson has prev/next nav",
+   true
+  ],
+  [
+   "en/pc first lesson: no prev, next is Day 2",
+   true
+  ],
+  [
+   "en/pc next lesson emphasized after done",
+   true
+  ],
+  [
+   "en/pc lesson nav no overflow",
+   true
+  ],
+  [
+   "en/pc next link opens Day 2 at top",
+   true
+  ],
+  [
+   "en/pc last lesson shows next day coming soon",
+   true
+  ],
+  [
+   "en/pc lesson nav links to course",
+   true
+  ],
+  [
    "en/pc sample files listed",
    true
   ],
@@ -613,6 +697,34 @@
    true
   ],
   [
+   "en/mobile locked lesson has prev/next nav",
+   true
+  ],
+  [
+   "en/mobile first lesson: no prev, next is Day 2",
+   true
+  ],
+  [
+   "en/mobile next lesson emphasized after done",
+   true
+  ],
+  [
+   "en/mobile lesson nav no overflow",
+   true
+  ],
+  [
+   "en/mobile next link opens Day 2 at top",
+   true
+  ],
+  [
+   "en/mobile last lesson shows next day coming soon",
+   true
+  ],
+  [
+   "en/mobile lesson nav links to course",
+   true
+  ],
+  [
    "en/mobile sample files listed",
    true
   ],
@@ -781,6 +893,10 @@
    true
   ],
   [
+   "site ja stub lesson keeps prev/next nav",
+   true
+  ],
+  [
    "site ja free lesson + video works",
    true
   ],
@@ -794,6 +910,10 @@
   ],
   [
    "site en paid lesson locked even if unlocked flag",
+   true
+  ],
+  [
+   "site en stub lesson keeps prev/next nav",
    true
   ],
   [
