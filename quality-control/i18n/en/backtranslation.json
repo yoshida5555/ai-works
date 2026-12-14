@@ -673,6 +673,39 @@
    "loc_hash": "6ab6f4823650"
   },
   {
+   "id": "ACC28-D08",
+   "field": "title",
+   "back": "請求書からの情報抽出（データ入力用の項目表を作る）",
+   "verdict": "match",
+   "note": "「転記用」を data entry と訳出。意味一致",
+   "checked": "2026-12-14",
+   "checked_by": "Claude（qc ジョブ）",
+   "ja_hash": "c05e634f40b1",
+   "loc_hash": "c7028d46003a"
+  },
+  {
+   "id": "ACC28-D08",
+   "field": "problem",
+   "back": "各請求書を見ながら、請求書番号・金額・支払期限・振込先を会計ソフトや支払一覧に手入力している。時間がかかり、入力ミスも紛れ込む。",
+   "verdict": "match",
+   "note": "2文に分割したのみ。項目・課題とも一致",
+   "checked": "2026-12-14",
+   "checked_by": "Claude（qc ジョブ）",
+   "ja_hash": "7bdc261fa112",
+   "loc_hash": "6a6b3a3bd9d6"
+  },
+  {
+   "id": "ACC28-D08",
+   "field": "deliverable",
+   "back": "請求書の項目表（貼り付けてすぐ使える）",
+   "verdict": "match",
+   "note": "意味一致",
+   "checked": "2026-12-14",
+   "checked_by": "Claude（qc ジョブ）",
+   "ja_hash": "6808c29354a6",
+   "loc_hash": "3bd205549711"
+  },
+  {
    "id": "landing.json",
    "field": "hero.lead",
    "back": "AIの知識は不要。プロンプトをコピーして普段使っているAIに貼り付け、前月比コメント・手順書・銀行残高照合を下書き。1日5〜15分、架空データで安全に練習",
