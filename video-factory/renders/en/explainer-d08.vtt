@@ -1,0 +1,295 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:00.400
+Day 8.
+
+00:00:00.400 --> 00:00:05.327
+Extracting information from invoices
+(build a field table for data entry).
+
+00:00:05.327 --> 00:00:10.322
+The goal of this lesson is to finish:
+Invoice field table (ready to paste).
+
+00:00:10.322 --> 00:00:12.053
+It takes about 10 minutes.
+
+00:00:12.403 --> 00:00:16.262
+Does this sound familiar? You
+type the invoice number, amounts,
+
+00:00:16.262 --> 00:00:20.611
+due date and bank details into your
+accounting software or payment list
+
+00:00:20.611 --> 00:00:22.939
+by hand while looking
+at each invoice.
+
+00:00:22.939 --> 00:00:25.879
+It takes time and typing
+errors slip in. Before:
+
+00:00:25.879 --> 00:00:29.615
+You open invoices one by one,
+find each field and type it in.
+
+00:00:29.615 --> 00:00:33.780
+A wrong digit or a misread due date
+goes unnoticed until just before
+
+00:00:33.780 --> 00:00:34.270
+payment.
+
+00:00:34.620 --> 00:00:35.792
+After this lesson:
+
+00:00:35.792 --> 00:00:40.286
+Paste the invoice text and you get
+a table of the 10 fields you need,
+
+00:00:40.286 --> 00:00:43.542
+plus a "subtotal + tax =
+total" calculation check.
+
+00:00:43.542 --> 00:00:46.993
+You only need to compare
+the table with the original.
+
+00:00:47.343 --> 00:00:49.727
+First, a few key terms. Data entry:
+
+00:00:49.727 --> 00:00:53.678
+Copying what a document says
+into another ledger or table.
+
+00:00:53.678 --> 00:00:56.471
+It is easy to make
+typing errors. Tax ID:
+
+00:00:56.471 --> 00:01:00.694
+The supplier's tax registration
+number printed on the invoice.
+
+00:01:00.694 --> 00:01:03.146
+Formats and rules differ by country;
+
+00:01:03.146 --> 00:01:06.347
+where your tax authority
+has a public registry,
+
+00:01:06.347 --> 00:01:11.456
+check the number there (the sample
+number is fictional). Calculation check:
+
+00:01:11.456 --> 00:01:16.088
+Adding up the invoice's own numbers,
+such as subtotal + tax = total,
+
+00:01:16.088 --> 00:01:17.859
+to see whether they agree.
+
+00:01:17.859 --> 00:01:22.559
+It catches both AI copying errors
+and mistakes on the invoice itself.
+
+00:01:22.909 --> 00:01:24.362
+Here are 3 key points.
+
+00:01:24.362 --> 00:01:29.251
+Tell the AI to write "not shown" for
+any field that is not on the invoice,
+
+00:01:29.251 --> 00:01:33.941
+so it does not guess Have it copy
+numbers exactly as written and always
+
+00:01:33.941 --> 00:01:38.367
+add the subtotal + tax = total
+check A person confirms the amounts,
+
+00:01:38.367 --> 00:01:42.727
+due date and bank details against
+the original, not the AI's table
+
+00:01:43.077 --> 00:01:46.421
+You'll use Any one of
+ChatGPT, Claude or Gemini,
+
+00:01:46.421 --> 00:01:49.695
+Excel or Google Sheets
+(for your payment list).
+
+00:01:49.695 --> 00:01:53.317
+Can be completed on a free
+plan (when pasting text).
+
+00:01:53.317 --> 00:01:55.337
+If you attach a PDF or photo,
+
+00:01:55.337 --> 00:01:59.099
+check each service's free-plan
+limits shown on screen.
+
+00:01:59.449 --> 00:02:03.573
+Now, step by step. Step 1.
+Open the sample invoice.
+
+00:02:03.573 --> 00:02:09.153
+Open invoice_kawasemi_2026-10.txt
+from "Sample files" in the web app.
+
+00:02:09.153 --> 00:02:14.733
+It has 2 line items and the invoice
+number is KS-2026-1031 (fictional
+
+00:02:14.733 --> 00:02:17.078
+company and numbers). Step 2.
+
+00:02:17.078 --> 00:02:21.526
+Open ACC-006 in the web app
+and paste the invoice text.
+
+00:02:21.526 --> 00:02:26.621
+Copy the whole file and paste it
+into the "Invoice text" field.
+
+00:02:26.621 --> 00:02:27.753
+For real PDFs,
+
+00:02:27.753 --> 00:02:33.657
+copying the text (if you can select
+it) is the most reliable way. Step 3.
+
+00:02:33.657 --> 00:02:38.590
+Click "Build prompt" -> "Copy"
+-> paste into the AI and send.
+
+00:02:38.590 --> 00:02:40.531
+Follow the common steps.
+
+00:02:40.881 --> 00:02:43.552
+Step 4. Compare the
+table with the original.
+
+00:02:43.552 --> 00:02:46.770
+Check that all 10 fields
+are there, that the amounts,
+
+00:02:46.770 --> 00:02:49.503
+due date and bank details
+match the original,
+
+00:02:49.503 --> 00:02:53.024
+and that the final calculation
+check says "match". Step 5.
+
+00:02:53.024 --> 00:02:55.939
+Paste the table into your
+payment list and save.
+
+00:02:55.939 --> 00:02:59.946
+Paste the table into Excel or a
+spreadsheet. If the columns shift,
+
+00:02:59.946 --> 00:03:02.982
+send "Please give it again
+as tab-separated text".
+
+00:03:03.332 --> 00:03:06.787
+Here is the actual prompt
+and an example of the output.
+
+00:03:06.787 --> 00:03:10.116
+Just copy the prompt, paste
+it into the AI, and send.
+
+00:03:10.466 --> 00:03:16.158
+Never use the AI's answer as
+is. Here are 5 things to check.
+
+00:03:16.158 --> 00:03:23.084
+The invoice number is KS-2026-1031
+and the due date is November 30, 2026,
+
+00:03:23.084 --> 00:03:29.631
+matching the original (sample) You
+calculated subtotal 1,100.00 + tax
+
+00:03:29.631 --> 00:03:36.082
+110.00 = total 1,210.00 yourself
+and got the same result as the AI's
+
+00:03:36.082 --> 00:03:43.008
+check The line amounts 800.00 + 300.00
+(150.00 × 2) match the subtotal of
+
+00:03:43.008 --> 00:03:49.839
+1,100.00 No missing field was filled
+in by guessing (it is blank or says
+
+00:03:49.839 --> 00:03:56.386
+"not shown") You checked the bank
+name and account number against the
+
+00:03:56.386 --> 00:03:59.042
+original, not the AI's table
+
+00:03:59.392 --> 00:04:02.291
+Common mistakes, and how to fix them.
+
+00:04:02.291 --> 00:04:08.088
+The AI's table has a wrong number of
+digits (e.g. 1,210.00 became 121.00).
+
+00:04:08.088 --> 00:04:13.963
+In that case: Don't use the AI's table;
+the original's numbers are correct.
+
+00:04:13.963 --> 00:04:19.369
+Send "Copy numbers exactly as written
+on the invoice" and ask for the
+
+00:04:19.369 --> 00:04:20.309
+table again.
+
+00:04:20.309 --> 00:04:25.949
+The AI filled in a field that isn't
+on the invoice (such as the tax ID).
+
+00:04:25.949 --> 00:04:26.968
+In that case:
+
+00:04:26.968 --> 00:04:32.060
+Send "Write 'not shown' for any
+field that is not on the invoice.
+
+00:04:32.060 --> 00:04:33.157
+Do not guess."
+
+00:04:33.507 --> 00:04:38.634
+One last important point. Do not enter
+real customer names, personal names,
+
+00:04:38.634 --> 00:04:41.641
+bank account numbers
+or unpublished results.
+
+00:04:41.641 --> 00:04:44.854
+Always practice with the
+fictional sample data,
+
+00:04:44.854 --> 00:04:49.229
+and check your company's AI policy
+before using AI on real work.
+
+00:04:49.579 --> 00:04:53.573
+The practice data and prompts are
+in the web app and the lesson PDF.
+
+00:04:53.573 --> 00:04:55.570
+When you've finished today's work,
+
+00:04:55.570 --> 00:04:58.625
+mark the lesson as done in
+your progress. Great job.

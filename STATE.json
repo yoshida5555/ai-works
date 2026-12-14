@@ -42,24 +42,17 @@
   "repo": "https://github.com/yoshida5555/ai-works (public; owner approved 2026-12-08)",
   "runs": {
     "video": {
-      "started": "2026-12-14T00:10:36.581310+09:00",
-      "status": "succeeded",
+      "started": "2026-12-15T00:10:58.062566+09:00",
+      "status": "failed",
       "steps": [
         {
           "step": "videos",
-          "status": "ok",
-          "attempt": 1,
-          "sec": 0.2
-        },
-        {
-          "step": "build",
-          "status": "ok",
-          "attempt": 1,
-          "sec": 0.1
+          "status": "failed",
+          "output": "ssed\", \"duration_sec\": 328.2, \"wall_sec\": 100.27, \"failed_checks\": []}\n{\"id\": \"short-d01\", \"lang\": \"en\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"short-d02\", \"lang\": \"en\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"short-d03\", \"lang\": \"en\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"explainer-d01\", \"lang\": \"en\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"explainer-d02\", \"lang\": \"en\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"explainer-d03\", \"lang\": \"en\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"explainer-d04\", \"lang\": \"en\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"explainer-d05\", \"lang\": \"en\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"explainer-d06\", \"lang\": \"en\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"explainer-d07\", \"lang\": \"en\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"explainer-d08\", \"lang\": \"en\", \"status\": \"qc_failed\", \"duration_sec\": 298.62, \"wall_sec\": 140.13, \"failed_checks\": [\"text_overflow\"]}"
         }
       ],
-      "deterministic_ok": true,
-      "finished": "2026-12-14T00:10:43.669112+09:00"
+      "deterministic_ok": false,
+      "finished": "2026-12-15T00:15:36.915118+09:00"
     },
     "web": {
       "started": "2026-12-14T17:46:10.553915+09:00",
@@ -172,14 +165,14 @@
   "consecutive_failures": {
     "web": 0,
     "qc": 0,
-    "video": 0,
+    "video": 1,
     "metrics": 0,
     "research": 0,
     "content": 0
   },
   "last_run": {
-    "job": "metrics",
-    "status": "succeeded",
-    "at": "2026-12-14T21:53:28.182339+09:00"
+    "job": "video",
+    "status": "failed",
+    "at": "2026-12-15T00:15:36.915131+09:00"
   }
 }

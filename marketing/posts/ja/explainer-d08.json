@@ -1,0 +1,21 @@
+{
+ "id": "explainer-d08",
+ "lang": "ja",
+ "title": "Day 8｜請求書からの情報抽出（転記用の項目表を作る）",
+ "caption": "請求書の文字を貼ると、転記に必要な10項目の表と「小計＋消費税＝合計」の計算チェックが返る。人は表と原本を見比べて確かめるだけになる。",
+ "hashtags": [],
+ "cta": "",
+ "target": "",
+ "purpose": "教材内の解説動画",
+ "hypothesis": "",
+ "credit": "音声合成: Open JTalk / HTS Voice \"Mei\" (CC BY 3.0, 名古屋工業大学)",
+ "video": "video-factory/renders/ja/explainer-d08.mp4",
+ "thumbnail": "video-factory/renders/ja/explainer-d08.jpg",
+ "publish_status": "not_published (requires owner approval: APPROVALS.json A-004)",
+ "platforms": [
+  "Instagram",
+  "TikTok",
+  "YouTube Shorts",
+  "X"
+ ]
+}
