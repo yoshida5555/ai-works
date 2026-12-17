@@ -34,7 +34,8 @@
       rs_title: "続きから学ぶ", rs_start: "Day 1 から始める", rs_next: "次の教材", rs_go: "この教材を開く", rs_ck: "検証チェック {n} / {N} 項目済み",
       rs_locked: "この Day は有料版に収録されています（販売開始前のため現在は購入できません）。", rs_alldone: "公開中の {n} 日分はすべて完了しました。続きの Day は準備中です。", rs_bar: "28日講座の進捗",
       ck_count: "{n} / {N} 項目を確認済み", ck_all: "すべて確認できました。問題がなければ下の「完了にする」で記録しましょう。", ck_note: "チェックはこの端末に保存され、あとで続きから確認できます。教材が改訂されるとチェックは外れます。", ck_reset: "チェックを外す", md_ck: "チェックのある日",
-      ln_label: "教材の移動", ln_prev: "前の教材", ln_next: "次の教材", ln_soon: "Day {d} は準備中です。", ln_last: "28日講座の最終日です。", ln_course: "28日講座の一覧へ", ln_paid: "有料"
+      ln_label: "教材の移動", ln_prev: "前の教材", ln_next: "次の教材", ln_soon: "Day {d} は準備中です。", ln_last: "28日講座の最終日です。", ln_course: "28日講座の一覧へ", ln_paid: "有料",
+      cr_summary: "完了 {n} / {N} 日（公開中 {m} 日）", cr_soon: "準備中", cr_next: "次はここ", cr_ck: "チェック {n}/{N}", cr_week: "{n} / {N} 日完了"
     },
     en: {
       brand: "AI WORKS", tagline: "No AI expertise needed. Copy, paste, get the work done.", home: "Home", prompts: "Prompts", course: "28-day course",
@@ -63,7 +64,8 @@
       rs_title: "Continue learning", rs_start: "Start with Day 1", rs_next: "Next lesson", rs_go: "Open this lesson", rs_ck: "Checklist: {n} / {N} items checked",
       rs_locked: "This day is in the paid edition (not on sale yet).", rs_alldone: "You have finished all {n} days available so far. The next days are coming soon.", rs_bar: "28-day course progress",
       ck_count: "{n} / {N} items checked", ck_all: "All items checked. If everything looks right, record it with \"Mark as done\" below.", ck_note: "Your ticks are saved on this device so you can continue later. They are cleared when the lesson is revised.", ck_reset: "Clear ticks", md_ck: "Days with ticks",
-      ln_label: "Lesson navigation", ln_prev: "Previous lesson", ln_next: "Next lesson", ln_soon: "Day {d} is coming soon.", ln_last: "This is the last day of the 28-day course.", ln_course: "All 28 days", ln_paid: "Paid"
+      ln_label: "Lesson navigation", ln_prev: "Previous lesson", ln_next: "Next lesson", ln_soon: "Day {d} is coming soon.", ln_last: "This is the last day of the 28-day course.", ln_course: "All 28 days", ln_paid: "Paid",
+      cr_summary: "Finished {n} / {N} days ({m} days available)", cr_soon: "Coming soon", cr_next: "Start here", cr_ck: "Checklist {n}/{N}", cr_week: "{n} / {N} days done"
     }
   };
   const T = UI[LANG] || UI.en;
@@ -203,12 +205,27 @@
     $("#copyBuilt").onclick = (e) => copyText($("#builtText").textContent, e.target, { id, level: 2 });
   }
   function alertBox(msg) { const d = document.createElement("div"); d.className = "toast"; d.textContent = msg; document.body.appendChild(d); setTimeout(() => d.remove(), 2500); }
+  // T-025 講座一覧：全体と週ごとの完了数・有料/無料・準備中（言語別）・次の未完了Dayを強調・チェック途中の数（端末内の記録だけ）
   function courseView() {
-    const p = prog();
-    const ready = new Set(D.lessons.map((l) => l.day));
-    return `<h1>${esc(D.curriculum.title)}</h1><p>${esc(D.curriculum.audience)} ・ ${esc(D.curriculum.time_per_day)}</p>` +
-      D.curriculum.weeks.map((w) => `<h2>Week ${w.week}｜${esc(w.title)}</h2><ol class="days">` + D.curriculum.days.filter((d) => d.week === w.week).map((d) =>
-        `<li class="${p[d.day] ? "done" : ""}">${ready.has(d.day) ? `<a href="#/lesson/${d.day}">` : "<span>"}<b>${T.day} ${d.day}</b> ${esc(d.title)}${ready.has(d.day) ? "</a>" : "</span>"} <span class="muted">→ ${esc(d.deliverable)}</span>${p[d.day] ? ` <span class="tag free">${T.completed}</span>` : ""}${!ready.has(d.day) ? ' <span class="tag">coming soon</span>' : ""}</li>`).join("") + "</ol>").join("");
+    const p = prog(), total = D.curriculum.days.length, done = doneDays();
+    const ready = new Map(D.lessons.map((l) => [l.day, l]));
+    const next = [...D.lessons].sort((a, b) => a.day - b.day).find((l) => p[l.day] !== true);
+    const sum = T.cr_summary.replace("{n}", done).replace("{N}", total).replace("{m}", ready.size);
+    const item = (d) => {
+      const l = ready.get(d.day), fin = p[d.day] === true, isNext = next && next.day === d.day;
+      const c = l && !l._stub && !fin ? ckOf(l).length : 0, N = l ? (l.checklist || []).length : 0;
+      const cls = [fin ? "done" : "", isNext ? "next" : "", l ? "" : "soon"].filter(Boolean).join(" ");
+      const tags = (l ? `<span class="tag ${l.access === "free" ? "free" : "paid"}">${l.access === "free" ? T.free : T.paid}</span>` : `<span class="tag">${T.cr_soon}</span>`) +
+        (fin ? ` <span class="tag free">${T.completed}</span>` : "") + (c ? ` <span class="tag ck">${T.cr_ck.replace("{n}", c).replace("{N}", N)}</span>` : "") +
+        (isNext ? ` <span class="tag nx" id="crNext">${T.cr_next}</span>` : "");
+      return `<li class="${cls}" data-day="${d.day}">${l ? `<a href="#/lesson/${d.day}">` : "<span>"}<b>${T.day} ${d.day}</b> ${esc(d.title)}${l ? "</a>" : "</span>"} <span class="muted">→ ${esc(d.deliverable)}</span> ${tags}</li>`;
+    };
+    return `<h1>${esc(D.curriculum.title)}</h1><p>${esc(D.curriculum.audience)} ・ ${esc(D.curriculum.time_per_day)}</p>
+      <p class="rs-bar"><label for="crBar" id="crSum">${sum}</label> <progress id="crBar" max="${total}" value="${done}">${done} / ${total}</progress></p>` +
+      D.curriculum.weeks.map((w) => {
+        const ds = D.curriculum.days.filter((d) => d.week === w.week), wd = ds.filter((d) => p[d.day] === true).length;
+        return `<h2>Week ${w.week}｜${esc(w.title)} <span class="muted wk" data-week="${w.week}">${T.cr_week.replace("{n}", wd).replace("{N}", ds.length)}</span></h2><ol class="days">` + ds.map(item).join("") + "</ol>";
+      }).join("");
   }
   function videoTag(id, kind) {
     const v = D.video_files[id];

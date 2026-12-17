@@ -104,6 +104,30 @@ with sync_playwright() as p:
                   and f"Day {last + 1}" in pg.inner_text("#lnSoon") and pg.get_attribute("#lnPrev", "href") == f"#/lesson/{last - 1}")
             pg.click("#lnCourse"); pg.wait_for_function("location.hash === '#/course' && !document.querySelector('#lnav')")
             check(f"{lang}/{tag} lesson nav links to course", pg.locator("li.done").count() >= 1)
+            saved_ls = pg.evaluate("[localStorage.getItem('aiw:progress'), localStorage.getItem('aiw:checks')]")  # 後続の検査用に退避
+            # ---- T-025 講座一覧：完了数・週ごとの完了数・有料/無料・準備中（言語別）・次の未完了Dayの強調・チェック途中の数 ----
+            pg.evaluate("localStorage.setItem('aiw:progress', JSON.stringify({'1': true, '99': true})); localStorage.setItem('aiw:checks', JSON.stringify({'2': {v: AIW.lessons.find(l=>l.day===2).version, c: [0, 1]}}))")
+            pg.goto(base + "#/course"); pg.wait_for_selector("#crBar"); pg.reload(); pg.wait_for_selector("#crBar")
+            nl = pg.evaluate("AIW.lessons.length")
+            soon_word = "準備中" if lang == "ja" else "Coming soon"
+            check(f"{lang}/{tag} course summary counts done and available", pg.evaluate("document.querySelector('#crBar').value") == 1
+                  and pg.evaluate("document.querySelector('#crBar').max") == 28 and "1" in pg.inner_text("#crSum") and str(nl) in pg.inner_text("#crSum"))
+            check(f"{lang}/{tag} course week 1 done count", pg.inner_text("[data-week='1']").startswith("1 / 7"))
+            check(f"{lang}/{tag} course next day emphasized", pg.locator("li.next").count() == 1 and pg.get_attribute("li.next", "data-day") == "2"
+                  and pg.locator("#crNext").count() == 1)
+            check(f"{lang}/{tag} course checklist in progress shown", "2/" in pg.inner_text("li[data-day='2'] .tag.ck") and pg.locator(".tag.ck").count() == 1)
+            check(f"{lang}/{tag} course free/paid tags on ready days", pg.locator("li[data-day='1'] .tag.free").count() >= 1 and pg.locator("li[data-day='3'] .tag.paid").count() == 1
+                  and pg.locator("ol.days li:not(.soon) a").count() == nl)
+            check(f"{lang}/{tag} course coming soon localized", pg.locator("li.soon").count() == 28 - nl and pg.locator("li.soon a").count() == 0
+                  and soon_word in pg.inner_text("li.soon >> nth=0") and (lang == "en" or "coming soon" not in pg.inner_text("main")))
+            check(f"{lang}/{tag} course no overflow", pg.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
+            pg.evaluate("localStorage.setItem('aiw:progress', JSON.stringify(Object.fromEntries(AIW.lessons.map(l=>[l.day, true])))); localStorage.removeItem('aiw:checks')")
+            pg.reload(); pg.wait_for_selector("#crBar")
+            check(f"{lang}/{tag} course all available done: no next marker", pg.locator("li.next").count() == 0 and pg.locator("li.done").count() == nl
+                  and pg.evaluate("document.querySelector('#crBar').value") == nl)
+            pg.click("li[data-day='1'] a"); pg.wait_for_selector("#lnav")
+            check(f"{lang}/{tag} course link opens lesson", pg.evaluate("location.hash") == "#/lesson/1")
+            pg.evaluate("([p, c]) => { for (const [k, v] of [['aiw:progress', p], ['aiw:checks', c]]) v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); }", saved_ls)
             pg.goto(base + "#/samples"); pg.wait_for_timeout(100)
             check(f"{lang}/{tag} sample files listed", pg.locator("main a[download]").count() >= 8)
             ev = pg.evaluate("JSON.parse(localStorage.getItem('aiw:events')||'[]').map(e=>e.ev)")
