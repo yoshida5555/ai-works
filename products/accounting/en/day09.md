@@ -115,7 +115,7 @@ For the same invoice, put two draft entries side by side: one with tax recorded 
 ```
 
 ## 13. Videos
-- Explainer video: explainer-d09 (not yet produced)
+- Explainer video: `video-factory/renders/en/explainer-d09.mp4`
 - Short video: short-d09 (not yet produced)
 
 ## 14. Quick quiz

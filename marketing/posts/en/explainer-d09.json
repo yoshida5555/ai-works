@@ -1,0 +1,21 @@
+{
+ "id": "explainer-d09",
+ "lang": "en",
+ "title": "Day 9｜Drafting journal entries (a draft and a list of points to check from an invoice)",
+ "caption": "Enter the invoice text and how your company records sales tax, and you get a draft entry table, a debit/credit check and a memo of who to ask about what. You only need to settle the points and finalize the entry.",
+ "hashtags": [],
+ "cta": "",
+ "target": "",
+ "purpose": "Lesson explainer",
+ "hypothesis": "",
+ "credit": "Voice: Kokoro-82M (Apache-2.0)",
+ "video": "video-factory/renders/en/explainer-d09.mp4",
+ "thumbnail": "video-factory/renders/en/explainer-d09.jpg",
+ "publish_status": "not_published (requires owner approval: APPROVALS.json A-004)",
+ "platforms": [
+  "YouTube Shorts",
+  "Instagram",
+  "TikTok",
+  "LinkedIn"
+ ]
+}

@@ -115,7 +115,7 @@ ChatGPT・Claude・Gemini のいずれか1つ / 自社の勘定科目一覧（�
 ```
 
 ## 13. 動画
-- 解説動画: explainer-d09（未制作）
+- 解説動画: `video-factory/renders/ja/explainer-d09.mp4`
 - ショート動画: short-d09（未制作）
 
 ## 14. 理解度確認テスト

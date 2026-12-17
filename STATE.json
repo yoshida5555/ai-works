@@ -42,17 +42,24 @@
   "repo": "https://github.com/yoshida5555/ai-works (public; owner approved 2026-12-08)",
   "runs": {
     "video": {
-      "started": "2026-12-15T00:10:58.062566+09:00",
-      "status": "failed",
+      "started": "2026-12-18T00:05:46.473349+09:00",
+      "status": "succeeded",
       "steps": [
         {
           "step": "videos",
-          "status": "failed",
-          "output": "ssed\", \"duration_sec\": 328.2, \"wall_sec\": 100.27, \"failed_checks\": []}\n{\"id\": \"short-d01\", \"lang\": \"en\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"short-d02\", \"lang\": \"en\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"short-d03\", \"lang\": \"en\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"explainer-d01\", \"lang\": \"en\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"explainer-d02\", \"lang\": \"en\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"explainer-d03\", \"lang\": \"en\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"explainer-d04\", \"lang\": \"en\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"explainer-d05\", \"lang\": \"en\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"explainer-d06\", \"lang\": \"en\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"explainer-d07\", \"lang\": \"en\", \"status\": \"skipped_unchanged\", \"duration_sec\": null, \"wall_sec\": null, \"failed_checks\": []}\n{\"id\": \"explainer-d08\", \"lang\": \"en\", \"status\": \"qc_failed\", \"duration_sec\": 298.62, \"wall_sec\": 140.13, \"failed_checks\": [\"text_overflow\"]}"
+          "status": "ok",
+          "attempt": 1,
+          "sec": 258.0
+        },
+        {
+          "step": "build",
+          "status": "ok",
+          "attempt": 1,
+          "sec": 2.5
         }
       ],
-      "deterministic_ok": false,
-      "finished": "2026-12-15T00:15:36.915118+09:00"
+      "deterministic_ok": true,
+      "finished": "2026-12-18T00:10:16.032264+09:00"
     },
     "web": {
       "started": "2026-12-17T17:45:50.928547+09:00",
@@ -165,14 +172,14 @@
   "consecutive_failures": {
     "web": 0,
     "qc": 0,
-    "video": 1,
+    "video": 0,
     "metrics": 0,
     "research": 0,
     "content": 0
   },
   "last_run": {
-    "job": "metrics",
+    "job": "video",
     "status": "succeeded",
-    "at": "2026-12-17T21:53:27.155402+09:00"
+    "at": "2026-12-18T00:10:16.032278+09:00"
   }
 }

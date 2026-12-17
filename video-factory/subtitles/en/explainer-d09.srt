@@ -1,0 +1,368 @@
+1
+00:00:00,000 --> 00:00:00,383
+Day 9.
+
+2
+00:00:00,383 --> 00:00:04,921
+Drafting journal entries (a draft
+and a list of points to check from an
+
+3
+00:00:04,921 --> 00:00:07,925
+invoice). The goal of
+this lesson is to finish:
+
+4
+00:00:07,925 --> 00:00:12,335
+Draft journal entry and a memo of
+points to check (a person makes the
+
+5
+00:00:12,335 --> 00:00:15,083
+final decision). It
+takes about 12 minutes.
+
+6
+00:00:15,433 --> 00:00:18,590
+Does this sound familiar?
+When you receive an invoice,
+
+7
+00:00:18,590 --> 00:00:21,805
+you get stuck choosing the
+account or the posting date.
+
+8
+00:00:21,805 --> 00:00:26,190
+Posting while unsure leads to corrections
+and extra checking later. Before:
+
+9
+00:00:26,190 --> 00:00:29,054
+You look at the invoice,
+think about the account,
+
+10
+00:00:29,054 --> 00:00:33,264
+search for past examples and sort out
+your questions in your head before
+
+11
+00:00:33,264 --> 00:00:36,830
+asking your manager. Just working
+out what to ask takes time.
+
+12
+00:00:37,180 --> 00:00:38,342
+After this lesson:
+
+13
+00:00:38,342 --> 00:00:42,345
+Enter the invoice text and how
+your company records sales tax,
+
+14
+00:00:42,345 --> 00:00:44,411
+and you get a draft entry table,
+
+15
+00:00:44,411 --> 00:00:48,091
+a debit/credit check and a
+memo of who to ask about what.
+
+16
+00:00:48,091 --> 00:00:51,836
+You only need to settle the
+points and finalize the entry.
+
+17
+00:00:52,186 --> 00:00:54,671
+First, a few key
+terms. Journal entry:
+
+18
+00:00:54,671 --> 00:00:59,314
+A record of a transaction split into
+debits (left) and credits (right),
+
+19
+00:00:59,314 --> 00:01:01,602
+each with an account and an amount.
+
+20
+00:01:01,602 --> 00:01:05,330
+The two sides always add up
+to the same total. Input tax:
+
+21
+00:01:05,330 --> 00:01:07,880
+Sales tax or VAT you
+paid on purchases,
+
+22
+00:01:07,880 --> 00:01:12,457
+recorded separately from the expense
+when your company can reclaim it.
+
+23
+00:01:12,457 --> 00:01:16,642
+Whether and how you do this depends
+on your country and company.
+
+24
+00:01:16,642 --> 00:01:21,285
+Accounts payable: An account for
+amounts you owe but have not paid yet.
+
+25
+00:01:21,285 --> 00:01:22,985
+It goes down when you pay.
+
+26
+00:01:23,335 --> 00:01:24,737
+Here are 3 key points.
+
+27
+00:01:24,737 --> 00:01:29,198
+Tell the AI up front that it is
+making a draft and that a person (your
+
+28
+00:01:29,198 --> 00:01:33,722
+manager or accountant) decides Always
+have it check that total debits =
+
+29
+00:01:33,722 --> 00:01:35,889
+total credits = the invoice total,
+
+30
+00:01:35,889 --> 00:01:39,521
+and add them up yourself too
+When the account is unclear,
+
+31
+00:01:39,521 --> 00:01:43,026
+have it mark "to confirm"
+and say who to ask about what
+
+32
+00:01:43,376 --> 00:01:46,557
+You'll use Any one of
+ChatGPT, Claude or Gemini,
+
+33
+00:01:46,557 --> 00:01:49,936
+Your company's chart of
+accounts (if you have one).
+
+34
+00:01:49,936 --> 00:01:53,381
+Can be completed on a free
+plan (when pasting text).
+
+35
+00:01:53,731 --> 00:01:58,660
+Now, step by step. Step 1. Open
+the same sample invoice as Day 8.
+
+36
+00:01:58,660 --> 00:02:03,892
+Open invoice_kawasemi_2026-10.txt
+from "Sample files" in the web app.
+
+37
+00:02:03,892 --> 00:02:09,503
+Invoice number KS-2026-1031, 2 line
+items (fictional company and numbers).
+
+38
+00:02:09,503 --> 00:02:14,128
+Step 2. Open ACC-014 in the web
+app and fill in the 3 fields.
+
+39
+00:02:14,128 --> 00:02:19,360
+Enter "Sales tax recorded separately
+(input tax)" for the tax method,
+
+40
+00:02:19,360 --> 00:02:22,697
+"Outsourcing, Advertising,
+Accounts payable,
+
+41
+00:02:22,697 --> 00:02:25,047
+Input tax" for common accounts,
+
+42
+00:02:25,047 --> 00:02:29,142
+and paste the whole file as
+the invoice text. At work,
+
+43
+00:02:29,142 --> 00:02:32,251
+use your own method
+and accounts. Step 3.
+
+44
+00:02:32,251 --> 00:02:36,876
+Click "Build prompt" -> "Copy"
+-> paste into the AI and send.
+
+45
+00:02:36,876 --> 00:02:38,696
+Follow the common steps.
+
+46
+00:02:39,046 --> 00:02:41,491
+Step 4. Check the
+amounts and the totals.
+
+47
+00:02:41,491 --> 00:02:45,368
+Check that each amount matches
+the invoice and that total debits,
+
+48
+00:02:45,368 --> 00:02:49,424
+total credits and the invoice total
+all match. Add them up yourself.
+
+49
+00:02:49,424 --> 00:02:52,824
+Step 5. Sort the points by
+who will settle them and save.
+
+50
+00:02:52,824 --> 00:02:55,747
+Split the "to confirm"
+points into company rules,
+
+51
+00:02:55,747 --> 00:02:57,715
+your manager and your accountant.
+
+52
+00:02:57,715 --> 00:03:01,652
+Do not enter anything into your
+accounting software until they are
+
+53
+00:03:01,652 --> 00:03:02,129
+settled.
+
+54
+00:03:02,479 --> 00:03:05,933
+Here is the actual prompt
+and an example of the output.
+
+55
+00:03:05,933 --> 00:03:09,263
+Just copy the prompt, paste
+it into the AI, and send.
+
+56
+00:03:09,613 --> 00:03:16,117
+Never use the AI's answer as
+is. Here are 5 things to check.
+
+57
+00:03:16,117 --> 00:03:23,488
+Debits 800.00 + 300.00 + 110.00 =
+1,210.00 Credit 1,210.00 = invoice
+
+58
+00:03:23,488 --> 00:03:27,391
+total 1,210.00 Only invoice amounts,
+
+59
+00:03:27,391 --> 00:03:34,762
+nothing guessed Unclear accounts
+say "to confirm" and who to ask Not
+
+60
+00:03:34,762 --> 00:03:38,556
+posted until the points are settled
+
+61
+00:03:38,906 --> 00:03:41,287
+Common mistakes, and how to fix them.
+
+62
+00:03:41,287 --> 00:03:43,990
+The AI states one
+account as certain (e.g.
+
+63
+00:03:43,990 --> 00:03:47,336
+"design fees are always
+advertising"). In that case:
+
+64
+00:03:47,336 --> 00:03:50,103
+Send "If more than one
+account could apply,
+
+65
+00:03:50,103 --> 00:03:54,736
+list the candidates and mark 'to
+confirm'." Even when it sounds certain,
+
+66
+00:03:54,736 --> 00:03:57,760
+your company rules and
+your manager come first.
+
+67
+00:03:57,760 --> 00:04:01,492
+Total debits and total credits
+do not match. In that case:
+
+68
+00:04:01,492 --> 00:04:05,997
+Check against the invoice whether
+the tax line is missing or an amount
+
+69
+00:04:05,997 --> 00:04:10,823
+was copied wrongly, then send "Redo it
+so total debits equal total credits.
+
+70
+00:04:10,823 --> 00:04:13,204
+Use only the amounts on the invoice."
+
+71
+00:04:13,554 --> 00:04:18,681
+One last important point. Do not enter
+real customer names, personal names,
+
+72
+00:04:18,681 --> 00:04:21,689
+bank account numbers
+or unpublished results.
+
+73
+00:04:21,689 --> 00:04:24,902
+Always practice with the
+fictional sample data,
+
+74
+00:04:24,902 --> 00:04:29,277
+and check your company's AI policy
+before using AI on real work.
+
+75
+00:04:29,627 --> 00:04:33,621
+The practice data and prompts are
+in the web app and the lesson PDF.
+
+76
+00:04:33,621 --> 00:04:35,618
+When you've finished today's work,
+
+77
+00:04:35,618 --> 00:04:38,672
+mark the lesson as done in
+your progress. Great job.
