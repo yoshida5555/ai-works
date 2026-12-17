@@ -64,27 +64,25 @@ Dialogue: 0,0:02:55.94,0:02:59.95,Default,,0,0,0,,Paste the table into Excel or 
 Dialogue: 0,0:02:59.95,0:03:02.98,Default,,0,0,0,,send "Please give it again\Nas tab-separated text".
 Dialogue: 0,0:03:03.33,0:03:06.79,Default,,0,0,0,,Here is the actual prompt\Nand an example of the output.
 Dialogue: 0,0:03:06.79,0:03:10.12,Default,,0,0,0,,Just copy the prompt, paste\Nit into the AI, and send.
-Dialogue: 0,0:03:10.47,0:03:16.16,Default,,0,0,0,,Never use the AI's answer as\Nis. Here are 5 things to check.
-Dialogue: 0,0:03:16.16,0:03:23.08,Default,,0,0,0,,The invoice number is KS-2026-1031\Nand the due date is November 30, 2026,
-Dialogue: 0,0:03:23.08,0:03:29.63,Default,,0,0,0,,matching the original (sample) You\Ncalculated subtotal 1,100.00 + tax
-Dialogue: 0,0:03:29.63,0:03:36.08,Default,,0,0,0,,110.00 = total 1,210.00 yourself\Nand got the same result as the AI's
-Dialogue: 0,0:03:36.08,0:03:43.01,Default,,0,0,0,,check The line amounts 800.00 + 300.00\N(150.00 × 2) match the subtotal of
-Dialogue: 0,0:03:43.01,0:03:49.84,Default,,0,0,0,,1,100.00 No missing field was filled\Nin by guessing (it is blank or says
-Dialogue: 0,0:03:49.84,0:03:56.39,Default,,0,0,0,,"not shown") You checked the bank\Nname and account number against the
-Dialogue: 0,0:03:56.39,0:03:59.04,Default,,0,0,0,,original, not the AI's table
-Dialogue: 0,0:03:59.39,0:04:02.29,Default,,0,0,0,,Common mistakes, and how to fix them.
-Dialogue: 0,0:04:02.29,0:04:08.09,Default,,0,0,0,,The AI's table has a wrong number of\Ndigits (e.g. 1,210.00 became 121.00).
-Dialogue: 0,0:04:08.09,0:04:13.96,Default,,0,0,0,,In that case: Don't use the AI's table;\Nthe original's numbers are correct.
-Dialogue: 0,0:04:13.96,0:04:19.37,Default,,0,0,0,,Send "Copy numbers exactly as written\Non the invoice" and ask for the
-Dialogue: 0,0:04:19.37,0:04:20.31,Default,,0,0,0,,table again.
-Dialogue: 0,0:04:20.31,0:04:25.95,Default,,0,0,0,,The AI filled in a field that isn't\Non the invoice (such as the tax ID).
-Dialogue: 0,0:04:25.95,0:04:26.97,Default,,0,0,0,,In that case:
-Dialogue: 0,0:04:26.97,0:04:32.06,Default,,0,0,0,,Send "Write 'not shown' for any\Nfield that is not on the invoice.
-Dialogue: 0,0:04:32.06,0:04:33.16,Default,,0,0,0,,Do not guess."
-Dialogue: 0,0:04:33.51,0:04:38.63,Default,,0,0,0,,One last important point. Do not enter\Nreal customer names, personal names,
-Dialogue: 0,0:04:38.63,0:04:41.64,Default,,0,0,0,,bank account numbers\Nor unpublished results.
-Dialogue: 0,0:04:41.64,0:04:44.85,Default,,0,0,0,,Always practice with the\Nfictional sample data,
-Dialogue: 0,0:04:44.85,0:04:49.23,Default,,0,0,0,,and check your company's AI policy\Nbefore using AI on real work.
-Dialogue: 0,0:04:49.58,0:04:53.57,Default,,0,0,0,,The practice data and prompts are\Nin the web app and the lesson PDF.
-Dialogue: 0,0:04:53.57,0:04:55.57,Default,,0,0,0,,When you've finished today's work,
-Dialogue: 0,0:04:55.57,0:04:58.62,Default,,0,0,0,,mark the lesson as done in\Nyour progress. Great job.
+Dialogue: 0,0:03:10.47,0:03:17.87,Default,,0,0,0,,Never use the AI's answer as\Nis. Here are 5 things to check.
+Dialogue: 0,0:03:17.87,0:03:27.12,Default,,0,0,0,,Invoice KS-2026-1031, due November 30,\N2026, matches the original Your sum:
+Dialogue: 0,0:03:27.12,0:03:31.19,Default,,0,0,0,,1,100.00 + tax 110.00 = 1,210.00,
+Dialogue: 0,0:03:31.19,0:03:39.95,Default,,0,0,0,,same as the AI's check Lines 800.00\N+ 300.00 (150.00 × 2) = 1,100.00 No
+Dialogue: 0,0:03:39.95,0:03:48.46,Default,,0,0,0,,missing field was guessed (blank or\N"not shown") Bank details checked
+Dialogue: 0,0:03:48.46,0:03:50.93,Default,,0,0,0,,against the original
+Dialogue: 0,0:03:51.28,0:03:54.18,Default,,0,0,0,,Common mistakes, and how to fix them.
+Dialogue: 0,0:03:54.18,0:03:59.97,Default,,0,0,0,,The AI's table has a wrong number of\Ndigits (e.g. 1,210.00 became 121.00).
+Dialogue: 0,0:03:59.97,0:04:05.85,Default,,0,0,0,,In that case: Don't use the AI's table;\Nthe original's numbers are correct.
+Dialogue: 0,0:04:05.85,0:04:11.26,Default,,0,0,0,,Send "Copy numbers exactly as written\Non the invoice" and ask for the
+Dialogue: 0,0:04:11.26,0:04:12.20,Default,,0,0,0,,table again.
+Dialogue: 0,0:04:12.20,0:04:17.84,Default,,0,0,0,,The AI filled in a field that isn't\Non the invoice (such as the tax ID).
+Dialogue: 0,0:04:17.84,0:04:18.85,Default,,0,0,0,,In that case:
+Dialogue: 0,0:04:18.85,0:04:23.95,Default,,0,0,0,,Send "Write 'not shown' for any\Nfield that is not on the invoice.
+Dialogue: 0,0:04:23.95,0:04:25.04,Default,,0,0,0,,Do not guess."
+Dialogue: 0,0:04:25.39,0:04:30.52,Default,,0,0,0,,One last important point. Do not enter\Nreal customer names, personal names,
+Dialogue: 0,0:04:30.52,0:04:33.53,Default,,0,0,0,,bank account numbers\Nor unpublished results.
+Dialogue: 0,0:04:33.53,0:04:36.74,Default,,0,0,0,,Always practice with the\Nfictional sample data,
+Dialogue: 0,0:04:36.74,0:04:41.12,Default,,0,0,0,,and check your company's AI policy\Nbefore using AI on real work.
+Dialogue: 0,0:04:41.47,0:04:45.46,Default,,0,0,0,,The practice data and prompts are\Nin the web app and the lesson PDF.
+Dialogue: 0,0:04:45.46,0:04:47.46,Default,,0,0,0,,When you've finished today's work,
+Dialogue: 0,0:04:47.46,0:04:50.51,Default,,0,0,0,,mark the lesson as done in\Nyour progress. Great job.

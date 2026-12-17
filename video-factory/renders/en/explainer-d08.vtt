@@ -204,92 +204,83 @@ and an example of the output.
 Just copy the prompt, paste
 it into the AI, and send.
 
-00:03:10.466 --> 00:03:16.158
+00:03:10.466 --> 00:03:17.868
 Never use the AI's answer as
 is. Here are 5 things to check.
 
-00:03:16.158 --> 00:03:23.084
-The invoice number is KS-2026-1031
-and the due date is November 30, 2026,
+00:03:17.868 --> 00:03:27.120
+Invoice KS-2026-1031, due November 30,
+2026, matches the original Your sum:
 
-00:03:23.084 --> 00:03:29.631
-matching the original (sample) You
-calculated subtotal 1,100.00 + tax
+00:03:27.120 --> 00:03:31.191
+1,100.00 + tax 110.00 = 1,210.00,
 
-00:03:29.631 --> 00:03:36.082
-110.00 = total 1,210.00 yourself
-and got the same result as the AI's
+00:03:31.191 --> 00:03:39.949
+same as the AI's check Lines 800.00
++ 300.00 (150.00 × 2) = 1,100.00 No
 
-00:03:36.082 --> 00:03:43.008
-check The line amounts 800.00 + 300.00
-(150.00 × 2) match the subtotal of
+00:03:39.949 --> 00:03:48.461
+missing field was guessed (blank or
+"not shown") Bank details checked
 
-00:03:43.008 --> 00:03:49.839
-1,100.00 No missing field was filled
-in by guessing (it is blank or says
+00:03:48.461 --> 00:03:50.929
+against the original
 
-00:03:49.839 --> 00:03:56.386
-"not shown") You checked the bank
-name and account number against the
-
-00:03:56.386 --> 00:03:59.042
-original, not the AI's table
-
-00:03:59.392 --> 00:04:02.291
+00:03:51.279 --> 00:03:54.177
 Common mistakes, and how to fix them.
 
-00:04:02.291 --> 00:04:08.088
+00:03:54.177 --> 00:03:59.974
 The AI's table has a wrong number of
 digits (e.g. 1,210.00 became 121.00).
 
-00:04:08.088 --> 00:04:13.963
+00:03:59.974 --> 00:04:05.850
 In that case: Don't use the AI's table;
 the original's numbers are correct.
 
-00:04:13.963 --> 00:04:19.369
+00:04:05.850 --> 00:04:11.255
 Send "Copy numbers exactly as written
 on the invoice" and ask for the
 
-00:04:19.369 --> 00:04:20.309
+00:04:11.255 --> 00:04:12.196
 table again.
 
-00:04:20.309 --> 00:04:25.949
+00:04:12.196 --> 00:04:17.836
 The AI filled in a field that isn't
 on the invoice (such as the tax ID).
 
-00:04:25.949 --> 00:04:26.968
+00:04:17.836 --> 00:04:18.854
 In that case:
 
-00:04:26.968 --> 00:04:32.060
+00:04:18.854 --> 00:04:23.947
 Send "Write 'not shown' for any
 field that is not on the invoice.
 
-00:04:32.060 --> 00:04:33.157
+00:04:23.947 --> 00:04:25.043
 Do not guess."
 
-00:04:33.507 --> 00:04:38.634
+00:04:25.393 --> 00:04:30.520
 One last important point. Do not enter
 real customer names, personal names,
 
-00:04:38.634 --> 00:04:41.641
+00:04:30.520 --> 00:04:33.528
 bank account numbers
 or unpublished results.
 
-00:04:41.641 --> 00:04:44.854
+00:04:33.528 --> 00:04:36.741
 Always practice with the
 fictional sample data,
 
-00:04:44.854 --> 00:04:49.229
+00:04:36.741 --> 00:04:41.116
 and check your company's AI policy
 before using AI on real work.
 
-00:04:49.579 --> 00:04:53.573
+00:04:41.466 --> 00:04:45.460
 The practice data and prompts are
 in the web app and the lesson PDF.
 
-00:04:53.573 --> 00:04:55.570
+00:04:45.460 --> 00:04:47.457
 When you've finished today's work,
 
-00:04:55.570 --> 00:04:58.625
+00:04:47.457 --> 00:04:50.511
 mark the lesson as done in
 your progress. Great job.

@@ -706,6 +706,39 @@
    "loc_hash": "3bd205549711"
   },
   {
+   "id": "ACC28-D09",
+   "field": "title",
+   "back": "仕訳案の作成（請求書から下書きと確認すべき点のリストを作る）",
+   "verdict": "match",
+   "note": "確認メモ＝a list of points to check。意味一致",
+   "checked": "2026-12-17",
+   "checked_by": "Claude（qc ジョブ）",
+   "ja_hash": "4a3ebfdedf8a",
+   "loc_hash": "5bc28be9b247"
+  },
+  {
+   "id": "ACC28-D09",
+   "field": "problem",
+   "back": "請求書を受け取ったとき、勘定科目や計上日の選択で手が止まる。迷ったまま計上すると、後で修正や追加の確認が必要になる。",
+   "verdict": "match",
+   "note": "意味一致",
+   "checked": "2026-12-17",
+   "checked_by": "Claude（qc ジョブ）",
+   "ja_hash": "6633354840e7",
+   "loc_hash": "e2fde8241cc0"
+  },
+  {
+   "id": "ACC28-D09",
+   "field": "deliverable",
+   "back": "仕訳の下書きと、確認すべき論点のメモ（最終判断は人が行う）",
+   "verdict": "match",
+   "note": "意味一致（最終判断は人、を保持）",
+   "checked": "2026-12-17",
+   "checked_by": "Claude（qc ジョブ）",
+   "ja_hash": "507ca9493338",
+   "loc_hash": "6614d88cbd0e"
+  },
+  {
    "id": "landing.json",
    "field": "hero.lead",
    "back": "AIの知識は不要。プロンプトをコピーして普段使っているAIに貼り付け、前月比コメント・手順書・銀行残高照合を下書き。1日5〜15分、架空データで安全に練習",
