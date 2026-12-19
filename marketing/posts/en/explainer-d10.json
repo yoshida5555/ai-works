@@ -1,0 +1,21 @@
+{
+ "id": "explainer-d10",
+ "lang": "en",
+ "title": "Day 10｜Bank reconciliation (a list of differences and a draft reconciliation statement)",
+ "caption": "Paste the bank statement and cash book CSVs, and you get a list of differences (book needs correcting / timing) and a draft bank reconciliation with formulas. You only need to check the causes against documents and decide on corrections.",
+ "hashtags": [],
+ "cta": "",
+ "target": "",
+ "purpose": "Lesson explainer",
+ "hypothesis": "",
+ "credit": "Voice: Kokoro-82M (Apache-2.0)",
+ "video": "video-factory/renders/en/explainer-d10.mp4",
+ "thumbnail": "video-factory/renders/en/explainer-d10.jpg",
+ "publish_status": "not_published (requires owner approval: APPROVALS.json A-004)",
+ "platforms": [
+  "YouTube Shorts",
+  "Instagram",
+  "TikTok",
+  "LinkedIn"
+ ]
+}

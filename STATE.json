@@ -136,7 +136,7 @@
       "finished": "2026-12-19T15:04:00.470976+09:00"
     },
     "content": {
-      "started": "2026-12-15T06:54:48.202837+09:00",
+      "started": "2026-12-19T15:01:57.889458+09:00",
       "status": "succeeded",
       "steps": [
         {
@@ -149,13 +149,13 @@
           "step": "i18n_check",
           "status": "ok",
           "attempt": 1,
-          "sec": 0.1
+          "sec": 0.0
         },
         {
           "step": "build",
           "status": "ok",
           "attempt": 1,
-          "sec": 12.5
+          "sec": 12.1
         },
         {
           "step": "tests",
@@ -165,7 +165,7 @@
         }
       ],
       "deterministic_ok": true,
-      "finished": "2026-12-15T06:57:04.036404+09:00"
+      "finished": "2026-12-19T15:10:42.699176+09:00"
     }
   },
   "halted": {},
@@ -178,8 +178,8 @@
     "content": 0
   },
   "last_run": {
-    "job": "qc",
+    "job": "content",
     "status": "succeeded",
-    "at": "2026-12-19T15:04:34.015761+09:00"
+    "at": "2026-12-19T15:10:42.699188+09:00"
   }
 }

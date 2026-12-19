@@ -1,0 +1,377 @@
+1
+00:00:00,000 --> 00:00:00,470
+Day 10.
+
+2
+00:00:00,470 --> 00:00:05,106
+Bank reconciliation (a list of
+differences and a draft reconciliation
+
+3
+00:00:05,106 --> 00:00:08,398
+statement). The goal of
+this lesson is to finish:
+
+4
+00:00:08,398 --> 00:00:13,101
+Draft bank reconciliation statement
+(a person decides on corrections).
+
+5
+00:00:13,101 --> 00:00:14,848
+It takes about 12 minutes.
+
+6
+00:00:15,198 --> 00:00:17,454
+Does this sound
+familiar? At month end,
+
+7
+00:00:17,454 --> 00:00:20,404
+the bank balance and the
+book balance do not agree,
+
+8
+00:00:20,404 --> 00:00:23,469
+and finding the cause line
+by line takes a long time.
+
+9
+00:00:23,469 --> 00:00:27,402
+When several causes overlap, you
+do not know where to start. Before:
+
+10
+00:00:27,402 --> 00:00:31,740
+You print the bank statement and the
+cash book, tick them off line by line,
+
+11
+00:00:31,740 --> 00:00:34,921
+note why they differ and add
+things up on a calculator,
+
+12
+00:00:34,921 --> 00:00:36,830
+again and again until they agree.
+
+13
+00:00:37,180 --> 00:00:41,265
+After this lesson: Paste the bank
+statement and cash book CSVs,
+
+14
+00:00:41,265 --> 00:00:45,934
+and you get a list of differences
+(book needs correcting / timing) and a
+
+15
+00:00:45,934 --> 00:00:48,528
+draft bank reconciliation
+with formulas.
+
+16
+00:00:48,528 --> 00:00:52,743
+You only need to check the causes
+against documents and decide on
+
+17
+00:00:52,743 --> 00:00:53,521
+corrections.
+
+18
+00:00:53,871 --> 00:00:57,816
+First, a few key terms. Bank
+reconciliation statement:
+
+19
+00:00:57,816 --> 00:01:02,782
+A table that adds and subtracts
+each cause of difference so the bank
+
+20
+00:01:02,782 --> 00:01:06,800
+balance and the book balance
+end up at the same amount.
+
+21
+00:01:06,800 --> 00:01:10,744
+It explains why they did not
+agree. Timing difference:
+
+22
+00:01:10,744 --> 00:01:15,418
+An item already in the books that
+the bank processes next month,
+
+23
+00:01:15,418 --> 00:01:19,509
+for example. Neither side is
+wrong, it clears by itself,
+
+24
+00:01:19,509 --> 00:01:23,380
+so the books need no
+correction. Transposition error:
+
+25
+00:01:23,380 --> 00:01:28,566
+Copying digits in the wrong order,
+e.g. recording 4,180.00 as 4,810.00.
+
+26
+00:01:28,566 --> 00:01:32,948
+When digits are swapped, the
+difference divides evenly by 9.
+
+27
+00:01:33,298 --> 00:01:34,660
+Here are 3 key points.
+
+28
+00:01:34,660 --> 00:01:39,054
+Paste the bank statement and the cash
+book exactly as they are Have the
+
+29
+00:01:39,054 --> 00:01:43,511
+AI split differences into "book needs
+correcting" and "timing difference
+
+30
+00:01:43,511 --> 00:01:48,030
+(no correction)" Have it show with
+formulas whether the adjusted balances
+
+31
+00:01:48,030 --> 00:01:50,258
+agree, and recalculate them yourself
+
+32
+00:01:50,608 --> 00:01:54,000
+You'll use Any one of
+ChatGPT, Claude or Gemini,
+
+33
+00:01:54,000 --> 00:01:58,027
+A spreadsheet app or text
+editor (to open the CSV files).
+
+34
+00:01:58,027 --> 00:02:01,701
+Can be completed on a free
+plan (when pasting text).
+
+35
+00:02:02,051 --> 00:02:07,818
+Now, step by step. Step 1. Open the
+sample bank statement and cash book.
+
+36
+00:02:07,818 --> 00:02:11,983
+Open bank_statement_2026-10.csv
+(bank statement) and
+
+37
+00:02:11,983 --> 00:02:17,670
+cash_ledger_2026-10.csv (cash book)
+from "Sample files" in the web app.
+
+38
+00:02:17,670 --> 00:02:23,197
+The last rows show 24,443.52 for
+the bank and 22,880.00 for the books
+
+39
+00:02:23,197 --> 00:02:25,199
+(fictional data). Step 2.
+
+40
+00:02:25,199 --> 00:02:29,444
+Open ACC-005 in the web app
+and fill in the 3 fields.
+
+41
+00:02:29,444 --> 00:02:32,328
+Enter "October 2026" for the period,
+
+42
+00:02:32,328 --> 00:02:37,935
+and paste the whole of each file
+into the bank statement and cash book
+
+43
+00:02:37,935 --> 00:02:43,301
+fields. At work, hide account
+numbers and real names first. Step 3.
+
+44
+00:02:43,301 --> 00:02:48,187
+Click "Build prompt" -> "Copy"
+-> paste into the AI and send.
+
+45
+00:02:48,187 --> 00:02:50,109
+Follow the common steps.
+
+46
+00:02:50,459 --> 00:02:54,872
+Step 4. Check the balances, the
+difference and the adjusted balances.
+
+47
+00:02:54,872 --> 00:02:59,476
+Check that the closing balances match
+the last row of each file and that
+
+48
+00:02:59,476 --> 00:03:01,714
+the difference is bank minus books.
+
+49
+00:03:01,714 --> 00:03:06,127
+Work through the formulas on your
+own calculator and check both sides
+
+50
+00:03:06,127 --> 00:03:08,045
+reach the same amount. Step 5.
+
+51
+00:03:08,045 --> 00:03:12,202
+Check the correction items against
+documents and save your notes.
+
+52
+00:03:12,202 --> 00:03:14,312
+For items marked "Correct books",
+
+53
+00:03:14,312 --> 00:03:17,574
+check the cause with
+remittance advice or invoices.
+
+54
+00:03:17,574 --> 00:03:20,963
+Post corrections only after
+your manager checks them.
+
+55
+00:03:20,963 --> 00:03:24,480
+Note timing items to confirm
+on next month's statement.
+
+56
+00:03:24,830 --> 00:03:28,285
+Here is the actual prompt
+and an example of the output.
+
+57
+00:03:28,285 --> 00:03:31,614
+Just copy the prompt, paste
+it into the AI, and send.
+
+58
+00:03:31,964 --> 00:03:41,007
+Never use the AI's answer as
+is. Here are 5 things to check.
+
+59
+00:03:41,007 --> 00:03:49,447
+Bank 24,443.52 - books 22,880.00
+= 1,563.52 Corrections:
+
+60
+00:03:49,447 --> 00:03:55,024
+-6.60 +1,320.00 +0.12 -630.00 Timing:
+
+61
+00:03:55,024 --> 00:04:06,026
+Shirakaba Supply payment 880.00 Both
+adjusted balances agree at 23,563.52
+
+62
+00:04:06,026 --> 00:04:10,699
+No "cause unknown" items remain
+
+63
+00:04:11,049 --> 00:04:13,382
+Common mistakes, and how to fix them.
+
+64
+00:04:13,382 --> 00:04:17,165
+The AI listed a transaction
+that is not in either file (e.g.
+
+65
+00:04:17,165 --> 00:04:20,066
+"probably a bank charge").
+In that case: Send:
+
+66
+00:04:20,066 --> 00:04:24,417
+"Do not invent transactions that
+are not in the bank statement or the
+
+67
+00:04:24,417 --> 00:04:25,047
+cash book.
+
+68
+00:04:25,047 --> 00:04:29,461
+Write 'cause unknown' if you cannot
+find the cause." If anything stays
+
+69
+00:04:29,461 --> 00:04:32,047
+unknown, check the
+bank records yourself.
+
+70
+00:04:32,047 --> 00:04:35,704
+It says the balances agree
+when they do not. In that case:
+
+71
+00:04:35,704 --> 00:04:39,614
+Recalculate the formulas yourself.
+If they do not agree, send:
+
+72
+00:04:39,614 --> 00:04:44,280
+"Recalculate the adjusted balances.
+If they do not agree, say so clearly."
+
+73
+00:04:44,630 --> 00:04:49,757
+One last important point. Do not enter
+real customer names, personal names,
+
+74
+00:04:49,757 --> 00:04:52,765
+bank account numbers
+or unpublished results.
+
+75
+00:04:52,765 --> 00:04:55,978
+Always practice with the
+fictional sample data,
+
+76
+00:04:55,978 --> 00:05:00,353
+and check your company's AI policy
+before using AI on real work.
+
+77
+00:05:00,703 --> 00:05:04,697
+The practice data and prompts are
+in the web app and the lesson PDF.
+
+78
+00:05:04,697 --> 00:05:06,694
+When you've finished today's work,
+
+79
+00:05:06,694 --> 00:05:09,748
+mark the lesson as done in
+your progress. Great job.

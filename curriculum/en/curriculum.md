@@ -22,7 +22,7 @@
 |---|---|---|---|
 | 8 | Extracting data from invoices | Invoice field table ready to paste | draft_complete |
 | 9 | Drafting journal entries | Draft entries and open questions (a person decides) | draft_complete |
-| 10 | Bank reconciliation | Draft bank reconciliation | planned |
+| 10 | Bank reconciliation | Draft bank reconciliation | draft_complete |
 | 11 | Categorizing expenses | Expense list with suggested accounts and a review list | planned |
 | 12 | Writing business emails | Three draft emails ready to check | planned |
 | 13 | Meeting minutes and action items | Action list with owners and deadlines | planned |

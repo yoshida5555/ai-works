@@ -410,6 +410,51 @@ class TestDay9(unittest.TestCase):
             self.assertEqual(l["expert_review"]["status"], "pending")
 
 
+class TestDay10(unittest.TestCase):
+    """Day 10 教材（銀行残高照合）のチェックリストの数値を、銀行明細と帳簿のCSVから再計算した値と照合する。"""
+    def test_lesson_day10(self):
+        for lang in LANGS:
+            l = next(x for x in C.bundle(lang)["lessons"] if x["day"] == 10)
+            self.assertEqual(l["main_prompt"], "ACC-005")
+            d = ROOT / "sample-data" / lang
+            for f in ("bank_statement_2026-10.csv", "cash_ledger_2026-10.csv"):
+                self.assertIn(f, l["sample_data"])
+            rd = lambda f: list(csv.reader(open(d / f, encoding="utf-8-sig")))[1:]  # noqa: E731
+            bank, book = rd("bank_statement_2026-10.csv"), rd("cash_ledger_2026-10.csv")
+            # 各行の残高が 前行残高＋入金−出金 で続いている
+            for rows in (bank, book):
+                for a, b in zip(rows, rows[1:]):
+                    self.assertEqual(Decimal(a[4]) + Decimal(b[2]) - Decimal(b[3]), Decimal(b[4]))
+            signed = lambda rows: [Decimal(r[2]) - Decimal(r[3]) for r in rows[1:]]  # noqa: E731
+            bs, ks = signed(bank), signed(book)
+            bank_only = [v for v in bs if v not in ks]
+            book_only = [v for v in ks if v not in bs]
+            # 転記誤り＝同じ符号で桁が入れ替わった入金（差額は9の倍数）
+            pairs = [(b, k) for b in bank_only for k in book_only if b > 0 and k > 0 and sorted(str(b)) == sorted(str(k))]
+            self.assertEqual(len(pairs), 1)
+            (b_ok, k_bad), = pairs
+            self.assertEqual((k_bad - b_ok) % 9, 0)
+            missing = [v for v in bank_only if v != b_ok]       # 帳簿未記帳（帳簿修正）
+            timing = [v for v in book_only if v != k_bad]      # 銀行未処理（時期のずれ）
+            bank_end, book_end = Decimal(bank[-1][4]), Decimal(book[-1][4])
+            adj_book = book_end + sum(missing) + (b_ok - k_bad)
+            adj_bank = bank_end + sum(timing)
+            self.assertEqual(adj_book, adj_bank, "調整後残高が一致")
+            exp = json.loads((d / "expected.json").read_text(encoding="utf-8"))["bank_rec"]
+            self.assertEqual(adj_book, Decimal(str(exp["adjusted_balance"])))
+            txt = json.dumps(l["checklist"], ensure_ascii=False)
+            for v in [bank_end, book_end, bank_end - book_end, adj_book, k_bad - b_ok] + [abs(x) for x in missing + timing]:
+                self.assertIn(fmt(v, lang), txt, f"{lang} {v}")
+            steps = json.dumps(l["steps"], ensure_ascii=False)
+            self.assertIn(fmt(bank_end, lang), steps)
+            self.assertIn(fmt(book_end, lang), steps)
+            # ACC-005 の出力例も同じ調整後残高
+            out = {p["id"]: p for p in C.bundle(lang)["prompts"]}["ACC-005"]["output_example"]
+            self.assertIn(fmt(adj_book, lang), out)
+            self.assertTrue(l["expert_review"]["required"])
+            self.assertEqual(l["expert_review"]["status"], "pending")
+
+
 class TestLessons(unittest.TestCase):
     def test_lessons_complete(self):
         for lang in LANGS:

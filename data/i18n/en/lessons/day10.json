@@ -1,0 +1,127 @@
+{
+  "id": "ACC28-D10",
+  "title": "Bank reconciliation (a list of differences and a draft reconciliation statement)",
+  "problem": "At month end, the bank balance and the book balance do not agree, and finding the cause line by line takes a long time. When several causes overlap, you do not know where to start.",
+  "before": "You print the bank statement and the cash book, tick them off line by line, note why they differ and add things up on a calculator, again and again until they agree.",
+  "after": "Paste the bank statement and cash book CSVs, and you get a list of differences (book needs correcting / timing) and a draft bank reconciliation with formulas. You only need to check the causes against documents and decide on corrections.",
+  "deliverable": "Draft bank reconciliation statement (a person decides on corrections)",
+  "tools": [
+    "Any one of ChatGPT, Claude or Gemini",
+    "A spreadsheet app or text editor (to open the CSV files)"
+  ],
+  "plan": "Can be completed on a free plan (when pasting text).",
+  "glossary": [
+    {
+      "term": "Bank reconciliation statement",
+      "plain": "A table that adds and subtracts each cause of difference so the bank balance and the book balance end up at the same amount. It explains why they did not agree."
+    },
+    {
+      "term": "Timing difference",
+      "plain": "An item already in the books that the bank processes next month, for example. Neither side is wrong, it clears by itself, so the books need no correction."
+    },
+    {
+      "term": "Transposition error",
+      "plain": "Copying digits in the wrong order, e.g. recording 4,180.00 as 4,810.00. When digits are swapped, the difference divides evenly by 9."
+    }
+  ],
+  "key_points": [
+    "Paste the bank statement and the cash book exactly as they are",
+    "Have the AI split differences into \"book needs correcting\" and \"timing difference (no correction)\"",
+    "Have it show with formulas whether the adjusted balances agree, and recalculate them yourself"
+  ],
+  "steps": [
+    {
+      "action": "Open the sample bank statement and cash book",
+      "detail": "Open bank_statement_2026-10.csv (bank statement) and cash_ledger_2026-10.csv (cash book) from \"Sample files\" in the web app. The last rows show 24,443.52 for the bank and 22,880.00 for the books (fictional data)."
+    },
+    {
+      "action": "Open ACC-005 in the web app and fill in the 3 fields",
+      "detail": "Enter \"October 2026\" for the period, and paste the whole of each file into the bank statement and cash book fields. At work, hide account numbers and real names first."
+    },
+    {
+      "action": "Click \"Build prompt\" -> \"Copy\" -> paste into the AI and send",
+      "detail": "Follow the common steps."
+    },
+    {
+      "action": "Check the balances, the difference and the adjusted balances",
+      "detail": "Check that the closing balances match the last row of each file and that the difference is bank minus books. Work through the formulas on your own calculator and check both sides reach the same amount."
+    },
+    {
+      "action": "Check the correction items against documents and save your notes",
+      "detail": "For items marked \"Correct books\", check the cause with remittance advice or invoices. Post corrections only after your manager checks them. Note timing items to confirm on next month's statement."
+    }
+  ],
+  "checklist": [
+    "Bank 24,443.52 - books 22,880.00 = 1,563.52",
+    "Corrections: -6.60 +1,320.00 +0.12 -630.00",
+    "Timing: Shirakaba Supply payment 880.00",
+    "Both adjusted balances agree at 23,563.52",
+    "No \"cause unknown\" items remain"
+  ],
+  "mistakes": [
+    {
+      "problem": "The AI listed a transaction that is not in either file (e.g. \"probably a bank charge\")",
+      "fix": "Send: \"Do not invent transactions that are not in the bank statement or the cash book. Write 'cause unknown' if you cannot find the cause.\" If anything stays unknown, check the bank records yourself."
+    },
+    {
+      "problem": "It says the balances agree when they do not",
+      "fix": "Recalculate the formulas yourself. If they do not agree, send: \"Recalculate the adjusted balances. If they do not agree, say so clearly.\""
+    },
+    {
+      "problem": "It matched up two transactions with the same date and amount by mistake",
+      "fix": "Send: \"Match on date, amount and description.\" Descriptions are written differently by the bank and in the books, so compare the customer or supplier name."
+    },
+    {
+      "problem": "It marked a payment the bank processed after month end as \"Correct books\"",
+      "fix": "If the books are right and the bank is just later, it is a timing difference. Send: \"Reclassify this item as a timing difference to confirm on next month's statement.\""
+    }
+  ],
+  "advanced_prompts": [
+    {
+      "title": "Also draft the correcting entries",
+      "prompt": "For the items marked \"Correct books\" above, draft correcting journal entries as a table (Date | Debit account | Debit amount | Credit account | Credit amount | Reason). If you do not know what a receipt is for, do not choose an account: mark it \"to confirm\" and say who to ask about what. My manager and I make the final decision."
+    },
+    {
+      "title": "List what to check next month",
+      "prompt": "For the items classified as timing differences, make a checklist of what to confirm on next month's bank statement (date, amount, description). Also say who to ask about what if they are not processed next month. Do not invent transactions."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "What is a bank reconciliation statement for?",
+      "choices": [
+        "Explaining each cause of difference so the bank and book balances reach the same amount",
+        "Finding the bank's mistakes and making the bank correct them",
+        "Adding up the month's receipts"
+      ],
+      "answer": 0,
+      "explain": "The statement shows why the balances differ, cause by cause. Most differences are items missing from the books or timing differences."
+    },
+    {
+      "q": "A payment recorded in the books on October 31 was processed by the bank on November 1. What type is it?",
+      "choices": [
+        "Book needs correcting",
+        "Timing difference (no correction)",
+        "Cause unknown"
+      ],
+      "answer": 1,
+      "explain": "The books are right; the bank just processed it next month, so it is a timing difference. Confirm it on next month's statement."
+    },
+    {
+      "q": "The AI's reconciliation says the adjusted balances agree. What next?",
+      "choices": [
+        "Post the corrections to the accounting software right away",
+        "Recalculate the formulas yourself and check the correction items against documents",
+        "Throw away the list of differences"
+      ],
+      "answer": 1,
+      "explain": "The AI's reconciliation is a draft. Check the arithmetic yourself, confirm causes with documents, and correct the books after your manager checks."
+    }
+  ],
+  "expert_review": {
+    "required": true,
+    "status": "pending",
+    "reason": "Includes accounting judgments on how to classify differences (book correction or timing) and whether to correct. Waiting for review by the owner (accounting experience) or a qualified professional (A-002). Practice differs by country, so the English edition is not sold until a qualified local expert reviews it."
+  },
+  "_source_hash": "a407526f4485e57a"
+}
