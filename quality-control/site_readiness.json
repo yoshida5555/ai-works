@@ -12,7 +12,8 @@
    6,
    7,
    8,
-   9
+   9,
+   10
   ],
   "ja": [
    3,
@@ -21,7 +22,8 @@
    6,
    7,
    8,
-   9
+   9,
+   10
   ]
  },
  "paid_videos_excluded": {
@@ -32,7 +34,8 @@
    "explainer-d06",
    "explainer-d07",
    "explainer-d08",
-   "explainer-d09"
+   "explainer-d09",
+   "explainer-d10"
   ],
   "ja": [
    "explainer-d03",
@@ -41,7 +44,8 @@
    "explainer-d06",
    "explainer-d07",
    "explainer-d08",
-   "explainer-d09"
+   "explainer-d09",
+   "explainer-d10"
   ]
  },
  "paid_prompts_visible": {

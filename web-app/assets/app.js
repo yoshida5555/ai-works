@@ -35,7 +35,8 @@
       rs_locked: "この Day は有料版に収録されています（販売開始前のため現在は購入できません）。", rs_alldone: "公開中の {n} 日分はすべて完了しました。続きの Day は準備中です。", rs_bar: "28日講座の進捗",
       ck_count: "{n} / {N} 項目を確認済み", ck_all: "すべて確認できました。問題がなければ下の「完了にする」で記録しましょう。", ck_note: "チェックはこの端末に保存され、あとで続きから確認できます。教材が改訂されるとチェックは外れます。", ck_reset: "チェックを外す", md_ck: "チェックのある日",
       ln_label: "教材の移動", ln_prev: "前の教材", ln_next: "次の教材", ln_soon: "Day {d} は準備中です。", ln_last: "28日講座の最終日です。", ln_course: "28日講座の一覧へ", ln_paid: "有料",
-      cr_summary: "完了 {n} / {N} 日（公開中 {m} 日）", cr_soon: "準備中", cr_next: "次はここ", cr_ck: "チェック {n}/{N}", cr_week: "{n} / {N} 日完了"
+      cr_summary: "完了 {n} / {N} 日（公開中 {m} 日）", cr_soon: "準備中", cr_next: "次はここ", cr_ck: "チェック {n}/{N}", cr_week: "{n} / {N} 日完了",
+      ps_count: "{n} 件 / 全 {N} 件", ps_clear: "条件をクリア", ps_hint: "言葉を短くする・言い換える（例：「照合」「メール」）か、条件をクリアしてお試しください。スペースで区切ると、すべての言葉を含むプロンプトを探します。"
     },
     en: {
       brand: "AI WORKS", tagline: "No AI expertise needed. Copy, paste, get the work done.", home: "Home", prompts: "Prompts", course: "28-day course",
@@ -65,7 +66,8 @@
       rs_locked: "This day is in the paid edition (not on sale yet).", rs_alldone: "You have finished all {n} days available so far. The next days are coming soon.", rs_bar: "28-day course progress",
       ck_count: "{n} / {N} items checked", ck_all: "All items checked. If everything looks right, record it with \"Mark as done\" below.", ck_note: "Your ticks are saved on this device so you can continue later. They are cleared when the lesson is revised.", ck_reset: "Clear ticks", md_ck: "Days with ticks",
       ln_label: "Lesson navigation", ln_prev: "Previous lesson", ln_next: "Next lesson", ln_soon: "Day {d} is coming soon.", ln_last: "This is the last day of the 28-day course.", ln_course: "All 28 days", ln_paid: "Paid",
-      cr_summary: "Finished {n} / {N} days ({m} days available)", cr_soon: "Coming soon", cr_next: "Start here", cr_ck: "Checklist {n}/{N}", cr_week: "{n} / {N} days done"
+      cr_summary: "Finished {n} / {N} days ({m} days available)", cr_soon: "Coming soon", cr_next: "Start here", cr_ck: "Checklist {n}/{N}", cr_week: "{n} / {N} days done",
+      ps_count: "{n} of {N} prompts", ps_clear: "Clear filters", ps_hint: "Try a shorter or different word (e.g. \"reconcile\", \"email\"), or clear the filters. Words separated by spaces must all appear in the prompt."
     }
   };
   const T = UI[LANG] || UI.en;
@@ -149,15 +151,19 @@
     const f = favs().includes(p.id);
     return `<a class="card" href="#/p/${p.id}"><div class="row"><span class="id">${p.id}</span><span class="tag ${p.free ? "free" : "paid"}">${p.free ? T.free : T.paid}</span><span class="tag">${T.difficulty[p.difficulty]}</span>${f ? "★" : ""}</div><h3>${esc(p.title)}</h3><p>${esc(p.purpose)}</p><div class="muted">${esc(p.job.join(" / "))} ・ ${esc(p.task)}</div></a>`;
   }
+  const norm = (s) => String(s || "").normalize("NFKC").toLowerCase().trim(); // 全角英数・半角カナ・大文字小文字のゆれを吸収
   function promptsView(q) {
     const jobs = [...new Set(D.prompts.flatMap((p) => p.job))], tasks = [...new Set(D.prompts.map((p) => p.category))];
     const sel = (name, opts, cur) => `<select data-f="${name}"><option value="">${T.all}</option>${opts.map((o) => `<option ${o == cur ? "selected" : ""} value="${esc(o)}">${esc(name === "level" ? T.difficulty[o] : o)}</option>`).join("")}</select>`;
-    const kw = (q.get("q") || "").toLowerCase();
+    // T-026 検索：全角/半角・大文字/小文字を同一視（NFKC）し、スペース（全角含む）区切りの語はすべて含むもの（AND）を表示
+    const words = norm(q.get("q")).split(/\s+/).filter(Boolean), kw = words.join(" ");
     const list = D.prompts.filter((p) => (!q.get("job") || p.job.includes(q.get("job"))) && (!q.get("cat") || p.category === q.get("cat")) && (!q.get("level") || String(p.difficulty) === q.get("level")) &&
-      (!kw || [p.id, p.title, p.purpose, p.task, p.category, p.job.join(" "), p.template || ""].join(" ").toLowerCase().includes(kw)));
+      (!words.length || ((h) => words.every((w) => h.includes(w)))(norm([p.id, p.title, p.purpose, p.task, p.category, p.job.join(" "), p.template || ""].join(" ")))));
     if (kw) track("search", { q: kw, hits: list.length });
+    const active = ["q", "job", "cat", "level"].some((k) => (q.get(k) || "").trim());
     return `<h1>${T.prompts}</h1><div class="filters"><input type="search" data-f="q" placeholder="${T.search}" value="${esc(q.get("q") || "")}">${sel("job", jobs, q.get("job"))}${sel("cat", tasks, q.get("cat"))}${sel("level", [1, 2, 3], q.get("level"))}</div>
-      <div class="cards">${list.map(card).join("") || `<p>${T.noresult}</p>`}</div>`;
+      <p class="muted" id="psCount" aria-live="polite">${T.ps_count.replace("{n}", list.length).replace("{N}", D.prompts.length)}${active ? ` <a href="#/prompts" id="psClear">${T.ps_clear}</a>` : ""}</p>
+      <div class="cards">${list.map(card).join("") || `<div id="psNone"><p>${T.noresult}</p><p class="muted">${T.ps_hint}</p></div>`}</div>`;
   }
   function promptView(id) {
     const p = D.prompts.find((x) => x.id === id);

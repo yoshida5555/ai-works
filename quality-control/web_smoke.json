@@ -33,6 +33,26 @@
    true
   ],
   [
+   "ja/pc prompt count shows all, no clear link",
+   true
+  ],
+  [
+   "ja/pc search full-width matches half-width id",
+   true
+  ],
+  [
+   "ja/pc search multiple words (AND, full-width space)",
+   true
+  ],
+  [
+   "ja/pc search no result shows hint and clear",
+   true
+  ],
+  [
+   "ja/pc clear filters restores all prompts",
+   true
+  ],
+  [
    "ja/pc difficulty filter",
    true
   ],
@@ -270,6 +290,26 @@
   ],
   [
    "ja/mobile search finds bank prompt",
+   true
+  ],
+  [
+   "ja/mobile prompt count shows all, no clear link",
+   true
+  ],
+  [
+   "ja/mobile search full-width matches half-width id",
+   true
+  ],
+  [
+   "ja/mobile search multiple words (AND, full-width space)",
+   true
+  ],
+  [
+   "ja/mobile search no result shows hint and clear",
+   true
+  ],
+  [
+   "ja/mobile clear filters restores all prompts",
    true
   ],
   [
@@ -513,6 +553,26 @@
    true
   ],
   [
+   "en/pc prompt count shows all, no clear link",
+   true
+  ],
+  [
+   "en/pc search full-width matches half-width id",
+   true
+  ],
+  [
+   "en/pc search multiple words (AND, full-width space)",
+   true
+  ],
+  [
+   "en/pc search no result shows hint and clear",
+   true
+  ],
+  [
+   "en/pc clear filters restores all prompts",
+   true
+  ],
+  [
    "en/pc difficulty filter",
    true
   ],
@@ -750,6 +810,26 @@
   ],
   [
    "en/mobile search finds bank prompt",
+   true
+  ],
+  [
+   "en/mobile prompt count shows all, no clear link",
+   true
+  ],
+  [
+   "en/mobile search full-width matches half-width id",
+   true
+  ],
+  [
+   "en/mobile search multiple words (AND, full-width space)",
+   true
+  ],
+  [
+   "en/mobile search no result shows hint and clear",
+   true
+  ],
+  [
+   "en/mobile clear filters restores all prompts",
    true
   ],
   [
