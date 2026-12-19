@@ -520,5 +520,48 @@ class TestPolicy(unittest.TestCase):
             self.assertIn('hreflang="en"', t)
 
 
+class TestDay11(unittest.TestCase):
+    """Day 11 教材（経費分類）のチェックリストの数値を、経費一覧と模範解答のCSVから再計算した値と照合する。"""
+    def test_lesson_day11(self):
+        for lang in LANGS:
+            l = next(x for x in C.bundle(lang)["lessons"] if x["day"] == 11)
+            self.assertEqual(l["main_prompt"], "ACC-004")
+            self.assertIn("expenses_2026-10.csv", l["sample_data"])
+            d = ROOT / "sample-data" / lang
+            raw = list(csv.reader(open(d / "expenses_2026-10.csv", encoding="utf-8-sig")))[1:]
+            ans = list(csv.reader(open(d / "expenses_2026-10_answer.csv", encoding="utf-8-sig")))[1:]
+            self.assertEqual([r[:3] for r in ans], raw)  # 模範解答は元データの金額を変えていない
+            total = sum(Decimal(r[2]) for r in raw)
+            by = {}
+            for r in ans:
+                by[r[3]] = by.get(r[3], Decimal(0)) + Decimal(r[2])
+            self.assertEqual(sum(by.values()), total)
+            exp = json.loads((d / "expected.json").read_text(encoding="utf-8"))["expenses"]
+            self.assertEqual(len(raw), exp["count"])
+            self.assertEqual(total, Decimal(str(exp["total"])))
+            for k, v in exp["by_account"].items():
+                self.assertEqual(by[k], Decimal(str(v)), f"{lang} {k}")
+            meet, ent = ("会議費", "交際費") if lang == "ja" else ("Meeting expenses", "Client entertainment")
+            review = [k for k in by if k.startswith("要確認") or k.startswith("Needs review")]
+            self.assertEqual(len(review), 1)
+            # 要確認の金額基準は ACC-004 の入力例と同じ
+            P = {p["id"]: p for p in C.bundle(lang)["prompts"]}["ACC-004"]
+            th = Decimal(P["input_example"]["threshold"])
+            self.assertEqual([Decimal(r[2]) for r in raw if Decimal(r[2]) >= th], [by[review[0]]])
+            txt = json.dumps(l["checklist"], ensure_ascii=False)
+            self.assertIn(str(len(raw)), txt)
+            for v in (total, by[review[0]], by[meet], by[ent]):
+                self.assertIn(fmt(v, lang), txt, f"{lang} {v}")
+            self.assertEqual(txt.count(fmt(total, lang)), 2)  # 合計と科目別合計の総和
+            steps = json.dumps(l["steps"], ensure_ascii=False)
+            self.assertIn(fmt(total, lang), steps)
+            self.assertIn(P["input_example"]["threshold"], steps)
+            # ACC-004 の出力例も同じ合計・要確認金額
+            self.assertIn(fmt(total, lang), P["output_example"])
+            self.assertIn(fmt(by[review[0]], lang), P["output_example"])
+            self.assertTrue(l["expert_review"]["required"])
+            self.assertEqual(l["expert_review"]["status"], "pending")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,21 @@
+{
+ "id": "explainer-d11",
+ "lang": "en",
+ "title": "Day 11｜Expense categorization (an expense list with suggested accounts and a needs-review list)",
+ "caption": "Paste the expense list, and each line gets a suggested account and a reason, plus totals by account and a \"needs review\" list. You only need to check the uncertain and high-value lines.",
+ "hashtags": [],
+ "cta": "",
+ "target": "",
+ "purpose": "Lesson explainer",
+ "hypothesis": "",
+ "credit": "Voice: Kokoro-82M (Apache-2.0)",
+ "video": "video-factory/renders/en/explainer-d11.mp4",
+ "thumbnail": "video-factory/renders/en/explainer-d11.jpg",
+ "publish_status": "not_published (requires owner approval: APPROVALS.json A-004)",
+ "platforms": [
+  "YouTube Shorts",
+  "Instagram",
+  "TikTok",
+  "LinkedIn"
+ ]
+}

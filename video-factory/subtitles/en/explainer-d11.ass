@@ -1,0 +1,89 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,DejaVu Sans,48,&H00FFFFFF,&H00FFFFFF,&H00000000,&HB0202A3A,1,0,0,0,100,100,0,0,3,12,0,2,70,70,50,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.47,Default,,0,0,0,,Day 11.
+Dialogue: 0,0:00:00.47,0:00:05.12,Default,,0,0,0,,Expense categorization (an expense\Nlist with suggested accounts and a
+Dialogue: 0,0:00:05.12,0:00:08.96,Default,,0,0,0,,needs-review list). The goal\Nof this lesson is to finish:
+Dialogue: 0,0:00:08.96,0:00:13.68,Default,,0,0,0,,Expense list with suggested accounts\Nand a needs-review list (a person
+Dialogue: 0,0:00:13.68,0:00:17.39,Default,,0,0,0,,decides the final accounts).\NIt takes about 10 minutes.
+Dialogue: 0,0:00:17.74,0:00:21.39,Default,,0,0,0,,Does this sound familiar? Every\Ntime you look at an expense line,
+Dialogue: 0,0:00:21.39,0:00:23.59,Default,,0,0,0,,you hesitate over\Nwhich account to use.
+Dialogue: 0,0:00:23.59,0:00:26.29,Default,,0,0,0,,Is it a meeting expense\Nor client entertainment?
+Dialogue: 0,0:00:26.29,0:00:27.92,Default,,0,0,0,,Office supplies or equipment?
+Dialogue: 0,0:00:27.92,0:00:31.80,Default,,0,0,0,,Looking it up each time means busy\Nmonths never get finished. Before:
+Dialogue: 0,0:00:31.80,0:00:34.61,Default,,0,0,0,,You go through receipts\Nand statements one by one,
+Dialogue: 0,0:00:34.61,0:00:37.65,Default,,0,0,0,,checking last month's books\Nand the chart of accounts.
+Dialogue: 0,0:00:37.65,0:00:41.53,Default,,0,0,0,,Anything you are unsure about gets\Nput aside and you ask your manager
+Dialogue: 0,0:00:41.53,0:00:43.00,Default,,0,0,0,,about it all at month end.
+Dialogue: 0,0:00:43.35,0:00:45.92,Default,,0,0,0,,After this lesson:\NPaste the expense list,
+Dialogue: 0,0:00:45.92,0:00:49.10,Default,,0,0,0,,and each line gets a suggested\Naccount and a reason,
+Dialogue: 0,0:00:49.10,0:00:52.10,Default,,0,0,0,,plus totals by account\Nand a "needs review" list.
+Dialogue: 0,0:00:52.10,0:00:55.65,Default,,0,0,0,,You only need to check the\Nuncertain and high-value lines.
+Dialogue: 0,0:00:56.00,0:00:58.06,Default,,0,0,0,,First, a few key terms. Account:
+Dialogue: 0,0:00:58.06,0:01:01.15,Default,,0,0,0,,The name used to group\Nmoney in and out by type,
+Dialogue: 0,0:01:01.15,0:01:05.72,Default,,0,0,0,,for example "Travel" for transport\Nor "Office supplies" for stationery.
+Dialogue: 0,0:01:05.72,0:01:09.33,Default,,0,0,0,,Your company's chart of\Naccounts lists the ones you use.
+Dialogue: 0,0:01:09.33,0:01:11.96,Default,,0,0,0,,Meeting expenses vs\Nclient entertainment:
+Dialogue: 0,0:01:11.96,0:01:16.60,Default,,0,0,0,,Internal meetings and light refreshments\Nusually go to meeting expenses;
+Dialogue: 0,0:01:16.60,0:01:20.78,Default,,0,0,0,,dinners and gifts for clients\Nusually go to client entertainment.
+Dialogue: 0,0:01:20.78,0:01:24.64,Default,,0,0,0,,Your company's rules decide\Nwhere the line is. Needs review:
+Dialogue: 0,0:01:24.64,0:01:29.27,Default,,0,0,0,,A line where the AI does not choose\Nan account and passes it to a person
+Dialogue: 0,0:01:29.27,0:01:34.04,Default,,0,0,0,,instead, such as an expensive purchase\Nor a line whose purpose is unclear.
+Dialogue: 0,0:01:34.39,0:01:38.44,Default,,0,0,0,,Here are 3 key points. If you have\Nyour company's chart of accounts,
+Dialogue: 0,0:01:38.44,0:01:42.67,Default,,0,0,0,,paste it too and have the AI choose\Nonly from it Have lines above a set
+Dialogue: 0,0:01:42.67,0:01:45.23,Default,,0,0,0,,amount, and lines whose\Npurpose is unclear,
+Dialogue: 0,0:01:45.23,0:01:48.15,Default,,0,0,0,,marked "needs review"\NRecalculate the line count,
+Dialogue: 0,0:01:48.15,0:01:51.73,Default,,0,0,0,,the total and the sum of the\Naccount totals in a spreadsheet
+Dialogue: 0,0:01:52.08,0:01:55.38,Default,,0,0,0,,You'll use Any one of\NChatGPT, Claude or Gemini,
+Dialogue: 0,0:01:55.38,0:01:58.55,Default,,0,0,0,,A spreadsheet app (to\Nrecalculate the totals).
+Dialogue: 0,0:01:58.55,0:02:02.47,Default,,0,0,0,,Can be completed on a free\Nplan (for more than 100 lines,
+Dialogue: 0,0:02:02.47,0:02:05.84,Default,,0,0,0,,a paid plan that accepts\Nfile uploads is easier).
+Dialogue: 0,0:02:06.19,0:02:10.56,Default,,0,0,0,,Now, step by step. Step 1.\NOpen the sample expense list.
+Dialogue: 0,0:02:10.56,0:02:15.31,Default,,0,0,0,,Open expenses_2026-10.csv from\N"Sample files" in the web app.
+Dialogue: 0,0:02:15.31,0:02:19.99,Default,,0,0,0,,It has 20 lines totalling\N3,287.46 (fictional data). Step 2.
+Dialogue: 0,0:02:19.99,0:02:24.12,Default,,0,0,0,,Open ACC-004 in the web app\Nand fill in the 3 fields.
+Dialogue: 0,0:02:24.12,0:02:28.95,Default,,0,0,0,,Leave the accounts field empty\N(or paste your company's list),
+Dialogue: 0,0:02:28.95,0:02:32.07,Default,,0,0,0,,enter "1000" as the\Nneeds-review amount,
+Dialogue: 0,0:02:32.07,0:02:36.90,Default,,0,0,0,,and paste the whole file into\Nthe expense list field. At work,
+Dialogue: 0,0:02:36.90,0:02:40.88,Default,,0,0,0,,hide personal names and\Ncard numbers first. Step 3.
+Dialogue: 0,0:02:40.88,0:02:45.64,Default,,0,0,0,,Click "Build prompt" -> "Copy"\N-> paste into the AI and send.
+Dialogue: 0,0:02:45.64,0:02:47.51,Default,,0,0,0,,Follow the common steps.
+Dialogue: 0,0:02:47.86,0:02:51.50,Default,,0,0,0,,Step 4. Check the line count,\Nthe total and the account totals.
+Dialogue: 0,0:02:51.50,0:02:55.44,Default,,0,0,0,,Use the SUM function in your\Nspreadsheet to check that the count and
+Dialogue: 0,0:02:55.44,0:02:59.55,Default,,0,0,0,,total match the original file and\Nthat the account totals add up to the
+Dialogue: 0,0:02:59.55,0:03:00.82,Default,,0,0,0,,overall total. Step 5.
+Dialogue: 0,0:03:00.82,0:03:03.95,Default,,0,0,0,,Decide the needs-review and\Nborderline lines yourself.
+Dialogue: 0,0:03:03.95,0:03:07.19,Default,,0,0,0,,Ask your manager or accountant\Nabout needs-review lines.
+Dialogue: 0,0:03:07.19,0:03:11.19,Default,,0,0,0,,Compare meeting expenses and client\Nentertainment with your company's
+Dialogue: 0,0:03:11.19,0:03:14.14,Default,,0,0,0,,rules, and write the chosen\Naccounts into the list.
+Dialogue: 0,0:03:14.49,0:03:17.94,Default,,0,0,0,,Here is the actual prompt\Nand an example of the output.
+Dialogue: 0,0:03:17.94,0:03:21.27,Default,,0,0,0,,Just copy the prompt, paste\Nit into the AI, and send.
+Dialogue: 0,0:03:21.62,0:03:29.04,Default,,0,0,0,,Never use the AI's answer as is.\NHere are 5 things to check. 20 lines,
+Dialogue: 0,0:03:29.04,0:03:36.25,Default,,0,0,0,,total 3,287.46 match the file Account\Ntotals also add up to 3,287.46
+Dialogue: 0,0:03:36.25,0:03:37.63,Default,,0,0,0,,Needs review:
+Dialogue: 0,0:03:37.63,0:03:44.94,Default,,0,0,0,,laptop 1,650.00 Check meeting 78.00\Nvs entertainment 274.40 with your
+Dialogue: 0,0:03:44.94,0:03:48.01,Default,,0,0,0,,rules No amounts were changed
+Dialogue: 0,0:03:48.36,0:03:50.74,Default,,0,0,0,,Common mistakes, and how to fix them.
+Dialogue: 0,0:03:50.74,0:03:55.24,Default,,0,0,0,,The AI put the expensive laptop under\N"Office supplies". In that case:
+Dialogue: 0,0:03:55.24,0:03:59.10,Default,,0,0,0,,Send: "For lines of 1,000 or\Nmore, do not choose an account.
+Dialogue: 0,0:03:59.10,0:04:03.15,Default,,0,0,0,,Mark them 'needs review' and say\Nwhat needs checking." Ask your
+Dialogue: 0,0:04:03.15,0:04:05.47,Default,,0,0,0,,accountant whether to capitalize it.
+Dialogue: 0,0:04:05.47,0:04:10.22,Default,,0,0,0,,The account totals do not add up to\Nthe overall total. In that case: Send:
+Dialogue: 0,0:04:10.22,0:04:14.92,Default,,0,0,0,,"Recalculate the account totals and\Ncheck that they add up to the overall
+Dialogue: 0,0:04:14.92,0:04:19.42,Default,,0,0,0,,total. Show any lines that do not\Nmatch." Check with SUM yourself too.
+Dialogue: 0,0:04:19.77,0:04:24.89,Default,,0,0,0,,One last important point. Do not enter\Nreal customer names, personal names,
+Dialogue: 0,0:04:24.89,0:04:27.90,Default,,0,0,0,,bank account numbers\Nor unpublished results.
+Dialogue: 0,0:04:27.90,0:04:31.12,Default,,0,0,0,,Always practice with the\Nfictional sample data,
+Dialogue: 0,0:04:31.12,0:04:35.49,Default,,0,0,0,,and check your company's AI policy\Nbefore using AI on real work.
+Dialogue: 0,0:04:35.84,0:04:39.83,Default,,0,0,0,,The practice data and prompts are\Nin the web app and the lesson PDF.
+Dialogue: 0,0:04:39.83,0:04:41.83,Default,,0,0,0,,When you've finished today's work,
+Dialogue: 0,0:04:41.83,0:04:44.89,Default,,0,0,0,,mark the lesson as done in\Nyour progress. Great job.

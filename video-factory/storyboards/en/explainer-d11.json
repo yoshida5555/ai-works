@@ -1,0 +1,165 @@
+{
+ "id": "explainer-d11",
+ "kind": "explainer",
+ "lesson": "ACC28-D11",
+ "title": "Day 11｜Expense categorization (an expense list with suggested accounts and a needs-review list)",
+ "version": "1.0.0",
+ "scenes": [
+  {
+   "type": "title",
+   "narration": "Day 11. Expense categorization (an expense list with suggested accounts and a needs-review list). The goal of this lesson is to finish: Expense list with suggested accounts and a needs-review list (a person decides the final accounts). It takes about 10 minutes.",
+   "screen": {
+    "headline": "Expense categorization (an expense list with suggested accounts and a needs-review list)",
+    "sub": "Day 11",
+    "note": "Expense list with suggested accounts and a needs-review list (a person decides the final accounts)"
+   }
+  },
+  {
+   "type": "before",
+   "narration": "Does this sound familiar? Every time you look at an expense line, you hesitate over which account to use. Is it a meeting expense or client entertainment? Office supplies or equipment? Looking it up each time means busy months never get finished. Before: You go through receipts and statements one by one, checking last month's books and the chart of accounts. Anything you are unsure about gets put aside and you ask your manager about it all at month end.",
+   "screen": {
+    "headline": "Sound familiar?",
+    "bullets": [
+     "Every time you look at an expense line, you hesitate over which account to use. Is it a meeting expense or client entertainment? Office supplies or equipment? Looking it up each time means busy months never get finished.",
+     "You go through receipts and statements one by one, checking last month's books and the chart of accounts. Anything you are unsure about gets put aside and you ask your manager about it all at month end."
+    ]
+   }
+  },
+  {
+   "type": "result",
+   "narration": "After this lesson: Paste the expense list, and each line gets a suggested account and a reason, plus totals by account and a \"needs review\" list. You only need to check the uncertain and high-value lines.",
+   "screen": {
+    "headline": "Before -> After",
+    "bullets": [
+     "Paste the expense list, and each line gets a suggested account and a reason, plus totals by account and a \"needs review\" list. You only need to check the uncertain and high-value lines."
+    ]
+   }
+  },
+  {
+   "type": "before",
+   "narration": "First, a few key terms. Account: The name used to group money in and out by type, for example \"Travel\" for transport or \"Office supplies\" for stationery. Your company's chart of accounts lists the ones you use. Meeting expenses vs client entertainment: Internal meetings and light refreshments usually go to meeting expenses; dinners and gifts for clients usually go to client entertainment. Your company's rules decide where the line is. Needs review: A line where the AI does not choose an account and passes it to a person instead, such as an expensive purchase or a line whose purpose is unclear.",
+   "screen": {
+    "headline": "Key terms",
+    "bullets": [
+     "Account: The name used to group money in and out by type, for example \"Travel\" for transport or \"Office supplies\" for stationery. Your company's chart of accounts lists the ones you use.",
+     "Meeting expenses vs client entertainment: Internal meetings and light refreshments usually go to meeting expenses; dinners and gifts for clients usually go to client entertainment. Your company's rules decide where the line is.",
+     "Needs review: A line where the AI does not choose an account and passes it to a person instead, such as an expensive purchase or a line whose purpose is unclear."
+    ]
+   }
+  },
+  {
+   "type": "before",
+   "narration": "Here are 3 key points. If you have your company's chart of accounts, paste it too and have the AI choose only from it Have lines above a set amount, and lines whose purpose is unclear, marked \"needs review\" Recalculate the line count, the total and the sum of the account totals in a spreadsheet",
+   "screen": {
+    "headline": "Key points",
+    "bullets": [
+     "If you have your company's chart of accounts, paste it too and have the AI choose only from it",
+     "Have lines above a set amount, and lines whose purpose is unclear, marked \"needs review\"",
+     "Recalculate the line count, the total and the sum of the account totals in a spreadsheet"
+    ]
+   }
+  },
+  {
+   "type": "result",
+   "narration": "You'll use Any one of ChatGPT, Claude or Gemini, A spreadsheet app (to recalculate the totals). Can be completed on a free plan (for more than 100 lines, a paid plan that accepts file uploads is easier).",
+   "screen": {
+    "headline": "What you need",
+    "bullets": [
+     "Any one of ChatGPT, Claude or Gemini",
+     "A spreadsheet app (to recalculate the totals)",
+     "Can be completed on a free plan (for more than 100 lines, a paid plan that accepts file uploads is easier)."
+    ]
+   }
+  },
+  {
+   "type": "steps",
+   "narration": "Now, step by step. Step 1. Open the sample expense list. Open expenses_2026-10.csv from \"Sample files\" in the web app. It has 20 lines totalling 3,287.46 (fictional data). Step 2. Open ACC-004 in the web app and fill in the 3 fields. Leave the accounts field empty (or paste your company's list), enter \"1000\" as the needs-review amount, and paste the whole file into the expense list field. At work, hide personal names and card numbers first. Step 3. Click \"Build prompt\" -> \"Copy\" -> paste into the AI and send. Follow the common steps.",
+   "screen": {
+    "headline": "Step by step",
+    "bullets": [
+     "1. Open the sample expense list",
+     "2. Open ACC-004 in the web app and fill in the 3 fields",
+     "3. Click \"Build prompt\" -> \"Copy\" -> paste into the AI and send"
+    ]
+   }
+  },
+  {
+   "type": "steps",
+   "narration": "Step 4. Check the line count, the total and the account totals. Use the SUM function in your spreadsheet to check that the count and total match the original file and that the account totals add up to the overall total. Step 5. Decide the needs-review and borderline lines yourself. Ask your manager or accountant about needs-review lines. Compare meeting expenses and client entertainment with your company's rules, and write the chosen accounts into the list.",
+   "screen": {
+    "headline": "Step by step",
+    "bullets": [
+     "4. Check the line count, the total and the account totals",
+     "5. Decide the needs-review and borderline lines yourself"
+    ]
+   }
+  },
+  {
+   "type": "demo",
+   "narration": "Here is the actual prompt and an example of the output. Just copy the prompt, paste it into the AI, and send.",
+   "screen": {
+    "label": "Demo (re-created screen)",
+    "user": "You are a bookkeeper at a small business. Suggest an expense account for each line of the list below.\n\n# Accounts to use\n[PASTE HERE]\n(If blank, use accounts commonly used by small businesses.)\n\n# Output format\n1. A table I can paste into Excel: Date | Description | Amount | Suggested account | Reason (max 8 words)\n2. Totals by account, plus the overall line count and total amount\n3. A 'needs review' list\n\n# Rules\n- Mark anything at or above [PASTE HERE], or anything you cannot judge from the description, as \"Needs review\" and say what should be checked.\n- Do not change any amounts.\n- Do not make final tax decisions. Tax rules differ by country; this is a draft for a person to check.\n\n# Expense list\n[PASTE HERE]",
+    "ai_table": [
+     [
+      "Date",
+      "Description",
+      "Amount",
+      "Suggested account",
+      "Reason"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "before",
+   "narration": "Never use the AI's answer as is. Here are 5 things to check. 20 lines, total 3,287.46 match the file Account totals also add up to 3,287.46 Needs review: laptop 1,650.00 Check meeting 78.00 vs entertainment 274.40 with your rules No amounts were changed",
+   "screen": {
+    "headline": "Output checklist",
+    "bullets": [
+     "□ 20 lines, total 3,287.46 match the file",
+     "□ Account totals also add up to 3,287.46",
+     "□ Needs review: laptop 1,650.00",
+     "□ Check meeting 78.00 vs entertainment 274.40 with your rules",
+     "□ No amounts were changed"
+    ]
+   }
+  },
+  {
+   "type": "before",
+   "narration": "Common mistakes, and how to fix them. The AI put the expensive laptop under \"Office supplies\". In that case: Send: \"For lines of 1,000 or more, do not choose an account. Mark them 'needs review' and say what needs checking.\" Ask your accountant whether to capitalize it. The account totals do not add up to the overall total. In that case: Send: \"Recalculate the account totals and check that they add up to the overall total. Show any lines that do not match.\" Check with SUM yourself too.",
+   "screen": {
+    "headline": "Common mistakes",
+    "bullets": [
+     "The AI put the expensive laptop under \"Office supplies\" → Send: \"For lines of 1,000 or more, do not choose an account. Mark them 'needs review' and say what needs checking.\" Ask your accountant whether to capitalize it.",
+     "The account totals do not add up to the overall total → Send: \"Recalculate the account totals and check that they add up to the overall total. Show any lines that do not match.\" Check with SUM yourself too."
+    ]
+   }
+  },
+  {
+   "type": "before",
+   "narration": "One last important point. Do not enter real customer names, personal names, bank account numbers or unpublished results. Always practice with the fictional sample data, and check your company's AI policy before using AI on real work.",
+   "screen": {
+    "headline": "Never enter",
+    "bullets": [
+     "Do not enter real customer names, personal names, bank account numbers or unpublished results. Always practice with the fictional sample data, and check your company's AI policy before using AI on real work."
+    ]
+   }
+  },
+  {
+   "type": "cta",
+   "narration": "The practice data and prompts are in the web app and the lesson PDF. When you've finished today's work, mark the lesson as done in your progress. Great job.",
+   "screen": {
+    "headline": "Today's result",
+    "sub": "Expense list with suggested accounts and a needs-review list (a person decides the final accounts)",
+    "note": "AI WORKS"
+   }
+  }
+ ],
+ "caption": "Paste the expense list, and each line gets a suggested account and a reason, plus totals by account and a \"needs review\" list. You only need to check the uncertain and high-value lines.",
+ "hashtags": [],
+ "cta": "",
+ "target": "",
+ "purpose": "Lesson explainer",
+ "hypothesis": ""
+}

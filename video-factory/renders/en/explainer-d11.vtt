@@ -1,0 +1,298 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:00.472
+Day 11.
+
+00:00:00.472 --> 00:00:05.122
+Expense categorization (an expense
+list with suggested accounts and a
+
+00:00:05.122 --> 00:00:08.963
+needs-review list). The goal
+of this lesson is to finish:
+
+00:00:08.963 --> 00:00:13.680
+Expense list with suggested accounts
+and a needs-review list (a person
+
+00:00:13.680 --> 00:00:17.387
+decides the final accounts).
+It takes about 10 minutes.
+
+00:00:17.737 --> 00:00:21.393
+Does this sound familiar? Every
+time you look at an expense line,
+
+00:00:21.393 --> 00:00:23.587
+you hesitate over
+which account to use.
+
+00:00:23.587 --> 00:00:26.287
+Is it a meeting expense
+or client entertainment?
+
+00:00:26.287 --> 00:00:27.919
+Office supplies or equipment?
+
+00:00:27.919 --> 00:00:31.801
+Looking it up each time means busy
+months never get finished. Before:
+
+00:00:31.801 --> 00:00:34.613
+You go through receipts
+and statements one by one,
+
+00:00:34.613 --> 00:00:37.651
+checking last month's books
+and the chart of accounts.
+
+00:00:37.651 --> 00:00:41.533
+Anything you are unsure about gets
+put aside and you ask your manager
+
+00:00:41.533 --> 00:00:42.995
+about it all at month end.
+
+00:00:43.345 --> 00:00:45.917
+After this lesson:
+Paste the expense list,
+
+00:00:45.917 --> 00:00:49.102
+and each line gets a suggested
+account and a reason,
+
+00:00:49.102 --> 00:00:52.103
+plus totals by account
+and a "needs review" list.
+
+00:00:52.103 --> 00:00:55.655
+You only need to check the
+uncertain and high-value lines.
+
+00:00:56.005 --> 00:00:58.064
+First, a few key terms. Account:
+
+00:00:58.064 --> 00:01:01.153
+The name used to group
+money in and out by type,
+
+00:01:01.153 --> 00:01:05.722
+for example "Travel" for transport
+or "Office supplies" for stationery.
+
+00:01:05.722 --> 00:01:09.325
+Your company's chart of
+accounts lists the ones you use.
+
+00:01:09.325 --> 00:01:11.964
+Meeting expenses vs
+client entertainment:
+
+00:01:11.964 --> 00:01:16.597
+Internal meetings and light refreshments
+usually go to meeting expenses;
+
+00:01:16.597 --> 00:01:20.780
+dinners and gifts for clients
+usually go to client entertainment.
+
+00:01:20.780 --> 00:01:24.641
+Your company's rules decide
+where the line is. Needs review:
+
+00:01:24.641 --> 00:01:29.274
+A line where the AI does not choose
+an account and passes it to a person
+
+00:01:29.274 --> 00:01:34.036
+instead, such as an expensive purchase
+or a line whose purpose is unclear.
+
+00:01:34.386 --> 00:01:38.439
+Here are 3 key points. If you have
+your company's chart of accounts,
+
+00:01:38.439 --> 00:01:42.671
+paste it too and have the AI choose
+only from it Have lines above a set
+
+00:01:42.671 --> 00:01:45.233
+amount, and lines whose
+purpose is unclear,
+
+00:01:45.233 --> 00:01:48.154
+marked "needs review"
+Recalculate the line count,
+
+00:01:48.154 --> 00:01:51.730
+the total and the sum of the
+account totals in a spreadsheet
+
+00:01:52.080 --> 00:01:55.382
+You'll use Any one of
+ChatGPT, Claude or Gemini,
+
+00:01:55.382 --> 00:01:58.547
+A spreadsheet app (to
+recalculate the totals).
+
+00:01:58.547 --> 00:02:02.469
+Can be completed on a free
+plan (for more than 100 lines,
+
+00:02:02.469 --> 00:02:05.840
+a paid plan that accepts
+file uploads is easier).
+
+00:02:06.190 --> 00:02:10.556
+Now, step by step. Step 1.
+Open the sample expense list.
+
+00:02:10.556 --> 00:02:15.311
+Open expenses_2026-10.csv from
+"Sample files" in the web app.
+
+00:02:15.311 --> 00:02:19.988
+It has 20 lines totalling
+3,287.46 (fictional data). Step 2.
+
+00:02:19.988 --> 00:02:24.120
+Open ACC-004 in the web app
+and fill in the 3 fields.
+
+00:02:24.120 --> 00:02:28.953
+Leave the accounts field empty
+(or paste your company's list),
+
+00:02:28.953 --> 00:02:32.071
+enter "1000" as the
+needs-review amount,
+
+00:02:32.071 --> 00:02:36.905
+and paste the whole file into
+the expense list field. At work,
+
+00:02:36.905 --> 00:02:40.880
+hide personal names and
+card numbers first. Step 3.
+
+00:02:40.880 --> 00:02:45.636
+Click "Build prompt" -> "Copy"
+-> paste into the AI and send.
+
+00:02:45.636 --> 00:02:47.507
+Follow the common steps.
+
+00:02:47.857 --> 00:02:51.504
+Step 4. Check the line count,
+the total and the account totals.
+
+00:02:51.504 --> 00:02:55.440
+Use the SUM function in your
+spreadsheet to check that the count and
+
+00:02:55.440 --> 00:02:59.551
+total match the original file and
+that the account totals add up to the
+
+00:02:59.551 --> 00:03:00.824
+overall total. Step 5.
+
+00:03:00.824 --> 00:03:03.950
+Decide the needs-review and
+borderline lines yourself.
+
+00:03:03.950 --> 00:03:07.192
+Ask your manager or accountant
+about needs-review lines.
+
+00:03:07.192 --> 00:03:11.187
+Compare meeting expenses and client
+entertainment with your company's
+
+00:03:11.187 --> 00:03:14.139
+rules, and write the chosen
+accounts into the list.
+
+00:03:14.489 --> 00:03:17.944
+Here is the actual prompt
+and an example of the output.
+
+00:03:17.944 --> 00:03:21.273
+Just copy the prompt, paste
+it into the AI, and send.
+
+00:03:21.623 --> 00:03:29.042
+Never use the AI's answer as is.
+Here are 5 things to check. 20 lines,
+
+00:03:29.042 --> 00:03:36.249
+total 3,287.46 match the file Account
+totals also add up to 3,287.46
+
+00:03:36.249 --> 00:03:37.627
+Needs review:
+
+00:03:37.627 --> 00:03:44.939
+laptop 1,650.00 Check meeting 78.00
+vs entertainment 274.40 with your
+
+00:03:44.939 --> 00:03:48.013
+rules No amounts were changed
+
+00:03:48.363 --> 00:03:50.742
+Common mistakes, and how to fix them.
+
+00:03:50.742 --> 00:03:55.242
+The AI put the expensive laptop under
+"Office supplies". In that case:
+
+00:03:55.242 --> 00:03:59.100
+Send: "For lines of 1,000 or
+more, do not choose an account.
+
+00:03:59.100 --> 00:04:03.151
+Mark them 'needs review' and say
+what needs checking." Ask your
+
+00:04:03.151 --> 00:04:05.466
+accountant whether to capitalize it.
+
+00:04:05.466 --> 00:04:10.224
+The account totals do not add up to
+the overall total. In that case: Send:
+
+00:04:10.224 --> 00:04:14.917
+"Recalculate the account totals and
+check that they add up to the overall
+
+00:04:14.917 --> 00:04:19.418
+total. Show any lines that do not
+match." Check with SUM yourself too.
+
+00:04:19.768 --> 00:04:24.895
+One last important point. Do not enter
+real customer names, personal names,
+
+00:04:24.895 --> 00:04:27.903
+bank account numbers
+or unpublished results.
+
+00:04:27.903 --> 00:04:31.116
+Always practice with the
+fictional sample data,
+
+00:04:31.116 --> 00:04:35.491
+and check your company's AI policy
+before using AI on real work.
+
+00:04:35.841 --> 00:04:39.835
+The practice data and prompts are
+in the web app and the lesson PDF.
+
+00:04:39.835 --> 00:04:41.832
+When you've finished today's work,
+
+00:04:41.832 --> 00:04:44.886
+mark the lesson as done in
+your progress. Great job.
