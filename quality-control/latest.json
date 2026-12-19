@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-17 11:52",
+ "generated": "2026-12-19 15:04",
  "automated": {
   "unit_tests（構造・数値照合・禁止事項）": {
    "pass": true,
-   "log": "rceWarning: unclosed file <_io.TextIOWrapper name='/home/user/ai-works/sample-data/en/cash_ledger_2026-10.csv' mode='r' encoding='utf-8-sig'>\n  book = list(csv.reader(open(d / \"cash_ledger_2026-10.csv\", encoding=\"utf-8-sig\")))\nResourceWarning: Enable tracemalloc to get the object allocation traceback\n----------------------------------------------------------------------\nRan 45 tests in 0.618s\n\nOK\n"
+   "log": "rceWarning: unclosed file <_io.TextIOWrapper name='/home/user/ai-works/sample-data/en/cash_ledger_2026-10.csv' mode='r' encoding='utf-8-sig'>\n  book = list(csv.reader(open(d / \"cash_ledger_2026-10.csv\", encoding=\"utf-8-sig\")))\nResourceWarning: Enable tracemalloc to get the object allocation traceback\n----------------------------------------------------------------------\nRan 45 tests in 0.640s\n\nOK\n"
   },
   "translation_qa_en（プレースホルダー・数値・未翻訳・文字化け）": {
    "pass": true,
@@ -11,7 +11,7 @@
   },
   "web_smoke（PC/スマホ・主要機能）": {
    "pass": true,
-   "log": "233/233 passed; failed=[]"
+   "log": "269/269 passed; failed=[]"
   },
   "backtranslation_en（逆翻訳による意味チェック）": {
    "pass": true,
@@ -85,6 +85,14 @@
    "status": "passed",
    "duration": 328.2,
    "wall_sec": 100.27,
+   "failed": []
+  },
+  {
+   "id": "explainer-d09",
+   "lang": "ja",
+   "status": "passed",
+   "duration": 322.55,
+   "wall_sec": 106.61,
    "failed": []
   },
   {
@@ -173,6 +181,14 @@
    "status": "passed",
    "duration": 290.51,
    "wall_sec": 140.24,
+   "failed": []
+  },
+  {
+   "id": "explainer-d09",
+   "lang": "en",
+   "status": "passed",
+   "duration": 278.67,
+   "wall_sec": 150.95,
    "failed": []
   },
   {

@@ -1,6 +1,6 @@
 # 逆翻訳による意味チェック（en→ja）
 
-生成：2026-12-17 11:52 JST（生成物。手で編集しない。記録は backtranslation.json）
+生成：2026-12-19 15:04 JST（生成物。手で編集しない。記録は backtranslation.json）
 
 - 集計：checked 68/68; stale=0; missing=0; needs_fix=0
 - 方法：言語版の重要項目（プロンプトの題名・目的、各Dayの題名・課題・成果物、LPの導入文）を Claude が日本語に訳し戻し、原文と意味を比べた。
