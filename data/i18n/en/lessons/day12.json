@@ -1,0 +1,125 @@
+{
+  "id": "ACC28-D12",
+  "title": "Business emails (draft 3 emails: a payment reminder, an invoice reissue request and an internal request)",
+  "problem": "Awkward emails, such as payment reminders or reissue requests, take 20 to 30 minutes each because you keep second-guessing the wording.",
+  "before": "You reuse phrases from old emails, retype the amounts and dates by hand, and ask your manager to check the wording.",
+  "after": "Enter the facts and the deadline, and you get a warm draft and a businesslike draft. You only check the facts, names and company rules, then send.",
+  "deliverable": "3 unsent draft emails (a payment check, an invoice reissue request and an internal request for documents; a person sends them)",
+  "tools": [
+    "Any one of ChatGPT, Claude or Gemini",
+    "Your usual email app"
+  ],
+  "plan": "Can be completed on a free plan.",
+  "glossary": [
+    {
+      "term": "Payment reminder",
+      "plain": "Asking again for a payment or document that is past due. The first one is written gently."
+    },
+    {
+      "term": "Crossed in the mail",
+      "plain": "They have already paid, but you have not seen it yet. Add \"If you have already paid, please disregard this email\"."
+    },
+    {
+      "term": "Draft",
+      "plain": "An email not yet sent. Save the AI's text as a draft and send it yourself after checking."
+    }
+  ],
+  "key_points": [
+    "Write the facts (dates, amounts, document names) yourself, accurately",
+    "Check every amount, date and document number in the AI's text against the facts you entered",
+    "Add the names and signature and send it yourself, following your company's reminder rules"
+  ],
+  "steps": [
+    {
+      "action": "Email 1: in ACC-008, click \"Fill in all examples\"",
+      "detail": "This is the payment reminder example. The facts are \"Payment for the invoice due October 31 (1,210.00) has not been received as of November 5\" and the deadline is \"Thursday, November 12\". Build the prompt and send it to the AI."
+    },
+    {
+      "action": "Email 2: invoice reissue request",
+      "detail": "Look at invoice_kawasemi_2026-10.txt, change the type, and enter the facts \"We have lost the original of invoice KS-2026-1031 (total 1,210.00, due November 30) and would like it reissued\" and the deadline \"Friday, November 20\"."
+    },
+    {
+      "action": "Email 3: internal request for documents",
+      "detail": "For the line \"2026-10-05 Client dinner, 4 people, 242.00\" in the expense list, set the recipient to the sales team member, enter the facts \"Please submit the original receipt and a note of the client names and number of attendees\" and the deadline \"Friday, November 6\"."
+    },
+    {
+      "action": "Check amounts, dates, weekdays and numbers",
+      "detail": "Check that they match the facts you entered and that no new numbers were added."
+    },
+    {
+      "action": "Choose a draft, add names and signature, and save it",
+      "detail": "Check your company's reminder rules, then send it yourself from your own email app."
+    }
+  ],
+  "checklist": [
+    "Email 1: 1,210.00 and Thursday, November 12 match the facts",
+    "Email 2: KS-2026-1031, 1,210.00 and Friday, November 20 match the invoice",
+    "Email 3: October 5, 4 people and 242.00 match the expense list",
+    "No amounts, dates or conditions were added",
+    "Add names and signature yourself and send it yourself"
+  ],
+  "mistakes": [
+    {
+      "problem": "The AI wrote conditions you did not enter, such as \"we will charge late interest\"",
+      "fix": "Send: \"Rewrite the email using only the facts I gave. Do not mention interest, legal action or any other condition that is not in the facts.\""
+    },
+    {
+      "problem": "The email sounds as if it is blaming the recipient",
+      "fix": "Send: \"This is the first reminder, so use a gentle tone that allows for the payment having crossed in the mail. Do not use words like 'urgent' or 'repeatedly'.\""
+    },
+    {
+      "problem": "The weekday of the deadline is wrong (for example, Friday, November 12)",
+      "fix": "Check the calendar and send: \"The deadline is Thursday, November 12. Correct the date and weekday exactly as I entered them.\" Always check dates and weekdays yourself too."
+    },
+    {
+      "problem": "The email is long and the request is hard to find",
+      "fix": "Send: \"State the request (what and by when) in the first sentence and keep the body under 80 words.\""
+    }
+  ],
+  "advanced_prompts": [
+    {
+      "title": "Write a second reminder when there is no reply after the deadline",
+      "prompt": "I sent Email 1 (Draft A), but there has been no reply after the deadline. Write a second reminder. Mention the date and content of the first email and keep allowing for the possibility that payment crossed in the mail. Make the request slightly clearer than the first one, and do not add interest, legal action or any other condition I have not written."
+    },
+    {
+      "title": "Build a set of email templates for your company",
+      "prompt": "Based on these 3 emails, create fill-in templates using brackets ([Recipient], [Date], [Amount], [Document], [Deadline]). Write one subject line and body for each type, and end with a 3-line pre-send checklist (amounts, dates, recipient, company rules)."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "When the AI drafts a reminder email, what do you do with amounts and dates?",
+      "choices": [
+        "Let the AI guess them",
+        "Enter them yourself and check them against the AI's text",
+        "Leave them blank because you can ask the recipient later"
+      ],
+      "answer": 1,
+      "explain": "The AI can make up numbers that are not in the facts. Enter the facts yourself and check each amount, date and document number in the text it returns."
+    },
+    {
+      "q": "What matters most in a first payment reminder?",
+      "choices": [
+        "Point out the delay firmly",
+        "State the facts and deadline clearly while allowing for a crossed payment",
+        "Always include the late interest amount"
+      ],
+      "answer": 1,
+      "explain": "The payment may already have been made. State the facts and deadline, and add \"If you have already paid, please disregard this email\". Conditions such as interest are added by a person only when company rules set them."
+    },
+    {
+      "q": "What is the right way to send the AI's text?",
+      "choices": [
+        "Have it sent straight from the AI screen",
+        "Save it as a draft, check the facts, recipient and company rules, then send it yourself",
+        "Forward it to your manager to send"
+      ],
+      "answer": 1,
+      "explain": "Always send from your own email app after checking the content. Follow your company's rules on who sends reminders and when."
+    }
+  ],
+  "expert_review": {
+    "reason": "It only turns the facts entered (dates, amounts, document names) into text and involves no accounting, tax or audit judgement. The lesson is designed so that legal conditions such as late interest are not written. Lesson quality is checked by the regular quality checks."
+  },
+  "_source_hash": "0691f9c3e1ee85eb"
+}

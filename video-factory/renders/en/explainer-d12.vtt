@@ -1,0 +1,285 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.023
+Day 12. Business emails (draft
+3 emails: a payment reminder,
+
+00:00:04.023 --> 00:00:07.509
+an invoice reissue request
+and an internal request).
+
+00:00:07.509 --> 00:00:09.990
+The goal of this lesson is to finish:
+
+00:00:09.990 --> 00:00:12.605
+3 unsent draft emails
+(a payment check,
+
+00:00:12.605 --> 00:00:16.963
+an invoice reissue request and an
+internal request for documents;
+
+00:00:16.963 --> 00:00:20.181
+a person sends them). It
+takes about 10 minutes.
+
+00:00:20.531 --> 00:00:23.077
+Does this sound
+familiar? Awkward emails,
+
+00:00:23.077 --> 00:00:25.934
+such as payment reminders
+or reissue requests,
+
+00:00:25.934 --> 00:00:30.404
+take 20 to 30 minutes each because
+you keep second-guessing the wording.
+
+00:00:30.404 --> 00:00:33.012
+Before: You reuse
+phrases from old emails,
+
+00:00:33.012 --> 00:00:35.310
+retype the amounts and dates by hand,
+
+00:00:35.310 --> 00:00:37.918
+and ask your manager
+to check the wording.
+
+00:00:38.268 --> 00:00:41.426
+After this lesson: Enter
+the facts and the deadline,
+
+00:00:41.426 --> 00:00:44.462
+and you get a warm draft
+and a businesslike draft.
+
+00:00:44.462 --> 00:00:48.167
+You only check the facts, names
+and company rules, then send.
+
+00:00:48.517 --> 00:00:50.984
+First, a few key terms.
+Payment reminder:
+
+00:00:50.984 --> 00:00:54.355
+Asking again for a payment
+or document that is past due.
+
+00:00:54.355 --> 00:00:57.545
+The first one is written
+gently. Crossed in the mail:
+
+00:00:57.545 --> 00:01:00.734
+They have already paid, but
+you have not seen it yet.
+
+00:01:00.734 --> 00:01:04.767
+Add "If you have already paid,
+please disregard this email". Draft:
+
+00:01:04.767 --> 00:01:06.091
+An email not yet sent.
+
+00:01:06.091 --> 00:01:10.063
+Save the AI's text as a draft and
+send it yourself after checking.
+
+00:01:10.413 --> 00:01:13.868
+Here are 3 key points. Write
+the facts (dates, amounts,
+
+00:01:13.868 --> 00:01:17.386
+document names) yourself,
+accurately Check every amount,
+
+00:01:17.386 --> 00:01:21.846
+date and document number in the AI's
+text against the facts you entered
+
+00:01:21.846 --> 00:01:24.924
+Add the names and signature
+and send it yourself,
+
+00:01:24.924 --> 00:01:27.373
+following your
+company's reminder rules
+
+00:01:27.723 --> 00:01:32.672
+You'll use Any one of ChatGPT, Claude
+or Gemini, Your usual email app.
+
+00:01:32.672 --> 00:01:34.934
+Can be completed on a free plan.
+
+00:01:35.284 --> 00:01:39.075
+Now, step by step. Step
+1. Email 1: in ACC-008,
+
+00:01:39.075 --> 00:01:44.479
+click "Fill in all examples". This
+is the payment reminder example.
+
+00:01:44.479 --> 00:01:50.287
+The facts are "Payment for the invoice
+due October 31 (1,210.00) has not
+
+00:01:50.287 --> 00:01:55.288
+been received as of November 5"
+and the deadline is "Thursday,
+
+00:01:55.288 --> 00:02:00.934
+November 12". Build the prompt and
+send it to the AI. Step 2. Email 2:
+
+00:02:00.934 --> 00:02:05.935
+invoice reissue request. Look
+at invoice_kawasemi_2026-10.txt,
+
+00:02:05.935 --> 00:02:07.225
+change the type,
+
+00:02:07.225 --> 00:02:12.871
+and enter the facts "We have lost
+the original of invoice KS-2026-1031
+
+00:02:12.871 --> 00:02:14.162
+(total 1,210.00,
+
+00:02:14.162 --> 00:02:19.808
+due November 30) and would like it
+reissued" and the deadline "Friday,
+
+00:02:19.808 --> 00:02:24.809
+November 20". Step 3. Email 3:
+internal request for documents.
+
+00:02:24.809 --> 00:02:28.761
+For the line "2026-10-05
+Client dinner, 4 people,
+
+00:02:28.761 --> 00:02:34.569
+242.00" in the expense list, set the
+recipient to the sales team member,
+
+00:02:34.569 --> 00:02:40.135
+enter the facts "Please submit the
+original receipt and a note of the
+
+00:02:40.135 --> 00:02:45.216
+client names and number of
+attendees" and the deadline "Friday,
+
+00:02:45.216 --> 00:02:46.184
+November 6".
+
+00:02:46.534 --> 00:02:49.726
+Step 4. Check amounts,
+dates, weekdays and numbers.
+
+00:02:49.726 --> 00:02:54.233
+Check that they match the facts you
+entered and that no new numbers were
+
+00:02:54.233 --> 00:02:58.489
+added. Step 5. Choose a draft, add
+names and signature, and save it.
+
+00:02:58.489 --> 00:03:00.743
+Check your company's reminder rules,
+
+00:03:00.743 --> 00:03:03.622
+then send it yourself
+from your own email app.
+
+00:03:03.972 --> 00:03:07.427
+Here is the actual prompt
+and an example of the output.
+
+00:03:07.427 --> 00:03:10.756
+Just copy the prompt, paste
+it into the AI, and send.
+
+00:03:11.106 --> 00:03:17.916
+Never use the AI's answer as is.
+Here are 5 things to check. Email 1:
+
+00:03:17.916 --> 00:03:25.122
+1,210.00 and Thursday, November 12
+match the facts Email 2: KS-2026-1031,
+
+00:03:25.122 --> 00:03:32.031
+1,210.00 and Friday, November 20
+match the invoice Email 3: October 5,
+
+00:03:32.031 --> 00:03:37.360
+4 people and 242.00 match
+the expense list No amounts,
+
+00:03:37.360 --> 00:03:44.467
+dates or conditions were added Add
+names and signature yourself and send
+
+00:03:44.467 --> 00:03:45.553
+it yourself
+
+00:03:45.903 --> 00:03:48.293
+Common mistakes, and how to fix them.
+
+00:03:48.293 --> 00:03:51.005
+The AI wrote conditions
+you did not enter,
+
+00:03:51.005 --> 00:03:54.816
+such as "we will charge late
+interest". In that case: Send:
+
+00:03:54.816 --> 00:03:59.467
+"Rewrite the email using only the
+facts I gave. Do not mention interest,
+
+00:03:59.467 --> 00:04:04.117
+legal action or any other condition
+that is not in the facts." The email
+
+00:04:04.117 --> 00:04:08.057
+sounds as if it is blaming the
+recipient. In that case: Send:
+
+00:04:08.057 --> 00:04:09.866
+"This is the first reminder,
+
+00:04:09.866 --> 00:04:14.387
+so use a gentle tone that allows for
+the payment having crossed in the
+
+00:04:14.387 --> 00:04:17.875
+mail. Do not use words like
+'urgent' or 'repeatedly'."
+
+00:04:18.225 --> 00:04:23.352
+One last important point. Do not enter
+real customer names, personal names,
+
+00:04:23.352 --> 00:04:26.360
+bank account numbers
+or unpublished results.
+
+00:04:26.360 --> 00:04:29.573
+Always practice with the
+fictional sample data,
+
+00:04:29.573 --> 00:04:33.948
+and check your company's AI policy
+before using AI on real work.
+
+00:04:34.298 --> 00:04:38.292
+The practice data and prompts are
+in the web app and the lesson PDF.
+
+00:04:38.292 --> 00:04:40.289
+When you've finished today's work,
+
+00:04:40.289 --> 00:04:43.343
+mark the lesson as done in
+your progress. Great job.

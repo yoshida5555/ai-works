@@ -1,0 +1,86 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,DejaVu Sans,48,&H00FFFFFF,&H00FFFFFF,&H00000000,&HB0202A3A,1,0,0,0,100,100,0,0,3,12,0,2,70,70,50,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:04.02,Default,,0,0,0,,Day 12. Business emails (draft\N3 emails: a payment reminder,
+Dialogue: 0,0:00:04.02,0:00:07.51,Default,,0,0,0,,an invoice reissue request\Nand an internal request).
+Dialogue: 0,0:00:07.51,0:00:09.99,Default,,0,0,0,,The goal of this lesson is to finish:
+Dialogue: 0,0:00:09.99,0:00:12.60,Default,,0,0,0,,3 unsent draft emails\N(a payment check,
+Dialogue: 0,0:00:12.60,0:00:16.96,Default,,0,0,0,,an invoice reissue request and an\Ninternal request for documents;
+Dialogue: 0,0:00:16.96,0:00:20.18,Default,,0,0,0,,a person sends them). It\Ntakes about 10 minutes.
+Dialogue: 0,0:00:20.53,0:00:23.08,Default,,0,0,0,,Does this sound\Nfamiliar? Awkward emails,
+Dialogue: 0,0:00:23.08,0:00:25.93,Default,,0,0,0,,such as payment reminders\Nor reissue requests,
+Dialogue: 0,0:00:25.93,0:00:30.40,Default,,0,0,0,,take 20 to 30 minutes each because\Nyou keep second-guessing the wording.
+Dialogue: 0,0:00:30.40,0:00:33.01,Default,,0,0,0,,Before: You reuse\Nphrases from old emails,
+Dialogue: 0,0:00:33.01,0:00:35.31,Default,,0,0,0,,retype the amounts and dates by hand,
+Dialogue: 0,0:00:35.31,0:00:37.92,Default,,0,0,0,,and ask your manager\Nto check the wording.
+Dialogue: 0,0:00:38.27,0:00:41.43,Default,,0,0,0,,After this lesson: Enter\Nthe facts and the deadline,
+Dialogue: 0,0:00:41.43,0:00:44.46,Default,,0,0,0,,and you get a warm draft\Nand a businesslike draft.
+Dialogue: 0,0:00:44.46,0:00:48.17,Default,,0,0,0,,You only check the facts, names\Nand company rules, then send.
+Dialogue: 0,0:00:48.52,0:00:50.98,Default,,0,0,0,,First, a few key terms.\NPayment reminder:
+Dialogue: 0,0:00:50.98,0:00:54.35,Default,,0,0,0,,Asking again for a payment\Nor document that is past due.
+Dialogue: 0,0:00:54.35,0:00:57.54,Default,,0,0,0,,The first one is written\Ngently. Crossed in the mail:
+Dialogue: 0,0:00:57.54,0:01:00.73,Default,,0,0,0,,They have already paid, but\Nyou have not seen it yet.
+Dialogue: 0,0:01:00.73,0:01:04.77,Default,,0,0,0,,Add "If you have already paid,\Nplease disregard this email". Draft:
+Dialogue: 0,0:01:04.77,0:01:06.09,Default,,0,0,0,,An email not yet sent.
+Dialogue: 0,0:01:06.09,0:01:10.06,Default,,0,0,0,,Save the AI's text as a draft and\Nsend it yourself after checking.
+Dialogue: 0,0:01:10.41,0:01:13.87,Default,,0,0,0,,Here are 3 key points. Write\Nthe facts (dates, amounts,
+Dialogue: 0,0:01:13.87,0:01:17.39,Default,,0,0,0,,document names) yourself,\Naccurately Check every amount,
+Dialogue: 0,0:01:17.39,0:01:21.85,Default,,0,0,0,,date and document number in the AI's\Ntext against the facts you entered
+Dialogue: 0,0:01:21.85,0:01:24.92,Default,,0,0,0,,Add the names and signature\Nand send it yourself,
+Dialogue: 0,0:01:24.92,0:01:27.37,Default,,0,0,0,,following your\Ncompany's reminder rules
+Dialogue: 0,0:01:27.72,0:01:32.67,Default,,0,0,0,,You'll use Any one of ChatGPT, Claude\Nor Gemini, Your usual email app.
+Dialogue: 0,0:01:32.67,0:01:34.93,Default,,0,0,0,,Can be completed on a free plan.
+Dialogue: 0,0:01:35.28,0:01:39.08,Default,,0,0,0,,Now, step by step. Step\N1. Email 1: in ACC-008,
+Dialogue: 0,0:01:39.08,0:01:44.48,Default,,0,0,0,,click "Fill in all examples". This\Nis the payment reminder example.
+Dialogue: 0,0:01:44.48,0:01:50.29,Default,,0,0,0,,The facts are "Payment for the invoice\Ndue October 31 (1,210.00) has not
+Dialogue: 0,0:01:50.29,0:01:55.29,Default,,0,0,0,,been received as of November 5"\Nand the deadline is "Thursday,
+Dialogue: 0,0:01:55.29,0:02:00.93,Default,,0,0,0,,November 12". Build the prompt and\Nsend it to the AI. Step 2. Email 2:
+Dialogue: 0,0:02:00.93,0:02:05.93,Default,,0,0,0,,invoice reissue request. Look\Nat invoice_kawasemi_2026-10.txt,
+Dialogue: 0,0:02:05.93,0:02:07.23,Default,,0,0,0,,change the type,
+Dialogue: 0,0:02:07.23,0:02:12.87,Default,,0,0,0,,and enter the facts "We have lost\Nthe original of invoice KS-2026-1031
+Dialogue: 0,0:02:12.87,0:02:14.16,Default,,0,0,0,,(total 1,210.00,
+Dialogue: 0,0:02:14.16,0:02:19.81,Default,,0,0,0,,due November 30) and would like it\Nreissued" and the deadline "Friday,
+Dialogue: 0,0:02:19.81,0:02:24.81,Default,,0,0,0,,November 20". Step 3. Email 3:\Ninternal request for documents.
+Dialogue: 0,0:02:24.81,0:02:28.76,Default,,0,0,0,,For the line "2026-10-05\NClient dinner, 4 people,
+Dialogue: 0,0:02:28.76,0:02:34.57,Default,,0,0,0,,242.00" in the expense list, set the\Nrecipient to the sales team member,
+Dialogue: 0,0:02:34.57,0:02:40.13,Default,,0,0,0,,enter the facts "Please submit the\Noriginal receipt and a note of the
+Dialogue: 0,0:02:40.13,0:02:45.22,Default,,0,0,0,,client names and number of\Nattendees" and the deadline "Friday,
+Dialogue: 0,0:02:45.22,0:02:46.18,Default,,0,0,0,,November 6".
+Dialogue: 0,0:02:46.53,0:02:49.73,Default,,0,0,0,,Step 4. Check amounts,\Ndates, weekdays and numbers.
+Dialogue: 0,0:02:49.73,0:02:54.23,Default,,0,0,0,,Check that they match the facts you\Nentered and that no new numbers were
+Dialogue: 0,0:02:54.23,0:02:58.49,Default,,0,0,0,,added. Step 5. Choose a draft, add\Nnames and signature, and save it.
+Dialogue: 0,0:02:58.49,0:03:00.74,Default,,0,0,0,,Check your company's reminder rules,
+Dialogue: 0,0:03:00.74,0:03:03.62,Default,,0,0,0,,then send it yourself\Nfrom your own email app.
+Dialogue: 0,0:03:03.97,0:03:07.43,Default,,0,0,0,,Here is the actual prompt\Nand an example of the output.
+Dialogue: 0,0:03:07.43,0:03:10.76,Default,,0,0,0,,Just copy the prompt, paste\Nit into the AI, and send.
+Dialogue: 0,0:03:11.11,0:03:17.92,Default,,0,0,0,,Never use the AI's answer as is.\NHere are 5 things to check. Email 1:
+Dialogue: 0,0:03:17.92,0:03:25.12,Default,,0,0,0,,1,210.00 and Thursday, November 12\Nmatch the facts Email 2: KS-2026-1031,
+Dialogue: 0,0:03:25.12,0:03:32.03,Default,,0,0,0,,1,210.00 and Friday, November 20\Nmatch the invoice Email 3: October 5,
+Dialogue: 0,0:03:32.03,0:03:37.36,Default,,0,0,0,,4 people and 242.00 match\Nthe expense list No amounts,
+Dialogue: 0,0:03:37.36,0:03:44.47,Default,,0,0,0,,dates or conditions were added Add\Nnames and signature yourself and send
+Dialogue: 0,0:03:44.47,0:03:45.55,Default,,0,0,0,,it yourself
+Dialogue: 0,0:03:45.90,0:03:48.29,Default,,0,0,0,,Common mistakes, and how to fix them.
+Dialogue: 0,0:03:48.29,0:03:51.01,Default,,0,0,0,,The AI wrote conditions\Nyou did not enter,
+Dialogue: 0,0:03:51.01,0:03:54.82,Default,,0,0,0,,such as "we will charge late\Ninterest". In that case: Send:
+Dialogue: 0,0:03:54.82,0:03:59.47,Default,,0,0,0,,"Rewrite the email using only the\Nfacts I gave. Do not mention interest,
+Dialogue: 0,0:03:59.47,0:04:04.12,Default,,0,0,0,,legal action or any other condition\Nthat is not in the facts." The email
+Dialogue: 0,0:04:04.12,0:04:08.06,Default,,0,0,0,,sounds as if it is blaming the\Nrecipient. In that case: Send:
+Dialogue: 0,0:04:08.06,0:04:09.87,Default,,0,0,0,,"This is the first reminder,
+Dialogue: 0,0:04:09.87,0:04:14.39,Default,,0,0,0,,so use a gentle tone that allows for\Nthe payment having crossed in the
+Dialogue: 0,0:04:14.39,0:04:17.88,Default,,0,0,0,,mail. Do not use words like\N'urgent' or 'repeatedly'."
+Dialogue: 0,0:04:18.23,0:04:23.35,Default,,0,0,0,,One last important point. Do not enter\Nreal customer names, personal names,
+Dialogue: 0,0:04:23.35,0:04:26.36,Default,,0,0,0,,bank account numbers\Nor unpublished results.
+Dialogue: 0,0:04:26.36,0:04:29.57,Default,,0,0,0,,Always practice with the\Nfictional sample data,
+Dialogue: 0,0:04:29.57,0:04:33.95,Default,,0,0,0,,and check your company's AI policy\Nbefore using AI on real work.
+Dialogue: 0,0:04:34.30,0:04:38.29,Default,,0,0,0,,The practice data and prompts are\Nin the web app and the lesson PDF.
+Dialogue: 0,0:04:38.29,0:04:40.29,Default,,0,0,0,,When you've finished today's work,
+Dialogue: 0,0:04:40.29,0:04:43.34,Default,,0,0,0,,mark the lesson as done in\Nyour progress. Great job.

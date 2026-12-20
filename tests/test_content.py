@@ -565,3 +565,58 @@ class TestDay11(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestDay12(unittest.TestCase):
+    """Day 12 教材（ビジネスメール）の3通の事実（金額・日付・曜日・請求書番号）を、サンプルデータと ACC-008 の入力例と照合する。"""
+    def test_lesson_day12(self):
+        import datetime
+        WD = {"ja": "月火水木金土日", "en": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]}
+        for lang in LANGS:
+            b = C.bundle(lang)
+            l = next(x for x in b["lessons"] if x["day"] == 12)
+            self.assertEqual(l["main_prompt"], "ACC-008")
+            self.assertFalse(l["expert_review"]["required"])
+            for f in ("invoice_kawasemi_2026-10.txt", "expenses_2026-10.csv"):
+                self.assertIn(f, l["sample_data"])
+            d = ROOT / "sample-data" / lang
+            steps = json.dumps(l["steps"], ensure_ascii=False)
+            chk = json.dumps(l["checklist"], ensure_ascii=False)
+            P = {p["id"]: p for p in b["prompts"]}["ACC-008"]
+            ex = P["input_example"]
+            # 1通目：ACC-008 の入力例そのもの。期限の曜日がカレンダーと合い、出力例に同じ金額・期限が入る
+            self.assertIn(ex["facts"], steps)
+            self.assertIn(ex["deadline"], steps)
+            self.assertIn(ex["deadline"], chk)
+            amt1 = re.search(r"[\d,]+(?:\.\d\d)?(?=円|\))", ex["facts"]).group(0)
+            self.assertIn(amt1, chk)
+            self.assertIn(amt1, P["output_example"])
+            self.assertIn(ex["deadline"], P["output_example"])
+            # 2通目：請求書番号・合計・発行日・支払期限はサンプル請求書と一致
+            exp = json.loads((d / "expected.json").read_text(encoding="utf-8"))["invoice"]
+            inv = (d / "invoice_kawasemi_2026-10.txt").read_text(encoding="utf-8")
+            tot = fmt(exp["total"], lang)
+            self.assertIn(exp["number"], inv)
+            self.assertIn(tot, inv)
+            due = datetime.date.fromisoformat(exp["due"])
+            due_txt = f"{due.month}月{due.day}日" if lang == "ja" else f"November {due.day}"
+            self.assertIn(due_txt, steps)
+            for v in (exp["number"], tot):
+                self.assertIn(v, steps)
+                self.assertIn(v, chk)
+            # 3通目：経費一覧の会食の行（日付・人数・金額）と一致
+            rows = list(csv.reader(open(d / "expenses_2026-10.csv", encoding="utf-8-sig")))[1:]
+            dinner = [r for r in rows if r[0] == "2026-10-05"]
+            self.assertEqual(len(dinner), 1)
+            self.assertIn("4", dinner[0][1])
+            self.assertIn(fmt(dinner[0][2], lang), steps)
+            self.assertIn(fmt(dinner[0][2], lang), chk)
+            # 期限の曜日はすべて実際のカレンダーどおり（2026年）
+            dates = re.findall(r"11月(\d+)日（(.)）", steps) if lang == "ja" else \
+                [(m[1], m[0]) for m in re.findall(r"(\w+day), November (\d+)", steps)]
+            self.assertGreaterEqual(len(dates), 3)
+            for day, wd in dates:
+                real = datetime.date(2026, 11, int(day)).weekday()
+                self.assertEqual(wd, WD[lang][real], f"{lang} 11/{day}")
+            # 期限はいずれも事実の日付より後
+            self.assertTrue(all(datetime.date(2026, 11, int(x)) > datetime.date(2026, 10, 31) for x, _ in dates))

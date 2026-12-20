@@ -1,0 +1,21 @@
+{
+ "id": "explainer-d12",
+ "lang": "en",
+ "title": "Day 12｜Business emails (draft 3 emails: a payment reminder, an invoice reissue request and an internal request)",
+ "caption": "Enter the facts and the deadline, and you get a warm draft and a businesslike draft. You only check the facts, names and company rules, then send.",
+ "hashtags": [],
+ "cta": "",
+ "target": "",
+ "purpose": "Lesson explainer",
+ "hypothesis": "",
+ "credit": "Voice: Kokoro-82M (Apache-2.0)",
+ "video": "video-factory/renders/en/explainer-d12.mp4",
+ "thumbnail": "video-factory/renders/en/explainer-d12.jpg",
+ "publish_status": "not_published (requires owner approval: APPROVALS.json A-004)",
+ "platforms": [
+  "YouTube Shorts",
+  "Instagram",
+  "TikTok",
+  "LinkedIn"
+ ]
+}

@@ -24,7 +24,7 @@
 | 9 | Drafting journal entries | Draft entries and open questions (a person decides) | draft_complete |
 | 10 | Bank reconciliation | Draft bank reconciliation | draft_complete |
 | 11 | Categorizing expenses | Expense list with suggested accounts and a review list | draft_complete |
-| 12 | Writing business emails | Three draft emails ready to check | planned |
+| 12 | Writing business emails | Three draft emails ready to check | draft_complete |
 | 13 | Meeting minutes and action items | Action list with owners and deadlines | planned |
 | 14 | Summarizing financial documents | One-page summary checked against the source | planned |
 
