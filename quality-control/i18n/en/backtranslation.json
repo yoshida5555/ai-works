@@ -739,6 +739,72 @@
    "loc_hash": "6614d88cbd0e"
   },
   {
+   "id": "ACC28-D10",
+   "field": "title",
+   "back": "銀行残高照合（差異の一覧と調整表の下書き）",
+   "verdict": "match",
+   "note": "意味一致（『銀行勘定調整表』を reconciliation statement と表現）",
+   "checked": "2026-12-20",
+   "checked_by": "Claude（qc ジョブ）",
+   "ja_hash": "1d8707098840",
+   "loc_hash": "4a0ce047a3e0"
+  },
+  {
+   "id": "ACC28-D10",
+   "field": "problem",
+   "back": "月末に銀行残高と帳簿残高が一致せず、1行ずつ原因を探すのに時間がかかる。複数の原因が重なると、どこから始めればよいか分からない。",
+   "verdict": "match",
+   "note": "意味一致",
+   "checked": "2026-12-20",
+   "checked_by": "Claude（qc ジョブ）",
+   "ja_hash": "f1ebf767a84a",
+   "loc_hash": "53f2c7242d76"
+  },
+  {
+   "id": "ACC28-D10",
+   "field": "deliverable",
+   "back": "銀行勘定調整表の下書き（修正は人が判断する）",
+   "verdict": "match",
+   "note": "意味一致（修正の判断は人、を保持）",
+   "checked": "2026-12-20",
+   "checked_by": "Claude（qc ジョブ）",
+   "ja_hash": "d9c0dde62092",
+   "loc_hash": "3b38bd0dd621"
+  },
+  {
+   "id": "ACC28-D11",
+   "field": "title",
+   "back": "経費分類（勘定科目案つきの経費一覧と要確認リスト）",
+   "verdict": "match",
+   "note": "意味一致",
+   "checked": "2026-12-20",
+   "checked_by": "Claude（qc ジョブ）",
+   "ja_hash": "6b21325bc061",
+   "loc_hash": "e8b02158d976"
+  },
+  {
+   "id": "ACC28-D11",
+   "field": "problem",
+   "back": "経費の明細を見るたびに、どの勘定科目にするか迷う。会議費か接待交際費か。消耗品か備品か。毎回調べていると、忙しい月は終わらない。",
+   "verdict": "match",
+   "note": "意味一致（『件数が多い月』を busy months と表現。意味の範囲内）",
+   "checked": "2026-12-20",
+   "checked_by": "Claude（qc ジョブ）",
+   "ja_hash": "cad4112ba38b",
+   "loc_hash": "c9d226711813"
+  },
+  {
+   "id": "ACC28-D11",
+   "field": "deliverable",
+   "back": "勘定科目案つきの経費一覧と要確認リスト（最終的な科目は人が決める）",
+   "verdict": "match",
+   "note": "意味一致（最終判断は人、を保持）",
+   "checked": "2026-12-20",
+   "checked_by": "Claude（qc ジョブ）",
+   "ja_hash": "3082003e8890",
+   "loc_hash": "ecec50cc068e"
+  },
+  {
    "id": "landing.json",
    "field": "hero.lead",
    "back": "AIの知識は不要。プロンプトをコピーして普段使っているAIに貼り付け、前月比コメント・手順書・銀行残高照合を下書き。1日5〜15分、架空データで安全に練習",

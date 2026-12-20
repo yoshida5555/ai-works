@@ -1,4 +1,4 @@
-# 品質検査レポート（2026-12-19 15:04 JST）
+# 品質検査レポート（2026-12-20 11:50 JST）
 
 自動検査の総合判定：**合格**
 
@@ -7,8 +7,8 @@
 |---|---|---|
 | unit_tests（構造・数値照合・禁止事項） | ✅ | OK |
 | translation_qa_en（プレースホルダー・数値・未翻訳・文字化け） | ✅ | [] |
-| web_smoke（PC/スマホ・主要機能） | ✅ | 269/269 passed; failed=[] |
-| backtranslation_en（逆翻訳による意味チェック） | ✅ | checked 68/68; stale=0; missing=0; needs_fix=0 |
+| web_smoke（PC/スマホ・主要機能） | ✅ | 289/289 passed; failed=[] |
+| backtranslation_en（逆翻訳による意味チェック） | ✅ | checked 74/74; stale=0; missing=0; needs_fix=0 |
 | field_test_log（実地検証の記録様式） | ✅ | OK |
 
 ## 動画
@@ -23,6 +23,8 @@
 | explainer-d07 | ja | passed | 275.25 | 78.08 |  |
 | explainer-d08 | ja | passed | 328.2 | 100.27 |  |
 | explainer-d09 | ja | passed | 322.55 | 106.61 |  |
+| explainer-d10 | ja | passed | 317.6 | 93.92 |  |
+| explainer-d11 | ja | passed | 304.0 | 86.72 |  |
 | short-d01 | ja | passed | 42.27 | 17.7 |  |
 | short-d02 | ja | passed | 46.01 | 19.01 |  |
 | short-d03 | ja | passed | 37.61 | 16.56 |  |
@@ -35,6 +37,8 @@
 | explainer-d07 | en | passed | 256.87 | 115.56 |  |
 | explainer-d08 | en | passed | 290.51 | 140.24 |  |
 | explainer-d09 | en | passed | 278.67 | 150.95 |  |
+| explainer-d10 | en | passed | 309.75 | 138.7 |  |
+| explainer-d11 | en | passed | 284.89 | 131.05 |  |
 | short-d01 | en | passed | 31.86 | 24.19 |  |
 | short-d02 | en | passed | 37.54 | 26.04 |  |
 | short-d03 | en | passed | 34.42 | 23.27 |  |
@@ -60,12 +64,16 @@
 - [ja] Day 4 専門家レビュー待ち：契約条項の読み方（期間の数え方・損害賠償の上限など）の説明が一般的に妥当か、法務・会計の実務経験者が確認する
 - [ja] Day 7 専門家レビュー待ち：営業利益の増減要因（売上原価・広告宣伝費）の読み方という会計上の解釈を含むため。経営者（会計実務経験）または有資格者のレビュー待ち（A-002）
 - [ja] Day 9 専門家レビュー待ち：勘定科目の選び方（外注費・広告宣伝費）・計上日・仮払消費税等（税抜経理）の扱いという会計・税務の判断を含むため。経営者（会計実務経験）または有資格者のレビュー待ち（A-002）
+- [ja] Day 10 専門家レビュー待ち：差異の区分（帳簿の修正が必要か、時期のずれか）と修正の要否という会計の判断を含むため。経営者（会計実務経験）または有資格者のレビュー待ち（A-002）
+- [ja] Day 11 専門家レビュー待ち：勘定科目の判断（会議費と交際費の区分、高額な備品を資産にするか）という会計・税務の判断を含むため。経営者（会計実務経験）または有資格者のレビュー待ち（A-002）
 - [en] Day 1 専門家レビュー待ち：業務分類の妥当性（会計実務の観点）を有資格者が確認する
 - [en] Day 2 専門家レビュー待ち：勘定科目の模範解答（特に会議費／交際費、少額資産の扱い）を有資格者が確認する
 - [en] Day 3 専門家レビュー待ち：月次決算手順の一般性・妥当性を実務経験者が確認する
 - [en] Day 4 専門家レビュー待ち：A legal/accounting practitioner checks that the explanation of how to read the clauses (counting notice periods, liability caps, etc.) is generally sound. Contract law differs by country.
 - [en] Day 7 専門家レビュー待ち：Includes an accounting interpretation of what drove the change in operating profit (cost of sales, advertising). Awaiting review by the owner (accounting experience) or a qualified professional (A-002).
 - [en] Day 9 専門家レビュー待ち：Includes accounting and tax judgment: account choice (outsourcing vs. advertising), posting date and input tax treatment. Waiting for review by a qualified expert (A-002). Treatment differs by country, so the English edition is not sold until a qualified local expert reviews it
+- [en] Day 10 専門家レビュー待ち：Includes accounting judgments on how to classify differences (book correction or timing) and whether to correct. Waiting for review by the owner (accounting experience) or a qualified professional (A-002). Practice differs by country, so the English edition is not sold until a qualified local expert reviews it.
+- [en] Day 11 専門家レビュー待ち：Includes accounting and tax judgments on accounts (meeting expenses vs client entertainment, whether to capitalize expensive equipment). Waiting for review by the owner (accounting experience) or a qualified professional (A-002). Account names and capitalization thresholds differ by country, so the English edition is not sold until a qualified local expert reviews it.
 - [en] ACC-004 地域依存（high）：現地の会計専門家の確認まで販売不可
 - [en] ACC-005 地域依存（medium）：現地の会計専門家の確認まで販売不可
 - [en] ACC-006 地域依存（high）：現地の会計専門家の確認まで販売不可

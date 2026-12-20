@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-19 15:04",
+ "generated": "2026-12-20 11:50",
  "automated": {
   "unit_tests（構造・数値照合・禁止事項）": {
    "pass": true,
-   "log": "rceWarning: unclosed file <_io.TextIOWrapper name='/home/user/ai-works/sample-data/en/cash_ledger_2026-10.csv' mode='r' encoding='utf-8-sig'>\n  book = list(csv.reader(open(d / \"cash_ledger_2026-10.csv\", encoding=\"utf-8-sig\")))\nResourceWarning: Enable tracemalloc to get the object allocation traceback\n----------------------------------------------------------------------\nRan 45 tests in 0.640s\n\nOK\n"
+   "log": "rceWarning: unclosed file <_io.TextIOWrapper name='/home/user/ai-works/sample-data/en/cash_ledger_2026-10.csv' mode='r' encoding='utf-8-sig'>\n  book = list(csv.reader(open(d / \"cash_ledger_2026-10.csv\", encoding=\"utf-8-sig\")))\nResourceWarning: Enable tracemalloc to get the object allocation traceback\n----------------------------------------------------------------------\nRan 47 tests in 0.745s\n\nOK\n"
   },
   "translation_qa_en（プレースホルダー・数値・未翻訳・文字化け）": {
    "pass": true,
@@ -11,11 +11,11 @@
   },
   "web_smoke（PC/スマホ・主要機能）": {
    "pass": true,
-   "log": "269/269 passed; failed=[]"
+   "log": "289/289 passed; failed=[]"
   },
   "backtranslation_en（逆翻訳による意味チェック）": {
    "pass": true,
-   "log": "checked 68/68; stale=0; missing=0; needs_fix=0"
+   "log": "checked 74/74; stale=0; missing=0; needs_fix=0"
   },
   "field_test_log（実地検証の記録様式）": {
    "pass": true,
@@ -93,6 +93,22 @@
    "status": "passed",
    "duration": 322.55,
    "wall_sec": 106.61,
+   "failed": []
+  },
+  {
+   "id": "explainer-d10",
+   "lang": "ja",
+   "status": "passed",
+   "duration": 317.6,
+   "wall_sec": 93.92,
+   "failed": []
+  },
+  {
+   "id": "explainer-d11",
+   "lang": "ja",
+   "status": "passed",
+   "duration": 304.0,
+   "wall_sec": 86.72,
    "failed": []
   },
   {
@@ -192,6 +208,22 @@
    "failed": []
   },
   {
+   "id": "explainer-d10",
+   "lang": "en",
+   "status": "passed",
+   "duration": 309.75,
+   "wall_sec": 138.7,
+   "failed": []
+  },
+  {
+   "id": "explainer-d11",
+   "lang": "en",
+   "status": "passed",
+   "duration": 284.89,
+   "wall_sec": 131.05,
+   "failed": []
+  },
+  {
    "id": "short-d01",
    "lang": "en",
    "status": "passed",
@@ -223,12 +255,16 @@
   "[ja] Day 4 専門家レビュー待ち：契約条項の読み方（期間の数え方・損害賠償の上限など）の説明が一般的に妥当か、法務・会計の実務経験者が確認する",
   "[ja] Day 7 専門家レビュー待ち：営業利益の増減要因（売上原価・広告宣伝費）の読み方という会計上の解釈を含むため。経営者（会計実務経験）または有資格者のレビュー待ち（A-002）",
   "[ja] Day 9 専門家レビュー待ち：勘定科目の選び方（外注費・広告宣伝費）・計上日・仮払消費税等（税抜経理）の扱いという会計・税務の判断を含むため。経営者（会計実務経験）または有資格者のレビュー待ち（A-002）",
+  "[ja] Day 10 専門家レビュー待ち：差異の区分（帳簿の修正が必要か、時期のずれか）と修正の要否という会計の判断を含むため。経営者（会計実務経験）または有資格者のレビュー待ち（A-002）",
+  "[ja] Day 11 専門家レビュー待ち：勘定科目の判断（会議費と交際費の区分、高額な備品を資産にするか）という会計・税務の判断を含むため。経営者（会計実務経験）または有資格者のレビュー待ち（A-002）",
   "[en] Day 1 専門家レビュー待ち：業務分類の妥当性（会計実務の観点）を有資格者が確認する",
   "[en] Day 2 専門家レビュー待ち：勘定科目の模範解答（特に会議費／交際費、少額資産の扱い）を有資格者が確認する",
   "[en] Day 3 専門家レビュー待ち：月次決算手順の一般性・妥当性を実務経験者が確認する",
   "[en] Day 4 専門家レビュー待ち：A legal/accounting practitioner checks that the explanation of how to read the clauses (counting notice periods, liability caps, etc.) is generally sound. Contract law differs by country.",
   "[en] Day 7 専門家レビュー待ち：Includes an accounting interpretation of what drove the change in operating profit (cost of sales, advertising). Awaiting review by the owner (accounting experience) or a qualified professional (A-002).",
   "[en] Day 9 専門家レビュー待ち：Includes accounting and tax judgment: account choice (outsourcing vs. advertising), posting date and input tax treatment. Waiting for review by a qualified expert (A-002). Treatment differs by country, so the English edition is not sold until a qualified local expert reviews it",
+  "[en] Day 10 専門家レビュー待ち：Includes accounting judgments on how to classify differences (book correction or timing) and whether to correct. Waiting for review by the owner (accounting experience) or a qualified professional (A-002). Practice differs by country, so the English edition is not sold until a qualified local expert reviews it.",
+  "[en] Day 11 専門家レビュー待ち：Includes accounting and tax judgments on accounts (meeting expenses vs client entertainment, whether to capitalize expensive equipment). Waiting for review by the owner (accounting experience) or a qualified professional (A-002). Account names and capitalization thresholds differ by country, so the English edition is not sold until a qualified local expert reviews it.",
   "[en] ACC-004 地域依存（high）：現地の会計専門家の確認まで販売不可",
   "[en] ACC-005 地域依存（medium）：現地の会計専門家の確認まで販売不可",
   "[en] ACC-006 地域依存（high）：現地の会計専門家の確認まで販売不可",
