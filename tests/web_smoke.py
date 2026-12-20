@@ -73,6 +73,31 @@ with sync_playwright() as p:
             pg.click("#pf button[type=submit]"); pg.wait_for_timeout(100)
             built = pg.inner_text("#builtText")
             check(f"{lang}/{tag} form builds prompt", "TEST-RECIPIENT" in built and "TEST-FACTS-121000" in built and "{{" not in built)
+            pg.goto(base + "#/lesson/1"); pg.wait_for_selector("#quiz")  # 他画面へ移動しても下書きが残るか
+            # ---- T-027 フォーム入力支援：未入力の必須項目を明示・入力で解除・入力例の一括入力・下書き（sessionStorage）・クリア ----
+            pg.goto(base + "#/p/ACC-008"); pg.wait_for_selector("#pf")
+            check(f"{lang}/{tag} form draft restored after leaving page", pg.input_value("#f_to") == "TEST-RECIPIENT" and pg.input_value("#f_facts") == "TEST-FACTS-121000"
+                  and pg.inner_text("#pfMsg") != "" and pg.evaluate("localStorage.getItem('aiw:draft:ACC-008') === null"))
+            pg.click("#pfClear")
+            check(f"{lang}/{tag} form clear empties fields and draft", pg.input_value("#f_to") == "" and pg.input_value("#f_facts") == "" and pg.locator("#built").is_hidden()
+                  and pg.evaluate("sessionStorage.getItem('aiw:draft:ACC-008') === null") and pg.evaluate("document.activeElement.id") == "f_to")
+            pg.fill("#f_to", "TEST-RECIPIENT"); pg.click("#pf button[type=submit]")
+            req_missing = pg.evaluate("AIW.prompts.find(p=>p.id==='ACC-008').form_fields.filter(f=>f.required && f.type!=='select' && f.key!=='to').map(f=>f.label)")
+            err_txt = pg.inner_text("#pfErr") if pg.locator("#pfErr").is_visible() else ""
+            check(f"{lang}/{tag} form lists missing required fields and focuses first", len(req_missing) >= 1 and all(l in err_txt for l in req_missing)
+                  and pg.evaluate("document.activeElement.id") == "f_facts" and pg.get_attribute("#f_facts", "aria-invalid") == "true"
+                  and pg.locator("#built").is_hidden() and pg.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
+            pg.fill("#f_facts", "X")
+            check(f"{lang}/{tag} form error clears when filled", pg.locator("#pfErr").is_hidden() and pg.get_attribute("#f_facts", "aria-invalid") is None)
+            pg.click("#pfExample")
+            ex = pg.evaluate("AIW.prompts.find(p=>p.id==='ACC-008').input_example")
+            check(f"{lang}/{tag} form fill all examples", pg.input_value("#f_to") == ex["to"] and pg.input_value("#f_facts") == ex["facts"]
+                  and pg.input_value("#f_type") == ex["type"] and pg.input_value("#f_deadline") == ex.get("deadline", ""))
+            pg.click("#pf button[type=submit]"); pg.wait_for_timeout(100)
+            built2 = pg.inner_text("#builtText")
+            check(f"{lang}/{tag} form builds from examples", ex["facts"] in built2 and ex["type"] in built2 and "{{" not in built2)
+            pg.click("#pfClear")
+            pg.fill("#f_to", "TEST-RECIPIENT"); pg.fill("#f_facts", "TEST-FACTS-121000"); pg.click("#pf button[type=submit]"); pg.wait_for_timeout(100)
             pg.click("#copyBuilt"); pg.click("#fav")
             pg.goto(base + "#/favorites"); pg.wait_for_timeout(100)
             check(f"{lang}/{tag} favorite saved", "ACC-008" in pg.inner_text("main"))
@@ -183,7 +208,9 @@ with sync_playwright() as p:
             check(f"{lang}/{tag} reset asks in-page first", pg.is_visible("#mdConfirm") and pg.evaluate("localStorage.getItem('aiw:progress')") is not None)
             pg.click("#mdResetNo")
             check(f"{lang}/{tag} reset cancel keeps data", not pg.is_visible("#mdConfirm") and pg.evaluate("localStorage.getItem('aiw:progress')") is not None)
+            pg.evaluate("sessionStorage.setItem('aiw:draft:ACC-008', JSON.stringify({to:'Z'}))")  # T-027 下書きも消える
             pg.click("#mdReset"); pg.click("#mdResetYes"); pg.wait_for_timeout(100)
+            check(f"{lang}/{tag} reset clears form drafts", pg.evaluate("sessionStorage.getItem('aiw:draft:ACC-008') === null"))
             check(f"{lang}/{tag} reset clears record", pg.evaluate("['progress','checks','fav','feedback'].every(k=>localStorage.getItem('aiw:'+k)===null) && JSON.parse(localStorage.getItem('aiw:events')||'[]').length<=1")
                   and "0 / 28" in pg.inner_text("#mdCounts"))
             bad = tmp / "bad.json"; bad.write_text("{not json", encoding="utf-8")

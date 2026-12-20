@@ -61,6 +61,30 @@
    true
   ],
   [
+   "ja/pc form draft restored after leaving page",
+   true
+  ],
+  [
+   "ja/pc form clear empties fields and draft",
+   true
+  ],
+  [
+   "ja/pc form lists missing required fields and focuses first",
+   true
+  ],
+  [
+   "ja/pc form error clears when filled",
+   true
+  ],
+  [
+   "ja/pc form fill all examples",
+   true
+  ],
+  [
+   "ja/pc form builds from examples",
+   true
+  ],
+  [
    "ja/pc favorite saved",
    true
   ],
@@ -225,6 +249,10 @@
    true
   ],
   [
+   "ja/pc reset clears form drafts",
+   true
+  ],
+  [
    "ja/pc reset clears record",
    true
   ],
@@ -318,6 +346,30 @@
   ],
   [
    "ja/mobile form builds prompt",
+   true
+  ],
+  [
+   "ja/mobile form draft restored after leaving page",
+   true
+  ],
+  [
+   "ja/mobile form clear empties fields and draft",
+   true
+  ],
+  [
+   "ja/mobile form lists missing required fields and focuses first",
+   true
+  ],
+  [
+   "ja/mobile form error clears when filled",
+   true
+  ],
+  [
+   "ja/mobile form fill all examples",
+   true
+  ],
+  [
+   "ja/mobile form builds from examples",
    true
   ],
   [
@@ -485,6 +537,10 @@
    true
   ],
   [
+   "ja/mobile reset clears form drafts",
+   true
+  ],
+  [
    "ja/mobile reset clears record",
    true
   ],
@@ -578,6 +634,30 @@
   ],
   [
    "en/pc form builds prompt",
+   true
+  ],
+  [
+   "en/pc form draft restored after leaving page",
+   true
+  ],
+  [
+   "en/pc form clear empties fields and draft",
+   true
+  ],
+  [
+   "en/pc form lists missing required fields and focuses first",
+   true
+  ],
+  [
+   "en/pc form error clears when filled",
+   true
+  ],
+  [
+   "en/pc form fill all examples",
+   true
+  ],
+  [
+   "en/pc form builds from examples",
    true
   ],
   [
@@ -745,6 +825,10 @@
    true
   ],
   [
+   "en/pc reset clears form drafts",
+   true
+  ],
+  [
    "en/pc reset clears record",
    true
   ],
@@ -838,6 +922,30 @@
   ],
   [
    "en/mobile form builds prompt",
+   true
+  ],
+  [
+   "en/mobile form draft restored after leaving page",
+   true
+  ],
+  [
+   "en/mobile form clear empties fields and draft",
+   true
+  ],
+  [
+   "en/mobile form lists missing required fields and focuses first",
+   true
+  ],
+  [
+   "en/mobile form error clears when filled",
+   true
+  ],
+  [
+   "en/mobile form fill all examples",
+   true
+  ],
+  [
+   "en/mobile form builds from examples",
    true
   ],
   [
@@ -1002,6 +1110,10 @@
   ],
   [
    "en/mobile reset cancel keeps data",
+   true
+  ],
+  [
+   "en/mobile reset clears form drafts",
    true
   ],
   [

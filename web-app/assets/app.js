@@ -36,7 +36,7 @@
       ck_count: "{n} / {N} 項目を確認済み", ck_all: "すべて確認できました。問題がなければ下の「完了にする」で記録しましょう。", ck_note: "チェックはこの端末に保存され、あとで続きから確認できます。教材が改訂されるとチェックは外れます。", ck_reset: "チェックを外す", md_ck: "チェックのある日",
       ln_label: "教材の移動", ln_prev: "前の教材", ln_next: "次の教材", ln_soon: "Day {d} は準備中です。", ln_last: "28日講座の最終日です。", ln_course: "28日講座の一覧へ", ln_paid: "有料",
       cr_summary: "完了 {n} / {N} 日（公開中 {m} 日）", cr_soon: "準備中", cr_next: "次はここ", cr_ck: "チェック {n}/{N}", cr_week: "{n} / {N} 日完了",
-      ps_count: "{n} 件 / 全 {N} 件", ps_clear: "条件をクリア", ps_hint: "言葉を短くする・言い換える（例：「照合」「メール」）か、条件をクリアしてお試しください。スペースで区切ると、すべての言葉を含むプロンプトを探します。"
+      ps_count: "{n} 件 / 全 {N} 件", ps_clear: "条件をクリア", pf_example: "入力例をすべて入れる", pf_clear: "入力をクリア", pf_missing: "次の必須項目が未入力です：{f}", pf_draft: "入力中の内容は、このタブを閉じるまで一時保存されます（他の画面に移っても消えません）。社名・個人名・顧客情報は入力しないでください。", pf_restored: "前回の入力内容を戻しました。", pf_cleared: "入力をクリアしました。", ps_hint: "言葉を短くする・言い換える（例：「照合」「メール」）か、条件をクリアしてお試しください。スペースで区切ると、すべての言葉を含むプロンプトを探します。"
     },
     en: {
       brand: "AI WORKS", tagline: "No AI expertise needed. Copy, paste, get the work done.", home: "Home", prompts: "Prompts", course: "28-day course",
@@ -67,7 +67,7 @@
       ck_count: "{n} / {N} items checked", ck_all: "All items checked. If everything looks right, record it with \"Mark as done\" below.", ck_note: "Your ticks are saved on this device so you can continue later. They are cleared when the lesson is revised.", ck_reset: "Clear ticks", md_ck: "Days with ticks",
       ln_label: "Lesson navigation", ln_prev: "Previous lesson", ln_next: "Next lesson", ln_soon: "Day {d} is coming soon.", ln_last: "This is the last day of the 28-day course.", ln_course: "All 28 days", ln_paid: "Paid",
       cr_summary: "Finished {n} / {N} days ({m} days available)", cr_soon: "Coming soon", cr_next: "Start here", cr_ck: "Checklist {n}/{N}", cr_week: "{n} / {N} days done",
-      ps_count: "{n} of {N} prompts", ps_clear: "Clear filters", ps_hint: "Try a shorter or different word (e.g. \"reconcile\", \"email\"), or clear the filters. Words separated by spaces must all appear in the prompt."
+      ps_count: "{n} of {N} prompts", ps_clear: "Clear filters", pf_example: "Fill in all examples", pf_clear: "Clear form", pf_missing: "Please fill in these required fields: {f}", pf_draft: "What you type is kept temporarily until you close this tab (it stays if you visit other pages). Do not enter company names, personal names or client details.", pf_restored: "Your previous entries have been restored.", pf_cleared: "Form cleared.", ps_hint: "Try a shorter or different word (e.g. \"reconcile\", \"email\"), or clear the filters. Words separated by spaces must all appear in the prompt."
     }
   };
   const T = UI[LANG] || UI.en;
@@ -76,6 +76,11 @@
   const store = {
     get(k, d) { try { return JSON.parse(localStorage.getItem("aiw:" + k)) ?? d; } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem("aiw:" + k, JSON.stringify(v)); } catch (e) { /* storage full or disabled */ } }
+  };
+  // T-027 フォームの下書き：sessionStorage（タブを閉じると消える）。学習データの書き出し・利用ログには含めない
+  const draft = {
+    get(id) { try { const v = JSON.parse(sessionStorage.getItem("aiw:draft:" + id)); return v && typeof v === "object" ? v : null; } catch (e) { return null; } },
+    set(id, v) { try { if (v) sessionStorage.setItem("aiw:draft:" + id, JSON.stringify(v)); else sessionStorage.removeItem("aiw:draft:" + id); } catch (e) { /* storage disabled */ } }
   };
   // ---- 利用状況ログ（言語別）: 端末内に保存。admin.html で集計 ----
   function track(ev, data) {
@@ -185,7 +190,8 @@
       <dl class="meta"><dt>${T.job}</dt><dd>${esc(p.job.join(" / "))}</dd><dt>${T.needs}</dt><dd>${esc(p.inputs.join(" / "))}</dd><dt>${T.ai}</dt><dd>${esc(p.ai.join(" / "))}</dd><dt>${T.plan}</dt><dd>${esc(p.plan)}</dd>
       <dt>${T.version}</dt><dd>${esc(p.version)}</dd><dt>${T.verified}</dt><dd>${esc(p.last_verified)}</dd><dt>${T.status}</dt><dd>${esc(p.verification_status)}</dd></dl>
       ${lesson ? `<p><a href="#/lesson/${lesson.day}">${T.lesson}: ${T.day} ${lesson.day} ${esc(lesson.title)}</a></p>` : ""}
-      <h2>${T.form}</h2><form id="pf">${fields}<button class="btn" type="submit">${T.build}</button></form>
+      <h2>${T.form}</h2><p class="muted" id="pfNote">${T.pf_draft}</p><p><button class="btn ghost" type="button" id="pfExample">${T.pf_example}</button> <button class="btn ghost" type="button" id="pfClear">${T.pf_clear}</button></p>
+      <form id="pf" novalidate>${fields}<p id="pfErr" class="res ng" role="alert" hidden></p><p id="pfMsg" class="muted" role="status" aria-live="polite"></p><button class="btn" type="submit">${T.build}</button></form>
       <div id="built" hidden><pre class="code" id="builtText"></pre><button class="btn" id="copyBuilt">${T.copy}</button></div>
       <h2>${T.full}</h2><pre class="code">${esc(level1(p))}</pre><button class="btn" id="copyL1">${T.copy}</button>
       <h2>${T.output_ex}</h2><div class="out">${md(p.output_example)}</div>
@@ -197,13 +203,41 @@
     if (!p || p._stub) return;
     $("#copyL1").onclick = (e) => copyText(level1(p), e.target, { id, level: 1 });
     $("#fav").onclick = (e) => { let f = favs(); f = f.includes(id) ? f.filter((x) => x !== id) : f.concat(id); store.set("fav", f); e.target.textContent = f.includes(id) ? T.fav_on : T.fav_add; track("favorite", { id }); };
-    document.querySelectorAll("[data-ex]").forEach((b) => (b.onclick = (e) => { e.preventDefault(); $("#f_" + b.dataset.ex).value = b.dataset.val; }));
+    // T-027 フォーム入力支援：入力例の一括入力・クリア・未入力項目の明示・下書き（sessionStorage＝タブを閉じると消える。書き出し対象外）
+    const el = (k) => $("#f_" + k);
+    const setVal = (ff, v) => {
+      const x = el(ff.key); if (!x) return;
+      if (ff.type === "select") { const i = ff.options.indexOf(v); x.selectedIndex = i >= 0 ? i : 0; } else x.value = v == null ? "" : String(v);
+    };
+    const okField = (x) => { x.classList.remove("err"); x.removeAttribute("aria-invalid"); };
+    const saveDraft = () => {
+      const v = {}; let any = false;
+      p.form_fields.forEach((ff) => { const x = el(ff.key); if (x && ff.type !== "select" && x.value !== "") any = true; v[ff.key] = x ? x.value : ""; });
+      draft.set(id, any ? v : null);
+    };
+    const hideErr = () => { if (!p.form_fields.some((ff) => el(ff.key).classList.contains("err"))) $("#pfErr").hidden = true; };
+    document.querySelectorAll("[data-ex]").forEach((b) => (b.onclick = (e) => { e.preventDefault(); const x = el(b.dataset.ex); x.value = b.dataset.val; okField(x); hideErr(); saveDraft(); }));
+    p.form_fields.forEach((ff) => { const x = el(ff.key); x.oninput = x.onchange = () => { if (x.value.trim()) { okField(x); hideErr(); } saveDraft(); }; });
+    const prev = draft.get(id);
+    if (prev) { p.form_fields.forEach((ff) => { if (prev[ff.key] != null) setVal(ff, prev[ff.key]); }); $("#pfMsg").textContent = T.pf_restored; }
+    $("#pfExample").onclick = () => {
+      p.form_fields.forEach((ff) => { if (p.input_example[ff.key] != null) { setVal(ff, p.input_example[ff.key]); okField(el(ff.key)); } });
+      $("#pfErr").hidden = true; $("#pfMsg").textContent = ""; saveDraft(); track("form_example", { id });
+    };
+    $("#pfClear").onclick = () => {
+      p.form_fields.forEach((ff) => { setVal(ff, ""); okField(el(ff.key)); });
+      $("#pfErr").hidden = true; $("#built").hidden = true; $("#builtText").textContent = "";
+      draft.set(id, null); $("#pfMsg").textContent = T.pf_cleared; el(p.form_fields[0].key).focus();
+    };
     $("#pf").onsubmit = (e) => {
       e.preventDefault();
-      const vals = {};
-      let miss = false;
-      p.form_fields.forEach((ff) => { const v = $("#f_" + ff.key).value.trim(); vals[ff.key] = v; if (ff.required && !v) { miss = true; $("#f_" + ff.key).classList.add("err"); } });
-      if (miss) { alertBox(T.fillreq); return; }
+      const vals = {}, miss = [];
+      p.form_fields.forEach((ff) => { const x = el(ff.key), v = x.value.trim(); vals[ff.key] = v; if (ff.required && !v) { miss.push(ff); x.classList.add("err"); x.setAttribute("aria-invalid", "true"); } else okField(x); });
+      if (miss.length) {
+        const er = $("#pfErr"); er.textContent = T.pf_missing.replace("{f}", miss.map((ff) => ff.label).join(LANG === "ja" ? "、" : ", ")); er.hidden = false;
+        $("#built").hidden = true; el(miss[0].key).focus(); return;
+      }
+      $("#pfErr").hidden = true;
       $("#builtText").textContent = fill(p.template, vals, false);
       $("#built").hidden = false;
       track("build_prompt", { id });
@@ -378,7 +412,10 @@
     track("import", { added: add.p + add.f + add.b });
     return { ...add, skipped };
   }
-  function resetData() { ["progress", "checks", "fav", "feedback", "events", "sent_until"].forEach((k) => { try { localStorage.removeItem("aiw:" + k); } catch (e) { /* ignore */ } }); }
+  function resetData() {
+    ["progress", "checks", "fav", "feedback", "events", "sent_until"].forEach((k) => { try { localStorage.removeItem("aiw:" + k); } catch (e) { /* ignore */ } });
+    try { Object.keys(sessionStorage).filter((k) => k.startsWith("aiw:draft:")).forEach((k) => sessionStorage.removeItem(k)); } catch (e) { /* ignore */ }
+  }
   function myDataView() {
     const p = prog(), done = Object.keys(p).filter((k) => p[k]).length;
     return `<h1>${T.mydata}</h1><p>${T.md_intro}</p>
