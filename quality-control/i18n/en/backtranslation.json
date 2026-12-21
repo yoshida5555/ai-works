@@ -805,6 +805,39 @@
    "loc_hash": "ecec50cc068e"
   },
   {
+   "id": "ACC28-D12",
+   "field": "title",
+   "back": "ビジネスメール（3通の下書きを作る：支払の催促・請求書の再発行依頼・社内依頼）",
+   "verdict": "match",
+   "note": "意味一致（督促＝payment reminder）",
+   "checked": "2026-12-21",
+   "checked_by": "Claude（qc ジョブ）",
+   "ja_hash": "75403f8736dd",
+   "loc_hash": "509b31639ab3"
+  },
+  {
+   "id": "ACC28-D12",
+   "field": "problem",
+   "back": "支払の催促や再発行依頼のような言いにくいメールは、言い回しを何度も考え直すため1通20〜30分かかる。",
+   "verdict": "match",
+   "note": "意味一致（『言葉選びに迷い』を second-guessing the wording と表現）",
+   "checked": "2026-12-21",
+   "checked_by": "Claude（qc ジョブ）",
+   "ja_hash": "419d0906e6d1",
+   "loc_hash": "20912e3fe8f2"
+  },
+  {
+   "id": "ACC28-D12",
+   "field": "deliverable",
+   "back": "未送信の下書きメール3通（入金の確認・請求書の再発行依頼・社内への書類提出依頼。送信は人が行う）",
+   "verdict": "match",
+   "note": "意味一致（送信は人、を保持）",
+   "checked": "2026-12-21",
+   "checked_by": "Claude（qc ジョブ）",
+   "ja_hash": "6364ee65cb4b",
+   "loc_hash": "c6422e8d37dc"
+  },
+  {
    "id": "landing.json",
    "field": "hero.lead",
    "back": "AIの知識は不要。プロンプトをコピーして普段使っているAIに貼り付け、前月比コメント・手順書・銀行残高照合を下書き。1日5〜15分、架空データで安全に練習",
