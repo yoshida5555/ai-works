@@ -193,6 +193,46 @@
    true
   ],
   [
+   "ja/pc glossary nav link + free terms only",
+   true
+  ],
+  [
+   "ja/pc glossary locked notice names paid days",
+   true
+  ],
+  [
+   "ja/pc glossary in course order",
+   true
+  ],
+  [
+   "ja/pc glossary search NFKC + keeps focus",
+   true
+  ],
+  [
+   "ja/pc glossary no result hint",
+   true
+  ],
+  [
+   "ja/pc glossary clear restores all",
+   true
+  ],
+  [
+   "ja/pc glossary term opens lesson, lesson links back",
+   true
+  ],
+  [
+   "ja/pc glossary unlocked: all lessons, duplicates merged",
+   true
+  ],
+  [
+   "ja/pc glossary merged term links every day",
+   true
+  ],
+  [
+   "ja/pc glossary no overflow",
+   true
+  ],
+  [
    "ja/pc sample files listed",
    true
   ],
@@ -478,6 +518,46 @@
   ],
   [
    "ja/mobile course link opens lesson",
+   true
+  ],
+  [
+   "ja/mobile glossary nav link + free terms only",
+   true
+  ],
+  [
+   "ja/mobile glossary locked notice names paid days",
+   true
+  ],
+  [
+   "ja/mobile glossary in course order",
+   true
+  ],
+  [
+   "ja/mobile glossary search NFKC + keeps focus",
+   true
+  ],
+  [
+   "ja/mobile glossary no result hint",
+   true
+  ],
+  [
+   "ja/mobile glossary clear restores all",
+   true
+  ],
+  [
+   "ja/mobile glossary term opens lesson, lesson links back",
+   true
+  ],
+  [
+   "ja/mobile glossary unlocked: all lessons, duplicates merged",
+   true
+  ],
+  [
+   "ja/mobile glossary merged term links every day",
+   true
+  ],
+  [
+   "ja/mobile glossary no overflow",
    true
   ],
   [
@@ -769,6 +849,46 @@
    true
   ],
   [
+   "en/pc glossary nav link + free terms only",
+   true
+  ],
+  [
+   "en/pc glossary locked notice names paid days",
+   true
+  ],
+  [
+   "en/pc glossary in course order",
+   true
+  ],
+  [
+   "en/pc glossary search NFKC + keeps focus",
+   true
+  ],
+  [
+   "en/pc glossary no result hint",
+   true
+  ],
+  [
+   "en/pc glossary clear restores all",
+   true
+  ],
+  [
+   "en/pc glossary term opens lesson, lesson links back",
+   true
+  ],
+  [
+   "en/pc glossary unlocked: all lessons, duplicates merged",
+   true
+  ],
+  [
+   "en/pc glossary merged term links every day",
+   true
+  ],
+  [
+   "en/pc glossary no overflow",
+   true
+  ],
+  [
    "en/pc sample files listed",
    true
   ],
@@ -1057,6 +1177,46 @@
    true
   ],
   [
+   "en/mobile glossary nav link + free terms only",
+   true
+  ],
+  [
+   "en/mobile glossary locked notice names paid days",
+   true
+  ],
+  [
+   "en/mobile glossary in course order",
+   true
+  ],
+  [
+   "en/mobile glossary search NFKC + keeps focus",
+   true
+  ],
+  [
+   "en/mobile glossary no result hint",
+   true
+  ],
+  [
+   "en/mobile glossary clear restores all",
+   true
+  ],
+  [
+   "en/mobile glossary term opens lesson, lesson links back",
+   true
+  ],
+  [
+   "en/mobile glossary unlocked: all lessons, duplicates merged",
+   true
+  ],
+  [
+   "en/mobile glossary merged term links every day",
+   true
+  ],
+  [
+   "en/mobile glossary no overflow",
+   true
+  ],
+  [
    "en/mobile sample files listed",
    true
   ],
@@ -1233,6 +1393,10 @@
    true
   ],
   [
+   "site ja glossary free terms only",
+   true
+  ],
+  [
    "site ja free lesson + video works",
    true
   ],
@@ -1250,6 +1414,10 @@
   ],
   [
    "site en stub lesson keeps prev/next nav",
+   true
+  ],
+  [
+   "site en glossary free terms only",
    true
   ],
   [

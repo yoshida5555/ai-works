@@ -169,6 +169,41 @@ with sync_playwright() as p:
                   and pg.evaluate("document.querySelector('#crBar').value") == nl)
             pg.click("li[data-day='1'] a"); pg.wait_for_selector("#lnav")
             check(f"{lang}/{tag} course link opens lesson", pg.evaluate("location.hash") == "#/lesson/1")
+            # ---- T-028 用語集（#/glossary）：表示できる教材の用語を教材順に集約・同じ用語はまとめる・検索（NFKC/AND）・有料未解除の用語は出さない ----
+            NT = "(g)=>g.term.normalize('NFKC').toLowerCase().trim()"
+            pg.goto(base + "#/glossary"); pg.wait_for_selector("#glCount")
+            free_n = pg.evaluate(f"new Set(AIW.lessons.filter(l=>l.access==='free').flatMap(l=>l.glossary.map({NT}))).size")
+            paid_terms = pg.evaluate("AIW.lessons.filter(l=>l.access!=='free').flatMap(l=>l.glossary.map(g=>g.term))")
+            gl_txt = pg.inner_text("#gl")
+            check(f"{lang}/{tag} glossary nav link + free terms only", pg.locator("nav a[href='#/glossary'].on").count() == 1 and free_n >= 3
+                  and pg.locator("#gl dt").count() == free_n and str(free_n) in pg.inner_text("#glCount")
+                  and not any(t in gl_txt.split("\n") for t in paid_terms if t not in pg.evaluate("AIW.lessons.filter(l=>l.access==='free').flatMap(l=>l.glossary.map(g=>g.term))")))
+            check(f"{lang}/{tag} glossary locked notice names paid days", pg.locator("#glLocked").count() == 1 and "Day 3" in pg.inner_text("#glLocked")
+                  and pg.locator("#gl a[href='#/lesson/3']").count() == 0 and pg.locator("#gl a[href='#/lesson/1']").count() >= 1)
+            first_term = pg.evaluate("AIW.lessons.find(l=>l.day===1).glossary[0].term")
+            check(f"{lang}/{tag} glossary in course order", pg.inner_text("#gl dt >> nth=0") == first_term)
+            hq = "ﾊﾙｼﾈｰｼｮﾝ" if lang == "ja" else "ＨＡＬＬＵＣＩＮＡＴＩＯＮ"  # 半角カナ／全角英大文字でも一致
+            pg.fill("input[data-f=q]", hq); pg.wait_for_timeout(150)
+            check(f"{lang}/{tag} glossary search NFKC + keeps focus", pg.locator("#gl dt").count() == 1 and pg.inner_text("#glCount").startswith("1")
+                  and pg.evaluate("document.activeElement.dataset.f") == "q" and pg.evaluate("location.hash").startswith("#/glossary?q=")
+                  and pg.locator("#glClear").count() == 1)
+            pg.fill("input[data-f=q]", hq + " zzqqxx"); pg.wait_for_timeout(150)
+            check(f"{lang}/{tag} glossary no result hint", pg.locator("#gl").count() == 0 and pg.locator("#glNone .muted").count() == 1)
+            pg.click("#glClear"); pg.wait_for_function("location.hash === '#/glossary' && document.querySelector('#gl')")
+            check(f"{lang}/{tag} glossary clear restores all", pg.locator("#gl dt").count() == free_n and pg.input_value("input[data-f=q]") == "")
+            pg.click("#gl a[href='#/lesson/1'] >> nth=0"); pg.wait_for_selector("#glAll")
+            check(f"{lang}/{tag} glossary term opens lesson, lesson links back", pg.evaluate("location.hash") == "#/lesson/1" and pg.get_attribute("#glAll", "href") == "#/glossary")
+            pg.evaluate("localStorage.setItem('aiw:unlock', 'true')"); pg.goto(base + "#/glossary"); pg.reload(); pg.wait_for_selector("#gl")
+            all_n = pg.evaluate(f"new Set(AIW.lessons.flatMap(l=>l.glossary.map({NT}))).size")
+            raw_n = pg.evaluate("AIW.lessons.flatMap(l=>l.glossary).length")
+            dup = pg.evaluate(f"(()=>{{const c={{}};AIW.lessons.forEach(l=>new Set(l.glossary.map({NT})).forEach(k=>(c[k]=(c[k]||[]).concat(l.day))));const k=Object.keys(c).find(k=>c[k].length>1);return k?[k,c[k]]:null}})()")
+            check(f"{lang}/{tag} glossary unlocked: all lessons, duplicates merged", pg.locator("#gl dt").count() == all_n and all_n < raw_n and pg.locator("#glLocked").count() == 0)
+            if dup:
+                pg.fill("input[data-f=q]", dup[0]); pg.wait_for_timeout(150)
+                check(f"{lang}/{tag} glossary merged term links every day", pg.locator("#gl dt").count() >= 1
+                      and all(pg.locator(f"#gl a[href='#/lesson/{d}']").count() >= 1 for d in dup[1]))
+            check(f"{lang}/{tag} glossary no overflow", pg.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
+            pg.evaluate("localStorage.removeItem('aiw:unlock')")
             pg.evaluate("([p, c]) => { for (const [k, v] of [['aiw:progress', p], ['aiw:checks', c]]) v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); }", saved_ls)
             pg.goto(base + "#/samples"); pg.wait_for_timeout(100)
             check(f"{lang}/{tag} sample files listed", pg.locator("main a[download]").count() >= 8)
@@ -278,6 +313,9 @@ with sync_playwright() as p:
         pg.goto(pg.url.split("#")[0] + f"#/lesson/{paid_text[lang][0]}"); pg.wait_for_timeout(150)
         check(f"site {lang} paid lesson locked even if unlocked flag", pg.locator(".notice").count() >= 1 and pg.locator("#quiz").count() == 0)
         check(f"site {lang} stub lesson keeps prev/next nav", pg.locator("#lnav").count() == 1 and pg.get_attribute("#lnPrev", "href") == f"#/lesson/{paid_text[lang][0] - 1}")
+        pg.goto(pg.url.split("#")[0] + "#/glossary"); pg.wait_for_selector("#glCount")  # T-028 公開用ビルド：解除フラグがあっても有料Dayの用語は出ない
+        check(f"site {lang} glossary free terms only", pg.locator("#glLocked").count() == 1 and pg.locator("#gl dt").count() >= 3
+              and pg.evaluate("[...document.querySelectorAll('#gl a')].every(a=>AIW.lessons.find(l=>'#/lesson/'+l.day===a.getAttribute('href')).access==='free')"))
         pg.goto(pg.url.split("#")[0] + "#/lesson/1"); pg.wait_for_selector("#quiz")
         check(f"site {lang} free lesson + video works", pg.locator("video source").count() >= 1)
         pg.evaluate("localStorage.removeItem('aiw:unlock')")

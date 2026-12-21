@@ -59,3 +59,5 @@ ul.ck{list-style:none;padding-left:0}ul.ck li{margin:.35em 0}ul.ck input{width:1
 .lnav .lnc{grid-column:1/-1;text-align:center}
 .lnav #lnSoon{text-align:right;margin:0}
 @media(max-width:600px){.lnav{grid-template-columns:1fr}.lnav #lnNext,.lnav #lnSoon{text-align:left}}
+/* T-028 用語集 */
+dl.glx dt{font-size:1.02rem;border-top:1px solid var(--line);padding-top:.5rem;overflow-wrap:anywhere}dl.glx dt:first-child{border-top:0}dl.glx dd{overflow-wrap:anywhere}dl.glx dd a{margin-inline-end:.4rem}

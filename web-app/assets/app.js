@@ -36,7 +36,9 @@
       ck_count: "{n} / {N} 項目を確認済み", ck_all: "すべて確認できました。問題がなければ下の「完了にする」で記録しましょう。", ck_note: "チェックはこの端末に保存され、あとで続きから確認できます。教材が改訂されるとチェックは外れます。", ck_reset: "チェックを外す", md_ck: "チェックのある日",
       ln_label: "教材の移動", ln_prev: "前の教材", ln_next: "次の教材", ln_soon: "Day {d} は準備中です。", ln_last: "28日講座の最終日です。", ln_course: "28日講座の一覧へ", ln_paid: "有料",
       cr_summary: "完了 {n} / {N} 日（公開中 {m} 日）", cr_soon: "準備中", cr_next: "次はここ", cr_ck: "チェック {n}/{N}", cr_week: "{n} / {N} 日完了",
-      ps_count: "{n} 件 / 全 {N} 件", ps_clear: "条件をクリア", pf_example: "入力例をすべて入れる", pf_clear: "入力をクリア", pf_missing: "次の必須項目が未入力です：{f}", pf_draft: "入力中の内容は、このタブを閉じるまで一時保存されます（他の画面に移っても消えません）。社名・個人名・顧客情報は入力しないでください。", pf_restored: "前回の入力内容を戻しました。", pf_cleared: "入力をクリアしました。", ps_hint: "言葉を短くする・言い換える（例：「照合」「メール」）か、条件をクリアしてお試しください。スペースで区切ると、すべての言葉を含むプロンプトを探します。"
+      ps_count: "{n} 件 / 全 {N} 件", ps_clear: "条件をクリア", pf_example: "入力例をすべて入れる", pf_clear: "入力をクリア", pf_missing: "次の必須項目が未入力です：{f}", pf_draft: "入力中の内容は、このタブを閉じるまで一時保存されます（他の画面に移っても消えません）。社名・個人名・顧客情報は入力しないでください。", pf_restored: "前回の入力内容を戻しました。", pf_cleared: "入力をクリアしました。", gl_nav: "用語集", gl_intro: "教材に出てくる専門用語を、教材の順にまとめています。「出てくる教材」の Day を押すと、その教材を開けます。", gl_search: "用語を検索（例：仕訳、ハルシネーション）",
+      gl_count: "{n} 語 / 全 {N} 語", gl_from: "出てくる教材", gl_none: "該当する用語がありません。", gl_hint: "言葉を短くするか、ひらがな・カタカナを変えてお試しください。スペースで区切ると、すべての言葉を含む用語を探します。",
+      gl_locked: "有料の教材（{d}）の用語は、購入後にここへ追加されます（現在は販売開始前のため購入できません）。", gl_all: "用語集をすべて見る", ps_hint: "言葉を短くする・言い換える（例：「照合」「メール」）か、条件をクリアしてお試しください。スペースで区切ると、すべての言葉を含むプロンプトを探します。"
     },
     en: {
       brand: "AI WORKS", tagline: "No AI expertise needed. Copy, paste, get the work done.", home: "Home", prompts: "Prompts", course: "28-day course",
@@ -67,7 +69,9 @@
       ck_count: "{n} / {N} items checked", ck_all: "All items checked. If everything looks right, record it with \"Mark as done\" below.", ck_note: "Your ticks are saved on this device so you can continue later. They are cleared when the lesson is revised.", ck_reset: "Clear ticks", md_ck: "Days with ticks",
       ln_label: "Lesson navigation", ln_prev: "Previous lesson", ln_next: "Next lesson", ln_soon: "Day {d} is coming soon.", ln_last: "This is the last day of the 28-day course.", ln_course: "All 28 days", ln_paid: "Paid",
       cr_summary: "Finished {n} / {N} days ({m} days available)", cr_soon: "Coming soon", cr_next: "Start here", cr_ck: "Checklist {n}/{N}", cr_week: "{n} / {N} days done",
-      ps_count: "{n} of {N} prompts", ps_clear: "Clear filters", pf_example: "Fill in all examples", pf_clear: "Clear form", pf_missing: "Please fill in these required fields: {f}", pf_draft: "What you type is kept temporarily until you close this tab (it stays if you visit other pages). Do not enter company names, personal names or client details.", pf_restored: "Your previous entries have been restored.", pf_cleared: "Form cleared.", ps_hint: "Try a shorter or different word (e.g. \"reconcile\", \"email\"), or clear the filters. Words separated by spaces must all appear in the prompt."
+      ps_count: "{n} of {N} prompts", ps_clear: "Clear filters", pf_example: "Fill in all examples", pf_clear: "Clear form", pf_missing: "Please fill in these required fields: {f}", pf_draft: "What you type is kept temporarily until you close this tab (it stays if you visit other pages). Do not enter company names, personal names or client details.", pf_restored: "Your previous entries have been restored.", pf_cleared: "Form cleared.", gl_nav: "Glossary", gl_intro: "Key terms from the lessons, in course order. Tap a Day under \"Appears in\" to open that lesson.", gl_search: "Search terms (e.g. journal entry, hallucination)",
+      gl_count: "{n} of {N} terms", gl_from: "Appears in", gl_none: "No terms found.", gl_hint: "Try a shorter or different word. Words separated by spaces must all appear in the term or its explanation.",
+      gl_locked: "Terms from paid lessons ({d}) will be added here after purchase (not on sale yet).", gl_all: "See the full glossary", ps_hint: "Try a shorter or different word (e.g. \"reconcile\", \"email\"), or clear the filters. Words separated by spaces must all appear in the prompt."
     }
   };
   const T = UI[LANG] || UI.en;
@@ -118,13 +122,15 @@
   const checks = () => store.get("checks", {});
   function ckOf(l) { const e = checks()[l.day]; return e && e.v === l.version && Array.isArray(e.c) ? e.c.filter((i) => Number.isInteger(i) && i >= 0 && i < l.checklist.length) : []; }
   function ckSave(l, c) { const all = checks(); if (c.length) all[l.day] = { v: l.version, c: [...new Set(c)].sort((a, b) => a - b) }; else delete all[l.day]; store.set("checks", all); }
+  // 本文を表示できる教材か（無料、または解除済みの有料。_stub＝公開用ビルドで本文を除いた有料Dayは常に不可）
+  const lessonOpen = (l) => (l.access === "free" || store.get("unlock", false)) && !l._stub;
   const fill = (tpl, vals, keepEmpty) => tpl.replace(/\{\{(\w+)\}\}/g, (_, k) => (vals[k] != null && vals[k] !== "" ? vals[k] : keepEmpty ? (LANG === "ja" ? "【ここに入力】" : "[PASTE HERE]") : ""));
   const level1 = (p) => fill(p.template, {}, true);
 
   // ---- 画面 ----
   function nav() {
     const r = location.hash || "#/";
-    const items = [["#/", T.home], ["#/prompts", T.prompts], ["#/course", T.course], ["#/samples", T.samples], ["#/favorites", T.favorites], ["#/feedback", T.feedback], ["#/mydata", T.mydata]];
+    const items = [["#/", T.home], ["#/prompts", T.prompts], ["#/course", T.course], ["#/glossary", T.gl_nav], ["#/samples", T.samples], ["#/favorites", T.favorites], ["#/feedback", T.feedback], ["#/mydata", T.mydata]];
     const langs = D.langs.map((l) => `<a href="../${l.code}/${location.hash}" hreflang="${l.code}" ${l.code === LANG ? 'aria-current="true"' : ""}>${esc(l.name)}</a>`).join(" ");
     return `<header><a class="logo" href="#/">${T.brand}</a><nav>${items.map(([h, t]) => `<a href="${h}" ${r.startsWith(h) && (h !== "#/" || r === "#/") ? 'class="on"' : ""}>${t}</a>`).join("")}</nav><div class="langs" aria-label="${T.lang_label}">${langs}</div></header>`;
   }
@@ -288,7 +294,7 @@
     const l = D.lessons.find((x) => x.day === +day);
     if (!l) return "<p>Not found</p>";
     track("view_lesson", { day: l.day });
-    const unlocked = (l.access === "free" || store.get("unlock", false)) && !l._stub; // _stub: 公開用ビルドで本文を除いた有料Day
+    const unlocked = lessonOpen(l);
     const st = D.common_steps;
     const head = `<div class="row"><span class="tag ${l.access === "free" ? "free" : "paid"}">${l.access === "free" ? T.free : T.paid}</span><span class="tag">${l.minutes}${T.min}</span><span class="muted">${T.version} ${esc(l.version)}</span></div>
       <h1>${T.day} ${l.day}｜${esc(l.title)}</h1><p>${esc(l.problem)}</p>
@@ -298,7 +304,7 @@
     const mp = D.prompts.find((p) => p.id === l.main_prompt);
     const done = !!prog()[l.day];
     return head + videoTag(l.videos.explainer, "explainer") +
-      `<h2>${T.glossary}</h2><dl class="gl">${l.glossary.map((g) => `<dt>${esc(g.term)}</dt><dd>${esc(g.plain)}</dd>`).join("")}</dl>
+      `<h2>${T.glossary}</h2><dl class="gl">${l.glossary.map((g) => `<dt>${esc(g.term)}</dt><dd>${esc(g.plain)}</dd>`).join("")}</dl><p><a href="#/glossary" id="glAll">${T.gl_all} →</a></p>
       <h2>${T.keypoints}</h2><ul>${l.key_points.map((k) => `<li>${esc(k)}</li>`).join("")}</ul>
       <h2>${T.steps}</h2><ol class="steps">${[...st.open_ai, ...l.steps, ...st.paste_and_send].map((s) => `<li><b>${esc(s.action)}</b><br><span>${esc(s.detail)}</span></li>`).join("")}</ol>
       <p class="muted">${esc(st.ui_note)}</p><p class="notice">${T.privacy}: ${esc(st.privacy)}</p>
@@ -339,6 +345,35 @@
       l.quiz.forEach((q, i) => { const v = (document.querySelector(`input[name=q${i}]:checked`) || {}).value; const ok = +v === q.answer; score += ok; $("#r" + i).textContent = (ok ? "✓ " + T.correct : "✗ " + T.wrong) + "：" + q.explain; $("#r" + i).className = "res " + (ok ? "ok" : "ng"); });
       track("quiz", { day: l.day, score, total: l.quiz.length });
     };
+  }
+  // T-028 用語集（#/glossary）：表示できる教材の「用語の説明」を教材の順に集約。同じ用語（NFKC・大小文字のゆれを同一視）は1つにまとめ、
+  // 説明が同じなら出てくるDayを並べ、違えば説明ごとに表示。検索は全角/半角・大小文字を同一視しスペース区切りはAND。有料で未解除の教材の用語は出さない（端末内のみ・通信なし）
+  function glossaryEntries() {
+    const m = new Map();
+    [...D.lessons].sort((a, b) => a.day - b.day).filter(lessonOpen).forEach((l) => (l.glossary || []).forEach((g) => {
+      const k = norm(g.term); if (!k) return;
+      let e = m.get(k); if (!e) m.set(k, (e = { term: g.term, defs: [] }));
+      let d = e.defs.find((x) => norm(x.plain) === norm(g.plain)); if (!d) e.defs.push((d = { plain: g.plain, days: [] }));
+      if (!d.days.includes(l.day)) d.days.push(l.day);
+    }));
+    return [...m.values()];
+  }
+  const dayRanges = (ds) => { // [3,4,5,7] → "Day 3〜5, Day 7"
+    const out = []; let a = null, b = null;
+    const push = () => { if (a != null) out.push(a === b ? `${T.day} ${a}` : `${T.day} ${a}${LANG === "ja" ? "〜" : "–"}${b}`); };
+    ds.forEach((d) => { if (b != null && d === b + 1) b = d; else { push(); a = b = d; } }); push();
+    return out.join(LANG === "ja" ? "・" : ", ");
+  };
+  function glossaryView(q) {
+    const all = glossaryEntries(), words = norm(q.get("q")).split(/\s+/).filter(Boolean);
+    const list = all.filter((e) => !words.length || ((h) => words.every((w) => h.includes(w)))(norm(e.term + " " + e.defs.map((d) => d.plain).join(" "))));
+    const locked = D.lessons.filter((l) => !lessonOpen(l)).map((l) => l.day).sort((a, b) => a - b);
+    const item = (e) => `<dt>${esc(e.term)}</dt>` + e.defs.map((d) => `<dd>${esc(d.plain)}<br><span class="muted">${T.gl_from}: ${d.days.map((n) => `<a href="#/lesson/${n}">${T.day} ${n}</a>`).join(" ")}</span></dd>`).join("");
+    return `<h1>${T.gl_nav}</h1><p class="muted">${T.gl_intro}</p>
+      <div class="filters"><input type="search" data-f="q" placeholder="${T.gl_search}" aria-label="${T.gl_search}" value="${esc(q.get("q") || "")}"></div>
+      <p class="muted" id="glCount" aria-live="polite">${T.gl_count.replace("{n}", list.length).replace("{N}", all.length)}${words.length ? ` <a href="#/glossary" id="glClear">${T.ps_clear}</a>` : ""}</p>
+      ${list.length ? `<dl class="gl glx" id="gl">${list.map(item).join("")}</dl>` : `<div id="glNone"><p>${T.gl_none}</p><p class="muted">${T.gl_hint}</p></div>`}
+      ${locked.length ? `<p class="notice" id="glLocked">${T.gl_locked.replace("{d}", dayRanges(locked))}</p>` : ""}`;
   }
   function samplesView() {
     return `<h1>${T.samples}</h1><p class="muted">${T.demo_note}</p><ul>${D.sample_files.map((f) => `<li><a href="${D.sample_base}${f}" download>${esc(f)}</a></li>`).join("")}</ul>`;
@@ -464,6 +499,7 @@
     else if (parts[0] === "prompts") html = promptsView(q);
     else if (parts[0] === "p") html = promptView(parts[1]);
     else if (parts[0] === "course") html = courseView();
+    else if (parts[0] === "glossary") html = glossaryView(q);
     else if (parts[0] === "lesson") html = lessonView(parts[1]);
     else if (parts[0] === "samples") html = samplesView();
     else if (parts[0] === "favorites") html = favView();
@@ -474,10 +510,10 @@
     track("page", { path: path || "/" });
     if (parts[0] === "p") bindPrompt(parts[1]);
     if (parts[0] === "lesson") bindLesson(parts[1]);
-    if (parts[0] === "prompts") document.querySelectorAll("[data-f]").forEach((el) => (el.onchange = el.oninput = () => {
+    if (parts[0] === "prompts" || parts[0] === "glossary") document.querySelectorAll("[data-f]").forEach((el) => (el.onchange = el.oninput = () => {
       const nq = new URLSearchParams();
       document.querySelectorAll("[data-f]").forEach((x) => x.value && nq.set(x.dataset.f, x.value));
-      history.replaceState(null, "", "#/prompts?" + nq.toString());
+      history.replaceState(null, "", `#/${parts[0]}` + (nq.toString() ? "?" + nq.toString() : ""));
       const pos = el.selectionStart;
       route();
       const ne = document.querySelector(`[data-f="${el.dataset.f}"]`);
