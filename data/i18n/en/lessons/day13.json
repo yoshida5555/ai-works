@@ -1,0 +1,125 @@
+{
+  "id": "ACC28-D13",
+  "title": "Meeting minutes and action items (turn meeting notes into a list with owners and deadlines)",
+  "problem": "Meeting notes stay as rough scribbles, and later nobody is sure who does what by when.",
+  "before": "You reread the notes, write up the minutes and pick out each action by hand. You notice a missed one at the next meeting.",
+  "after": "Paste the notes and get decisions, actions and open items separated. You only check them against the notes and settle vague deadlines.",
+  "deliverable": "An action list with owners and deadlines (4 items, checked against the notes, with vague deadlines flagged)",
+  "tools": [
+    "Any one of ChatGPT, Claude or Gemini",
+    "A calendar (to check the weekday of each deadline)"
+  ],
+  "plan": "Can be completed on a free plan.",
+  "glossary": [
+    {
+      "term": "Action item",
+      "plain": "A task agreed in a meeting. It can only start once it has an action, an owner and a deadline."
+    },
+    {
+      "term": "Decision",
+      "plain": "Something the meeting agreed to do. A proposal alone is not a decision."
+    },
+    {
+      "term": "Open item",
+      "plain": "Something discussed but not yet decided. It is settled at the next meeting."
+    }
+  ],
+  "key_points": [
+    "If the notes give no owner or deadline, leave \"not set\" and do not let the AI guess",
+    "Have the AI quote the notes for every action, and compare the two",
+    "Ask the owner about vague deadlines such as \"this month\", and enter the date yourself"
+  ],
+  "steps": [
+    {
+      "action": "Paste the meeting notes into ACC-009 and send",
+      "detail": "Open meeting_notes_2026-11-04.txt and paste all of it into \"Meeting notes\". Build the prompt and send it to the AI."
+    },
+    {
+      "action": "Count the actions",
+      "detail": "Read the notes from the top and mark each action. There are 4: Tanaka, Suzuki, Sato and everyone. Check that the AI's table also has 4."
+    },
+    {
+      "action": "Check owners and deadlines against the notes",
+      "detail": "Check that each quote under \"Source\" really is in the notes, and that the owner and deadline match, row by row."
+    },
+    {
+      "action": "Check that decisions and open items are separated",
+      "detail": "Setting the expense claim cutoff to the 25th is still a proposal. It belongs under open items."
+    },
+    {
+      "action": "Flag deadlines to confirm and ask the owners",
+      "detail": "\"Within this month\" and \"next week's managers' meeting\" have no date, and 11/14 is a Saturday. Mark these 3 \"to confirm\", ask each owner for a date and update the list."
+    }
+  ],
+  "checklist": [
+    "There are 4 actions, the same number as in the notes",
+    "Owners and deadlines match the notes, with nothing guessed",
+    "The proposal for the 25th is under open items",
+    "11/14, this month and next week's meeting are marked \"to confirm\"",
+    "The next meeting is 11/18 (Wed) 10:00"
+  ],
+  "mistakes": [
+    {
+      "problem": "\"Within this month\" was changed to \"11/30\"",
+      "fix": "Send: \"Write deadlines exactly as they appear in the notes. Do not convert them to dates.\" Enter a date yourself after checking with the owner."
+    },
+    {
+      "problem": "The proposal to set the cutoff to the 25th was listed as a decision",
+      "fix": "Send: \"Anything described as a 'proposal' or something to 'think about' is not a decision. Put it under open items.\""
+    },
+    {
+      "problem": "\"Everyone to think about it\" is missing from the actions",
+      "fix": "Send: \"Include actions whose owner is 'everyone'. Go through the notes line by line from the top and check for anything missing.\""
+    },
+    {
+      "problem": "Tasks or owners that are not in the notes were added",
+      "fix": "Send: \"Delete any row that you cannot support with a quote from the notes.\" Check yourself that each quote is in the notes."
+    }
+  ],
+  "advanced_prompts": [
+    {
+      "title": "Draft an email sharing the list with attendees",
+      "prompt": "Based on the action list above, draft an email to all attendees. State the purpose in the first sentence, list the actions with one line per owner, and end with the date and time of the next meeting. Where a deadline is not a date, add \"(please reply with a date)\" and do not guess one."
+    },
+    {
+      "title": "Draft the agenda for the next meeting",
+      "prompt": "Based on the action list and open items above, draft an agenda for the next meeting. Use a table with these columns: No | Topic | Type (action update or decision) | Speaker | What to confirm in the meeting. Do not add topics that are not in the notes, and write \"not set\" where the speaker is unknown."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "The notes give no deadline for an action. What goes in the table?",
+      "choices": [
+        "Let the AI pick a reasonable date",
+        "Write \"not set\" and check with the owner",
+        "Leave the action out of the list"
+      ],
+      "answer": 1,
+      "explain": "A guessed date becomes a deadline that nobody agreed to. Leave \"not set\", check with the owner, and then enter the date yourself."
+    },
+    {
+      "q": "Where does \"Proposal to set the expense claim cutoff to the 25th. Everyone to think about it\" go?",
+      "choices": [
+        "Setting the cutoff is a decision",
+        "Whether to set the cutoff is an open item, and thinking about it is an action",
+        "Nowhere, because it is only a proposal"
+      ],
+      "answer": 1,
+      "explain": "The cutoff is not agreed yet, so it is an open item. Thinking about it before the next meeting is an action. One topic can appear in two places."
+    },
+    {
+      "q": "How do you find actions missing from the AI's list?",
+      "choices": [
+        "Just ask the AI \"Is anything missing?\"",
+        "Read the notes from the top and compare the number of actions and the quotes with the table",
+        "If the table looks tidy, it is fine"
+      ],
+      "answer": 1,
+      "explain": "Even a tidy table can be missing an item. Counting the actions yourself and finding each quote in the notes is the reliable way."
+    }
+  ],
+  "expert_review": {
+    "reason": "It only sorts what is written in the meeting notes into decisions, actions and open items, and involves no accounting, tax or audit judgement. Lesson quality is checked by the regular quality checks."
+  },
+  "_source_hash": "2bf5440168d59253"
+}

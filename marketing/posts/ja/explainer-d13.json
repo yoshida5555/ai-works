@@ -1,0 +1,21 @@
+{
+ "id": "explainer-d13",
+ "lang": "ja",
+ "title": "Day 13｜議事録・アクションアイテム作成（会議メモから担当・期限つきの宿題一覧を作る）",
+ "caption": "メモを貼り付けると、決定事項・宿題・未決事項に分かれて返る。人は原文と照らし、あいまいな期限を決めるだけになる。",
+ "hashtags": [],
+ "cta": "",
+ "target": "",
+ "purpose": "教材内の解説動画",
+ "hypothesis": "",
+ "credit": "音声合成: Open JTalk / HTS Voice \"Mei\" (CC BY 3.0, 名古屋工業大学)",
+ "video": "video-factory/renders/ja/explainer-d13.mp4",
+ "thumbnail": "video-factory/renders/ja/explainer-d13.jpg",
+ "publish_status": "not_published (requires owner approval: APPROVALS.json A-004)",
+ "platforms": [
+  "Instagram",
+  "TikTok",
+  "YouTube Shorts",
+  "X"
+ ]
+}

@@ -620,3 +620,53 @@ class TestDay12(unittest.TestCase):
                 self.assertEqual(wd, WD[lang][real], f"{lang} 11/{day}")
             # 期限はいずれも事実の日付より後
             self.assertTrue(all(datetime.date(2026, 11, int(x)) > datetime.date(2026, 10, 31) for x, _ in dates))
+
+
+class TestDay13(unittest.TestCase):
+    """Day 13 教材（議事録）の件数・担当・期限・曜日を、会議メモと ACC-009 の出力例に照合する。"""
+    def test_lesson_day13(self):
+        import datetime
+        KEY = {
+            "ja": {"rows": [("田中", "11/14"), ("鈴木", "今月中"), ("佐藤", "来週の部長会"), ("各自", "次回")],
+                   "steps": ["田中さん", "鈴木さん", "佐藤部長", "各自", "4件", "今月中", "来週の部長会", "11/14は土曜日", "25日", "未決事項"],
+                   "chk": ["4件", "25日", "11/14", "今月中", "来週の部長会", "11/18（水）10時"],
+                   "proposal": "経費精算の締め日を毎月25日に統一", "heads": ("1. 決定事項", "3. 未決事項", "4. 次回")},
+            "en": {"rows": [("Tanaka", "11/14"), ("Suzuki", "Within this month"), ("Sato", "next week's managers' meeting"), ("Everyone", "next meeting")],
+                   "steps": ["Tanaka", "Suzuki", "Sato", "everyone", "There are 4", "Within this month", "next week's managers' meeting", "11/14 is a Saturday", "the 25th", "open items"],
+                   "chk": ["4 actions", "the 25th", "11/14", "this month", "next week's meeting", "11/18 (Wed) 10:00"],
+                   "proposal": "the expense claim cutoff to the 25th", "heads": ("1. Decisions", "3. Open items", "4. Next meeting")},
+        }
+        for lang in LANGS:
+            k = KEY[lang]
+            b = C.bundle(lang)
+            l = next(x for x in b["lessons"] if x["day"] == 13)
+            self.assertEqual(l["main_prompt"], "ACC-009")
+            self.assertFalse(l["expert_review"]["required"])
+            self.assertIn("meeting_notes_2026-11-04.txt", l["sample_data"])
+            memo = (ROOT / "sample-data" / lang / "meeting_notes_2026-11-04.txt").read_text(encoding="utf-8")
+            out = {p["id"]: p for p in b["prompts"]}["ACC-009"]["output_example"]
+            # 出力例の宿題は4件で、担当・期限が会議メモの同じ行に書かれている
+            rows = [[c.strip() for c in r.strip("|").split("|")] for r in out.splitlines() if re.match(r"\| \d", r)]
+            self.assertEqual(len(rows), len(k["rows"]))
+            for row, (owner, due) in zip(rows, k["rows"]):
+                self.assertIn(owner, row[2])
+                self.assertIn(due.lower(), row[3].lower())
+                self.assertTrue(any(owner in m and due.lower() in m.lower() for m in memo.splitlines()), f"{lang} {owner}/{due}")
+                # 引用（「…」や ... で省略した前後）は会議メモの原文にある
+                for part in re.split(r"…|\.\.\.", row[4].strip("「」\"")):
+                    self.assertIn(part.strip(), memo)
+            # 締め日の統一案は未決事項にあり、決定事項にはない
+            h1, h3, h4 = k["heads"]
+            self.assertIn(k["proposal"], memo)
+            self.assertIn("25", out[out.index(h3):out.index(h4)])
+            self.assertNotIn("25", out[out.index(h1):out.index("| No")])
+            steps = json.dumps(l["steps"], ensure_ascii=False).replace('\\"', '"')
+            chk = json.dumps(l["checklist"], ensure_ascii=False).replace('\\"', '"')
+            for v in k["steps"]:
+                self.assertIn(v, steps, lang)
+            for v in k["chk"]:
+                self.assertIn(v, chk, lang)
+            # 教材で触れる曜日が実際のカレンダーどおり（11/14＝土、11/18＝水）
+            self.assertEqual(datetime.date(2026, 11, 14).weekday(), 5)
+            self.assertEqual(datetime.date(2026, 11, 18).weekday(), 2)
+            self.assertIn("11/18", memo)

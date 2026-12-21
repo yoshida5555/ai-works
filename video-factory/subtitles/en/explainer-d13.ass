@@ -1,0 +1,78 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,DejaVu Sans,48,&H00FFFFFF,&H00FFFFFF,&H00000000,&HB0202A3A,1,0,0,0,100,100,0,0,3,12,0,2,70,70,50,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.45,Default,,0,0,0,,Day 13.
+Dialogue: 0,0:00:00.45,0:00:04.90,Default,,0,0,0,,Meeting minutes and action items\N(turn meeting notes into a list with
+Dialogue: 0,0:00:04.90,0:00:08.77,Default,,0,0,0,,owners and deadlines). The goal\Nof this lesson is to finish:
+Dialogue: 0,0:00:08.77,0:00:11.99,Default,,0,0,0,,An action list with owners\Nand deadlines (4 items,
+Dialogue: 0,0:00:11.99,0:00:15.67,Default,,0,0,0,,checked against the notes,\Nwith vague deadlines flagged).
+Dialogue: 0,0:00:15.67,0:00:17.34,Default,,0,0,0,,It takes about 10 minutes.
+Dialogue: 0,0:00:17.69,0:00:21.48,Default,,0,0,0,,Does this sound familiar? Meeting\Nnotes stay as rough scribbles,
+Dialogue: 0,0:00:21.48,0:00:24.73,Default,,0,0,0,,and later nobody is sure who\Ndoes what by when. Before:
+Dialogue: 0,0:00:24.73,0:00:25.98,Default,,0,0,0,,You reread the notes,
+Dialogue: 0,0:00:25.98,0:00:29.17,Default,,0,0,0,,write up the minutes and\Npick out each action by hand.
+Dialogue: 0,0:00:29.17,0:00:31.77,Default,,0,0,0,,You notice a missed one\Nat the next meeting.
+Dialogue: 0,0:00:32.12,0:00:35.43,Default,,0,0,0,,After this lesson: Paste\Nthe notes and get decisions,
+Dialogue: 0,0:00:35.43,0:00:37.48,Default,,0,0,0,,actions and open items separated.
+Dialogue: 0,0:00:37.48,0:00:41.53,Default,,0,0,0,,You only check them against the\Nnotes and settle vague deadlines.
+Dialogue: 0,0:00:41.88,0:00:46.15,Default,,0,0,0,,First, a few key terms. Action\Nitem: A task agreed in a meeting.
+Dialogue: 0,0:00:46.15,0:00:51.15,Default,,0,0,0,,It can only start once it has an action,\Nan owner and a deadline. Decision:
+Dialogue: 0,0:00:51.15,0:00:55.88,Default,,0,0,0,,Something the meeting agreed to do.\NA proposal alone is not a decision.
+Dialogue: 0,0:00:55.88,0:00:59.28,Default,,0,0,0,,Open item: Something\Ndiscussed but not yet decided.
+Dialogue: 0,0:00:59.28,0:01:01.55,Default,,0,0,0,,It is settled at the next meeting.
+Dialogue: 0,0:01:01.90,0:01:05.78,Default,,0,0,0,,Here are 3 key points. If the\Nnotes give no owner or deadline,
+Dialogue: 0,0:01:05.78,0:01:10.21,Default,,0,0,0,,leave "not set" and do not let the\NAI guess Have the AI quote the notes
+Dialogue: 0,0:01:10.21,0:01:11.27,Default,,0,0,0,,for every action,
+Dialogue: 0,0:01:11.27,0:01:15.59,Default,,0,0,0,,and compare the two Ask the owner\Nabout vague deadlines such as "this
+Dialogue: 0,0:01:15.59,0:01:17.77,Default,,0,0,0,,month", and enter the date yourself
+Dialogue: 0,0:01:18.12,0:01:21.38,Default,,0,0,0,,You'll use Any one of\NChatGPT, Claude or Gemini,
+Dialogue: 0,0:01:21.38,0:01:24.83,Default,,0,0,0,,A calendar (to check the\Nweekday of each deadline).
+Dialogue: 0,0:01:24.83,0:01:27.00,Default,,0,0,0,,Can be completed on a free plan.
+Dialogue: 0,0:01:27.35,0:01:32.93,Default,,0,0,0,,Now, step by step. Step 1. Paste the\Nmeeting notes into ACC-009 and send.
+Dialogue: 0,0:01:32.93,0:01:38.05,Default,,0,0,0,,Open meeting_notes_2026-11-04.txt\Nand paste all of it into "Meeting
+Dialogue: 0,0:01:38.05,0:01:43.70,Default,,0,0,0,,notes". Build the prompt and send it\Nto the AI. Step 2. Count the actions.
+Dialogue: 0,0:01:43.70,0:01:49.05,Default,,0,0,0,,Read the notes from the top and mark\Neach action. There are 4: Tanaka,
+Dialogue: 0,0:01:49.05,0:01:54.56,Default,,0,0,0,,Suzuki, Sato and everyone. Check that\Nthe AI's table also has 4. Step 3.
+Dialogue: 0,0:01:54.56,0:01:58.00,Default,,0,0,0,,Check owners and deadlines\Nagainst the notes.
+Dialogue: 0,0:01:58.00,0:02:02.58,Default,,0,0,0,,Check that each quote under\N"Source" really is in the notes,
+Dialogue: 0,0:02:02.58,0:02:06.40,Default,,0,0,0,,and that the owner and\Ndeadline match, row by row.
+Dialogue: 0,0:02:06.75,0:02:10.68,Default,,0,0,0,,Step 4. Check that decisions\Nand open items are separated.
+Dialogue: 0,0:02:10.68,0:02:15.09,Default,,0,0,0,,Setting the expense claim cutoff\Nto the 25th is still a proposal.
+Dialogue: 0,0:02:15.09,0:02:17.53,Default,,0,0,0,,It belongs under open items. Step 5.
+Dialogue: 0,0:02:17.53,0:02:20.57,Default,,0,0,0,,Flag deadlines to confirm\Nand ask the owners.
+Dialogue: 0,0:02:20.57,0:02:25.25,Default,,0,0,0,,"Within this month" and "next week's\Nmanagers' meeting" have no date,
+Dialogue: 0,0:02:25.25,0:02:28.70,Default,,0,0,0,,and 11/14 is a Saturday.\NMark these 3 "to confirm",
+Dialogue: 0,0:02:28.70,0:02:31.82,Default,,0,0,0,,ask each owner for a\Ndate and update the list.
+Dialogue: 0,0:02:32.17,0:02:35.62,Default,,0,0,0,,Here is the actual prompt\Nand an example of the output.
+Dialogue: 0,0:02:35.62,0:02:38.95,Default,,0,0,0,,Just copy the prompt, paste\Nit into the AI, and send.
+Dialogue: 0,0:02:39.30,0:02:43.58,Default,,0,0,0,,Never use the AI's answer as\Nis. Here are 5 things to check.
+Dialogue: 0,0:02:43.58,0:02:45.00,Default,,0,0,0,,There are 4 actions,
+Dialogue: 0,0:02:45.00,0:02:49.91,Default,,0,0,0,,the same number as in the notes\NOwners and deadlines match the notes,
+Dialogue: 0,0:02:49.91,0:02:55.11,Default,,0,0,0,,with nothing guessed The proposal for\Nthe 25th is under open items 11/14,
+Dialogue: 0,0:02:55.11,0:02:59.88,Default,,0,0,0,,this month and next week's meeting\Nare marked "to confirm" The next
+Dialogue: 0,0:02:59.88,0:03:01.87,Default,,0,0,0,,meeting is 11/18 (Wed) 10:00
+Dialogue: 0,0:03:02.22,0:03:04.45,Default,,0,0,0,,Common mistakes, and how to fix them.
+Dialogue: 0,0:03:04.45,0:03:08.24,Default,,0,0,0,,"Within this month" was changed\Nto "11/30". In that case: Send:
+Dialogue: 0,0:03:08.24,0:03:11.43,Default,,0,0,0,,"Write deadlines exactly as\Nthey appear in the notes.
+Dialogue: 0,0:03:11.43,0:03:15.76,Default,,0,0,0,,Do not convert them to dates." Enter\Na date yourself after checking with
+Dialogue: 0,0:03:15.76,0:03:16.36,Default,,0,0,0,,the owner.
+Dialogue: 0,0:03:16.36,0:03:20.45,Default,,0,0,0,,The proposal to set the cutoff to\Nthe 25th was listed as a decision.
+Dialogue: 0,0:03:20.45,0:03:21.59,Default,,0,0,0,,In that case: Send:
+Dialogue: 0,0:03:21.59,0:03:25.92,Default,,0,0,0,,"Anything described as a 'proposal'\Nor something to 'think about' is not
+Dialogue: 0,0:03:25.92,0:03:28.14,Default,,0,0,0,,a decision. Put it under open items."
+Dialogue: 0,0:03:28.49,0:03:33.62,Default,,0,0,0,,One last important point. Do not enter\Nreal customer names, personal names,
+Dialogue: 0,0:03:33.62,0:03:36.63,Default,,0,0,0,,bank account numbers\Nor unpublished results.
+Dialogue: 0,0:03:36.63,0:03:39.84,Default,,0,0,0,,Always practice with the\Nfictional sample data,
+Dialogue: 0,0:03:39.84,0:03:44.22,Default,,0,0,0,,and check your company's AI policy\Nbefore using AI on real work.
+Dialogue: 0,0:03:44.57,0:03:48.56,Default,,0,0,0,,The practice data and prompts are\Nin the web app and the lesson PDF.
+Dialogue: 0,0:03:48.56,0:03:50.56,Default,,0,0,0,,When you've finished today's work,
+Dialogue: 0,0:03:50.56,0:03:53.61,Default,,0,0,0,,mark the lesson as done in\Nyour progress. Great job.

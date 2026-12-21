@@ -1,0 +1,21 @@
+{
+ "id": "explainer-d13",
+ "lang": "en",
+ "title": "Day 13｜Meeting minutes and action items (turn meeting notes into a list with owners and deadlines)",
+ "caption": "Paste the notes and get decisions, actions and open items separated. You only check them against the notes and settle vague deadlines.",
+ "hashtags": [],
+ "cta": "",
+ "target": "",
+ "purpose": "Lesson explainer",
+ "hypothesis": "",
+ "credit": "Voice: Kokoro-82M (Apache-2.0)",
+ "video": "video-factory/renders/en/explainer-d13.mp4",
+ "thumbnail": "video-factory/renders/en/explainer-d13.jpg",
+ "publish_status": "not_published (requires owner approval: APPROVALS.json A-004)",
+ "platforms": [
+  "YouTube Shorts",
+  "Instagram",
+  "TikTok",
+  "LinkedIn"
+ ]
+}
