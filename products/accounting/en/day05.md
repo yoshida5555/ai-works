@@ -37,12 +37,13 @@ Can be completed on a free plan (you share only the column layout with the AI, n
 4. **Open the sample expense list** — Open expenses_2026-10_answer.csv from "Sample files" in the web app. Column A is the date, B the description, C the amount and D the account; data is in rows 2-21 (fictional data).
 5. **Open ACC-012 in the web app and fill in the form** — Enter the app you use, the column layout and the totals you need (total, Travel total, count, count of 100.00 or more). Do not enter the amounts themselves.
 6. **Click Build prompt -> Copy -> paste into the AI and send** — Same as the common steps.
+    - How to paste and send (common steps)
+        1. **Click the "Copy" button below to copy the prompt** — In the web app use the Copy button. In the PDF, select all text in the box and press Ctrl+C (Cmd+C on Mac).
+        2. **Click the AI's message box and paste** — Click the box at the bottom of the screen and press Ctrl+V (Cmd+V on Mac).
+        3. **Replace [PASTE HERE] with your data** — For practice, paste the contents of the sample file.
+        4. **Click the send button (the up arrow)** — Enter sometimes just adds a new line, so clicking the button is safest.
 7. **Paste the formulas into F2-F5** — Paste the formulas starting at F2. If you see an error, check "Common mistakes".
 8. **Check without formulas and save the test table** — Compare the formula results with the status-bar sum for C2:C21 and with the sum after filtering column D to "Travel". Save the results as a table.
-9. **Click the "Copy" button below to copy the prompt** — In the web app use the Copy button. In the PDF, select all text in the box and press Ctrl+C (Cmd+C on Mac).
-10. **Click the AI's message box and paste** — Click the box at the bottom of the screen and press Ctrl+V (Cmd+V on Mac).
-11. **Replace [PASTE HERE] with your data** — For practice, paste the contents of the sample file.
-12. **Click the send button (the up arrow)** — Enter sometimes just adds a new line, so clicking the button is safest.
 
 > AI services change their screens without notice. If a button has a different name or place, look for a button with the same meaning (checked 2026-12-08).
 > **Never enter**: Do not enter real customer names, personal names, bank account numbers or unpublished results. Always practice with the fictional sample data, and check your company's AI policy before using AI on real work.

@@ -34,14 +34,15 @@ Can be completed on a free plan.
 2. **Open the AI service you will use** — ChatGPT: chatgpt.com / Claude: claude.ai / Gemini: gemini.google.com. If you have no account, click "Sign up" or "Start for free" (the free plan is enough).
 3. **Start a new chat** — Click "New chat" (pencil or + icon) at the top left, so earlier conversations do not affect the answer.
 4. **Paste the meeting notes into ACC-009 and send** — Open meeting_notes_2026-11-04.txt and paste all of it into "Meeting notes". Build the prompt and send it to the AI.
+    - How to paste and send (common steps)
+        1. **Click the "Copy" button below to copy the prompt** — In the web app use the Copy button. In the PDF, select all text in the box and press Ctrl+C (Cmd+C on Mac).
+        2. **Click the AI's message box and paste** — Click the box at the bottom of the screen and press Ctrl+V (Cmd+V on Mac).
+        3. **Replace [PASTE HERE] with your data** — For practice, paste the contents of the sample file.
+        4. **Click the send button (the up arrow)** — Enter sometimes just adds a new line, so clicking the button is safest.
 5. **Count the actions** — Read the notes from the top and mark each action. There are 4: Tanaka, Suzuki, Sato and everyone. Check that the AI's table also has 4.
 6. **Check owners and deadlines against the notes** — Check that each quote under "Source" really is in the notes, and that the owner and deadline match, row by row.
 7. **Check that decisions and open items are separated** — Setting the expense claim cutoff to the 25th is still a proposal. It belongs under open items.
 8. **Flag deadlines to confirm and ask the owners** — "Within this month" and "next week's managers' meeting" have no date, and 11/14 is a Saturday. Mark these 3 "to confirm", ask each owner for a date and update the list.
-9. **Click the "Copy" button below to copy the prompt** — In the web app use the Copy button. In the PDF, select all text in the box and press Ctrl+C (Cmd+C on Mac).
-10. **Click the AI's message box and paste** — Click the box at the bottom of the screen and press Ctrl+V (Cmd+V on Mac).
-11. **Replace [PASTE HERE] with your data** — For practice, paste the contents of the sample file.
-12. **Click the send button (the up arrow)** — Enter sometimes just adds a new line, so clicking the button is safest.
 
 > AI services change their screens without notice. If a button has a different name or place, look for a button with the same meaning (checked 2026-12-08).
 > **Never enter**: Do not enter real customer names, personal names, bank account numbers or unpublished results. Always practice with the fictional sample data, and check your company's AI policy before using AI on real work.

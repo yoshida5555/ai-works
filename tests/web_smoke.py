@@ -103,6 +103,11 @@ with sync_playwright() as p:
             check(f"{lang}/{tag} favorite saved", "ACC-008" in pg.inner_text("main"))
             pg.goto(base + "#/lesson/1"); pg.wait_for_selector("#quiz")
             check(f"{lang}/{tag} lesson video present", pg.locator("video source").count() >= 1)
+            check(f"{lang}/{tag} paste-and-send steps nested in send step", pg.evaluate("""() => {
+                const l = AIW.lessons.find(x => x.day === 1), li = [...document.querySelectorAll('ol.steps > li')], n = AIW.common_steps.open_ai.length;
+                return li.length === n + l.steps.length && li.every((e, i) => !!e.querySelector('.sub') === !!(l.steps[i - n] || {}).send)
+                  && document.querySelectorAll('ol.steps .sub li').length === AIW.common_steps.paste_and_send.length; }""")
+                  and pg.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
             pg.check("input[name=q0][value='1']"); pg.click("#quiz button[type=submit]")
             check(f"{lang}/{tag} quiz feedback", "✓" in pg.inner_text("#r0"))
             # ---- T-018 検証チェックリストの保存（端末内・版が変われば外す） ----

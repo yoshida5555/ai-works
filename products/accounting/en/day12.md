@@ -34,14 +34,15 @@ Can be completed on a free plan.
 2. **Open the AI service you will use** — ChatGPT: chatgpt.com / Claude: claude.ai / Gemini: gemini.google.com. If you have no account, click "Sign up" or "Start for free" (the free plan is enough).
 3. **Start a new chat** — Click "New chat" (pencil or + icon) at the top left, so earlier conversations do not affect the answer.
 4. **Email 1: in ACC-008, click "Fill in all examples"** — This is the payment reminder example. The facts are "Payment for the invoice due October 31 (1,210.00) has not been received as of November 5" and the deadline is "Thursday, November 12". Build the prompt and send it to the AI.
+    - How to paste and send (common steps)
+        1. **Click the "Copy" button below to copy the prompt** — In the web app use the Copy button. In the PDF, select all text in the box and press Ctrl+C (Cmd+C on Mac).
+        2. **Click the AI's message box and paste** — Click the box at the bottom of the screen and press Ctrl+V (Cmd+V on Mac).
+        3. **Replace [PASTE HERE] with your data** — For practice, paste the contents of the sample file.
+        4. **Click the send button (the up arrow)** — Enter sometimes just adds a new line, so clicking the button is safest.
 5. **Email 2: invoice reissue request** — Look at invoice_kawasemi_2026-10.txt, change the type, and enter the facts "We have lost the original of invoice KS-2026-1031 (total 1,210.00, due November 30) and would like it reissued" and the deadline "Friday, November 20".
 6. **Email 3: internal request for documents** — For the line "2026-10-05 Client dinner, 4 people, 242.00" in the expense list, set the recipient to the sales team member, enter the facts "Please submit the original receipt and a note of the client names and number of attendees" and the deadline "Friday, November 6".
 7. **Check amounts, dates, weekdays and numbers** — Check that they match the facts you entered and that no new numbers were added.
 8. **Choose a draft, add names and signature, and save it** — Check your company's reminder rules, then send it yourself from your own email app.
-9. **Click the "Copy" button below to copy the prompt** — In the web app use the Copy button. In the PDF, select all text in the box and press Ctrl+C (Cmd+C on Mac).
-10. **Click the AI's message box and paste** — Click the box at the bottom of the screen and press Ctrl+V (Cmd+V on Mac).
-11. **Replace [PASTE HERE] with your data** — For practice, paste the contents of the sample file.
-12. **Click the send button (the up arrow)** — Enter sometimes just adds a new line, so clicking the button is safest.
 
 > AI services change their screens without notice. If a button has a different name or place, look for a button with the same meaning (checked 2026-12-08).
 > **Never enter**: Do not enter real customer names, personal names, bank account numbers or unpublished results. Always practice with the fictional sample data, and check your company's AI policy before using AI on real work.

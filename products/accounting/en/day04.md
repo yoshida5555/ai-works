@@ -37,12 +37,13 @@ Can be completed on a free plan (the sample contract is about 400 words).
 4. **Open the sample contract** — Open service_agreement_shirasagi.txt from "Sample files" in the web app and copy all of it (it is a fictional service agreement).
 5. **Open ACC-011 in the web app and fill in the form** — Your side: "Client (the party buying the service)". Especially want to know: "Deadline to stop auto-renewal". Paste the contract into the text box.
 6. **"Build prompt" -> "Copy" -> paste into the AI and send** — Same as the common steps.
+    - How to paste and send (common steps)
+        1. **Click the "Copy" button below to copy the prompt** — In the web app use the Copy button. In the PDF, select all text in the box and press Ctrl+C (Cmd+C on Mac).
+        2. **Click the AI's message box and paste** — Click the box at the bottom of the screen and press Ctrl+V (Cmd+V on Mac).
+        3. **Replace [PASTE HERE] with your data** — For practice, paste the contents of the sample file.
+        4. **Click the send button (the up arrow)** — Enter sometimes just adds a new line, so clicking the button is safest.
 7. **Check each row against the contract** — Search the contract (Ctrl+F) for each quote and confirm the amounts, dates and rates match. Recalculate the "(calculated)" rows yourself.
 8. **Put deadlines in your calendar and save the table** — Set a reminder two weeks before the deadline to stop renewal (December 31, 2026 in the sample) and save the table next to the contract.
-9. **Click the "Copy" button below to copy the prompt** — In the web app use the Copy button. In the PDF, select all text in the box and press Ctrl+C (Cmd+C on Mac).
-10. **Click the AI's message box and paste** — Click the box at the bottom of the screen and press Ctrl+V (Cmd+V on Mac).
-11. **Replace [PASTE HERE] with your data** — For practice, paste the contents of the sample file.
-12. **Click the send button (the up arrow)** — Enter sometimes just adds a new line, so clicking the button is safest.
 
 > AI services change their screens without notice. If a button has a different name or place, look for a button with the same meaning (checked 2026-12-08).
 > **Never enter**: Do not enter real customer names, personal names, bank account numbers or unpublished results. Always practice with the fictional sample data, and check your company's AI policy before using AI on real work.

@@ -36,12 +36,13 @@ Can be completed on a free plan (run the check in a new chat).
 4. **Open the sample monthly P&L** — In the web app, open monthly_pl_2026.csv from Sample files and copy the header and the September and October rows (fictional data).
 5. **Open ACC-010 in the web app and fill in both fields** — Put the three copied rows in Source data and the input example text as the AI answer to check.
 6. **Build the prompt, copy it and send it in a new chat** — Open a new chat so the earlier conversation does not influence the check.
+    - How to paste and send (common steps)
+        1. **Click the "Copy" button below to copy the prompt** — In the web app use the Copy button. In the PDF, select all text in the box and press Ctrl+C (Cmd+C on Mac).
+        2. **Click the AI's message box and paste** — Click the box at the bottom of the screen and press Ctrl+V (Cmd+V on Mac).
+        3. **Replace [PASTE HERE] with your data** — For practice, paste the contents of the sample file.
+        4. **Click the send button (the up arrow)** — Enter sometimes just adds a new line, so clicking the button is safest.
 7. **Recalculate the rows marked wrong yourself** — Work out the growth rate and the fall in operating profit, and check in the source whether payroll went up.
 8. **Write and save your own verification checklist** — Sum up what you checked today in five items or fewer and keep it where you see it before using AI text.
-9. **Click the "Copy" button below to copy the prompt** — In the web app use the Copy button. In the PDF, select all text in the box and press Ctrl+C (Cmd+C on Mac).
-10. **Click the AI's message box and paste** — Click the box at the bottom of the screen and press Ctrl+V (Cmd+V on Mac).
-11. **Replace [PASTE HERE] with your data** — For practice, paste the contents of the sample file.
-12. **Click the send button (the up arrow)** — Enter sometimes just adds a new line, so clicking the button is safest.
 
 > AI services change their screens without notice. If a button has a different name or place, look for a button with the same meaning (checked 2026-12-08).
 > **Never enter**: Do not enter real customer names, personal names, bank account numbers or unpublished results. Always practice with the fictional sample data, and check your company's AI policy before using AI on real work.

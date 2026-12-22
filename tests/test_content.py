@@ -670,3 +670,22 @@ class TestDay13(unittest.TestCase):
             self.assertEqual(datetime.date(2026, 11, 14).weekday(), 5)
             self.assertEqual(datetime.date(2026, 11, 18).weekday(), 2)
             self.assertIn("11/18", memo)
+
+
+class TestStepOrder(unittest.TestCase):
+    """操作手順の並び順（T-029）：共通手順「貼り付けて送信」は、AI に送る手順の中に1回だけ出て、結果を確かめる手順より前にある。"""
+    def test_paste_and_send_sits_in_send_step(self):
+        for lang in LANGS:
+            b = C.bundle(lang)
+            pas = b["common_steps"]["paste_and_send"]
+            for l in b["lessons"]:
+                sends = [i for i, s in enumerate(l["steps"]) if s.get("send")]
+                self.assertEqual(len(sends), 1, f"{lang} Day {l['day']}: send=true は1件だけ")
+                i = sends[0]
+                self.assertLess(i, len(l["steps"]) - 1, f"{lang} Day {l['day']}: 送信のあとに確認の手順がある")
+                txt = l["steps"][i]["action"] + " " + l["steps"][i]["detail"]
+                self.assertRegex(txt, r"送" if lang == "ja" else r"(?i)\bsend\b", f"{lang} Day {l['day']}")
+                md = (ROOT / "products" / "accounting" / lang / f"day{l['day']:02d}.md").read_text(encoding="utf-8")
+                pos = [md.index(f"**{s['action']}**") for s in [l["steps"][i], *pas, l["steps"][i + 1]]]
+                self.assertEqual(pos, sorted(pos), f"{lang} Day {l['day']}: 生成物の並び順")
+                self.assertEqual(md.count(f"**{pas[-1]['action']}**"), 1)

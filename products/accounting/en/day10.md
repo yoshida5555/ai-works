@@ -36,12 +36,13 @@ Can be completed on a free plan (when pasting text).
 4. **Open the sample bank statement and cash book** — Open bank_statement_2026-10.csv (bank statement) and cash_ledger_2026-10.csv (cash book) from "Sample files" in the web app. The last rows show 24,443.52 for the bank and 22,880.00 for the books (fictional data).
 5. **Open ACC-005 in the web app and fill in the 3 fields** — Enter "October 2026" for the period, and paste the whole of each file into the bank statement and cash book fields. At work, hide account numbers and real names first.
 6. **Click "Build prompt" -> "Copy" -> paste into the AI and send** — Follow the common steps.
+    - How to paste and send (common steps)
+        1. **Click the "Copy" button below to copy the prompt** — In the web app use the Copy button. In the PDF, select all text in the box and press Ctrl+C (Cmd+C on Mac).
+        2. **Click the AI's message box and paste** — Click the box at the bottom of the screen and press Ctrl+V (Cmd+V on Mac).
+        3. **Replace [PASTE HERE] with your data** — For practice, paste the contents of the sample file.
+        4. **Click the send button (the up arrow)** — Enter sometimes just adds a new line, so clicking the button is safest.
 7. **Check the balances, the difference and the adjusted balances** — Check that the closing balances match the last row of each file and that the difference is bank minus books. Work through the formulas on your own calculator and check both sides reach the same amount.
 8. **Check the correction items against documents and save your notes** — For items marked "Correct books", check the cause with remittance advice or invoices. Post corrections only after your manager checks them. Note timing items to confirm on next month's statement.
-9. **Click the "Copy" button below to copy the prompt** — In the web app use the Copy button. In the PDF, select all text in the box and press Ctrl+C (Cmd+C on Mac).
-10. **Click the AI's message box and paste** — Click the box at the bottom of the screen and press Ctrl+V (Cmd+V on Mac).
-11. **Replace [PASTE HERE] with your data** — For practice, paste the contents of the sample file.
-12. **Click the send button (the up arrow)** — Enter sometimes just adds a new line, so clicking the button is safest.
 
 > AI services change their screens without notice. If a button has a different name or place, look for a button with the same meaning (checked 2026-12-08).
 > **Never enter**: Do not enter real customer names, personal names, bank account numbers or unpublished results. Always practice with the fictional sample data, and check your company's AI policy before using AI on real work.

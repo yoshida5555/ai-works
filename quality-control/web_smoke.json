@@ -93,6 +93,10 @@
    true
   ],
   [
+   "ja/pc paste-and-send steps nested in send step",
+   true
+  ],
+  [
    "ja/pc quiz feedback",
    true
   ],
@@ -418,6 +422,10 @@
   ],
   [
    "ja/mobile lesson video present",
+   true
+  ],
+  [
+   "ja/mobile paste-and-send steps nested in send step",
    true
   ],
   [
@@ -749,6 +757,10 @@
    true
   ],
   [
+   "en/pc paste-and-send steps nested in send step",
+   true
+  ],
+  [
    "en/pc quiz feedback",
    true
   ],
@@ -1074,6 +1086,10 @@
   ],
   [
    "en/mobile lesson video present",
+   true
+  ],
+  [
+   "en/mobile paste-and-send steps nested in send step",
    true
   ],
   [

@@ -14,7 +14,7 @@
       form: "フォームで作る（レベル2）", full: "完成プロンプト（レベル1）", input_ex: "入力例", output_ex: "出力例", verify: "出力の検証方法",
       cautions: "注意事項", needs: "必要な入力", ai: "対応AI", plan: "必要な契約プラン", fav_add: "☆ お気に入り", fav_on: "★ お気に入り済み",
       free: "無料", paid: "有料", locked: "この教材は有料コンテンツです（現在は販売開始前のため購入できません）。", locked_prompt: "このプロンプトは有料版に収録されています（現在は販売開始前のため購入できません）。", lesson: "教材",
-      done: "完了にする", undone: "未完了に戻す", completed: "完了", steps: "操作手順", checklist: "検証チェックリスト", mistakes: "よくある失敗と直し方",
+      done: "完了にする", undone: "未完了に戻す", completed: "完了", steps: "操作手順", send_how: "貼り付けて送信のくわしい操作（共通手順）", checklist: "検証チェックリスト", mistakes: "よくある失敗と直し方",
       advanced: "応用プロンプト", quiz: "理解度テスト", answer: "答え合わせ", correct: "正解", wrong: "不正解", video: "解説動画", short: "ショート動画",
       before: "使う前", after: "使った後", deliverable: "完成する成果物", tools: "必要なAIツール", glossary: "用語の説明", keypoints: "ポイント",
       fillreq: "必須項目を入力してください", version: "バージョン", verified: "最終検証日", status: "検証状況", fb_ph: "使いにくい点・ほしいプロンプトなど",
@@ -47,7 +47,7 @@
       form: "Fill in a form (Level 2)", full: "Ready-made prompt (Level 1)", input_ex: "Example input", output_ex: "Example output", verify: "How to check the output",
       cautions: "Cautions", needs: "What you need", ai: "Works with", plan: "Plan needed", fav_add: "☆ Favorite", fav_on: "★ Favorited",
       free: "Free", paid: "Paid", locked: "This lesson is paid content (not on sale yet).", locked_prompt: "This prompt is included in the paid edition (not on sale yet).", lesson: "Lesson",
-      done: "Mark as done", undone: "Mark as not done", completed: "Done", steps: "Step by step", checklist: "Output checklist", mistakes: "Common mistakes and fixes",
+      done: "Mark as done", undone: "Mark as not done", completed: "Done", steps: "Step by step", send_how: "How to paste and send (common steps)", checklist: "Output checklist", mistakes: "Common mistakes and fixes",
       advanced: "Advanced prompts", quiz: "Quick quiz", answer: "Check answers", correct: "Correct", wrong: "Not quite", video: "Explainer video", short: "Short video",
       before: "Before", after: "After", deliverable: "What you'll make", tools: "AI tools needed", glossary: "Key terms", keypoints: "Key points",
       fillreq: "Please fill in the required fields", version: "Version", verified: "Last checked", status: "Check status", fb_ph: "What was hard to use? Which prompts do you want?",
@@ -306,7 +306,7 @@
     return head + videoTag(l.videos.explainer, "explainer") +
       `<h2>${T.glossary}</h2><dl class="gl">${l.glossary.map((g) => `<dt>${esc(g.term)}</dt><dd>${esc(g.plain)}</dd>`).join("")}</dl><p><a href="#/glossary" id="glAll">${T.gl_all} →</a></p>
       <h2>${T.keypoints}</h2><ul>${l.key_points.map((k) => `<li>${esc(k)}</li>`).join("")}</ul>
-      <h2>${T.steps}</h2><ol class="steps">${[...st.open_ai, ...l.steps, ...st.paste_and_send].map((s) => `<li><b>${esc(s.action)}</b><br><span>${esc(s.detail)}</span></li>`).join("")}</ol>
+      <h2>${T.steps}</h2><ol class="steps">${[...st.open_ai, ...l.steps].map((s) => `<li><b>${esc(s.action)}</b><br><span>${esc(s.detail)}</span>${s.send ? `<div class="sub"><b>${T.send_how}</b><ol type="a">${st.paste_and_send.map((x) => `<li><b>${esc(x.action)}</b><br><span>${esc(x.detail)}</span></li>`).join("")}</ol></div>` : ""}</li>`).join("")}</ol>
       <p class="muted">${esc(st.ui_note)}</p><p class="notice">${T.privacy}: ${esc(st.privacy)}</p>
       ${mp && !mp._stub ? `<h2>${T.full}｜${mp.id}</h2><pre class="code">${esc(level1(mp))}</pre><button class="btn" id="copyMain">${T.copy}</button> <a href="#/p/${mp.id}">${T.form} →</a>
       <h2>${T.output_ex}</h2><div class="out">${md(mp.output_example)}</div>` : ""}

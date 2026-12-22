@@ -838,6 +838,39 @@
    "loc_hash": "c6422e8d37dc"
   },
   {
+   "id": "ACC28-D13",
+   "field": "title",
+   "back": "会議の議事録とアクションアイテム（会議メモを、担当者と期限つきの一覧にする）",
+   "verdict": "match",
+   "note": "",
+   "checked": "2026-12-22",
+   "checked_by": "Claude（qc ジョブ）",
+   "ja_hash": "48f3a57aa7e3",
+   "loc_hash": "939432042594"
+  },
+  {
+   "id": "ACC28-D13",
+   "field": "problem",
+   "back": "会議のメモが走り書きのまま残り、あとになって、だれが何をいつまでにするのか誰もはっきり分からない。",
+   "verdict": "match",
+   "note": "",
+   "checked": "2026-12-22",
+   "checked_by": "Claude（qc ジョブ）",
+   "ja_hash": "4dff2c3e46bc",
+   "loc_hash": "b60cb80ce396"
+  },
+  {
+   "id": "ACC28-D13",
+   "field": "deliverable",
+   "back": "担当者と期限つきのアクション一覧（4件。メモと照合し、あいまいな期限に印を付けたもの）",
+   "verdict": "match",
+   "note": "",
+   "checked": "2026-12-22",
+   "checked_by": "Claude（qc ジョブ）",
+   "ja_hash": "2ee19c34aca4",
+   "loc_hash": "1952c5c6e6ae"
+  },
+  {
    "id": "landing.json",
    "field": "hero.lead",
    "back": "AIの知識は不要。プロンプトをコピーして普段使っているAIに貼り付け、前月比コメント・手順書・銀行残高照合を下書き。1日5〜15分、架空データで安全に練習",

@@ -27,7 +27,7 @@ E = html.escape
 
 L10N = {
     "ja": {"day": "Day", "problem": "解決する業務課題", "before": "使う前", "after": "使った後", "deliverable": "完成する成果物",
-           "tools": "必要なAIツール", "plan": "必要な契約プラン", "glossary": "用語の説明", "points": "ポイント", "steps": "初心者向け操作手順",
+           "tools": "必要なAIツール", "plan": "必要な契約プラン", "glossary": "用語の説明", "points": "ポイント", "steps": "初心者向け操作手順", "send_how": "貼り付けて送信のくわしい操作（共通手順）",
            "prompt": "コピペ用完成プロンプト", "sample": "練習用サンプルデータ", "output": "想定される出力例", "check": "出力の検証チェックリスト",
            "mistakes": "よくある失敗と修正方法", "advanced": "応用プロンプト", "videos": "動画", "quiz": "理解度確認テスト", "answers": "解答",
            "minutes": "所要時間", "min": "分", "version": "版", "review": "専門家レビュー", "pending": "レビュー待ち（公開前に有資格者の確認が必要）", "not_required": "対象外（会計・税務・監査の判断を含まない）",
@@ -37,7 +37,7 @@ L10N = {
            "id": "ID", "job": "対象職種", "task": "対象業務", "difficulty": "難易度", "purpose": "利用目的", "inputs": "必要な入力情報", "ai": "対応AI",
            "verify": "検証方法", "cautions": "注意事項", "verified": "最終検証日", "status": "検証状況", "input_ex": "入力例", "form": "フォーム項目（レベル2）"},
     "en": {"day": "Day", "problem": "The problem this solves", "before": "Before", "after": "After", "deliverable": "What you'll make",
-           "tools": "AI tools needed", "plan": "Plan needed", "glossary": "Key terms", "points": "Key points", "steps": "Step-by-step for beginners",
+           "tools": "AI tools needed", "plan": "Plan needed", "glossary": "Key terms", "points": "Key points", "steps": "Step-by-step for beginners", "send_how": "How to paste and send (common steps)",
            "prompt": "Ready-to-paste prompt", "sample": "Practice data", "output": "Example output", "check": "Output checklist",
            "mistakes": "Common mistakes and fixes", "advanced": "Advanced prompts", "videos": "Videos", "quiz": "Quick quiz", "answers": "Answers",
            "minutes": "Time", "min": "min", "version": "Version", "review": "Expert review", "pending": "Pending (must be checked by a qualified reviewer before release)", "not_required": "Not required (no accounting, tax or audit judgments)",
@@ -98,6 +98,12 @@ def md_table_to_html(text):
     return "".join(out)
 
 
+def ordered_steps(st, l):
+    """操作手順を実際に行う順に並べる。[(手順, くわしい操作のリスト)]。
+    共通手順「貼り付けて送信」は、教材の中で AI に送る手順（send=true）の内側に入れる。"""
+    return [(s, []) for s in st["open_ai"]] + [(s, st["paste_and_send"] if s.get("send") else []) for s in l["steps"]]
+
+
 # ---------------- Markdown 生成 ----------------
 def lesson_md(b, l):
     t = L10N[b["lang"]]
@@ -110,7 +116,11 @@ def lesson_md(b, l):
          f"## 1. {t['problem']}", l["problem"], "", f"## 2. {t['before']} / {t['after']}", f"- **{t['before']}**: {l['before']}", f"- **{t['after']}**: {l['after']}", "",
          f"## 3. {t['deliverable']}", l["deliverable"], "", f"## 4. {t['tools']}", " / ".join(l["tools"]), "", f"## 5. {t['plan']}", l["plan"], "",
          f"## {t['glossary']}"] + [f"- **{g['term']}**: {g['plain']}" for g in l["glossary"]] + ["", f"## {t['points']}"] + [f"- {k}" for k in l["key_points"]]
-    o += ["", f"## 6. {t['steps']}"] + [f"{i}. **{s['action']}** — {s['detail']}" for i, s in enumerate(st["open_ai"] + l["steps"] + st["paste_and_send"], 1)]
+    o += ["", f"## 6. {t['steps']}"]
+    for i, (s, subs) in enumerate(ordered_steps(st, l), 1):
+        o.append(f"{i}. **{s['action']}** — {s['detail']}")
+        if subs:
+            o += [f"    - {t['send_how']}"] + [f"        {j}. **{x['action']}** — {x['detail']}" for j, x in enumerate(subs, 1)]
     o += ["", f"> {st['ui_note']}", f"> **{t['privacy']}**: {st['privacy']}", ""]
     if mp:
         o += [f"## 7. {t['prompt']}（{mp['id']}）", "```text", level1(mp, lang), "```", ""]
@@ -160,6 +170,7 @@ table{border-collapse:collapse;width:100%;font-size:9pt;margin:4pt 0;page-break-
 .ba{display:flex;gap:8pt}.ba div{flex:1;border:1px solid #CBD2D9;border-radius:4pt;padding:6pt}
 .cover{height:240mm;display:flex;flex-direction:column;justify-content:center;background:#1B2A4A;color:#fff;padding:20mm;margin:-16mm -14mm 0 -14mm;page-break-after:always}
 .cover h1{color:#fff;border:0;font-size:26pt}.cover p{font-size:12pt}
+.sub{border-left:3pt solid #CBD2D9;background:#F7F9FB;padding:4pt 8pt;margin:4pt 0;font-size:9.5pt}.sub ol{margin:2pt 0}
 .ck li{list-style:none}.ck li:before{content:"☐ ";}
 html:not([lang=ja]) body{font-family:"DejaVu Sans","Liberation Sans",sans-serif}
 """
@@ -168,6 +179,12 @@ html:not([lang=ja]) body{font-family:"DejaVu Sans","Liberation Sans",sans-serif}
 def page(title, body, lang, extra_head=""):
     d = C.locales()["locales"][lang].get("dir", "ltr")
     return f"<!DOCTYPE html><html lang=\"{lang}\" dir=\"{d}\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>{E(title)}</title><style>{PRINT_CSS}</style>{extra_head}</head><body>{body}</body></html>"
+
+
+def send_html(subs, t):
+    if not subs:
+        return ""
+    return f"<div class='sub'><b>{t['send_how']}</b><ol type='a'>" + "".join(f"<li><b>{E(x['action'])}</b><br>{E(x['detail'])}</li>" for x in subs) + "</ol></div>"
 
 
 def lesson_html(b, l):
@@ -182,7 +199,7 @@ def lesson_html(b, l):
          f"<h2>3. {t['deliverable']}</h2><p>{E(l['deliverable'])}</p><h2>4. {t['tools']}</h2><p>{E(' / '.join(l['tools']))}</p><h2>5. {t['plan']}</h2><p>{E(l['plan'])}</p>",
          f"<h2>{t['glossary']}</h2><ul>" + "".join(f"<li><b>{E(g['term'])}</b>: {E(g['plain'])}</li>" for g in l["glossary"]) + "</ul>",
          f"<h2>{t['points']}</h2><ul>" + "".join(f"<li>{E(k)}</li>" for k in l["key_points"]) + "</ul>",
-         f"<h2>6. {t['steps']}</h2><ol>" + "".join(f"<li><b>{E(s['action'])}</b><br>{E(s['detail'])}</li>" for s in st["open_ai"] + l["steps"] + st["paste_and_send"]) + "</ol>",
+         f"<h2>6. {t['steps']}</h2><ol>" + "".join(f"<li><b>{E(s['action'])}</b><br>{E(s['detail'])}{send_html(subs, t)}</li>" for s, subs in ordered_steps(st, l)) + "</ol>",
          f"<p class='meta'>{E(st['ui_note'])}</p><p class='box'><b>{t['privacy']}</b>: {E(st['privacy'])}</p>"]
     if mp:
         h.append(f"<h2>7. {t['prompt']}（{mp['id']}）</h2><pre>{E(level1(mp, lang))}</pre>")

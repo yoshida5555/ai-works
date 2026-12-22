@@ -36,12 +36,13 @@ Can be completed on a free plan (the sample has 9 rows; in real work, paste abou
 4. **Open the sample bank statement** — Open bank_statement_2026-10.csv from "Sample files" in the web app. Row 1 is the opening balance, followed by 8 transactions (fictional data).
 5. **Open ACC-013 in the web app and fill in the two fields** — Enter the 5 official names, one per line, in the customer list, and paste the CSV contents into the statement field. In real work, remove account numbers and personal names first.
 6. **Click "Build prompt" -> "Copy" -> paste into the AI and send** — Follow the common steps.
+    - How to paste and send (common steps)
+        1. **Click the "Copy" button below to copy the prompt** — In the web app use the Copy button. In the PDF, select all text in the box and press Ctrl+C (Cmd+C on Mac).
+        2. **Click the AI's message box and paste** — Click the box at the bottom of the screen and press Ctrl+V (Cmd+V on Mac).
+        3. **Replace [PASTE HERE] with your data** — For practice, paste the contents of the sample file.
+        4. **Click the send button (the up arrow)** — Enter sometimes just adds a new line, so clicking the button is safest.
 7. **Check the returned table and the balance check** — Check that there are 8 rows, that the amounts match the original statement, and that the check says "match".
 8. **Decide the medium-confidence row and save** — The deposit on October 28 has two candidates. Check it against the invoice amount, decide the counterparty, then paste the table into Excel and save it.
-9. **Click the "Copy" button below to copy the prompt** — In the web app use the Copy button. In the PDF, select all text in the box and press Ctrl+C (Cmd+C on Mac).
-10. **Click the AI's message box and paste** — Click the box at the bottom of the screen and press Ctrl+V (Cmd+V on Mac).
-11. **Replace [PASTE HERE] with your data** — For practice, paste the contents of the sample file.
-12. **Click the send button (the up arrow)** — Enter sometimes just adds a new line, so clicking the button is safest.
 
 > AI services change their screens without notice. If a button has a different name or place, look for a button with the same meaning (checked 2026-12-08).
 > **Never enter**: Do not enter real customer names, personal names, bank account numbers or unpublished results. Always practice with the fictional sample data, and check your company's AI policy before using AI on real work.

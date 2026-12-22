@@ -123,5 +123,5 @@
     "status": "not_required",
     "reason": "The lesson only extracts fields printed on the invoice and checks additions. It contains no bookkeeping or tax judgment (journal entries are covered in Day 9, which needs expert review). Lesson quality is checked by the normal quality checks"
   },
-  "_source_hash": "5372c8f93d39716e"
+  "_source_hash": "47dfdce01c67d95e"
 }

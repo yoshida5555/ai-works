@@ -36,12 +36,13 @@ Can be completed on a free plan (when pasting text). If you attach a PDF or phot
 4. **Open the sample invoice** — Open invoice_kawasemi_2026-10.txt from "Sample files" in the web app. It has 2 line items and the invoice number is KS-2026-1031 (fictional company and numbers).
 5. **Open ACC-006 in the web app and paste the invoice text** — Copy the whole file and paste it into the "Invoice text" field. For real PDFs, copying the text (if you can select it) is the most reliable way.
 6. **Click "Build prompt" -> "Copy" -> paste into the AI and send** — Follow the common steps.
+    - How to paste and send (common steps)
+        1. **Click the "Copy" button below to copy the prompt** — In the web app use the Copy button. In the PDF, select all text in the box and press Ctrl+C (Cmd+C on Mac).
+        2. **Click the AI's message box and paste** — Click the box at the bottom of the screen and press Ctrl+V (Cmd+V on Mac).
+        3. **Replace [PASTE HERE] with your data** — For practice, paste the contents of the sample file.
+        4. **Click the send button (the up arrow)** — Enter sometimes just adds a new line, so clicking the button is safest.
 7. **Compare the table with the original** — Check that all 10 fields are there, that the amounts, due date and bank details match the original, and that the final calculation check says "match".
 8. **Paste the table into your payment list and save** — Paste the table into Excel or a spreadsheet. If the columns shift, send "Please give it again as tab-separated text".
-9. **Click the "Copy" button below to copy the prompt** — In the web app use the Copy button. In the PDF, select all text in the box and press Ctrl+C (Cmd+C on Mac).
-10. **Click the AI's message box and paste** — Click the box at the bottom of the screen and press Ctrl+V (Cmd+V on Mac).
-11. **Replace [PASTE HERE] with your data** — For practice, paste the contents of the sample file.
-12. **Click the send button (the up arrow)** — Enter sometimes just adds a new line, so clicking the button is safest.
 
 > AI services change their screens without notice. If a button has a different name or place, look for a button with the same meaning (checked 2026-12-08).
 > **Never enter**: Do not enter real customer names, personal names, bank account numbers or unpublished results. Always practice with the fictional sample data, and check your company's AI policy before using AI on real work.

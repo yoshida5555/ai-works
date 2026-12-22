@@ -40,12 +40,13 @@ Can be completed on a free plan.
 6. **Open the ACC-002 form in the web app** — There are five boxes. Fill them in while looking at the example, and paste the table into the last box, 5 (Material).
 7. **Click "Build prompt" then "Copy"** — The finished prompt is copied.
 8. **Paste into the AI and send** — Follow the common steps.
+    - How to paste and send (common steps)
+        1. **Click the "Copy" button below to copy the prompt** — In the web app use the Copy button. In the PDF, select all text in the box and press Ctrl+C (Cmd+C on Mac).
+        2. **Click the AI's message box and paste** — Click the box at the bottom of the screen and press Ctrl+V (Cmd+V on Mac).
+        3. **Replace [PASTE HERE] with your data** — For practice, paste the contents of the sample file.
+        4. **Click the send button (the up arrow)** — Enter sometimes just adds a new line, so clicking the button is safest.
 9. **Check the count and total** — In an empty Excel cell type =SUM(C2:C21) and check it matches the AI's total (3,287.46). Also check there are 20 lines.
 10. **Decide the 'needs review' lines yourself** — For the line marked 'needs review' (the laptop), leave a note to check with your company rules or accountant.
-11. **Click the "Copy" button below to copy the prompt** — In the web app use the Copy button. In the PDF, select all text in the box and press Ctrl+C (Cmd+C on Mac).
-12. **Click the AI's message box and paste** — Click the box at the bottom of the screen and press Ctrl+V (Cmd+V on Mac).
-13. **Replace [PASTE HERE] with your data** — For practice, paste the contents of the sample file.
-14. **Click the send button (the up arrow)** — Enter sometimes just adds a new line, so clicking the button is safest.
 
 > AI services change their screens without notice. If a button has a different name or place, look for a button with the same meaning (checked 2026-12-08).
 > **Never enter**: Do not enter real customer names, personal names, bank account numbers or unpublished results. Always practice with the fictional sample data, and check your company's AI policy before using AI on real work.

@@ -36,12 +36,13 @@ Can be completed on a free plan (when pasting text).
 4. **Open the same sample invoice as Day 8** — Open invoice_kawasemi_2026-10.txt from "Sample files" in the web app. Invoice number KS-2026-1031, 2 line items (fictional company and numbers).
 5. **Open ACC-014 in the web app and fill in the 3 fields** — Enter "Sales tax recorded separately (input tax)" for the tax method, "Outsourcing, Advertising, Accounts payable, Input tax" for common accounts, and paste the whole file as the invoice text. At work, use your own method and accounts.
 6. **Click "Build prompt" -> "Copy" -> paste into the AI and send** — Follow the common steps.
+    - How to paste and send (common steps)
+        1. **Click the "Copy" button below to copy the prompt** — In the web app use the Copy button. In the PDF, select all text in the box and press Ctrl+C (Cmd+C on Mac).
+        2. **Click the AI's message box and paste** — Click the box at the bottom of the screen and press Ctrl+V (Cmd+V on Mac).
+        3. **Replace [PASTE HERE] with your data** — For practice, paste the contents of the sample file.
+        4. **Click the send button (the up arrow)** — Enter sometimes just adds a new line, so clicking the button is safest.
 7. **Check the amounts and the totals** — Check that each amount matches the invoice and that total debits, total credits and the invoice total all match. Add them up yourself.
 8. **Sort the points by who will settle them and save** — Split the "to confirm" points into company rules, your manager and your accountant. Do not enter anything into your accounting software until they are settled.
-9. **Click the "Copy" button below to copy the prompt** — In the web app use the Copy button. In the PDF, select all text in the box and press Ctrl+C (Cmd+C on Mac).
-10. **Click the AI's message box and paste** — Click the box at the bottom of the screen and press Ctrl+V (Cmd+V on Mac).
-11. **Replace [PASTE HERE] with your data** — For practice, paste the contents of the sample file.
-12. **Click the send button (the up arrow)** — Enter sometimes just adds a new line, so clicking the button is safest.
 
 > AI services change their screens without notice. If a button has a different name or place, look for a button with the same meaning (checked 2026-12-08).
 > **Never enter**: Do not enter real customer names, personal names, bank account numbers or unpublished results. Always practice with the fictional sample data, and check your company's AI policy before using AI on real work.
