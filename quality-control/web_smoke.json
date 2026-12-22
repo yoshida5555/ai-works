@@ -97,7 +97,47 @@
    true
   ],
   [
+   "ja/pc quiz retry hidden before answering",
+   true
+  ],
+  [
    "ja/pc quiz feedback",
+   true
+  ],
+  [
+   "ja/pc quiz unanswered flagged without revealing answer",
+   true
+  ],
+  [
+   "ja/pc quiz radio sits beside its label",
+   true
+  ],
+  [
+   "ja/pc quiz changing answer clears old result",
+   true
+  ],
+  [
+   "ja/pc quiz score shown and saved",
+   true
+  ],
+  [
+   "ja/pc quiz retry clears answers, keeps last result",
+   true
+  ],
+  [
+   "ja/pc quiz all correct",
+   true
+  ],
+  [
+   "ja/pc quiz last result after reload",
+   true
+  ],
+  [
+   "ja/pc course shows quiz result",
+   true
+  ],
+  [
+   "ja/pc quiz result ignored when lesson revised",
    true
   ],
   [
@@ -429,7 +469,47 @@
    true
   ],
   [
+   "ja/mobile quiz retry hidden before answering",
+   true
+  ],
+  [
    "ja/mobile quiz feedback",
+   true
+  ],
+  [
+   "ja/mobile quiz unanswered flagged without revealing answer",
+   true
+  ],
+  [
+   "ja/mobile quiz radio sits beside its label",
+   true
+  ],
+  [
+   "ja/mobile quiz changing answer clears old result",
+   true
+  ],
+  [
+   "ja/mobile quiz score shown and saved",
+   true
+  ],
+  [
+   "ja/mobile quiz retry clears answers, keeps last result",
+   true
+  ],
+  [
+   "ja/mobile quiz all correct",
+   true
+  ],
+  [
+   "ja/mobile quiz last result after reload",
+   true
+  ],
+  [
+   "ja/mobile course shows quiz result",
+   true
+  ],
+  [
+   "ja/mobile quiz result ignored when lesson revised",
    true
   ],
   [
@@ -761,7 +841,47 @@
    true
   ],
   [
+   "en/pc quiz retry hidden before answering",
+   true
+  ],
+  [
    "en/pc quiz feedback",
+   true
+  ],
+  [
+   "en/pc quiz unanswered flagged without revealing answer",
+   true
+  ],
+  [
+   "en/pc quiz radio sits beside its label",
+   true
+  ],
+  [
+   "en/pc quiz changing answer clears old result",
+   true
+  ],
+  [
+   "en/pc quiz score shown and saved",
+   true
+  ],
+  [
+   "en/pc quiz retry clears answers, keeps last result",
+   true
+  ],
+  [
+   "en/pc quiz all correct",
+   true
+  ],
+  [
+   "en/pc quiz last result after reload",
+   true
+  ],
+  [
+   "en/pc course shows quiz result",
+   true
+  ],
+  [
+   "en/pc quiz result ignored when lesson revised",
    true
   ],
   [
@@ -1093,7 +1213,47 @@
    true
   ],
   [
+   "en/mobile quiz retry hidden before answering",
+   true
+  ],
+  [
    "en/mobile quiz feedback",
+   true
+  ],
+  [
+   "en/mobile quiz unanswered flagged without revealing answer",
+   true
+  ],
+  [
+   "en/mobile quiz radio sits beside its label",
+   true
+  ],
+  [
+   "en/mobile quiz changing answer clears old result",
+   true
+  ],
+  [
+   "en/mobile quiz score shown and saved",
+   true
+  ],
+  [
+   "en/mobile quiz retry clears answers, keeps last result",
+   true
+  ],
+  [
+   "en/mobile quiz all correct",
+   true
+  ],
+  [
+   "en/mobile quiz last result after reload",
+   true
+  ],
+  [
+   "en/mobile course shows quiz result",
+   true
+  ],
+  [
+   "en/mobile quiz result ignored when lesson revised",
    true
   ],
   [

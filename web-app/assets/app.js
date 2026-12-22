@@ -29,8 +29,9 @@
       md_has: "この端末の記録", md_fb: "ご意見", md_export: "ファイルに書き出す", md_import: "ファイルから読み込む",
       md_import_note: "読み込むと今の記録に追加されます（完了済み・お気に入りは消えません）。購入状態・利用状況ログ・同意設定は読み込みません。",
       md_ok: "読み込みました：完了 {p} 件・お気に入り {f} 件・ご意見 {b} 件を追加しました。", md_bad: "読み込めませんでした。AI WORKS で書き出したファイル（.json）を選んでください。この端末の記録は変更していません。",
-      md_skip: "（不明な項目 {n} 件は読み飛ばしました）", md_reset: "この端末の記録を消す", md_reset_q: "完了・チェック・お気に入り・ご意見・利用状況ログを消します。先に書き出すことをおすすめします。本当に消しますか？",
+      md_skip: "（不明な項目 {n} 件は読み飛ばしました）", md_reset: "この端末の記録を消す", md_reset_q: "完了・チェック・理解度テストの結果・お気に入り・ご意見・利用状況ログを消します。先に書き出すことをおすすめします。本当に消しますか？",
       md_reset_yes: "消す", md_reset_no: "やめる", md_reset_done: "この端末の記録を消しました。", md_file_note: "書き出したファイルにはご意見の本文が含まれます。他人に送らないでください。",
+      qz_score: "{N} 問中 {n} 問正解", qz_all: "全問正解です。", qz_review: "間違えた問題は、解説を読んでからもう一度答えてみましょう。", qz_left: "未回答が {n} 問あります。すべて答えると点数が出ます。", qz_un: "未回答です", qz_retry: "もう一度解く", qz_last: "前回の結果：{N} 問中 {n} 問正解", qz_tag: "テスト {n}/{N}", qz_note: "結果はこの端末にだけ保存されます。教材が改訂されると結果は消えます。",
       rs_title: "続きから学ぶ", rs_start: "Day 1 から始める", rs_next: "次の教材", rs_go: "この教材を開く", rs_ck: "検証チェック {n} / {N} 項目済み",
       rs_locked: "この Day は有料版に収録されています（販売開始前のため現在は購入できません）。", rs_alldone: "公開中の {n} 日分はすべて完了しました。続きの Day は準備中です。", rs_bar: "28日講座の進捗",
       ck_count: "{n} / {N} 項目を確認済み", ck_all: "すべて確認できました。問題がなければ下の「完了にする」で記録しましょう。", ck_note: "チェックはこの端末に保存され、あとで続きから確認できます。教材が改訂されるとチェックは外れます。", ck_reset: "チェックを外す", md_ck: "チェックのある日",
@@ -62,8 +63,9 @@
       md_has: "Saved on this device", md_fb: "Feedback", md_export: "Export to a file", md_import: "Import from a file",
       md_import_note: "Importing adds to your current record (finished days and favorites are kept). Purchase status, usage logs and consent settings are never imported.",
       md_ok: "Imported: added {p} finished days, {f} favorites and {b} feedback notes.", md_bad: "Could not import. Please choose a file (.json) exported from AI WORKS. Nothing on this device was changed.",
-      md_skip: "({n} unknown items were skipped)", md_reset: "Delete the record on this device", md_reset_q: "This deletes finished days, checklist ticks, favorites, feedback and usage logs. We recommend exporting first. Delete now?",
+      md_skip: "({n} unknown items were skipped)", md_reset: "Delete the record on this device", md_reset_q: "This deletes finished days, checklist ticks, quiz results, favorites, feedback and usage logs. We recommend exporting first. Delete now?",
       md_reset_yes: "Delete", md_reset_no: "Cancel", md_reset_done: "The record on this device was deleted.", md_file_note: "The exported file includes your feedback text. Do not send it to other people.",
+      qz_score: "{n} of {N} correct", qz_all: "All correct.", qz_review: "For the ones you missed, read the explanation and try again.", qz_left: "Unanswered questions: {n}. Answer them all to see your score.", qz_un: "Not answered yet", qz_retry: "Try again", qz_last: "Last result: {n} of {N} correct", qz_tag: "Quiz {n}/{N}", qz_note: "Your result is saved only on this device. It is cleared when the lesson is revised.",
       rs_title: "Continue learning", rs_start: "Start with Day 1", rs_next: "Next lesson", rs_go: "Open this lesson", rs_ck: "Checklist: {n} / {N} items checked",
       rs_locked: "This day is in the paid edition (not on sale yet).", rs_alldone: "You have finished all {n} days available so far. The next days are coming soon.", rs_bar: "28-day course progress",
       ck_count: "{n} / {N} items checked", ck_all: "All items checked. If everything looks right, record it with \"Mark as done\" below.", ck_note: "Your ticks are saved on this device so you can continue later. They are cleared when the lesson is revised.", ck_reset: "Clear ticks", md_ck: "Days with ticks",
@@ -122,6 +124,10 @@
   const checks = () => store.get("checks", {});
   function ckOf(l) { const e = checks()[l.day]; return e && e.v === l.version && Array.isArray(e.c) ? e.c.filter((i) => Number.isInteger(i) && i >= 0 && i < l.checklist.length) : []; }
   function ckSave(l, c) { const all = checks(); if (c.length) all[l.day] = { v: l.version, c: [...new Set(c)].sort((a, b) => a - b) }; else delete all[l.day]; store.set("checks", all); }
+  // T-030 理解度テストの結果：{ day: { v: 教材バージョン, s: 正解数, n: 問題数 } }。全問に答えたときだけ保存。版が変われば無効
+  const MAX_QZ = 50;
+  const quizzes = () => store.get("quiz", {});
+  function qzOf(l) { const e = quizzes()[l.day]; return e && e.v === l.version && e.n === l.quiz.length && Number.isInteger(e.s) && e.s >= 0 && e.s <= e.n ? e : null; }
   // 本文を表示できる教材か（無料、または解除済みの有料。_stub＝公開用ビルドで本文を除いた有料Dayは常に不可）
   const lessonOpen = (l) => (l.access === "free" || store.get("unlock", false)) && !l._stub;
   const fill = (tpl, vals, keepEmpty) => tpl.replace(/\{\{(\w+)\}\}/g, (_, k) => (vals[k] != null && vals[k] !== "" ? vals[k] : keepEmpty ? (LANG === "ja" ? "【ここに入力】" : "[PASTE HERE]") : ""));
@@ -260,9 +266,11 @@
     const item = (d) => {
       const l = ready.get(d.day), fin = p[d.day] === true, isNext = next && next.day === d.day;
       const c = l && !l._stub && !fin ? ckOf(l).length : 0, N = l ? (l.checklist || []).length : 0;
+      const qz = l && lessonOpen(l) ? qzOf(l) : null;
       const cls = [fin ? "done" : "", isNext ? "next" : "", l ? "" : "soon"].filter(Boolean).join(" ");
       const tags = (l ? `<span class="tag ${l.access === "free" ? "free" : "paid"}">${l.access === "free" ? T.free : T.paid}</span>` : `<span class="tag">${T.cr_soon}</span>`) +
         (fin ? ` <span class="tag free">${T.completed}</span>` : "") + (c ? ` <span class="tag ck">${T.cr_ck.replace("{n}", c).replace("{N}", N)}</span>` : "") +
+        (qz ? ` <span class="tag qz">${T.qz_tag.replace("{n}", qz.s).replace("{N}", qz.n)}</span>` : "") +
         (isNext ? ` <span class="tag nx" id="crNext">${T.cr_next}</span>` : "");
       return `<li class="${cls}" data-day="${d.day}">${l ? `<a href="#/lesson/${d.day}">` : "<span>"}<b>${T.day} ${d.day}</b> ${esc(d.title)}${l ? "</a>" : "</span>"} <span class="muted">→ ${esc(d.deliverable)}</span> ${tags}</li>`;
     };
@@ -316,7 +324,7 @@
       <h2>${T.mistakes}</h2><dl class="gl">${[...l.mistakes, ...st.recover].map((m) => `<dt>${esc(m.problem)}</dt><dd>${esc(m.fix)}</dd>`).join("")}</dl>
       <h2>${T.advanced}</h2>${l.advanced_prompts.map((a, i) => `<h3>${esc(a.title)}</h3><pre class="code">${esc(a.prompt)}</pre><button class="btn ghost" data-adv="${i}">${T.copy}</button>`).join("")}
       ${videoTag(l.videos.short, "short")}
-      <h2>${T.quiz}</h2><form id="quiz">${l.quiz.map((q, i) => `<fieldset><legend>${i + 1}. ${esc(q.q)}</legend>${q.choices.map((c, j) => `<label><input type="radio" name="q${i}" value="${j}"> ${esc(c)}</label>`).join("<br>")}<p class="res" id="r${i}"></p></fieldset>`).join("")}<button class="btn" type="submit">${T.answer}</button></form>
+      <h2>${T.quiz}</h2><p class="muted">${T.qz_note}</p><p class="muted" id="qzLast" hidden></p><form id="quiz">${l.quiz.map((q, i) => `<fieldset><legend>${i + 1}. ${esc(q.q)}</legend>${q.choices.map((c, j) => `<label><input type="radio" name="q${i}" value="${j}"> ${esc(c)}</label>`).join("<br>")}<p class="res" id="r${i}"></p></fieldset>`).join("")}<p id="qzScore" role="status" aria-live="polite"></p><button class="btn" type="submit">${T.answer}</button> <button class="btn ghost" type="button" id="qzRetry" hidden>${T.qz_retry}</button></form>
       <p><button class="btn" id="done">${done ? T.undone : T.done}</button></p>` + lessonNav(l);
   }
   function bindLesson(day) {
@@ -339,12 +347,30 @@
     $("#ckReset").onclick = () => { ckSave(l, []); document.querySelectorAll("[data-ck]").forEach((b) => (b.checked = false)); ckUpd(); };
     ckUpd();
     $("#done").onclick = () => { const p = prog(); p[l.day] = !p[l.day]; store.set("progress", p); track("progress", { day: l.day, done: p[l.day] }); route(); };
+    // T-030 理解度テスト：未回答は答えを見せずに知らせる・全問回答で点数を表示して保存・もう一度解く・前回の結果を表示
+    const showLast = () => { const e = qzOf(l), x = $("#qzLast"); x.hidden = !e; x.textContent = e ? T.qz_last.replace("{n}", e.s).replace("{N}", e.n) : ""; };
+    const setRes = (i, text, cls) => { $("#r" + i).textContent = text; $("#r" + i).className = "res" + (cls ? " " + cls : ""); };
+    const setScore = (text, cls) => { $("#qzScore").textContent = text; $("#qzScore").className = cls || ""; };
+    showLast();
     $("#quiz").onsubmit = (e) => {
       e.preventDefault();
       let score = 0;
-      l.quiz.forEach((q, i) => { const v = (document.querySelector(`input[name=q${i}]:checked`) || {}).value; const ok = +v === q.answer; score += ok; $("#r" + i).textContent = (ok ? "✓ " + T.correct : "✗ " + T.wrong) + "：" + q.explain; $("#r" + i).className = "res " + (ok ? "ok" : "ng"); });
-      track("quiz", { day: l.day, score, total: l.quiz.length });
+      const left = [], N = l.quiz.length;
+      l.quiz.forEach((q, i) => {
+        const x = document.querySelector(`input[name=q${i}]:checked`);
+        if (!x) { left.push(i); setRes(i, T.qz_un, "ng"); return; }
+        const ok = +x.value === q.answer; score += ok;
+        setRes(i, (ok ? "✓ " + T.correct : "✗ " + T.wrong) + "：" + q.explain, ok ? "ok" : "ng");
+      });
+      $("#qzRetry").hidden = false;
+      if (left.length) { setScore(T.qz_left.replace("{n}", left.length), "res ng"); $(`input[name=q${left[0]}]`).focus(); return; }
+      setScore(T.qz_score.replace("{n}", score).replace("{N}", N) + (LANG === "ja" ? "。" : ". ") + (score === N ? T.qz_all : T.qz_review), "res " + (score === N ? "ok" : "ng"));
+      const all = quizzes(); all[l.day] = { v: l.version, s: score, n: N }; store.set("quiz", all); showLast();
+      track("quiz", { day: l.day, score, total: N });
     };
+    // 答えを選び直したら、その問題の古い判定と点数を消す（判定と選択の食い違いを防ぐ）
+    $("#quiz").onchange = (e) => { const m = /^q(\d+)$/.exec(e.target.name || ""); if (m) { setRes(m[1], ""); setScore(""); } };
+    $("#qzRetry").onclick = () => { $("#quiz").reset(); l.quiz.forEach((_, i) => setRes(i, "")); setScore(""); $("#qzRetry").hidden = true; $("input[name=q0]").focus(); };
   }
   // T-028 用語集（#/glossary）：表示できる教材の「用語の説明」を教材の順に集約。同じ用語（NFKC・大小文字のゆれを同一視）は1つにまとめ、
   // 説明が同じなら出てくるDayを並べ、違えば説明ごとに表示。検索は全角/半角・大小文字を同一視しスペース区切りはAND。有料で未解除の教材の用語は出さない（端末内のみ・通信なし）
@@ -408,13 +434,15 @@
   // 書き出すもの：進捗・お気に入り・ご意見。購入状態（unlock）・利用ログ・同意は対象外（読み込みでも無視）
   const BK_SCHEMA = "aiw-backup/1", MAX_DAY = 28, MAX_FB = 500, MAX_FB_LEN = 4000;
   function exportData() {
-    return { schema: BK_SCHEMA, exported_at: new Date().toISOString(), lang: LANG, progress: prog(), checks: checks(), favorites: favs(), feedback: store.get("feedback", []) };
+    return { schema: BK_SCHEMA, exported_at: new Date().toISOString(), lang: LANG, progress: prog(), checks: checks(), quiz: quizzes(), favorites: favs(), feedback: store.get("feedback", []) };
   }
   // 検査してから取り込む。1つでも形が違えば何も変更しない（null を返す）。中身の個別要素は不正なら読み飛ばす
   function importData(obj) {
     if (!obj || typeof obj !== "object" || Array.isArray(obj) || obj.schema !== BK_SCHEMA) return null;
     const ck = obj.checks == null ? {} : obj.checks;
     if (typeof ck !== "object" || Array.isArray(ck)) return null;
+    const qz = obj.quiz == null ? {} : obj.quiz; // T-030 以前に書き出したファイルには無い
+    if (typeof qz !== "object" || Array.isArray(qz)) return null;
     const pr = obj.progress == null ? {} : obj.progress, fv = obj.favorites == null ? [] : obj.favorites, fb = obj.feedback == null ? [] : obj.feedback;
     if (typeof pr !== "object" || Array.isArray(pr) || !Array.isArray(fv) || !Array.isArray(fb)) return null;
     const ids = new Set(D.prompts.map((p) => p.id));
@@ -435,6 +463,13 @@
       if (base === null) return;
       cks[d] = { v: e.v, c: [...new Set([...base, ...e.c])].sort((a, b) => a - b) };
     });
+    const qzs = quizzes(); // この端末に結果がある日はそのまま残す
+    Object.keys(qz).forEach((k) => {
+      const d = Number(k), e = qz[k];
+      if (!(Number.isInteger(d) && d >= 1 && d <= MAX_DAY && String(d) === k) || !e || typeof e.v !== "string" || e.v.length > 20
+        || !Number.isInteger(e.n) || e.n < 1 || e.n > MAX_QZ || !Number.isInteger(e.s) || e.s < 0 || e.s > e.n) { skipped++; return; }
+      if (!qzs[d]) qzs[d] = { v: e.v, s: e.s, n: e.n };
+    });
     fv.forEach((id) => { if (typeof id !== "string" || !ids.has(id)) { skipped++; return; } if (!f.includes(id)) { f.push(id); add.f++; } });
     fb.slice(0, MAX_FB).forEach((x) => {
       if (!x || typeof x.text !== "string" || !x.text.trim() || x.text.length > MAX_FB_LEN || typeof x.t !== "string" || isNaN(Date.parse(x.t))) { skipped++; return; }
@@ -443,12 +478,12 @@
       seen.add(key); cur.push({ t: x.t, lang: typeof x.lang === "string" ? x.lang.slice(0, 8) : LANG, text: x.text, share: false }); add.b++;
     });
     skipped += Math.max(0, fb.length - MAX_FB);
-    store.set("progress", p); store.set("checks", cks); store.set("fav", f); store.set("feedback", cur);
+    store.set("progress", p); store.set("checks", cks); store.set("quiz", qzs); store.set("fav", f); store.set("feedback", cur);
     track("import", { added: add.p + add.f + add.b });
     return { ...add, skipped };
   }
   function resetData() {
-    ["progress", "checks", "fav", "feedback", "events", "sent_until"].forEach((k) => { try { localStorage.removeItem("aiw:" + k); } catch (e) { /* ignore */ } });
+    ["progress", "checks", "quiz", "fav", "feedback", "events", "sent_until"].forEach((k) => { try { localStorage.removeItem("aiw:" + k); } catch (e) { /* ignore */ } });
     try { Object.keys(sessionStorage).filter((k) => k.startsWith("aiw:draft:")).forEach((k) => sessionStorage.removeItem(k)); } catch (e) { /* ignore */ }
   }
   function myDataView() {

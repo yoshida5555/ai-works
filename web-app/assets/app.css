@@ -61,3 +61,6 @@ ul.ck{list-style:none;padding-left:0}ul.ck li{margin:.35em 0}ul.ck input{width:1
 @media(max-width:600px){.lnav{grid-template-columns:1fr}.lnav #lnNext,.lnav #lnSoon{text-align:left}}
 /* T-028 用語集 */
 dl.glx dt{font-size:1.02rem;border-top:1px solid var(--line);padding-top:.5rem;overflow-wrap:anywhere}dl.glx dt:first-child{border-top:0}dl.glx dd{overflow-wrap:anywhere}dl.glx dd a{margin-inline-end:.4rem}
+/* T-030 理解度テスト */
+.btn[hidden]{display:none}.tag.qz{background:#F3EEFF;border-color:#8A6BD6;color:#4B2E8C}#qzScore{font-weight:600}
+form input[type=radio],form input[type=checkbox]{width:auto}#quiz label{display:inline-block;font-weight:400;margin-top:.3rem}

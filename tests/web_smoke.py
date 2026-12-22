@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Webアプリ・LPのスモークテスト（実ブラウザ）。PC と スマートフォン幅で主要機能を確認する。"""
-import json, os, subprocess, sys, tempfile
+import json, os, re, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
@@ -108,8 +108,37 @@ with sync_playwright() as p:
                 return li.length === n + l.steps.length && li.every((e, i) => !!e.querySelector('.sub') === !!(l.steps[i - n] || {}).send)
                   && document.querySelectorAll('ol.steps .sub li').length === AIW.common_steps.paste_and_send.length; }""")
                   and pg.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
+            check(f"{lang}/{tag} quiz retry hidden before answering", pg.locator("#qzRetry").is_hidden())
             pg.check("input[name=q0][value='1']"); pg.click("#quiz button[type=submit]")
             check(f"{lang}/{tag} quiz feedback", "✓" in pg.inner_text("#r0"))
+            # ---- T-030 理解度テスト：未回答は答えを見せない・全問回答で点数を保存・もう一度解く・前回の結果・版が変われば無効・講座一覧に表示 ----
+            qa = pg.evaluate("AIW.lessons.find(l=>l.day===1).quiz.map(q=>[q.answer, q.choices.length, q.explain])"); nq = len(qa)
+            check(f"{lang}/{tag} quiz unanswered flagged without revealing answer", nq >= 2 and all(pg.inner_text(f"#r{i}") and qa[i][2] not in pg.inner_text(f"#r{i}") for i in range(1, nq))
+                  and str(nq - 1) in pg.inner_text("#qzScore") and pg.evaluate("document.activeElement.name") == "q1"
+                  and pg.evaluate("localStorage.getItem('aiw:quiz') === null") and pg.locator("#qzLast").is_hidden() and pg.locator("#qzRetry").is_visible())
+            check(f"{lang}/{tag} quiz radio sits beside its label", pg.evaluate("[...document.querySelectorAll('#quiz input[type=radio]')].every(x => x.getBoundingClientRect().width < 40)"))
+            for i, (a, n, _) in enumerate(qa): pg.check(f"input[name=q{i}][value='{a if i else (a + 1) % n}']")
+            check(f"{lang}/{tag} quiz changing answer clears old result", pg.inner_text("#r0") == "" and pg.inner_text("#qzScore") == "")
+            pg.click("#quiz button[type=submit]")
+            nums = lambda sel: sorted(int(x) for x in re.findall(r"\d+", pg.inner_text(sel)))
+            check(f"{lang}/{tag} quiz score shown and saved", nums("#qzScore") == [nq - 1, nq] and "✗" in pg.inner_text("#r0") and qa[0][2] in pg.inner_text("#r0")
+                  and pg.evaluate("(({v,s,n})=>[v===AIW.lessons.find(l=>l.day===1).version,s,n])(JSON.parse(localStorage.getItem('aiw:quiz'))['1'])") == [True, nq - 1, nq])
+            pg.click("#qzRetry")
+            check(f"{lang}/{tag} quiz retry clears answers, keeps last result", pg.locator("#quiz input:checked").count() == 0 and pg.inner_text("#r0") == ""
+                  and pg.locator("#qzRetry").is_hidden() and nums("#qzLast") == [nq - 1, nq])
+            for i, (a, _, _) in enumerate(qa): pg.check(f"input[name=q{i}][value='{a}']")
+            pg.click("#quiz button[type=submit]")
+            check(f"{lang}/{tag} quiz all correct", "ok" in pg.get_attribute("#qzScore", "class") and nums("#qzScore") == [nq, nq])
+            pg.reload(); pg.wait_for_selector("#quiz")
+            check(f"{lang}/{tag} quiz last result after reload", nums("#qzLast") == [nq, nq] and pg.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
+            pg.goto(base + "#/course"); pg.wait_for_selector("#crBar")
+            check(f"{lang}/{tag} course shows quiz result", f"{nq}/{nq}" in pg.inner_text("li[data-day='1'] .tag.qz") and pg.locator(".tag.qz").count() == 1
+                  and pg.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
+            qz_saved = pg.evaluate("localStorage.getItem('aiw:quiz')")
+            pg.evaluate("localStorage.setItem('aiw:quiz', JSON.stringify({'1': {v: 'old-version', s: 1, n: 3}}))")
+            pg.goto(base + "#/lesson/1"); pg.wait_for_selector("#quiz")
+            check(f"{lang}/{tag} quiz result ignored when lesson revised", pg.locator("#qzLast").is_hidden())
+            pg.evaluate("v => localStorage.setItem('aiw:quiz', v)", qz_saved)
             # ---- T-018 検証チェックリストの保存（端末内・版が変われば外す） ----
             nck = pg.locator("[data-ck]").count()
             check(f"{lang}/{tag} checklist counter starts at 0", nck >= 3 and pg.inner_text("#ckCount").startswith(f"0 / {nck}"))
@@ -241,7 +270,8 @@ with sync_playwright() as p:
             bk = json.loads(bk_path.read_text(encoding="utf-8"))
             check(f"{lang}/{tag} export file content", bk.get("schema") == "aiw-backup/1" and bk["progress"].get("1") is True
                   and "ACC-008" in bk["favorites"] and any(x["text"] == "TEST-FEEDBACK" for x in bk["feedback"])
-                  and set(bk) == {"schema", "exported_at", "lang", "progress", "checks", "favorites", "feedback"}
+                  and set(bk) == {"schema", "exported_at", "lang", "progress", "checks", "quiz", "favorites", "feedback"}
+                  and bk["quiz"]["1"]["s"] == nq and bk["quiz"]["1"]["n"] == nq
                   and bk["checks"].get("1", {}).get("c") == [1]
                   and dl.value.suggested_filename.startswith("aiworks-backup-"))
             pg.click("#mdReset")
@@ -251,7 +281,7 @@ with sync_playwright() as p:
             pg.evaluate("sessionStorage.setItem('aiw:draft:ACC-008', JSON.stringify({to:'Z'}))")  # T-027 下書きも消える
             pg.click("#mdReset"); pg.click("#mdResetYes"); pg.wait_for_timeout(100)
             check(f"{lang}/{tag} reset clears form drafts", pg.evaluate("sessionStorage.getItem('aiw:draft:ACC-008') === null"))
-            check(f"{lang}/{tag} reset clears record", pg.evaluate("['progress','checks','fav','feedback'].every(k=>localStorage.getItem('aiw:'+k)===null) && JSON.parse(localStorage.getItem('aiw:events')||'[]').length<=1")
+            check(f"{lang}/{tag} reset clears record", pg.evaluate("['progress','checks','quiz','fav','feedback'].every(k=>localStorage.getItem('aiw:'+k)===null) && JSON.parse(localStorage.getItem('aiw:events')||'[]').length<=1")
                   and "0 / 28" in pg.inner_text("#mdCounts"))
             bad = tmp / "bad.json"; bad.write_text("{not json", encoding="utf-8")
             pg.set_input_files("#mdFile", str(bad)); pg.wait_for_timeout(150)
@@ -261,18 +291,21 @@ with sync_playwright() as p:
             check(f"{lang}/{tag} import restores record", "ok" in (pg.get_attribute("#mdMsg", "class") or "")
                   and pg.evaluate("JSON.parse(localStorage.getItem('aiw:progress'))['1']===true && JSON.parse(localStorage.getItem('aiw:fav')).includes('ACC-008')")
                   and pg.evaluate("JSON.parse(localStorage.getItem('aiw:feedback')).some(x=>x.text==='TEST-FEEDBACK' && x.share===false)")
-                  and pg.evaluate("JSON.parse(localStorage.getItem('aiw:checks'))['1'].c.join()") == "1")
+                  and pg.evaluate("JSON.parse(localStorage.getItem('aiw:checks'))['1'].c.join()") == "1"
+                  and pg.evaluate("JSON.parse(localStorage.getItem('aiw:quiz'))['1'].s") == nq)
             pg.set_input_files("#mdFile", str(bk_path)); pg.wait_for_timeout(150)
             check(f"{lang}/{tag} re-import does not duplicate", pg.evaluate("JSON.parse(localStorage.getItem('aiw:feedback')).filter(x=>x.text==='TEST-FEEDBACK').length===1"))
             evil = tmp / "evil.json"
             evil.write_text(json.dumps({"schema": "aiw-backup/1", "unlock": True, "events": [{"ev": "x"}], "progress": {"3": True, "99": True, "2": "yes"},
                                         "favorites": ["ACC-001", "<img src=x onerror=alert(1)>"], "feedback": [{"t": "bad", "text": "x"}],
-                                        "checks": {"2": {"v": "1.0", "c": [0, "x"]}, "77": {"v": "1.0", "c": [0]}}}), encoding="utf-8")
+                                        "checks": {"2": {"v": "1.0", "c": [0, "x"]}, "77": {"v": "1.0", "c": [0]}},
+                                        "quiz": {"2": {"v": "1.0", "s": 9, "n": 3}, "88": {"v": "1.0", "s": 1, "n": 3}}}), encoding="utf-8")
             pg.set_input_files("#mdFile", str(evil)); pg.wait_for_timeout(150)
             check(f"{lang}/{tag} import ignores unlock/logs, skips invalid items", pg.evaluate("localStorage.getItem('aiw:unlock')") is None
                   and pg.evaluate("JSON.parse(localStorage.getItem('aiw:progress'))['3']===true && !('99' in JSON.parse(localStorage.getItem('aiw:progress')))")
-                  and pg.evaluate("!JSON.parse(localStorage.getItem('aiw:fav')).some(x=>x.includes('<'))") and "6" in pg.inner_text("#mdMsg")
-                  and pg.evaluate("Object.keys(JSON.parse(localStorage.getItem('aiw:checks'))).join()") == "1")
+                  and pg.evaluate("!JSON.parse(localStorage.getItem('aiw:fav')).some(x=>x.includes('<'))") and "8" in pg.inner_text("#mdMsg")
+                  and pg.evaluate("Object.keys(JSON.parse(localStorage.getItem('aiw:checks'))).join()") == "1"
+                  and pg.evaluate("Object.keys(JSON.parse(localStorage.getItem('aiw:quiz'))).join()") == "1")
             pg.goto(base + "#/lesson/3"); pg.wait_for_timeout(100)
             check(f"{lang}/{tag} paid lesson still locked after import", pg.locator("#quiz").count() == 0)
             check(f"{lang}/{tag} my-data page no overflow / no network / no JS errors", not net and not js_err
