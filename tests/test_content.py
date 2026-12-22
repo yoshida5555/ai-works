@@ -672,6 +672,68 @@ class TestDay13(unittest.TestCase):
             self.assertIn("11/18", memo)
 
 
+class TestDay14(unittest.TestCase):
+    """Day 14 教材（決算資料の要約）と ACC-021 の数値を、月次損益CSVと上期決算報告書の本文から再計算した値に照合する。"""
+    def test_lesson_day14(self):
+        num = lambda t: Decimal(t.replace(",", "").replace("+", ""))  # noqa: E731
+        pct = lambda a, b: str((a / b * 100).quantize(Decimal("0.01"), rounding="ROUND_HALF_UP"))  # noqa: E731
+        ROWS = {"ja": ["売上高", "売上原価", "売上総利益", "販管費合計", "営業利益"],
+                "en": ["Revenue", "Cost of sales", "Gross profit", "Total SG&A", "Operating profit"]}
+        for lang in LANGS:
+            b = C.bundle(lang)
+            l = next(x for x in b["lessons"] if x["day"] == 14)
+            P = {p["id"]: p for p in b["prompts"]}["ACC-021"]
+            self.assertEqual(l["main_prompt"], "ACC-021")
+            self.assertIn("half_year_report_2026.txt", l["sample_data"])
+            self.assertIn("half_year_report_2026.txt", P["input_example"]["document"])
+            self.assertTrue(l["expert_review"]["required"])
+            self.assertEqual(l["expert_review"]["status"], "pending")
+            d = ROOT / "sample-data" / lang
+            doc = (d / "half_year_report_2026.txt").read_text(encoding="utf-8")
+            pl = list(csv.DictReader(open(d / "monthly_pl_2026.csv", encoding="utf-8-sig")))[:6]
+            tbl = {}
+            for r in ROWS[lang]:
+                cells = [c.strip() for c in next(x for x in doc.splitlines() if x.startswith(r + " | ")).split("|")]
+                cur, prev, chg = map(num, cells[1:])
+                self.assertEqual(cur, sum(Decimal(m[r]) for m in pl), f"{lang} {r}: 月次損益4〜9月の合計")
+                self.assertEqual(cur - prev, chg, f"{lang} {r}")
+                tbl[r] = (cur, prev, chg)
+            s, cg, g, sg, op = (tbl[r] for r in ROWS[lang])
+            for i in (0, 1):
+                self.assertEqual(s[i] - cg[i], g[i])
+                self.assertEqual(g[i] - sg[i], op[i])
+            # 販管費の内訳の合計が表の販管費合計と一致（3章の数値：当期・前年の順に4項目）
+            sec3 = doc[doc.index("\n3. "):doc.index("\n4. ")]
+            v = [num(x) for x in re.findall(r"\d{1,3}(?:,\d{3})+(?:\.\d\d)?", sec3)]
+            self.assertEqual(len(v), 8)
+            self.assertEqual((sum(v[0::2]), sum(v[1::2])), sg[:2])
+            # 本文の利益率・進捗率は表から計算した値と一致
+            plan = [num(x) for x in re.findall(r"\d{1,3}(?:,\d{3})+(?:\.\d\d)?", doc[doc.index("\n5. "):doc.index("\n6. ")])]
+            for x in (pct(g[0], s[0]), pct(g[1], s[1]), pct(s[0], plan[0]), pct(op[0], plan[1])):
+                self.assertIn(x + "%", doc)
+            # 練習用の誤り：営業利益の増加率だけが本文（約12%）と表で違う
+            rate = pct(op[2], op[1])
+            self.assertEqual(rate, "10.04")
+            self.assertRegex(doc, r"約12%|about 12%")
+            self.assertNotIn(rate, doc)
+            out = P["output_example"]
+            for r in (s, g, sg, op):
+                for x in r[:2]:
+                    self.assertIn(fmt(x, lang), out)
+                self.assertIn("+" + fmt(r[2], lang), out)
+                self.assertIn("+" + pct(r[2], r[1]) + "%", out)
+            self.assertIn("12%", out)
+            # 出力例の金額はすべて資料の本文にある
+            for x in re.findall(r"\d{1,3}(?:,\d{3})+(?:\.\d\d)?", out):
+                self.assertIn(x, doc, f"{lang} {x}")
+            steps, chk = (json.dumps(l[k], ensure_ascii=False) for k in ("steps", "checklist"))
+            for x in (fmt(s[0], lang), fmt(op[0], lang), rate + "%", "12%"):
+                self.assertIn(x, steps)
+                self.assertIn(x, chk)
+            for x in (op[2], op[1]):
+                self.assertIn(fmt(x, lang), steps)
+
+
 class TestStepOrder(unittest.TestCase):
     """操作手順の並び順（T-029）：共通手順「貼り付けて送信」は、AI に送る手順の中に1回だけ出て、結果を確かめる手順より前にある。"""
     def test_paste_and_send_sits_in_send_step(self):

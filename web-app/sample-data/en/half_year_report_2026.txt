@@ -1,0 +1,27 @@
+Minato Goods Co. (fictional company)
+First-Half Financial Report, FY2026 (internal, fictional)
+Period: April 1, 2026 to September 30, 2026. Prepared: October 20, 2026. Amounts in USD.
+
+1. Overview
+Revenue for the first half was 501,500.00, up from 475,000.00 in the same period last year. Operating profit was 25,200.00, an increase of about 12% year over year. Gross margin was 40.00%, down from 40.40% a year earlier.
+
+2. Profit and loss
+Item | This half | Same half last year | Change
+Revenue | 501,500.00 | 475,000.00 | +26,500.00
+Cost of sales | 300,900.00 | 283,100.00 | +17,800.00
+Gross profit | 200,600.00 | 191,900.00 | +8,700.00
+Total SG&A | 175,400.00 | 169,000.00 | +6,400.00
+Operating profit | 25,200.00 | 22,900.00 | +2,300.00
+
+3. SG&A breakdown
+Payroll was 112,400.00 (last year 108,500.00), rent 19,800.00 (last year 19,800.00), advertising 11,600.00 (last year 10,500.00) and other SG&A 31,600.00 (last year 30,200.00). Payroll rose because of pay raises in June and September.
+
+4. Financial position
+At the end of September 2026, bank deposits were 32,000.00 and loans were 96,000.00. The loan is being repaid at 3,000.00 per month.
+
+5. Full-year outlook
+The full-year plan is revenue of 1,030,000.00 and operating profit of 50,000.00, unchanged from the start of the year. First-half progress is 48.69% for revenue and 50.40% for operating profit.
+
+6. Second-half issues
+- Two suppliers have proposed price increases from October. The effect on profit is still being calculated.
+- The board will decide in November whether to revise the full-year plan.

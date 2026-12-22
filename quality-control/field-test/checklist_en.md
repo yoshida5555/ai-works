@@ -171,3 +171,12 @@
 - [ ] Period totals equal the sum of the months
 - [ ] No numbers that aren't in the assumptions (such as costs the AI added) slipped in
 - [ ] You reviewed the "gaps" table with your manager
+
+## ACC-021 Summarize a long financial report on one page and spot numbers that don't match
+- Day: 14 / Version: 1.0.0 / Plan needed: Works on free plans
+
+**Checks (all OK = pass)**
+- [ ] You compared each number in the table with the original report
+- [ ] You recalculated the rates marked "(calc.)" yourself
+- [ ] You asked the author about each item under "Mismatches"
+- [ ] No reasons or forecasts were added that are not in the report

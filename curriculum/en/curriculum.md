@@ -26,7 +26,7 @@
 | 11 | Categorizing expenses | Expense list with suggested accounts and a review list | draft_complete |
 | 12 | Writing business emails | Three draft emails ready to check | draft_complete |
 | 13 | Meeting minutes and action items | Action list with owners and deadlines | draft_complete |
-| 14 | Summarizing financial documents | One-page summary checked against the source | planned |
+| 14 | Summarizing financial documents | One-page summary (numbers checked against the source) | draft_complete |
 
 ## Week 3｜Financial analysis and management
 

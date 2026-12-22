@@ -1,0 +1,299 @@
+1
+00:00:00,000 --> 00:00:04,120
+Day 14. Summarizing financial
+documents (one page with sources,
+
+2
+00:00:04,120 --> 00:00:06,671
+and spotting numbers
+that don't match).
+
+3
+00:00:06,671 --> 00:00:09,090
+The goal of this lesson is to finish:
+
+4
+00:00:09,090 --> 00:00:12,557
+One-page summary (numbers
+checked against the report,
+
+5
+00:00:12,557 --> 00:00:15,957
+with 1 mismatch flagged).
+It takes about 12 minutes.
+
+6
+00:00:16,307 --> 00:00:19,640
+Does this sound familiar?
+Financial reports are long,
+
+7
+00:00:19,640 --> 00:00:22,030
+so finding the main
+points takes time.
+
+8
+00:00:22,030 --> 00:00:26,180
+You also worry whether the numbers
+in a summary are right. Before:
+
+9
+00:00:26,180 --> 00:00:28,381
+You read the report from the start,
+
+10
+00:00:28,381 --> 00:00:31,022
+underline it and copy
+out the main points.
+
+11
+00:00:31,022 --> 00:00:34,291
+Mismatches between text and
+tables are easy to miss.
+
+12
+00:00:34,641 --> 00:00:35,725
+After this lesson:
+
+13
+00:00:35,725 --> 00:00:39,881
+Paste the report and get a one-page
+summary showing where each number
+
+14
+00:00:39,881 --> 00:00:42,170
+comes from, plus a
+list of mismatches.
+
+15
+00:00:42,170 --> 00:00:45,543
+You only check it against the
+report and ask the author.
+
+16
+00:00:45,893 --> 00:00:48,869
+First, a few key terms.
+Same period last year:
+
+17
+00:00:48,869 --> 00:00:51,004
+The same months one year earlier.
+
+18
+00:00:51,004 --> 00:00:55,339
+A first half is compared with last
+year's first half. Gross margin:
+
+19
+00:00:55,339 --> 00:00:59,933
+The share of revenue left after
+subtracting the cost of the goods sold.
+
+20
+00:00:59,933 --> 00:01:04,463
+Progress rate: How much of the
+full-year plan has been reached so far,
+
+21
+00:01:04,463 --> 00:01:05,498
+as a percentage.
+
+22
+00:01:05,848 --> 00:01:08,935
+Here are 3 key points. Say
+who will read it and why,
+
+23
+00:01:08,935 --> 00:01:12,971
+so the length and content fit Have
+the AI show where each number is,
+
+24
+00:01:12,971 --> 00:01:17,245
+and compare it with the report
+Recalculate growth rates in the text from
+
+25
+00:01:17,245 --> 00:01:18,669
+the numbers in the table
+
+26
+00:01:19,019 --> 00:01:22,326
+You'll use Any one of
+ChatGPT, Claude or Gemini,
+
+27
+00:01:22,326 --> 00:01:27,147
+A calculator (to check growth rates).
+Can be completed on a free plan.
+
+28
+00:01:27,497 --> 00:01:33,943
+Now, step by step. Step 1. Paste
+the report into ACC-021 and send.
+
+29
+00:01:33,943 --> 00:01:40,388
+Paste all of half_year_report_2026.txt
+into "Text of the financial
+
+30
+00:01:40,388 --> 00:01:47,419
+report". For the reader, enter "My
+manager, 3 minutes before a meeting",
+
+31
+00:01:47,419 --> 00:01:54,451
+then send it to the AI. Step 2. Compare
+the key figures with the report.
+
+32
+00:01:54,451 --> 00:02:01,482
+Check that revenue of 501,500.00 and
+operating profit of 25,200.00 match
+
+33
+00:02:01,482 --> 00:02:07,341
+the table in Section 2. Step
+3. Recalculate the growth rate.
+
+34
+00:02:07,341 --> 00:02:13,103
+For operating profit, 2,300.00
+/ 22,900.00 is about 10.04%.
+
+35
+00:02:13,103 --> 00:02:18,963
+The text in Section 1 says
+"about 12%", so they don't match.
+
+36
+00:02:19,313 --> 00:02:22,325
+Step 4. Flag the mismatch
+and ask the author.
+
+37
+00:02:22,325 --> 00:02:25,605
+Neither you nor the AI
+can decide which is right.
+
+38
+00:02:25,605 --> 00:02:29,755
+Mark it "to confirm" and ask the
+author of the report. Step 5.
+
+39
+00:02:29,755 --> 00:02:31,964
+Look for anything that was added.
+
+40
+00:02:31,964 --> 00:02:35,311
+The report does not say
+why advertising increased.
+
+41
+00:02:35,311 --> 00:02:39,729
+If the summary gives a reason, it
+is the AI's guess, so delete it.
+
+42
+00:02:40,079 --> 00:02:43,533
+Here is the actual prompt
+and an example of the output.
+
+43
+00:02:43,533 --> 00:02:46,863
+Just copy the prompt, paste
+it into the AI, and send.
+
+44
+00:02:47,213 --> 00:02:52,117
+Never use the AI's answer as
+is. Here are 5 things to check.
+
+45
+00:02:52,117 --> 00:02:57,512
+Revenue 501,500.00 and operating
+profit 25,200.00 match the report
+
+46
+00:02:57,512 --> 00:03:03,398
+Operating profit growth recalculated
+(10.04%) "About 12%" in the text is
+
+47
+00:03:03,398 --> 00:03:08,711
+marked "to confirm" The effect of
+price increases is still "being
+
+48
+00:03:08,711 --> 00:03:12,471
+calculated" No reasons
+or forecasts were added
+
+49
+00:03:12,821 --> 00:03:15,050
+Common mistakes, and how to fix them.
+
+50
+00:03:15,050 --> 00:03:19,146
+The summary just says "operating
+profit rose about 12%" and does not
+
+51
+00:03:19,146 --> 00:03:21,616
+mention the mismatch.
+In that case: Send:
+
+52
+00:03:21,616 --> 00:03:25,833
+"Recalculate the growth rates in the
+text from the table in Section 2.
+
+53
+00:03:25,833 --> 00:03:29,447
+Where they differ, show both
+numbers." Numbers were rounded,
+
+54
+00:03:29,447 --> 00:03:33,483
+such as "about 500,000". In that
+case: Send: "Do not round numbers.
+
+55
+00:03:33,483 --> 00:03:35,712
+Write them exactly as in the report."
+
+56
+00:03:36,062 --> 00:03:41,189
+One last important point. Do not enter
+real customer names, personal names,
+
+57
+00:03:41,189 --> 00:03:44,197
+bank account numbers
+or unpublished results.
+
+58
+00:03:44,197 --> 00:03:47,410
+Always practice with the
+fictional sample data,
+
+59
+00:03:47,410 --> 00:03:51,785
+and check your company's AI policy
+before using AI on real work.
+
+60
+00:03:52,135 --> 00:03:56,129
+The practice data and prompts are
+in the web app and the lesson PDF.
+
+61
+00:03:56,129 --> 00:03:58,126
+When you've finished today's work,
+
+62
+00:03:58,126 --> 00:04:01,180
+mark the lesson as done in
+your progress. Great job.

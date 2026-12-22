@@ -1,0 +1,125 @@
+{
+  "id": "ACC28-D14",
+  "title": "Summarizing financial documents (one page with sources, and spotting numbers that don't match)",
+  "problem": "Financial reports are long, so finding the main points takes time. You also worry whether the numbers in a summary are right.",
+  "before": "You read the report from the start, underline it and copy out the main points. Mismatches between text and tables are easy to miss.",
+  "after": "Paste the report and get a one-page summary showing where each number comes from, plus a list of mismatches. You only check it against the report and ask the author.",
+  "deliverable": "One-page summary (numbers checked against the report, with 1 mismatch flagged)",
+  "tools": [
+    "Any one of ChatGPT, Claude or Gemini",
+    "A calculator (to check growth rates)"
+  ],
+  "plan": "Can be completed on a free plan.",
+  "glossary": [
+    {
+      "term": "Same period last year",
+      "plain": "The same months one year earlier. A first half is compared with last year's first half."
+    },
+    {
+      "term": "Gross margin",
+      "plain": "The share of revenue left after subtracting the cost of the goods sold."
+    },
+    {
+      "term": "Progress rate",
+      "plain": "How much of the full-year plan has been reached so far, as a percentage."
+    }
+  ],
+  "key_points": [
+    "Say who will read it and why, so the length and content fit",
+    "Have the AI show where each number is, and compare it with the report",
+    "Recalculate growth rates in the text from the numbers in the table"
+  ],
+  "steps": [
+    {
+      "action": "Paste the report into ACC-021 and send",
+      "detail": "Paste all of half_year_report_2026.txt into \"Text of the financial report\". For the reader, enter \"My manager, 3 minutes before a meeting\", then send it to the AI."
+    },
+    {
+      "action": "Compare the key figures with the report",
+      "detail": "Check that revenue of 501,500.00 and operating profit of 25,200.00 match the table in Section 2."
+    },
+    {
+      "action": "Recalculate the growth rate",
+      "detail": "For operating profit, 2,300.00 / 22,900.00 is about 10.04%. The text in Section 1 says \"about 12%\", so they don't match."
+    },
+    {
+      "action": "Flag the mismatch and ask the author",
+      "detail": "Neither you nor the AI can decide which is right. Mark it \"to confirm\" and ask the author of the report."
+    },
+    {
+      "action": "Look for anything that was added",
+      "detail": "The report does not say why advertising increased. If the summary gives a reason, it is the AI's guess, so delete it."
+    }
+  ],
+  "checklist": [
+    "Revenue 501,500.00 and operating profit 25,200.00 match the report",
+    "Operating profit growth recalculated (10.04%)",
+    "\"About 12%\" in the text is marked \"to confirm\"",
+    "The effect of price increases is still \"being calculated\"",
+    "No reasons or forecasts were added"
+  ],
+  "mistakes": [
+    {
+      "problem": "The summary just says \"operating profit rose about 12%\" and does not mention the mismatch",
+      "fix": "Send: \"Recalculate the growth rates in the text from the table in Section 2. Where they differ, show both numbers.\""
+    },
+    {
+      "problem": "Numbers were rounded, such as \"about 500,000\"",
+      "fix": "Send: \"Do not round numbers. Write them exactly as in the report.\""
+    },
+    {
+      "problem": "A reason that is not in the report was added, such as \"the ads worked\"",
+      "fix": "Send: \"Delete any sentence for which you cannot give a section number.\""
+    },
+    {
+      "problem": "The report is too long and only part of it was read",
+      "fix": "Paste it section by section, then send: \"Combine the sections so far into one page.\" Check that every section number appears."
+    }
+  ],
+  "advanced_prompts": [
+    {
+      "title": "Rewrite it for a different reader",
+      "prompt": "Rewrite the summary above for sales staff who don't know accounting. Add a short explanation to each technical term and do not change any numbers. Mark numbers that have a mismatch as \"being confirmed\"."
+    },
+    {
+      "title": "Draft an email to the author",
+      "prompt": "Based on the \"Mismatches\" and \"Questions\" above, draft an email to the author of the report. Say which number in which section you mean, and keep it polite without assuming the author made a mistake."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "The text says \"about 12% growth\", but the table gives 10.04%. What goes in the summary?",
+      "choices": [
+        "12%, because the text says so",
+        "Both numbers, and you ask the author",
+        "10.04%, without telling anyone"
+      ],
+      "answer": 1,
+      "explain": "The report alone cannot tell you which is wrong. The table could be the one with the error. Show both and ask the author."
+    },
+    {
+      "q": "The AI's summary says \"advertising worked and revenue grew\". What do you do first?",
+      "choices": [
+        "Keep it, because it sounds likely",
+        "Check where the report says so",
+        "Ask for a more detailed reason"
+      ],
+      "answer": 1,
+      "explain": "A reason that is not in the report may be the AI's guess. Remove any sentence that has no source in the report."
+    },
+    {
+      "q": "You want the AI to summarize your company's unpublished financial report. Which is right?",
+      "choices": [
+        "First check that your company's AI rules allow it",
+        "It is always fine once the company name is removed",
+        "Anything is fine if it is only a summary"
+      ],
+      "answer": 0,
+      "explain": "Numbers can reveal the company even without its name. Handle unpublished results only in ways your company's rules allow."
+    }
+  ],
+  "expert_review": {
+    "reason": "Includes how to read financial figures (growth rates, gross margin, progress rate) and how to describe good points and concerns. Waiting for review by the owner (accounting experience) or a qualified professional (A-002)."
+  },
+  "_source_hash": "dfcaf571471a386e"
+}

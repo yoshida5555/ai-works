@@ -1550,3 +1550,98 @@ Using the assumptions below, draft a monthly budget. Also list assumptions that 
 - The figures above are for the course sample data and example assumptions.
 
 ---
+## ACC-021 Summarize a long financial report on one page and spot numbers that don't match
+
+| ID | ACC-021 |
+|---|---|
+| Roles | Accountant / Finance staff / FP&A |
+| Task | Document summary |
+| Level | Medium |
+| Purpose | Summarize a long document such as a financial report on one page for a specific reader, showing where each number comes from and where the text and tables disagree |
+| What you need | Reader and purpose / Text of the financial report |
+| Works with | ChatGPT / Claude / Gemini |
+| Plan needed | Works on free plans |
+| Last checked | 2026-12-23 |
+| Version | 1.0.0 |
+| Check status | Example output written by the producer (Claude). Numbers checked automatically against the sample data. Not yet tested in consumer apps |
+
+```text
+Summarize the financial report below on one page.
+
+# Reader and purpose
+[PASTE HERE]
+
+# Output
+1. In short (3 lines at most)
+2. Key figures table: Item | This period | Comparison period | Change (rate) | Where in the report (section number)
+3. Good points and concerns (with section numbers)
+4. Mismatches: places where the text and the tables disagree (show the calculation)
+5. What the report does not say
+6. Questions for the author (up to 3)
+
+# Rules
+- Copy numbers exactly as in the report; do not round them. Mark any number you calculated yourself with "(calc.)".
+- Recalculate every growth rate stated in the text from the table. If they differ, show both and do not decide which is right.
+- Don't add reasons or forecasts that are not in the report. Write "not stated" for anything missing.
+- Don't judge whether the accounting is correct or whether to invest or lend.
+
+# Financial report
+[PASTE HERE]
+```
+
+**Form fields (Level 2)**: `reader`=Reader and purpose, `document`=Text of the financial report (paste as text)
+
+**Example input**
+```json
+{
+ "reader": "My manager, 3 minutes before a meeting",
+ "document": "(sample-data/en/half_year_report_2026.txt)"
+}
+```
+
+**Example output**
+
+1. In short
+- Revenue and operating profit were both higher than in the same half last year.
+- Gross margin fell from 40.40% to 40.00%.
+- Two suppliers have proposed price increases; the effect on profit is still being calculated.
+
+2. Key figures (USD)
+| Item | This half | Same half last year | Change (rate) | Where |
+|---|---|---|---|---|
+| Revenue | 501,500.00 | 475,000.00 | +26,500.00 (calc. +5.58%) | Section 2 |
+| Gross profit | 200,600.00 | 191,900.00 | +8,700.00 (calc. +4.53%) | Section 2 |
+| Total SG&A | 175,400.00 | 169,000.00 | +6,400.00 (calc. +3.79%) | Section 2 |
+| Operating profit | 25,200.00 | 22,900.00 | +2,300.00 (calc. +10.04%) | Section 2 |
+
+3. Good points and concerns
+- Good: operating profit has reached 50.40% of the full-year plan of 50,000.00 (Section 5)
+- Concern: payroll rose from 108,500.00 to 112,400.00 because of pay raises (Section 3)
+- Concern: price increases proposed by two suppliers (Section 6)
+
+4. Mismatches
+| What | Text | Calculated from the table |
+|---|---|---|
+| Operating profit growth | about 12% (Section 1) | 2,300.00 / 22,900.00 = 10.04% (Section 2) |
+
+5. What the report does not say
+- The effect of the price increases on profit (only "still being calculated")
+- Why advertising increased
+
+6. Questions for the author
+- Which is right for operating profit growth, about 12% or 10.04%?
+- When will the effect of the price increases be known?
+- Why did advertising increase?
+
+**How to check**
+- You compared each number in the table with the original report
+- You recalculated the rates marked "(calc.)" yourself
+- You asked the author about each item under "Mismatches"
+- No reasons or forecasts were added that are not in the report
+
+**Cautions**
+- Don't enter unpublished financial reports unless your company's AI rules allow it.
+- The summary helps you read the report. Don't use it to judge accounting treatment or to make investment or lending decisions.
+- The figures above are for the course sample data.
+
+---

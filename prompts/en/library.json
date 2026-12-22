@@ -1332,5 +1332,69 @@
     "_i18n": "ok",
     "region_dependency": "medium",
     "sale_ready": false
+  },
+  {
+    "id": "ACC-021",
+    "title": "Summarize a long financial report on one page and spot numbers that don't match",
+    "job": [
+      "Accountant",
+      "Finance staff",
+      "FP&A"
+    ],
+    "task": "Document summary",
+    "category": "Financial analysis",
+    "difficulty": 2,
+    "purpose": "Summarize a long document such as a financial report on one page for a specific reader, showing where each number comes from and where the text and tables disagree",
+    "inputs": [
+      "Reader and purpose",
+      "Text of the financial report"
+    ],
+    "ai": [
+      "ChatGPT",
+      "Claude",
+      "Gemini"
+    ],
+    "plan": "Works on free plans",
+    "free": false,
+    "day": 14,
+    "form_fields": [
+      {
+        "key": "reader",
+        "label": "Reader and purpose",
+        "type": "text",
+        "placeholder": "e.g. My manager, 3 minutes before a meeting",
+        "required": true
+      },
+      {
+        "key": "document",
+        "label": "Text of the financial report (paste as text)",
+        "type": "textarea",
+        "placeholder": "Paste the text and tables, including headings...",
+        "required": true
+      }
+    ],
+    "template": "Summarize the financial report below on one page.\n\n# Reader and purpose\n{{reader}}\n\n# Output\n1. In short (3 lines at most)\n2. Key figures table: Item | This period | Comparison period | Change (rate) | Where in the report (section number)\n3. Good points and concerns (with section numbers)\n4. Mismatches: places where the text and the tables disagree (show the calculation)\n5. What the report does not say\n6. Questions for the author (up to 3)\n\n# Rules\n- Copy numbers exactly as in the report; do not round them. Mark any number you calculated yourself with \"(calc.)\".\n- Recalculate every growth rate stated in the text from the table. If they differ, show both and do not decide which is right.\n- Don't add reasons or forecasts that are not in the report. Write \"not stated\" for anything missing.\n- Don't judge whether the accounting is correct or whether to invest or lend.\n\n# Financial report\n{{document}}",
+    "input_example": {
+      "reader": "My manager, 3 minutes before a meeting",
+      "document": "(sample-data/en/half_year_report_2026.txt)"
+    },
+    "output_example": "1. In short\n- Revenue and operating profit were both higher than in the same half last year.\n- Gross margin fell from 40.40% to 40.00%.\n- Two suppliers have proposed price increases; the effect on profit is still being calculated.\n\n2. Key figures (USD)\n| Item | This half | Same half last year | Change (rate) | Where |\n|---|---|---|---|---|\n| Revenue | 501,500.00 | 475,000.00 | +26,500.00 (calc. +5.58%) | Section 2 |\n| Gross profit | 200,600.00 | 191,900.00 | +8,700.00 (calc. +4.53%) | Section 2 |\n| Total SG&A | 175,400.00 | 169,000.00 | +6,400.00 (calc. +3.79%) | Section 2 |\n| Operating profit | 25,200.00 | 22,900.00 | +2,300.00 (calc. +10.04%) | Section 2 |\n\n3. Good points and concerns\n- Good: operating profit has reached 50.40% of the full-year plan of 50,000.00 (Section 5)\n- Concern: payroll rose from 108,500.00 to 112,400.00 because of pay raises (Section 3)\n- Concern: price increases proposed by two suppliers (Section 6)\n\n4. Mismatches\n| What | Text | Calculated from the table |\n|---|---|---|\n| Operating profit growth | about 12% (Section 1) | 2,300.00 / 22,900.00 = 10.04% (Section 2) |\n\n5. What the report does not say\n- The effect of the price increases on profit (only \"still being calculated\")\n- Why advertising increased\n\n6. Questions for the author\n- Which is right for operating profit growth, about 12% or 10.04%?\n- When will the effect of the price increases be known?\n- Why did advertising increase?",
+    "verification": [
+      "You compared each number in the table with the original report",
+      "You recalculated the rates marked \"(calc.)\" yourself",
+      "You asked the author about each item under \"Mismatches\"",
+      "No reasons or forecasts were added that are not in the report"
+    ],
+    "cautions": [
+      "Don't enter unpublished financial reports unless your company's AI rules allow it.",
+      "The summary helps you read the report. Don't use it to judge accounting treatment or to make investment or lending decisions.",
+      "The figures above are for the course sample data."
+    ],
+    "last_verified": "2026-12-23",
+    "verification_status": "Example output written by the producer (Claude). Numbers checked automatically against the sample data. Not yet tested in consumer apps",
+    "version": "1.0.0",
+    "_i18n": "ok",
+    "region_dependency": "low",
+    "sale_ready": true
   }
 ]

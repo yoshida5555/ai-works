@@ -16,7 +16,8 @@
    10,
    11,
    12,
-   13
+   13,
+   14
   ],
   "ja": [
    3,
@@ -29,7 +30,8 @@
    10,
    11,
    12,
-   13
+   13,
+   14
   ]
  },
  "paid_videos_excluded": {
@@ -44,7 +46,8 @@
    "explainer-d10",
    "explainer-d11",
    "explainer-d12",
-   "explainer-d13"
+   "explainer-d13",
+   "explainer-d14"
   ],
   "ja": [
    "explainer-d03",
@@ -57,7 +60,8 @@
    "explainer-d10",
    "explainer-d11",
    "explainer-d12",
-   "explainer-d13"
+   "explainer-d13",
+   "explainer-d14"
   ]
  },
  "paid_prompts_visible": {
@@ -75,7 +79,8 @@
    "ACC-017",
    "ACC-018",
    "ACC-019",
-   "ACC-020"
+   "ACC-020",
+   "ACC-021"
   ],
   "ja": [
    "ACC-011",
@@ -87,10 +92,11 @@
    "ACC-017",
    "ACC-018",
    "ACC-019",
-   "ACC-020"
+   "ACC-020",
+   "ACC-021"
   ]
  },
- "files": 78,
+ "files": 80,
  "size_mb": 45.2,
  "largest": [
   {

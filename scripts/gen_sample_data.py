@@ -116,6 +116,71 @@ CASH_MIN = 1_000_000  # 社内ルール上の最低残高（例）
 BUDGET = {"months": ["2026-11", "2026-12", "2027-01"], "sales": [9000000, 9600000, 8400000], "cogs_rate": 60,
           "ad_rate": 3, "people": 1900000, "rent": 330000, "other": 560000}
 
+# 上期決算報告書（Day 14 / ACC-021）。当上期は月次損益の4〜9月合計、前年同期・通期計画・借入金は架空の追加データ（ja 基準）
+HALF_PREV = {"sales": 47500000, "cogs": 28310000, "people": 10850000, "rent": 1980000, "ad": 1050000, "other": 3020000}
+HALF_PLAN = {"sales": 103000000, "op": 5000000}
+HALF_LOAN = 9600000
+HALF_WRONG_OP_PCT = 12  # 本文にわざと入れた誤り（表から計算すると 10.04%）。受講者が照合で見つける練習用
+REPORT_FILE = "half_year_report_2026.txt"
+REPORT = {
+    "ja": """株式会社みなと雑貨（架空企業）
+2026年度上期 決算報告書（社内用・架空）
+対象期間：2026年4月1日〜2026年9月30日　作成日：2026年10月20日　単位：円
+
+1. 上期の概況
+当上期の売上高は{sales}円となり、前年同期の{p_sales}円を上回りました。営業利益は{op}円で、前年同期から約{wrong}%の増加です。一方、売上総利益率は{gm}%で、前年同期の{p_gm}%を下回りました。
+
+2. 損益の状況
+項目 | 当上期 | 前年同期 | 増減
+売上高 | {sales} | {p_sales} | {d_sales}
+売上原価 | {cogs} | {p_cogs} | {d_cogs}
+売上総利益 | {gross} | {p_gross} | {d_gross}
+販管費合計 | {sga} | {p_sga} | {d_sga}
+営業利益 | {op} | {p_op} | {d_op}
+
+3. 販管費の内訳
+人件費は{people}円（前年同期 {p_people}円）、地代家賃は{rent}円（同 {p_rent}円）、広告宣伝費は{ad}円（同 {p_ad}円）、その他販管費は{other}円（同 {p_other}円）です。人件費の増加は、6月と9月に行った昇給によるものです。
+
+4. 財務の状況
+2026年9月末の預金残高は{cash}円、借入金残高は{loan}円です。借入金は毎月{repay}円ずつ返済しています。
+
+5. 通期の見通し
+通期計画は売上高{plan_sales}円、営業利益{plan_op}円で、期初の計画を据え置きます。上期の進捗率は、売上高が{prog_sales}%、営業利益が{prog_op}%です。
+
+6. 下期の課題
+・仕入先2社から、10月以降の値上げの打診を受けています。利益への影響額は算定中です。
+・通期計画を見直すかどうかは、11月の取締役会で判断します。
+""",
+    "en": """Minato Goods Co. (fictional company)
+First-Half Financial Report, FY2026 (internal, fictional)
+Period: April 1, 2026 to September 30, 2026. Prepared: October 20, 2026. Amounts in USD.
+
+1. Overview
+Revenue for the first half was {sales}, up from {p_sales} in the same period last year. Operating profit was {op}, an increase of about {wrong}% year over year. Gross margin was {gm}%, down from {p_gm}% a year earlier.
+
+2. Profit and loss
+Item | This half | Same half last year | Change
+Revenue | {sales} | {p_sales} | {d_sales}
+Cost of sales | {cogs} | {p_cogs} | {d_cogs}
+Gross profit | {gross} | {p_gross} | {d_gross}
+Total SG&A | {sga} | {p_sga} | {d_sga}
+Operating profit | {op} | {p_op} | {d_op}
+
+3. SG&A breakdown
+Payroll was {people} (last year {p_people}), rent {rent} (last year {p_rent}), advertising {ad} (last year {p_ad}) and other SG&A {other} (last year {p_other}). Payroll rose because of pay raises in June and September.
+
+4. Financial position
+At the end of September 2026, bank deposits were {cash} and loans were {loan}. The loan is being repaid at {repay} per month.
+
+5. Full-year outlook
+The full-year plan is revenue of {plan_sales} and operating profit of {plan_op}, unchanged from the start of the year. First-half progress is {prog_sales}% for revenue and {prog_op}% for operating profit.
+
+6. Second-half issues
+- Two suppliers have proposed price increases from October. The effect on profit is still being calculated.
+- The board will decide in November whether to revise the full-year plan.
+""",
+}
+
 TEXTS = {
     "ja": {
         "tasks": "私の担当業務（経理・架空）\n1. 経費精算のチェック（領収書と申請内容の突合）\n2. 請求書の発行と送付\n3. 売掛金の入金消込\n4. 月次試算表の作成と前月比コメント\n5. 取引先への支払い（振込データ作成）\n6. 社内からの経費ルールの問い合わせ対応\n7. 新しい取引の会計処理の判断\n8. 税理士への質問メールの作成\n9. 固定資産台帳の更新\n10. 部長向け月次報告資料の作成\n",
@@ -259,6 +324,23 @@ def gen(lang):
                      "sales_in": [num(m(v)) for v in B["sales"]], "months": bm,
                      "total_sales": num(m(sum(B["sales"]))),
                      "total_op": num(m(sum(sa - sa * B["cogs_rate"] // 100 - (B["people"] + B["rent"] + sa * B["ad_rate"] // 100 + B["other"]) for sa in B["sales"])))}
+    # 上期決算報告書（Day 14 / ACC-021）
+    H = {k: sum(r[j] for r in base) for j, k in enumerate(keys, start=1)}
+    V = dict(HALF_PREV); V["gross"] = V["sales"] - V["cogs"]
+    V["sga"] = V["people"] + V["rent"] + V["ad"] + V["other"]; V["op"] = V["gross"] - V["sga"]
+    f2 = lambda v: f"{m(v):,}"  # noqa: E731
+    pcts = {"gm": pct(H["gross"], H["sales"]), "p_gm": pct(V["gross"], V["sales"]),
+            "prog_sales": pct(H["sales"], HALF_PLAN["sales"]), "prog_op": pct(H["op"], HALF_PLAN["op"])}
+    (out / REPORT_FILE).write_text(REPORT[lang].format(
+        **{k: f2(H[k]) for k in keys}, **{"p_" + k: f2(V[k]) for k in keys},
+        **{"d_" + k: f"{m(H[k] - V[k]):+,}" for k in keys}, **pcts, wrong=HALF_WRONG_OP_PCT,
+        cash=f2(OPENING), loan=f2(HALF_LOAN), repay=f2(CASH_OUT[-1][0]),
+        plan_sales=f2(HALF_PLAN["sales"]), plan_op=f2(HALF_PLAN["op"])), encoding="utf-8")
+    exp["half_report"] = {"cur": {k: num(m(H[k])) for k in keys}, "prev": {k: num(m(V[k])) for k in keys},
+                          "change": {k: num(m(H[k] - V[k])) for k in keys},
+                          "change_pct": {k: pct(H[k] - V[k], V[k]) for k in ("sales", "op")}, **pcts,
+                          "stated_op_change_pct": str(HALF_WRONG_OP_PCT), "cash": num(m(OPENING)), "loan": num(m(HALF_LOAN)),
+                          "plan_sales": num(m(HALF_PLAN["sales"])), "plan_op": num(m(HALF_PLAN["op"]))}
     (out / "expected.json").write_text(json.dumps(exp, ensure_ascii=False, indent=2), encoding="utf-8")
     return exp
 
