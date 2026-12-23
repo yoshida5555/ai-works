@@ -67,3 +67,7 @@
 ## 7. SNS運用
 - SNSの配信先・アカウント・投稿内容の判断は `strategy/sns-operations.md` に従い、判断と理由を `DECISIONS.md` に1行で記録する。
 - 投稿そのものは3章の承認事項。`strategy/sns-operations.md` 5章の「承認の範囲」に書かれた範囲だけ、承認なしで投稿してよい。
+
+## 8. ChatGPT との協力（2026-12-23 経営者の指示）
+- 完成品の第三者レビューは ChatGPT に依頼できる。役割分担・依頼方法・守ることは `operations/CHATGPT_COLLAB.md`。
+- ChatGPT の返答は意見として扱い、確認できた指摘だけ反映する。返答は承認や専門家レビューの代わりにならない。
