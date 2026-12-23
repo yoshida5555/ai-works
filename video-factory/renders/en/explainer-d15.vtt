@@ -1,0 +1,255 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:00.449
+Day 15.
+
+00:00:00.449 --> 00:00:04.620
+Financial statement analysis
+(month-over-month comments backed by
+
+00:00:04.620 --> 00:00:07.636
+numbers). The goal of
+this lesson is to finish:
+
+00:00:07.636 --> 00:00:10.587
+Three month-over-month
+comments (math checked,
+
+00:00:10.587 --> 00:00:14.950
+with "needs checking" and who to
+ask wherever the cause is unknown).
+
+00:00:14.950 --> 00:00:16.619
+It takes about 12 minutes.
+
+00:00:16.969 --> 00:00:18.508
+Does this sound familiar?
+
+00:00:18.508 --> 00:00:22.878
+Every month it takes time to explain
+what changed in the P&L and by how
+
+00:00:22.878 --> 00:00:26.571
+much. You are also unsure how
+to write about causes. Before:
+
+00:00:26.571 --> 00:00:30.880
+You calculate the changes in a
+spreadsheet and write each comment from
+
+00:00:30.880 --> 00:00:33.157
+scratch. Where the reason is unclear,
+
+00:00:33.157 --> 00:00:36.297
+you fill the gap with
+something that sounds likely.
+
+00:00:36.647 --> 00:00:37.791
+After this lesson:
+
+00:00:37.791 --> 00:00:42.241
+Paste two months of P&L and get a
+table of changes and draft comments.
+
+00:00:42.241 --> 00:00:46.183
+You only check the math and ask
+the right people about causes.
+
+00:00:46.533 --> 00:00:51.957
+First, a few key terms. Change %: How
+much a number moved from last month.
+
+00:00:51.957 --> 00:00:55.475
+Divide the change by last
+month's amount. Point:
+
+00:00:55.475 --> 00:00:58.627
+The unit for a gap
+between two percentages.
+
+00:00:58.627 --> 00:01:01.633
+From 40% to 37% is
+"down 3 points". SG&A:
+
+00:01:01.633 --> 00:01:06.177
+The costs of selling and running
+the company, such as payroll,
+
+00:01:06.177 --> 00:01:07.717
+rent and advertising.
+
+00:01:08.067 --> 00:01:09.575
+Here are 3 key points.
+
+00:01:09.575 --> 00:01:14.579
+Always divide by last month's amount
+to get the change % Check the change
+
+00:01:14.579 --> 00:01:19.447
+in operating profit by adding up its
+parts The data shows what changed.
+
+00:01:19.447 --> 00:01:21.229
+To learn why, ask a person
+
+00:01:21.579 --> 00:01:25.155
+You'll use Any one of
+ChatGPT, Claude or Gemini,
+
+00:01:25.155 --> 00:01:28.731
+A calculator (to check
+changes in amount and %).
+
+00:01:28.731 --> 00:01:31.115
+Can be completed on a free plan.
+
+00:01:31.465 --> 00:01:39.068
+Now, step by step. Step 1. Paste two
+months of P&L into ACC-007 and send.
+
+00:01:39.068 --> 00:01:44.692
+Paste the header and the
+September and October rows of
+
+00:01:44.692 --> 00:01:51.774
+monthly_pl_2026.csv into "P&L data".
+Choose "Manager" as the reader,
+
+00:01:51.774 --> 00:01:58.335
+enter "none" for the background,
+and send it to the AI. Step 2.
+
+00:01:58.335 --> 00:02:02.709
+Recalculate the change
+%. For advertising,
+
+00:02:02.709 --> 00:02:07.500
+3,900.00 / 2,200.00 is
+an increase of 177.27%.
+
+00:02:07.500 --> 00:02:13.541
+Check that the AI divided by
+the September amount. Step 3.
+
+00:02:13.541 --> 00:02:21.248
+Check the fall in operating profit by
+its parts. Gross profit fell 605.00,
+
+00:02:21.248 --> 00:02:26.767
+advertising rose 3,900.00
+and other SG&A rose 100.00.
+
+00:02:26.767 --> 00:02:31.037
+Together that is
+4,605.00, so it matches.
+
+00:02:31.387 --> 00:02:35.772
+Step 4. Look at how causes are
+written. The background was "none",
+
+00:02:35.772 --> 00:02:39.160
+so "needs checking" is the
+right answer for causes.
+
+00:02:39.160 --> 00:02:44.076
+If a sentence states a cause as fact,
+it is the AI's guess, so correct it.
+
+00:02:44.076 --> 00:02:47.398
+Step 5. Add one line of
+background and send again.
+
+00:02:47.398 --> 00:02:52.182
+meeting_notes_2026-11-04.txt says
+Sales will be asked about advertising.
+
+00:02:52.182 --> 00:02:56.832
+Enter "Checking with Sales why
+advertising rose" as the background and
+
+00:02:56.832 --> 00:02:58.161
+finish the comments.
+
+00:02:58.511 --> 00:03:01.965
+Here is the actual prompt
+and an example of the output.
+
+00:03:01.965 --> 00:03:05.295
+Just copy the prompt, paste
+it into the AI, and send.
+
+00:03:05.645 --> 00:03:13.334
+Never use the AI's answer as
+is. Here are 5 things to check.
+
+00:03:13.334 --> 00:03:22.433
+Operating profit fell 4,605.00
+(5,100.00 to 495.00) The parts add up to
+
+00:03:22.433 --> 00:03:31.019
+4,605.00 Advertising change is
+177.27% (divided by September) Gross
+
+00:03:31.019 --> 00:03:40.374
+margin went from 40.00% to 37.00%
+Unknown causes say "needs checking" and
+
+00:03:40.374 --> 00:03:41.655
+who to ask
+
+00:03:42.005 --> 00:03:44.356
+Common mistakes, and how to fix them.
+
+00:03:44.356 --> 00:03:48.103
+The change in advertising is
+shown as 63.93%. In that case:
+
+00:03:48.103 --> 00:03:50.834
+It was divided by the
+October amount. Send:
+
+00:03:50.834 --> 00:03:54.963
+"Recalculate each change % by
+dividing the change by last month's
+
+00:03:54.963 --> 00:03:57.504
+amount." A cause you
+never gave appears,
+
+00:03:57.504 --> 00:04:01.569
+such as "because we stepped up
+advertising". In that case: Send:
+
+00:04:01.569 --> 00:04:06.079
+"Change any cause that is not in the
+background to 'needs checking' and
+
+00:04:06.079 --> 00:04:07.349
+suggest who to ask."
+
+00:04:07.699 --> 00:04:12.826
+One last important point. Do not enter
+real customer names, personal names,
+
+00:04:12.826 --> 00:04:15.834
+bank account numbers
+or unpublished results.
+
+00:04:15.834 --> 00:04:19.047
+Always practice with the
+fictional sample data,
+
+00:04:19.047 --> 00:04:23.422
+and check your company's AI policy
+before using AI on real work.
+
+00:04:23.772 --> 00:04:27.766
+The practice data and prompts are
+in the web app and the lesson PDF.
+
+00:04:27.766 --> 00:04:29.763
+When you've finished today's work,
+
+00:04:29.763 --> 00:04:32.817
+mark the lesson as done in
+your progress. Great job.

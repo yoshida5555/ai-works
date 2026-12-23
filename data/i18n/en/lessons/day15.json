@@ -1,0 +1,125 @@
+{
+  "id": "ACC28-D15",
+  "title": "Financial statement analysis (month-over-month comments backed by numbers)",
+  "problem": "Every month it takes time to explain what changed in the P&L and by how much. You are also unsure how to write about causes.",
+  "before": "You calculate the changes in a spreadsheet and write each comment from scratch. Where the reason is unclear, you fill the gap with something that sounds likely.",
+  "after": "Paste two months of P&L and get a table of changes and draft comments. You only check the math and ask the right people about causes.",
+  "deliverable": "Three month-over-month comments (math checked, with \"needs checking\" and who to ask wherever the cause is unknown)",
+  "tools": [
+    "Any one of ChatGPT, Claude or Gemini",
+    "A calculator (to check changes in amount and %)"
+  ],
+  "plan": "Can be completed on a free plan.",
+  "glossary": [
+    {
+      "term": "Change %",
+      "plain": "How much a number moved from last month. Divide the change by last month's amount."
+    },
+    {
+      "term": "Point",
+      "plain": "The unit for a gap between two percentages. From 40% to 37% is \"down 3 points\"."
+    },
+    {
+      "term": "SG&A",
+      "plain": "The costs of selling and running the company, such as payroll, rent and advertising."
+    }
+  ],
+  "key_points": [
+    "Always divide by last month's amount to get the change %",
+    "Check the change in operating profit by adding up its parts",
+    "The data shows what changed. To learn why, ask a person"
+  ],
+  "steps": [
+    {
+      "action": "Paste two months of P&L into ACC-007 and send",
+      "detail": "Paste the header and the September and October rows of monthly_pl_2026.csv into \"P&L data\". Choose \"Manager\" as the reader, enter \"none\" for the background, and send it to the AI."
+    },
+    {
+      "action": "Recalculate the change %",
+      "detail": "For advertising, 3,900.00 / 2,200.00 is an increase of 177.27%. Check that the AI divided by the September amount."
+    },
+    {
+      "action": "Check the fall in operating profit by its parts",
+      "detail": "Gross profit fell 605.00, advertising rose 3,900.00 and other SG&A rose 100.00. Together that is 4,605.00, so it matches."
+    },
+    {
+      "action": "Look at how causes are written",
+      "detail": "The background was \"none\", so \"needs checking\" is the right answer for causes. If a sentence states a cause as fact, it is the AI's guess, so correct it."
+    },
+    {
+      "action": "Add one line of background and send again",
+      "detail": "meeting_notes_2026-11-04.txt says Sales will be asked about advertising. Enter \"Checking with Sales why advertising rose\" as the background and finish the comments."
+    }
+  ],
+  "checklist": [
+    "Operating profit fell 4,605.00 (5,100.00 to 495.00)",
+    "The parts add up to 4,605.00",
+    "Advertising change is 177.27% (divided by September)",
+    "Gross margin went from 40.00% to 37.00%",
+    "Unknown causes say \"needs checking\" and who to ask"
+  ],
+  "mistakes": [
+    {
+      "problem": "The change in advertising is shown as 63.93%",
+      "fix": "It was divided by the October amount. Send: \"Recalculate each change % by dividing the change by last month's amount.\""
+    },
+    {
+      "problem": "A cause you never gave appears, such as \"because we stepped up advertising\"",
+      "fix": "Send: \"Change any cause that is not in the background to 'needs checking' and suggest who to ask.\""
+    },
+    {
+      "problem": "The comment says gross margin \"fell 3%\"",
+      "fix": "The gap between two percentages is in points, so \"down 3.00 points\" is correct. Send: \"Write differences between percentages in points.\""
+    },
+    {
+      "problem": "The comments compare other months",
+      "fix": "You may have pasted every month. Start a new chat and paste only the header and the two months you want to compare."
+    }
+  ],
+  "advanced_prompts": [
+    {
+      "title": "Split the fall in gross profit into two parts",
+      "prompt": "Split the change in gross profit above into these two parts and show the formulas. (1) From higher revenue: change in revenue x last month's gross margin. (2) From the change in margin: this month's revenue x the difference in gross margin. Then check that (1) plus (2) equals the change in gross profit. Do not guess at causes."
+    },
+    {
+      "title": "Turn open points into questions",
+      "prompt": "Turn the \"points to check\" above into questions, grouped by the person to ask. Ask one thing per question and state which line changed and by how much. Do not use wording that blames the person."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Advertising was 2,200.00 in September and 6,100.00 in October. What is the month-over-month change?",
+      "choices": [
+        "Up 63.93%",
+        "Up 177.27%",
+        "Up 277.27%"
+      ],
+      "answer": 1,
+      "explain": "Divide the increase of 3,900.00 by last month's 2,200.00. 63.93% comes from dividing by this month by mistake, and 277.27% is this month as a percentage of last month."
+    },
+    {
+      "q": "Revenue rose but gross profit fell. What can you say from the data alone?",
+      "choices": [
+        "A supplier raised its prices",
+        "More items were sold at a discount",
+        "Cost of sales rose more than revenue"
+      ],
+      "answer": 2,
+      "explain": "Revenue rose 5,500.00 and cost of sales rose 6,105.00. This data cannot tell you whether price increases or discounts are the reason. Ask the people in charge."
+    },
+    {
+      "q": "The report is due and nobody has told you why advertising rose. What do you write?",
+      "choices": [
+        "Have the AI write the most likely reason",
+        "The amount of the increase, and that the reason is being checked",
+        "Nothing about advertising"
+      ],
+      "answer": 1,
+      "explain": "Keep the numbers you know apart from what you don't know yet. A guess written as a reason may have to be corrected later."
+    }
+  ],
+  "expert_review": {
+    "reason": "Includes how to read changes in a P&L (change %, gross margin, parts of operating profit) and how to write report comments. Waiting for review by the owner (accounting experience) or a qualified professional (A-002)."
+  },
+  "_source_hash": "57caea001aa8d810"
+}

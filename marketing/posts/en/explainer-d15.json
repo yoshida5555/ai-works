@@ -1,0 +1,21 @@
+{
+ "id": "explainer-d15",
+ "lang": "en",
+ "title": "Day 15｜Financial statement analysis (month-over-month comments backed by numbers)",
+ "caption": "Paste two months of P&L and get a table of changes and draft comments. You only check the math and ask the right people about causes.",
+ "hashtags": [],
+ "cta": "",
+ "target": "",
+ "purpose": "Lesson explainer",
+ "hypothesis": "",
+ "credit": "Voice: Kokoro-82M (Apache-2.0)",
+ "video": "video-factory/renders/en/explainer-d15.mp4",
+ "thumbnail": "video-factory/renders/en/explainer-d15.jpg",
+ "publish_status": "not_published (requires owner approval: APPROVALS.json A-004)",
+ "platforms": [
+  "YouTube Shorts",
+  "Instagram",
+  "TikTok",
+  "LinkedIn"
+ ]
+}

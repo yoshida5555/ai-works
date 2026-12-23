@@ -32,7 +32,7 @@
 
 | Day | Title | Deliverable | Status |
 |---|---|---|---|
-| 15 | Financial statement analysis | Month-over-month variance comments | planned |
+| 15 | Financial statement analysis | Month-over-month variance comments | draft_complete |
 | 16 | KPI analysis | KPI candidates and formulas for your company | planned |
 | 17 | Cash flow forecasting | Draft 3-month cash flow forecast | planned |
 | 18 | Spotting anomalies | Anomaly list and who to ask | planned |
