@@ -171,6 +171,27 @@ with sync_playwright() as p:
             pg.click("#done"); pg.wait_for_selector("#lnav")
             check(f"{lang}/{tag} next lesson emphasized after done", "ghost" not in pg.get_attribute("#lnNext", "class"))
             check(f"{lang}/{tag} lesson nav no overflow", pg.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
+            # ---- T-033 教材ページの目次：全見出しを掲載・押すとその見出しへ・「目次へ」で戻る・完了ボタンを押しても位置を保つ ----
+            pg.goto(base + "#/lesson/2"); pg.wait_for_selector("#lnPrev"); pg.goto(base + "#/lesson/1"); pg.wait_for_function("!document.querySelector('#lnPrev')")
+            check(f"{lang}/{tag} toc lists every section", pg.evaluate("(()=>{const t=[...document.querySelectorAll('#tocList button')].map(b=>b.textContent);const h=[...document.querySelectorAll('main h2')].map(x=>x.textContent);return h.length>=8 && t.join('|')===h.join('|')})()"))
+            check(f"{lang}/{tag} toc open on pc, closed on mobile, back button hidden at top", pg.evaluate("document.querySelector('#toc').open") == (tag == "pc") and pg.locator("#tocBack").is_hidden())
+            if tag == "mobile": pg.click("#toc summary")
+            hits = []
+            for i in range(pg.locator("#tocList button").count()):
+                pg.evaluate("window.scrollTo(0, 0)"); pg.locator("#tocList button").nth(i).click(); pg.wait_for_timeout(30)
+                hits.append(pg.evaluate("""i=>{const h=document.querySelectorAll('main h2')[i],r=h.getBoundingClientRect(),hd=document.querySelector('header').getBoundingClientRect();
+                  const end=scrollY+innerHeight>=document.documentElement.scrollHeight-2;return document.activeElement===h && r.top>=Math.max(0,hd.bottom)-1 && (end ? r.bottom<=innerHeight : r.top<=Math.max(0,hd.bottom)+20)}""", i))
+            check(f"{lang}/{tag} toc jumps to each section, heading not hidden", hits and all(hits))
+            check(f"{lang}/{tag} toc jump keeps page address", pg.evaluate("location.hash") == "#/lesson/1")
+            pg.wait_for_selector("#tocBack", state="visible"); pg.click("#tocBack"); pg.wait_for_timeout(50)
+            check(f"{lang}/{tag} back button returns to toc", pg.evaluate("(()=>{const r=document.querySelector('#toc').getBoundingClientRect();return r.top>=0 && r.top<innerHeight/2 && document.querySelector('#toc').open})()")
+                  and pg.locator("#tocBack").is_hidden() and pg.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
+            pg.locator("#done").scroll_into_view_if_needed(); y0 = pg.evaluate("scrollY"); t0 = pg.evaluate("document.querySelector('#done').getBoundingClientRect().top")
+            pg.click("#done"); pg.wait_for_timeout(100); t1 = pg.evaluate("document.querySelector('#done').getBoundingClientRect().top"); pg.click("#done"); pg.wait_for_timeout(100)
+            check(f"{lang}/{tag} done button keeps scroll position", y0 > 500 and abs(t1 - t0) < 60 and pg.evaluate("document.activeElement.id") == "done")
+            pg.goto(base + "#/lesson/3"); pg.wait_for_selector("#lnPrev[href='#/lesson/2']")
+            check(f"{lang}/{tag} locked lesson has no toc", pg.locator("#toc").count() == 0 and pg.locator("#tocBack").count() == 0)
+            pg.goto(base + "#/lesson/1"); pg.wait_for_function("!document.querySelector('#lnPrev')")
             pg.evaluate("window.scrollTo(0, document.body.scrollHeight)")
             pg.click("#lnNext"); pg.wait_for_selector("#lnPrev[href='#/lesson/1']")
             check(f"{lang}/{tag} next link opens Day 2 at top", pg.evaluate("scrollY") == 0 and pg.get_attribute("#lnPrev", "href") == "#/lesson/1")

@@ -64,3 +64,8 @@ dl.glx dt{font-size:1.02rem;border-top:1px solid var(--line);padding-top:.5rem;o
 /* T-030 理解度テスト */
 .btn[hidden]{display:none}.tag.qz{background:#F3EEFF;border-color:#8A6BD6;color:#4B2E8C}#qzScore{font-weight:600}
 form input[type=radio],form input[type=checkbox]{width:auto}#quiz label{display:inline-block;font-weight:400;margin-top:.3rem}
+
+/* T-033 教材ページの目次 */
+.toc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:.6rem .8rem}.toc summary{font-weight:700;cursor:pointer}.toc ol{margin:.4rem 0 0;padding-inline-start:1.6rem;columns:2;column-gap:2rem}.toc li{break-inside:avoid;margin:.2rem 0}.toc button.link{text-align:start;overflow-wrap:anywhere}
+#tocBack{position:fixed;bottom:1rem;inset-inline-end:1rem;z-index:4;box-shadow:0 2px 8px rgba(0,0,0,.25)}main h2:focus{outline:none}
+@media(max-width:600px){.toc ol{columns:1}}

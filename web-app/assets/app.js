@@ -35,6 +35,7 @@
       rs_title: "続きから学ぶ", rs_start: "Day 1 から始める", rs_next: "次の教材", rs_go: "この教材を開く", rs_ck: "検証チェック {n} / {N} 項目済み",
       rs_locked: "この Day は有料版に収録されています（販売開始前のため現在は購入できません）。", rs_alldone: "公開中の {n} 日分はすべて完了しました。続きの Day は準備中です。", rs_bar: "28日講座の進捗",
       ck_count: "{n} / {N} 項目を確認済み", ck_all: "すべて確認できました。問題がなければ下の「完了にする」で記録しましょう。", ck_note: "チェックはこの端末に保存され、あとで続きから確認できます。教材が改訂されるとチェックは外れます。", ck_reset: "チェックを外す", md_ck: "チェックのある日",
+      tc_title: "このページの目次", tc_back: "↑ 目次へ",
       ln_label: "教材の移動", ln_prev: "前の教材", ln_next: "次の教材", ln_soon: "Day {d} は準備中です。", ln_last: "28日講座の最終日です。", ln_course: "28日講座の一覧へ", ln_paid: "有料",
       cr_summary: "完了 {n} / {N} 日（公開中 {m} 日）", cr_soon: "準備中", cr_next: "次はここ", cr_ck: "チェック {n}/{N}", cr_week: "{n} / {N} 日完了",
       ps_count: "{n} 件 / 全 {N} 件", ps_clear: "条件をクリア", pf_example: "入力例をすべて入れる", pf_clear: "入力をクリア", pf_missing: "次の必須項目が未入力です：{f}", pf_draft: "入力中の内容は、このタブを閉じるまで一時保存されます（他の画面に移っても消えません）。社名・個人名・顧客情報は入力しないでください。", pf_restored: "前回の入力内容を戻しました。", pf_cleared: "入力をクリアしました。", gl_nav: "用語集", gl_intro: "教材に出てくる専門用語を、教材の順にまとめています。「出てくる教材」の Day を押すと、その教材を開けます。", gl_search: "用語を検索（例：仕訳、ハルシネーション）",
@@ -69,6 +70,7 @@
       rs_title: "Continue learning", rs_start: "Start with Day 1", rs_next: "Next lesson", rs_go: "Open this lesson", rs_ck: "Checklist: {n} / {N} items checked",
       rs_locked: "This day is in the paid edition (not on sale yet).", rs_alldone: "You have finished all {n} days available so far. The next days are coming soon.", rs_bar: "28-day course progress",
       ck_count: "{n} / {N} items checked", ck_all: "All items checked. If everything looks right, record it with \"Mark as done\" below.", ck_note: "Your ticks are saved on this device so you can continue later. They are cleared when the lesson is revised.", ck_reset: "Clear ticks", md_ck: "Days with ticks",
+      tc_title: "On this page", tc_back: "↑ Contents",
       ln_label: "Lesson navigation", ln_prev: "Previous lesson", ln_next: "Next lesson", ln_soon: "Day {d} is coming soon.", ln_last: "This is the last day of the 28-day course.", ln_course: "All 28 days", ln_paid: "Paid",
       cr_summary: "Finished {n} / {N} days ({m} days available)", cr_soon: "Coming soon", cr_next: "Start here", cr_ck: "Checklist {n}/{N}", cr_week: "{n} / {N} days done",
       ps_count: "{n} of {N} prompts", ps_clear: "Clear filters", pf_example: "Fill in all examples", pf_clear: "Clear form", pf_missing: "Please fill in these required fields: {f}", pf_draft: "What you type is kept temporarily until you close this tab (it stays if you visit other pages). Do not enter company names, personal names or client details.", pf_restored: "Your previous entries have been restored.", pf_cleared: "Form cleared.", gl_nav: "Glossary", gl_intro: "Key terms from the lessons, in course order. Tap a Day under \"Appears in\" to open that lesson.", gl_search: "Search terms (e.g. journal entry, hallucination)",
@@ -311,7 +313,7 @@
     if (!unlocked) return head + `<p class="notice">${T.locked}</p><a class="btn ghost" href="../../landing-page/${LANG}/index.html">${T.openlp}</a>` + lessonNav(l);
     const mp = D.prompts.find((p) => p.id === l.main_prompt);
     const done = !!prog()[l.day];
-    return head + videoTag(l.videos.explainer, "explainer") +
+    return head + `<details class="toc" id="toc"><summary>${T.tc_title}</summary><ol id="tocList"></ol></details><button class="btn" type="button" id="tocBack" hidden>${T.tc_back}</button>` + videoTag(l.videos.explainer, "explainer") +
       `<h2>${T.glossary}</h2><dl class="gl">${l.glossary.map((g) => `<dt>${esc(g.term)}</dt><dd>${esc(g.plain)}</dd>`).join("")}</dl><p><a href="#/glossary" id="glAll">${T.gl_all} →</a></p>
       <h2>${T.keypoints}</h2><ul>${l.key_points.map((k) => `<li>${esc(k)}</li>`).join("")}</ul>
       <h2>${T.steps}</h2><ol class="steps">${[...st.open_ai, ...l.steps].map((s) => `<li><b>${esc(s.action)}</b><br><span>${esc(s.detail)}</span>${s.send ? `<div class="sub"><b>${T.send_how}</b><ol type="a">${st.paste_and_send.map((x) => `<li><b>${esc(x.action)}</b><br><span>${esc(x.detail)}</span></li>`).join("")}</ol></div>` : ""}</li>`).join("")}</ol>
@@ -326,6 +328,31 @@
       ${videoTag(l.videos.short, "short")}
       <h2>${T.quiz}</h2><p class="muted">${T.qz_note}</p><p class="muted" id="qzLast" hidden></p><form id="quiz">${l.quiz.map((q, i) => `<fieldset><legend>${i + 1}. ${esc(q.q)}</legend>${q.choices.map((c, j) => `<label><input type="radio" name="q${i}" value="${j}"> ${esc(c)}</label>`).join("<br>")}<p class="res" id="r${i}"></p></fieldset>`).join("")}<p id="qzScore" role="status" aria-live="polite"></p><button class="btn" type="submit">${T.answer}</button> <button class="btn ghost" type="button" id="qzRetry" hidden>${T.qz_retry}</button></form>
       <p><button class="btn" id="done">${done ? T.undone : T.done}</button></p>` + lessonNav(l);
+  }
+  // T-033 教材ページの目次：見出し（h2）から自動で作り、押すとその見出しへ移動。目次が画面の上に隠れたら「目次へ」を出す。
+  // URL の # は画面の切り替えに使っているため、リンクではなくボタンで移動する（端末内のみ・通信なし）
+  let tocScroll = null;
+  function bindToc() {
+    if (tocScroll) { window.removeEventListener("scroll", tocScroll); tocScroll = null; }
+    const toc = $("#toc"), back = $("#tocBack");
+    if (!toc) return;
+    const go = (el, focusEl) => {
+      const hd = $("header"), off = hd && getComputedStyle(hd).position === "sticky" ? hd.offsetHeight : 0; // PC は上部メニューが固定表示
+      window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - off - 8);
+      focusEl.focus({ preventScroll: true });
+    };
+    document.querySelectorAll("main h2").forEach((h) => {
+      const li = document.createElement("li"), b = document.createElement("button");
+      b.type = "button"; b.className = "link"; b.textContent = h.textContent;
+      h.tabIndex = -1;
+      b.onclick = () => go(h, h);
+      li.appendChild(b); $("#tocList").appendChild(li);
+    });
+    toc.open = window.innerWidth > 600; // スマホでは閉じておき、本文を先に見せる
+    back.onclick = () => { toc.open = true; go(toc, $("summary", toc)); };
+    tocScroll = () => { back.hidden = toc.getBoundingClientRect().bottom > 0; };
+    window.addEventListener("scroll", tocScroll, { passive: true });
+    tocScroll();
   }
   function bindLesson(day) {
     const l = D.lessons.find((x) => x.day === +day);
@@ -346,7 +373,11 @@
     }));
     $("#ckReset").onclick = () => { ckSave(l, []); document.querySelectorAll("[data-ck]").forEach((b) => (b.checked = false)); ckUpd(); };
     ckUpd();
-    $("#done").onclick = () => { const p = prog(); p[l.day] = !p[l.day]; store.set("progress", p); track("progress", { day: l.day, done: p[l.day] }); route(); };
+    $("#done").onclick = () => { const p = prog(); p[l.day] = !p[l.day]; store.set("progress", p); track("progress", { day: l.day, done: p[l.day] });
+      const open = $("#toc").open, top = $("#done").getBoundingClientRect().top; // 再描画で目次や採点結果の高さが変わっても、押したボタンの位置を保つ
+      route(); $("#toc").open = open;
+      window.scrollBy(0, $("#done").getBoundingClientRect().top - top); $("#done").focus({ preventScroll: true });
+    };
     // T-030 理解度テスト：未回答は答えを見せずに知らせる・全問回答で点数を表示して保存・もう一度解く・前回の結果を表示
     const showLast = () => { const e = qzOf(l), x = $("#qzLast"); x.hidden = !e; x.textContent = e ? T.qz_last.replace("{n}", e.s).replace("{N}", e.n) : ""; };
     const setRes = (i, text, cls) => { $("#r" + i).textContent = text; $("#r" + i).className = "res" + (cls ? " " + cls : ""); };
@@ -544,6 +575,7 @@
     $("#app").innerHTML = nav() + `<main>${html}</main><footer>${esc(D.footer)}</footer>`;
     track("page", { path: path || "/" });
     if (parts[0] === "p") bindPrompt(parts[1]);
+    bindToc(); // 教材以外の画面では前の監視を外すだけ
     if (parts[0] === "lesson") bindLesson(parts[1]);
     if (parts[0] === "prompts" || parts[0] === "glossary") document.querySelectorAll("[data-f]").forEach((el) => (el.onchange = el.oninput = () => {
       const nq = new URLSearchParams();
@@ -556,7 +588,6 @@
     }));
     if (parts[0] === "feedback") bindFeedback();
     if (parts[0] === "mydata") bindMyData();
-    window.scrollTo(0, 0);
   }
   if (new URLSearchParams(location.search).get("demo") === "1") store.set("unlock", true); // QA 用（本番の購入判定はサーバー側で実装予定）
   // T-023 画面移動（リンク・戻る）では先頭から表示する。完了ボタン・絞り込みなど同じ画面の再描画では位置を保つ
