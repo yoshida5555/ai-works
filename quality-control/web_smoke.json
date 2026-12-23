@@ -189,6 +189,34 @@
    true
   ],
   [
+   "ja/pc toc lists every section",
+   true
+  ],
+  [
+   "ja/pc toc open on pc, closed on mobile, back button hidden at top",
+   true
+  ],
+  [
+   "ja/pc toc jumps to each section, heading not hidden",
+   true
+  ],
+  [
+   "ja/pc toc jump keeps page address",
+   true
+  ],
+  [
+   "ja/pc back button returns to toc",
+   true
+  ],
+  [
+   "ja/pc done button keeps scroll position",
+   true
+  ],
+  [
+   "ja/pc locked lesson has no toc",
+   true
+  ],
+  [
    "ja/pc next link opens Day 2 at top",
    true
   ],
@@ -558,6 +586,34 @@
   ],
   [
    "ja/mobile lesson nav no overflow",
+   true
+  ],
+  [
+   "ja/mobile toc lists every section",
+   true
+  ],
+  [
+   "ja/mobile toc open on pc, closed on mobile, back button hidden at top",
+   true
+  ],
+  [
+   "ja/mobile toc jumps to each section, heading not hidden",
+   true
+  ],
+  [
+   "ja/mobile toc jump keeps page address",
+   true
+  ],
+  [
+   "ja/mobile back button returns to toc",
+   true
+  ],
+  [
+   "ja/mobile done button keeps scroll position",
+   true
+  ],
+  [
+   "ja/mobile locked lesson has no toc",
    true
   ],
   [
@@ -933,6 +989,34 @@
    true
   ],
   [
+   "en/pc toc lists every section",
+   true
+  ],
+  [
+   "en/pc toc open on pc, closed on mobile, back button hidden at top",
+   true
+  ],
+  [
+   "en/pc toc jumps to each section, heading not hidden",
+   true
+  ],
+  [
+   "en/pc toc jump keeps page address",
+   true
+  ],
+  [
+   "en/pc back button returns to toc",
+   true
+  ],
+  [
+   "en/pc done button keeps scroll position",
+   true
+  ],
+  [
+   "en/pc locked lesson has no toc",
+   true
+  ],
+  [
    "en/pc next link opens Day 2 at top",
    true
   ],
@@ -1302,6 +1386,34 @@
   ],
   [
    "en/mobile lesson nav no overflow",
+   true
+  ],
+  [
+   "en/mobile toc lists every section",
+   true
+  ],
+  [
+   "en/mobile toc open on pc, closed on mobile, back button hidden at top",
+   true
+  ],
+  [
+   "en/mobile toc jumps to each section, heading not hidden",
+   true
+  ],
+  [
+   "en/mobile toc jump keeps page address",
+   true
+  ],
+  [
+   "en/mobile back button returns to toc",
+   true
+  ],
+  [
+   "en/mobile done button keeps scroll position",
+   true
+  ],
+  [
+   "en/mobile locked lesson has no toc",
    true
   ],
   [
