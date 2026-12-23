@@ -442,6 +442,28 @@
    "loc_hash": "2de9e4e2a040"
   },
   {
+   "id": "ACC-021",
+   "field": "title",
+   "back": "長い財務報告書を1ページに要約し、合わない数字を見つける",
+   "verdict": "match",
+   "note": "",
+   "checked": "2026-12-23",
+   "checked_by": "Claude（qc ジョブ）",
+   "ja_hash": "f30a085fc98b",
+   "loc_hash": "85550d7fc715"
+  },
+  {
+   "id": "ACC-021",
+   "field": "purpose",
+   "back": "決算報告書などの長い文書を、特定の読み手に合わせて1ページに要約し、それぞれの数字の出どころと、本文と表が食い違う所を示す",
+   "verdict": "match",
+   "note": "",
+   "checked": "2026-12-23",
+   "checked_by": "Claude（qc ジョブ）",
+   "ja_hash": "e0b3b7b53786",
+   "loc_hash": "e718cd3f4570"
+  },
+  {
    "id": "ACC28-D01",
    "field": "title",
    "back": "経理業務でAIにできること・できないこと",
@@ -869,6 +891,39 @@
    "checked_by": "Claude（qc ジョブ）",
    "ja_hash": "2ee19c34aca4",
    "loc_hash": "1952c5c6e6ae"
+  },
+  {
+   "id": "ACC28-D14",
+   "field": "title",
+   "back": "財務文書の要約（出どころつきの1ページにまとめ、合わない数字を見つける）",
+   "verdict": "match",
+   "note": "「数字の場所つき」を with sources と表現。資料内の章番号を指すことは after・手順で明示",
+   "checked": "2026-12-23",
+   "checked_by": "Claude（qc ジョブ）",
+   "ja_hash": "70cd5c7448d3",
+   "loc_hash": "6cc72d207654"
+  },
+  {
+   "id": "ACC28-D14",
+   "field": "problem",
+   "back": "決算報告書は長いので、要点を見つけるのに時間がかかる。要約の数字が正しいかも心配になる。",
+   "verdict": "match",
+   "note": "",
+   "checked": "2026-12-23",
+   "checked_by": "Claude（qc ジョブ）",
+   "ja_hash": "1ca15da9658d",
+   "loc_hash": "5554feeb34d4"
+  },
+  {
+   "id": "ACC28-D14",
+   "field": "deliverable",
+   "back": "1ページの要約（数字は報告書と照合済みで、食い違い1件に印を付けたもの）",
+   "verdict": "match",
+   "note": "",
+   "checked": "2026-12-23",
+   "checked_by": "Claude（qc ジョブ）",
+   "ja_hash": "1c217626b9ed",
+   "loc_hash": "9ca4305e512c"
   },
   {
    "id": "landing.json",

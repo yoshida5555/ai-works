@@ -563,6 +563,22 @@ class TestDay11(unittest.TestCase):
             self.assertEqual(l["expert_review"]["status"], "pending")
 
 
+class TestPlaceholderGuide(unittest.TestCase):
+    """手順の説明にある【ここに…】／[PASTE HERE] が、コピー用プロンプトの実際の表示と同じか（違うと初心者が置き換え場所を見つけられない）。"""
+    LABEL = {"ja": "【ここに入力】", "en": "[PASTE HERE]"}
+
+    def test_guide_matches_prompt_label(self):
+        src = {f: (ROOT / f).read_text(encoding="utf-8") for f in ("scripts/build_content.py", "web-app/assets/app.js")}
+        for lang, label in self.LABEL.items():
+            for f, t in src.items():
+                self.assertIn(label, t, f"{f}: {lang}")
+            b = C.bundle(lang)
+            guide = json.dumps([b["common_steps"], [l["steps"] for l in b["lessons"].values()] if isinstance(b["lessons"], dict)
+                                else [l["steps"] for l in b["lessons"]]], ensure_ascii=False)
+            found = set(re.findall(r"【ここに[^】]*】" if lang == "ja" else r"\[PASTE[^\]]*\]", guide))
+            self.assertEqual(found, {label}, lang)
+
+
 if __name__ == "__main__":
     unittest.main()
 

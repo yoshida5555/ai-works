@@ -1,4 +1,4 @@
-# 品質検査レポート（2026-12-22 11:52 JST）
+# 品質検査レポート（2026-12-23 11:52 JST）
 
 自動検査の総合判定：**合格**
 
@@ -7,8 +7,8 @@
 |---|---|---|
 | unit_tests（構造・数値照合・禁止事項） | ✅ | OK |
 | translation_qa_en（プレースホルダー・数値・未翻訳・文字化け） | ✅ | [] |
-| web_smoke（PC/スマホ・主要機能） | ✅ | 363/363 passed; failed=[] |
-| backtranslation_en（逆翻訳による意味チェック） | ✅ | checked 80/80; stale=0; missing=0; needs_fix=0 |
+| web_smoke（PC/スマホ・主要機能） | ✅ | 403/403 passed; failed=[] |
+| backtranslation_en（逆翻訳による意味チェック） | ✅ | checked 85/85; stale=0; missing=0; needs_fix=0 |
 | field_test_log（実地検証の記録様式） | ✅ | OK |
 
 ## 動画
@@ -27,6 +27,7 @@
 | explainer-d11 | ja | passed | 304.0 | 86.72 |  |
 | explainer-d12 | ja | passed | 317.94 | 88.09 |  |
 | explainer-d13 | ja | passed | 272.48 | 184.74 |  |
+| explainer-d14 | ja | passed | 261.77 | 147.28 |  |
 | short-d01 | ja | passed | 42.27 | 17.7 |  |
 | short-d02 | ja | passed | 46.01 | 19.01 |  |
 | short-d03 | ja | passed | 37.61 | 16.56 |  |
@@ -43,6 +44,7 @@
 | explainer-d11 | en | passed | 284.89 | 131.05 |  |
 | explainer-d12 | en | passed | 283.34 | 126.4 |  |
 | explainer-d13 | en | passed | 233.61 | 239.7 |  |
+| explainer-d14 | en | passed | 241.18 | 204.91 |  |
 | short-d01 | en | passed | 31.86 | 24.19 |  |
 | short-d02 | en | passed | 37.54 | 26.04 |  |
 | short-d03 | en | passed | 34.42 | 23.27 |  |
@@ -70,6 +72,7 @@
 - [ja] Day 9 専門家レビュー待ち：勘定科目の選び方（外注費・広告宣伝費）・計上日・仮払消費税等（税抜経理）の扱いという会計・税務の判断を含むため。経営者（会計実務経験）または有資格者のレビュー待ち（A-002）
 - [ja] Day 10 専門家レビュー待ち：差異の区分（帳簿の修正が必要か、時期のずれか）と修正の要否という会計の判断を含むため。経営者（会計実務経験）または有資格者のレビュー待ち（A-002）
 - [ja] Day 11 専門家レビュー待ち：勘定科目の判断（会議費と交際費の区分、高額な備品を資産にするか）という会計・税務の判断を含むため。経営者（会計実務経験）または有資格者のレビュー待ち（A-002）
+- [ja] Day 14 専門家レビュー待ち：決算資料の数字の読み方（増減率・売上総利益率・進捗率）と、良い点・気になる点の書き方を含むため。経営者（会計実務経験）または有資格者のレビュー待ち（A-002）
 - [en] Day 1 専門家レビュー待ち：業務分類の妥当性（会計実務の観点）を有資格者が確認する
 - [en] Day 2 専門家レビュー待ち：勘定科目の模範解答（特に会議費／交際費、少額資産の扱い）を有資格者が確認する
 - [en] Day 3 専門家レビュー待ち：月次決算手順の一般性・妥当性を実務経験者が確認する
@@ -78,6 +81,7 @@
 - [en] Day 9 専門家レビュー待ち：Includes accounting and tax judgment: account choice (outsourcing vs. advertising), posting date and input tax treatment. Waiting for review by a qualified expert (A-002). Treatment differs by country, so the English edition is not sold until a qualified local expert reviews it
 - [en] Day 10 専門家レビュー待ち：Includes accounting judgments on how to classify differences (book correction or timing) and whether to correct. Waiting for review by the owner (accounting experience) or a qualified professional (A-002). Practice differs by country, so the English edition is not sold until a qualified local expert reviews it.
 - [en] Day 11 専門家レビュー待ち：Includes accounting and tax judgments on accounts (meeting expenses vs client entertainment, whether to capitalize expensive equipment). Waiting for review by the owner (accounting experience) or a qualified professional (A-002). Account names and capitalization thresholds differ by country, so the English edition is not sold until a qualified local expert reviews it.
+- [en] Day 14 専門家レビュー待ち：Includes how to read financial figures (growth rates, gross margin, progress rate) and how to describe good points and concerns. Waiting for review by the owner (accounting experience) or a qualified professional (A-002).
 - [en] ACC-004 地域依存（high）：現地の会計専門家の確認まで販売不可
 - [en] ACC-005 地域依存（medium）：現地の会計専門家の確認まで販売不可
 - [en] ACC-006 地域依存（high）：現地の会計専門家の確認まで販売不可
@@ -85,10 +89,10 @@
 - [en] ACC-014 地域依存（high）：現地の会計専門家の確認まで販売不可
 - [en] ACC-017 地域依存（medium）：現地の会計専門家の確認まで販売不可
 - [en] ACC-020 地域依存（medium）：現地の会計専門家の確認まで販売不可
-- [ja] ChatGPT 無料プランでの実地検証：0/20 本実施・合格 0 本（未実施。手順：quality-control/field-test/README.md）
-- [ja] Gemini 無料プランでの実地検証：0/20 本実施・合格 0 本（未実施。手順：quality-control/field-test/README.md）
-- [en] ChatGPT 無料プランでの実地検証：0/20 本実施・合格 0 本（未実施。手順：quality-control/field-test/README.md）
-- [en] Gemini 無料プランでの実地検証：0/20 本実施・合格 0 本（未実施。手順：quality-control/field-test/README.md）
+- [ja] ChatGPT 無料プランでの実地検証：0/21 本実施・合格 0 本（未実施。手順：quality-control/field-test/README.md）
+- [ja] Gemini 無料プランでの実地検証：0/21 本実施・合格 0 本（未実施。手順：quality-control/field-test/README.md）
+- [en] ChatGPT 無料プランでの実地検証：0/21 本実施・合格 0 本（未実施。手順：quality-control/field-test/README.md）
+- [en] Gemini 無料プランでの実地検証：0/21 本実施・合格 0 本（未実施。手順：quality-control/field-test/README.md）
 - [en] 英語版のネイティブ話者レビュー未実施（依頼文・レビューシート：quality-control/native-review/。依頼は A-010 の承認後）
 - [全言語] 動画ナレーションの人による試聴確認は未実施（自動検査のみ）
 - [全言語] 法務ページは下書き（弁護士確認・事業者情報の記入が必要）
