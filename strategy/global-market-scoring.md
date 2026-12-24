@@ -29,3 +29,4 @@
 - 生産年齢人口（15〜64歳、2023）と推定 生成AI利用者数（15〜64歳×2026 Q1 利用率、【計算】）：ja 約0.16億／en 米英 約0.88億／es 墨西 約0.32億／pt-BR 約0.28億／id 約0.27億／hi 約1.72億／ar 3国 約0.24億。職種の区別なし・補助指標で配点なし。詳細 `research/2026-12-13_working-age-population.md`（2026-12-13）。
 - 国外からのデジタル販売の税：インド（下限なし・18%）、UAE（下限なし・5%）、ブラジル（下限の記載なし・10.5%、2027-03-01 開始予定で審議中）、インドネシア（年6億ルピア等・実質11%）。Stripe Managed Payments の税対応はインド・インドネシアのみ。配点なし。詳細 `research/2026-12-22_digital-tax-indonesia-india-brazil-cdc.md`・`research/2026-12-23_digital-tax-brazil-uae.md`（2026-12-23）。
 - 販売経路の税代行（2026-12-24）：UAE は Paddle の徴収国一覧にあり、ブラジルは Stripe Managed Payments・Paddle とも対象外。Gumroad・Udemy・Hotmart の国別一覧は未確認。配点には使わない。根拠：`research/2026-12-24_sales-channel-tax-fees.md`。
+- 販売経路の税代行の続き（2026-12-25）：Hotmart の税の引受国はインドを含み、UAE・インドネシア・サウジ・エジプト・日本は記載なし。Gumroad・Udemy は国別一覧の公開なし。配点には使わない。根拠：`research/2026-12-25_sales-channel-country-gaps.md`。
