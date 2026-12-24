@@ -926,6 +926,39 @@
    "loc_hash": "9ca4305e512c"
   },
   {
+   "id": "ACC28-D15",
+   "field": "title",
+   "back": "財務諸表分析（数字の裏づけがある前月比コメント）",
+   "verdict": "match",
+   "note": "英語は「増減」を month-over-month にまとめている",
+   "checked": "2026-12-24",
+   "checked_by": "Claude（qc ジョブ）",
+   "ja_hash": "d2e39d83ebbb",
+   "loc_hash": "379b6211872b"
+  },
+  {
+   "id": "ACC28-D15",
+   "field": "problem",
+   "back": "毎月、損益の何がどれだけ変わったかを説明するのに時間がかかる。原因をどう書けばよいかにも自信がない。",
+   "verdict": "match",
+   "note": "",
+   "checked": "2026-12-24",
+   "checked_by": "Claude（qc ジョブ）",
+   "ja_hash": "010e44dfb33b",
+   "loc_hash": "9bd7d2720ee5"
+  },
+  {
+   "id": "ACC28-D15",
+   "field": "deliverable",
+   "back": "前月比コメント3点（計算は確認済み。原因が分からない所には「要確認」と聞く相手を記載）",
+   "verdict": "match",
+   "note": "",
+   "checked": "2026-12-24",
+   "checked_by": "Claude（qc ジョブ）",
+   "ja_hash": "1bc902bd2601",
+   "loc_hash": "36cce2b02889"
+  },
+  {
    "id": "landing.json",
    "field": "hero.lead",
    "back": "AIの知識は不要。プロンプトをコピーして普段使っているAIに貼り付け、前月比コメント・手順書・銀行残高照合を下書き。1日5〜15分、架空データで安全に練習",

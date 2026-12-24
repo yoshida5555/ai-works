@@ -103,153 +103,157 @@ changes in amount and %).
 00:01:28.731 --> 00:01:31.115
 Can be completed on a free plan.
 
-00:01:31.465 --> 00:01:39.068
+00:01:31.465 --> 00:01:38.877
 Now, step by step. Step 1. Paste two
 months of P&L into ACC-007 and send.
 
-00:01:39.068 --> 00:01:44.692
+00:01:38.877 --> 00:01:44.766
+Enter "September and October
+2026" in "Months to compare".
+
+00:01:44.766 --> 00:01:50.249
 Paste the header and the
 September and October rows of
 
-00:01:44.692 --> 00:01:51.774
+00:01:50.249 --> 00:01:57.154
 monthly_pl_2026.csv into "P&L data".
 Choose "Manager" as the reader,
 
-00:01:51.774 --> 00:01:58.335
+00:01:57.154 --> 00:02:03.550
 enter "none" for the background,
 and send it to the AI. Step 2.
 
-00:01:58.335 --> 00:02:02.709
+00:02:03.550 --> 00:02:07.815
 Recalculate the change
 %. For advertising,
 
-00:02:02.709 --> 00:02:07.500
+00:02:07.815 --> 00:02:12.485
 3,900.00 / 2,200.00 is
 an increase of 177.27%.
 
-00:02:07.500 --> 00:02:13.541
+00:02:12.485 --> 00:02:18.374
 Check that the AI divided by
 the September amount. Step 3.
 
-00:02:13.541 --> 00:02:21.248
+00:02:18.374 --> 00:02:25.888
 Check the fall in operating profit by
 its parts. Gross profit fell 605.00,
 
-00:02:21.248 --> 00:02:26.767
+00:02:25.888 --> 00:02:31.269
 advertising rose 3,900.00
 and other SG&A rose 100.00.
 
-00:02:26.767 --> 00:02:31.037
+00:02:31.269 --> 00:02:35.432
 Together that is
 4,605.00, so it matches.
 
-00:02:31.387 --> 00:02:35.772
+00:02:35.782 --> 00:02:40.167
 Step 4. Look at how causes are
 written. The background was "none",
 
-00:02:35.772 --> 00:02:39.160
+00:02:40.167 --> 00:02:43.555
 so "needs checking" is the
 right answer for causes.
 
-00:02:39.160 --> 00:02:44.076
+00:02:43.555 --> 00:02:48.471
 If a sentence states a cause as fact,
 it is the AI's guess, so correct it.
 
-00:02:44.076 --> 00:02:47.398
+00:02:48.471 --> 00:02:51.793
 Step 5. Add one line of
 background and send again.
 
-00:02:47.398 --> 00:02:52.182
+00:02:51.793 --> 00:02:56.576
 meeting_notes_2026-11-04.txt says
 Sales will be asked about advertising.
 
-00:02:52.182 --> 00:02:56.832
+00:02:56.576 --> 00:03:01.227
 Enter "Checking with Sales why
 advertising rose" as the background and
 
-00:02:56.832 --> 00:02:58.161
+00:03:01.227 --> 00:03:02.555
 finish the comments.
 
-00:02:58.511 --> 00:03:01.965
+00:03:02.905 --> 00:03:06.360
 Here is the actual prompt
 and an example of the output.
 
-00:03:01.965 --> 00:03:05.295
+00:03:06.360 --> 00:03:09.689
 Just copy the prompt, paste
 it into the AI, and send.
 
-00:03:05.645 --> 00:03:13.334
+00:03:10.039 --> 00:03:17.728
 Never use the AI's answer as
 is. Here are 5 things to check.
 
-00:03:13.334 --> 00:03:22.433
+00:03:17.728 --> 00:03:26.827
 Operating profit fell 4,605.00
 (5,100.00 to 495.00) The parts add up to
 
-00:03:22.433 --> 00:03:31.019
+00:03:26.827 --> 00:03:35.413
 4,605.00 Advertising change is
 177.27% (divided by September) Gross
 
-00:03:31.019 --> 00:03:40.374
+00:03:35.413 --> 00:03:44.768
 margin went from 40.00% to 37.00%
 Unknown causes say "needs checking" and
 
-00:03:40.374 --> 00:03:41.655
+00:03:44.768 --> 00:03:46.050
 who to ask
 
-00:03:42.005 --> 00:03:44.356
+00:03:46.400 --> 00:03:48.750
 Common mistakes, and how to fix them.
 
-00:03:44.356 --> 00:03:48.103
+00:03:48.750 --> 00:03:52.498
 The change in advertising is
 shown as 63.93%. In that case:
 
-00:03:48.103 --> 00:03:50.834
+00:03:52.498 --> 00:03:55.229
 It was divided by the
 October amount. Send:
 
-00:03:50.834 --> 00:03:54.963
+00:03:55.229 --> 00:03:59.358
 "Recalculate each change % by
 dividing the change by last month's
 
-00:03:54.963 --> 00:03:57.504
+00:03:59.358 --> 00:04:01.899
 amount." A cause you
 never gave appears,
 
-00:03:57.504 --> 00:04:01.569
+00:04:01.899 --> 00:04:05.964
 such as "because we stepped up
 advertising". In that case: Send:
 
-00:04:01.569 --> 00:04:06.079
+00:04:05.964 --> 00:04:10.474
 "Change any cause that is not in the
 background to 'needs checking' and
 
-00:04:06.079 --> 00:04:07.349
+00:04:10.474 --> 00:04:11.744
 suggest who to ask."
 
-00:04:07.699 --> 00:04:12.826
+00:04:12.094 --> 00:04:17.221
 One last important point. Do not enter
 real customer names, personal names,
 
-00:04:12.826 --> 00:04:15.834
+00:04:17.221 --> 00:04:20.229
 bank account numbers
 or unpublished results.
 
-00:04:15.834 --> 00:04:19.047
+00:04:20.229 --> 00:04:23.442
 Always practice with the
 fictional sample data,
 
-00:04:19.047 --> 00:04:23.422
+00:04:23.442 --> 00:04:27.817
 and check your company's AI policy
 before using AI on real work.
 
-00:04:23.772 --> 00:04:27.766
+00:04:28.167 --> 00:04:32.161
 The practice data and prompts are
 in the web app and the lesson PDF.
 
-00:04:27.766 --> 00:04:29.763
+00:04:32.161 --> 00:04:34.158
 When you've finished today's work,
 
-00:04:29.763 --> 00:04:32.817
+00:04:34.158 --> 00:04:37.212
 mark the lesson as done in
 your progress. Great job.

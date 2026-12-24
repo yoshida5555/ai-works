@@ -2,21 +2,21 @@
  "id": "explainer-d15",
  "lang": "en",
  "kind": "explainer",
- "input_hash": "3299757ceb29aecd",
+ "input_hash": "b0ef8d86ff1950c3",
  "status": "passed",
- "started": "2026-12-23T21:56:51+0000",
- "finished": "2026-12-23T22:01:24+0000",
- "duration_sec": 272.82,
+ "started": "2026-12-24T02:50:59+0000",
+ "finished": "2026-12-24T02:55:22+0000",
+ "duration_sec": 277.21,
  "scenes": 13,
  "frames": 29,
- "wall_sec": 272.45,
- "cpu_sec_process": 411.68,
+ "wall_sec": 262.43,
+ "cpu_sec_process": 390.89,
  "timings": {
   "script_storyboard": 0.0,
-  "narration": 169.44,
-  "frames": 3.46,
-  "render": 89.23,
-  "qc": 9.59
+  "narration": 167.29,
+  "frames": 3.34,
+  "render": 82.72,
+  "qc": 7.97
  },
  "qc": {
   "pass": true,
@@ -35,7 +35,7 @@
    },
    "duration": {
     "ok": true,
-    "value": 273.17,
+    "value": 277.56,
     "range": [
      120.0,
      330.0
@@ -44,8 +44,8 @@
    "subtitle_audio_sync": {
     "ok": true,
     "value": {
-     "last_cue_end": 272.82,
-     "audio_end": 272.82
+     "last_cue_end": 277.21,
+     "audio_end": 277.21
     }
    },
    "subtitle_line_length": {

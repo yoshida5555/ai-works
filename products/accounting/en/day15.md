@@ -1,6 +1,6 @@
 # Day 15｜Financial statement analysis (month-over-month comments backed by numbers)
 
-- Version: 1.0.0（2026-12-24） / Time: 12min / Paid
+- Version: 1.0.1（2026-12-24） / Time: 12min / Paid
 - Expert review: Pending (must be checked by a qualified reviewer before release)
 
 ## 1. The problem this solves
@@ -33,7 +33,7 @@ Can be completed on a free plan.
 1. **Open a web browser on your computer (Chrome, Edge, Safari, etc.)** — A phone works too, but tables are easier to read on a computer.
 2. **Open the AI service you will use** — ChatGPT: chatgpt.com / Claude: claude.ai / Gemini: gemini.google.com. If you have no account, click "Sign up" or "Start for free" (the free plan is enough).
 3. **Start a new chat** — Click "New chat" (pencil or + icon) at the top left, so earlier conversations do not affect the answer.
-4. **Paste two months of P&L into ACC-007 and send** — Paste the header and the September and October rows of monthly_pl_2026.csv into "P&L data". Choose "Manager" as the reader, enter "none" for the background, and send it to the AI.
+4. **Paste two months of P&L into ACC-007 and send** — Enter "September and October 2026" in "Months to compare". Paste the header and the September and October rows of monthly_pl_2026.csv into "P&L data". Choose "Manager" as the reader, enter "none" for the background, and send it to the AI.
     - How to paste and send (common steps)
         1. **Click the "Copy" button below to copy the prompt** — In the web app use the Copy button. In the PDF, select all text in the box and press Ctrl+C (Cmd+C on Mac).
         2. **Click the AI's message box and paste** — Click the box at the bottom of the screen and press Ctrl+V (Cmd+V on Mac).

@@ -799,6 +799,11 @@ class TestDay15(unittest.TestCase):
             allowed = {F(x) for p in v for x in p} | {F(x) for x in chg}
             for x in re.findall(r"\d{1,3}(?:,\d{3})+(?:\.\d\d)?", steps + chk + quiz + miss):
                 self.assertIn(x, allowed, f"{lang} {x}")
+            # 必須の「比較する月」に入れる値を、送る手順の中で示している
+            p = next(x for x in b["prompts"] if x["id"] == "ACC-007")
+            send = next(s["detail"] for s in l["steps"] if s.get("send"))
+            self.assertIn(next(f["label"] for f in p["form_fields"] if f["key"] == "months"), send)
+            self.assertIn(p["input_example"]["months"], send)
             # 背景に足す1行の根拠が会議メモにある
             memo = (d / "meeting_notes_2026-11-04.txt").read_text(encoding="utf-8")
             self.assertRegex(memo, r"広告宣伝費.*営業部に理由を確認" if lang == "ja" else r"Advertising.*ask Sales why")

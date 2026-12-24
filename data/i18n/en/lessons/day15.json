@@ -32,7 +32,7 @@
   "steps": [
     {
       "action": "Paste two months of P&L into ACC-007 and send",
-      "detail": "Paste the header and the September and October rows of monthly_pl_2026.csv into \"P&L data\". Choose \"Manager\" as the reader, enter \"none\" for the background, and send it to the AI."
+      "detail": "Enter \"September and October 2026\" in \"Months to compare\". Paste the header and the September and October rows of monthly_pl_2026.csv into \"P&L data\". Choose \"Manager\" as the reader, enter \"none\" for the background, and send it to the AI."
     },
     {
       "action": "Recalculate the change %",
@@ -121,5 +121,5 @@
   "expert_review": {
     "reason": "Includes how to read changes in a P&L (change %, gross margin, parts of operating profit) and how to write report comments. Waiting for review by the owner (accounting experience) or a qualified professional (A-002)."
   },
-  "_source_hash": "57caea001aa8d810"
+  "_source_hash": "42eedb3719b2a5c6"
 }

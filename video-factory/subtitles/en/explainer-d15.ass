@@ -38,42 +38,43 @@ Dialogue: 0,0:01:19.45,0:01:21.23,Default,,0,0,0,,To learn why, ask a person
 Dialogue: 0,0:01:21.58,0:01:25.16,Default,,0,0,0,,You'll use Any one of\NChatGPT, Claude or Gemini,
 Dialogue: 0,0:01:25.16,0:01:28.73,Default,,0,0,0,,A calculator (to check\Nchanges in amount and %).
 Dialogue: 0,0:01:28.73,0:01:31.12,Default,,0,0,0,,Can be completed on a free plan.
-Dialogue: 0,0:01:31.47,0:01:39.07,Default,,0,0,0,,Now, step by step. Step 1. Paste two\Nmonths of P&L into ACC-007 and send.
-Dialogue: 0,0:01:39.07,0:01:44.69,Default,,0,0,0,,Paste the header and the\NSeptember and October rows of
-Dialogue: 0,0:01:44.69,0:01:51.77,Default,,0,0,0,,monthly_pl_2026.csv into "P&L data".\NChoose "Manager" as the reader,
-Dialogue: 0,0:01:51.77,0:01:58.34,Default,,0,0,0,,enter "none" for the background,\Nand send it to the AI. Step 2.
-Dialogue: 0,0:01:58.34,0:02:02.71,Default,,0,0,0,,Recalculate the change\N%. For advertising,
-Dialogue: 0,0:02:02.71,0:02:07.50,Default,,0,0,0,,3,900.00 / 2,200.00 is\Nan increase of 177.27%.
-Dialogue: 0,0:02:07.50,0:02:13.54,Default,,0,0,0,,Check that the AI divided by\Nthe September amount. Step 3.
-Dialogue: 0,0:02:13.54,0:02:21.25,Default,,0,0,0,,Check the fall in operating profit by\Nits parts. Gross profit fell 605.00,
-Dialogue: 0,0:02:21.25,0:02:26.77,Default,,0,0,0,,advertising rose 3,900.00\Nand other SG&A rose 100.00.
-Dialogue: 0,0:02:26.77,0:02:31.04,Default,,0,0,0,,Together that is\N4,605.00, so it matches.
-Dialogue: 0,0:02:31.39,0:02:35.77,Default,,0,0,0,,Step 4. Look at how causes are\Nwritten. The background was "none",
-Dialogue: 0,0:02:35.77,0:02:39.16,Default,,0,0,0,,so "needs checking" is the\Nright answer for causes.
-Dialogue: 0,0:02:39.16,0:02:44.08,Default,,0,0,0,,If a sentence states a cause as fact,\Nit is the AI's guess, so correct it.
-Dialogue: 0,0:02:44.08,0:02:47.40,Default,,0,0,0,,Step 5. Add one line of\Nbackground and send again.
-Dialogue: 0,0:02:47.40,0:02:52.18,Default,,0,0,0,,meeting_notes_2026-11-04.txt says\NSales will be asked about advertising.
-Dialogue: 0,0:02:52.18,0:02:56.83,Default,,0,0,0,,Enter "Checking with Sales why\Nadvertising rose" as the background and
-Dialogue: 0,0:02:56.83,0:02:58.16,Default,,0,0,0,,finish the comments.
-Dialogue: 0,0:02:58.51,0:03:01.97,Default,,0,0,0,,Here is the actual prompt\Nand an example of the output.
-Dialogue: 0,0:03:01.97,0:03:05.29,Default,,0,0,0,,Just copy the prompt, paste\Nit into the AI, and send.
-Dialogue: 0,0:03:05.64,0:03:13.33,Default,,0,0,0,,Never use the AI's answer as\Nis. Here are 5 things to check.
-Dialogue: 0,0:03:13.33,0:03:22.43,Default,,0,0,0,,Operating profit fell 4,605.00\N(5,100.00 to 495.00) The parts add up to
-Dialogue: 0,0:03:22.43,0:03:31.02,Default,,0,0,0,,4,605.00 Advertising change is\N177.27% (divided by September) Gross
-Dialogue: 0,0:03:31.02,0:03:40.37,Default,,0,0,0,,margin went from 40.00% to 37.00%\NUnknown causes say "needs checking" and
-Dialogue: 0,0:03:40.37,0:03:41.66,Default,,0,0,0,,who to ask
-Dialogue: 0,0:03:42.01,0:03:44.36,Default,,0,0,0,,Common mistakes, and how to fix them.
-Dialogue: 0,0:03:44.36,0:03:48.10,Default,,0,0,0,,The change in advertising is\Nshown as 63.93%. In that case:
-Dialogue: 0,0:03:48.10,0:03:50.83,Default,,0,0,0,,It was divided by the\NOctober amount. Send:
-Dialogue: 0,0:03:50.83,0:03:54.96,Default,,0,0,0,,"Recalculate each change % by\Ndividing the change by last month's
-Dialogue: 0,0:03:54.96,0:03:57.50,Default,,0,0,0,,amount." A cause you\Nnever gave appears,
-Dialogue: 0,0:03:57.50,0:04:01.57,Default,,0,0,0,,such as "because we stepped up\Nadvertising". In that case: Send:
-Dialogue: 0,0:04:01.57,0:04:06.08,Default,,0,0,0,,"Change any cause that is not in the\Nbackground to 'needs checking' and
-Dialogue: 0,0:04:06.08,0:04:07.35,Default,,0,0,0,,suggest who to ask."
-Dialogue: 0,0:04:07.70,0:04:12.83,Default,,0,0,0,,One last important point. Do not enter\Nreal customer names, personal names,
-Dialogue: 0,0:04:12.83,0:04:15.83,Default,,0,0,0,,bank account numbers\Nor unpublished results.
-Dialogue: 0,0:04:15.83,0:04:19.05,Default,,0,0,0,,Always practice with the\Nfictional sample data,
-Dialogue: 0,0:04:19.05,0:04:23.42,Default,,0,0,0,,and check your company's AI policy\Nbefore using AI on real work.
-Dialogue: 0,0:04:23.77,0:04:27.77,Default,,0,0,0,,The practice data and prompts are\Nin the web app and the lesson PDF.
-Dialogue: 0,0:04:27.77,0:04:29.76,Default,,0,0,0,,When you've finished today's work,
-Dialogue: 0,0:04:29.76,0:04:32.82,Default,,0,0,0,,mark the lesson as done in\Nyour progress. Great job.
+Dialogue: 0,0:01:31.47,0:01:38.88,Default,,0,0,0,,Now, step by step. Step 1. Paste two\Nmonths of P&L into ACC-007 and send.
+Dialogue: 0,0:01:38.88,0:01:44.77,Default,,0,0,0,,Enter "September and October\N2026" in "Months to compare".
+Dialogue: 0,0:01:44.77,0:01:50.25,Default,,0,0,0,,Paste the header and the\NSeptember and October rows of
+Dialogue: 0,0:01:50.25,0:01:57.15,Default,,0,0,0,,monthly_pl_2026.csv into "P&L data".\NChoose "Manager" as the reader,
+Dialogue: 0,0:01:57.15,0:02:03.55,Default,,0,0,0,,enter "none" for the background,\Nand send it to the AI. Step 2.
+Dialogue: 0,0:02:03.55,0:02:07.81,Default,,0,0,0,,Recalculate the change\N%. For advertising,
+Dialogue: 0,0:02:07.81,0:02:12.49,Default,,0,0,0,,3,900.00 / 2,200.00 is\Nan increase of 177.27%.
+Dialogue: 0,0:02:12.49,0:02:18.37,Default,,0,0,0,,Check that the AI divided by\Nthe September amount. Step 3.
+Dialogue: 0,0:02:18.37,0:02:25.89,Default,,0,0,0,,Check the fall in operating profit by\Nits parts. Gross profit fell 605.00,
+Dialogue: 0,0:02:25.89,0:02:31.27,Default,,0,0,0,,advertising rose 3,900.00\Nand other SG&A rose 100.00.
+Dialogue: 0,0:02:31.27,0:02:35.43,Default,,0,0,0,,Together that is\N4,605.00, so it matches.
+Dialogue: 0,0:02:35.78,0:02:40.17,Default,,0,0,0,,Step 4. Look at how causes are\Nwritten. The background was "none",
+Dialogue: 0,0:02:40.17,0:02:43.55,Default,,0,0,0,,so "needs checking" is the\Nright answer for causes.
+Dialogue: 0,0:02:43.55,0:02:48.47,Default,,0,0,0,,If a sentence states a cause as fact,\Nit is the AI's guess, so correct it.
+Dialogue: 0,0:02:48.47,0:02:51.79,Default,,0,0,0,,Step 5. Add one line of\Nbackground and send again.
+Dialogue: 0,0:02:51.79,0:02:56.58,Default,,0,0,0,,meeting_notes_2026-11-04.txt says\NSales will be asked about advertising.
+Dialogue: 0,0:02:56.58,0:03:01.23,Default,,0,0,0,,Enter "Checking with Sales why\Nadvertising rose" as the background and
+Dialogue: 0,0:03:01.23,0:03:02.56,Default,,0,0,0,,finish the comments.
+Dialogue: 0,0:03:02.91,0:03:06.36,Default,,0,0,0,,Here is the actual prompt\Nand an example of the output.
+Dialogue: 0,0:03:06.36,0:03:09.69,Default,,0,0,0,,Just copy the prompt, paste\Nit into the AI, and send.
+Dialogue: 0,0:03:10.04,0:03:17.73,Default,,0,0,0,,Never use the AI's answer as\Nis. Here are 5 things to check.
+Dialogue: 0,0:03:17.73,0:03:26.83,Default,,0,0,0,,Operating profit fell 4,605.00\N(5,100.00 to 495.00) The parts add up to
+Dialogue: 0,0:03:26.83,0:03:35.41,Default,,0,0,0,,4,605.00 Advertising change is\N177.27% (divided by September) Gross
+Dialogue: 0,0:03:35.41,0:03:44.77,Default,,0,0,0,,margin went from 40.00% to 37.00%\NUnknown causes say "needs checking" and
+Dialogue: 0,0:03:44.77,0:03:46.05,Default,,0,0,0,,who to ask
+Dialogue: 0,0:03:46.40,0:03:48.75,Default,,0,0,0,,Common mistakes, and how to fix them.
+Dialogue: 0,0:03:48.75,0:03:52.50,Default,,0,0,0,,The change in advertising is\Nshown as 63.93%. In that case:
+Dialogue: 0,0:03:52.50,0:03:55.23,Default,,0,0,0,,It was divided by the\NOctober amount. Send:
+Dialogue: 0,0:03:55.23,0:03:59.36,Default,,0,0,0,,"Recalculate each change % by\Ndividing the change by last month's
+Dialogue: 0,0:03:59.36,0:04:01.90,Default,,0,0,0,,amount." A cause you\Nnever gave appears,
+Dialogue: 0,0:04:01.90,0:04:05.96,Default,,0,0,0,,such as "because we stepped up\Nadvertising". In that case: Send:
+Dialogue: 0,0:04:05.96,0:04:10.47,Default,,0,0,0,,"Change any cause that is not in the\Nbackground to 'needs checking' and
+Dialogue: 0,0:04:10.47,0:04:11.74,Default,,0,0,0,,suggest who to ask."
+Dialogue: 0,0:04:12.09,0:04:17.22,Default,,0,0,0,,One last important point. Do not enter\Nreal customer names, personal names,
+Dialogue: 0,0:04:17.22,0:04:20.23,Default,,0,0,0,,bank account numbers\Nor unpublished results.
+Dialogue: 0,0:04:20.23,0:04:23.44,Default,,0,0,0,,Always practice with the\Nfictional sample data,
+Dialogue: 0,0:04:23.44,0:04:27.82,Default,,0,0,0,,and check your company's AI policy\Nbefore using AI on real work.
+Dialogue: 0,0:04:28.17,0:04:32.16,Default,,0,0,0,,The practice data and prompts are\Nin the web app and the lesson PDF.
+Dialogue: 0,0:04:32.16,0:04:34.16,Default,,0,0,0,,When you've finished today's work,
+Dialogue: 0,0:04:34.16,0:04:37.21,Default,,0,0,0,,mark the lesson as done in\Nyour progress. Great job.

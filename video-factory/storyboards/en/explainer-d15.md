@@ -26,7 +26,7 @@
 
 ## Scene 7 (steps)
 - 画面: {"headline": "Step by step", "bullets": ["1. Paste two months of P&L into ACC-007 and send", "2. Recalculate the change %", "3. Check the fall in operating profit by its parts"]}
-- ナレーション: Now, step by step. Step 1. Paste two months of P&L into ACC-007 and send. Paste the header and the September and October rows of monthly_pl_2026.csv into "P&L data". Choose "Manager" as the reader, enter "none" for the background, and send it to the AI. Step 2. Recalculate the change %. For advertising, 3,900.00 / 2,200.00 is an increase of 177.27%. Check that the AI divided by the September amount. Step 3. Check the fall in operating profit by its parts. Gross profit fell 605.00, advertising rose 3,900.00 and other SG&A rose 100.00. Together that is 4,605.00, so it matches.
+- ナレーション: Now, step by step. Step 1. Paste two months of P&L into ACC-007 and send. Enter "September and October 2026" in "Months to compare". Paste the header and the September and October rows of monthly_pl_2026.csv into "P&L data". Choose "Manager" as the reader, enter "none" for the background, and send it to the AI. Step 2. Recalculate the change %. For advertising, 3,900.00 / 2,200.00 is an increase of 177.27%. Check that the AI divided by the September amount. Step 3. Check the fall in operating profit by its parts. Gross profit fell 605.00, advertising rose 3,900.00 and other SG&A rose 100.00. Together that is 4,605.00, so it matches.
 
 ## Scene 8 (steps)
 - 画面: {"headline": "Step by step", "bullets": ["4. Look at how causes are written", "5. Add one line of background and send again"]}
