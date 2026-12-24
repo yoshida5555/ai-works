@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Webアプリ・LPのスモークテスト（実ブラウザ）。PC と スマートフォン幅で主要機能を確認する。"""
-import json, os, re, subprocess, sys, tempfile
+import csv, json, os, re, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
@@ -262,6 +262,33 @@ with sync_playwright() as p:
             pg.evaluate("([p, c]) => { for (const [k, v] of [['aiw:progress', p], ['aiw:checks', c]]) v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); }", saved_ls)
             pg.goto(base + "#/samples"); pg.wait_for_timeout(100)
             check(f"{lang}/{tag} sample files listed", pg.locator("main a[download]").count() >= 8)
+            # ---- T-034 サンプルファイル：説明・使う教材・中身の表示（CSVは表）・中身のコピー（ファイルと一致）・教材ページでも同じ表示 ----
+            sdir = ROOT / "sample-data" / lang
+            sfiles = sorted(f.name for f in sdir.iterdir() if f.suffix in (".csv", ".txt"))
+            check(f"{lang}/{tag} samples: every file has title, note, copy and download", pg.evaluate("[...document.querySelectorAll('.smp')].map(e=>e.dataset.file)") == sfiles
+                  and pg.evaluate("[...document.querySelectorAll('.smp')].every(e=>e.querySelector('h3').textContent.trim() && e.querySelector('.id + p').textContent.trim() && e.querySelector('[data-smp]') && e.querySelector('a[download]'))"))
+            check(f"{lang}/{tag} samples: contents match the real files", pg.evaluate("Object.fromEntries(Object.entries(AIW.samples).map(([k,v])=>[k,v.text]))")
+                  == {f: (sdir / f).read_text(encoding="utf-8-sig") for f in sfiles})
+            check(f"{lang}/{tag} samples: contents closed at first", pg.locator(".smp details[open]").count() == 0)
+            box = pg.locator(".smp[data-file='bank_statement_2026-10.csv']")
+            box.locator("summary").click()
+            with open(sdir / "bank_statement_2026-10.csv", encoding="utf-8-sig", newline="") as fh: rows = [r for r in csv.reader(fh) if r]
+            check(f"{lang}/{tag} samples: csv shown as table", box.locator("table").is_visible()
+                  and box.evaluate("e=>[...e.querySelectorAll('tr')].map(r=>[...r.children].map(c=>c.textContent))") == rows)
+            pg.locator(".smp[data-file='monthly_close_memo.txt'] summary").click()
+            check(f"{lang}/{tag} samples: text shown, no page overflow", pg.locator(".smp[data-file='monthly_close_memo.txt'] pre").is_visible()
+                  and pg.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
+            check(f"{lang}/{tag} samples: days that use each file", pg.evaluate("""() => [...document.querySelectorAll('.smp')].every(e => {
+                const want = AIW.lessons.filter(l => l.sample_data.includes(e.dataset.file)).map(l => '#/lesson/' + l.day).sort();
+                return JSON.stringify([...e.querySelectorAll('a[href^="#/lesson/"]')].map(a => a.getAttribute('href')).sort()) === JSON.stringify(want); })"""))
+            pg.evaluate("window.__cp = null; document.execCommand = () => { window.__cp = document.activeElement.value; return true; }; Object.defineProperty(window, 'isSecureContext', {value: false, configurable: true})")
+            box.locator("[data-smp]").click()
+            check(f"{lang}/{tag} samples: copy gives whole file without BOM", pg.evaluate("window.__cp") == (sdir / "bank_statement_2026-10.csv").read_text(encoding="utf-8-sig"))
+            pg.goto(base + "#/lesson/2"); pg.wait_for_selector("#quiz")
+            check(f"{lang}/{tag} samples: lesson shows its own files", pg.evaluate("[...document.querySelectorAll('.smp')].map(e=>e.dataset.file).join() === AIW.lessons.find(l=>l.day===2).sample_data.join()")
+                  and pg.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
+            pg.locator("[data-smp]").first.click()
+            check(f"{lang}/{tag} samples: copy works in lesson", pg.evaluate("window.__cp === AIW.samples[AIW.lessons.find(l=>l.day===2).sample_data[0]].text"))
             ev = pg.evaluate("JSON.parse(localStorage.getItem('aiw:events')||'[]').map(e=>e.ev)")
             check(f"{lang}/{tag} analytics events", {"copy", "build_prompt", "view_lesson", "quiz"} <= set(ev))
             # ---- T-009 匿名集計：同意は初期オフ・送信内容に検索語なし・伏せ字・未接続なら通信ゼロ ----
@@ -375,6 +402,13 @@ with sync_playwright() as p:
         pg.goto(pg.url.split("#")[0] + "#/glossary"); pg.wait_for_selector("#glCount")  # T-028 公開用ビルド：解除フラグがあっても有料Dayの用語は出ない
         check(f"site {lang} glossary free terms only", pg.locator("#glLocked").count() == 1 and pg.locator("#gl dt").count() >= 3
               and pg.evaluate("[...document.querySelectorAll('#gl a')].every(a=>AIW.lessons.find(l=>'#/lesson/'+l.day===a.getAttribute('href')).access==='free')"))
+        pg.goto(pg.url.split("#")[0] + "#/samples"); pg.wait_for_selector(".smp")  # T-034 公開用ビルドでも有料Dayを含めて「使う教材」が正しい
+        want = {f.name: [] for f in (ROOT / "sample-data" / lang).iterdir() if f.suffix in (".csv", ".txt")}
+        for lf in sorted((ROOT / "data" / "lessons").glob("*.json")):
+            lo = json.loads(lf.read_text(encoding="utf-8"))
+            for f in lo["sample_data"]: want[f].append(lo["day"])
+        got = pg.evaluate("Object.fromEntries([...document.querySelectorAll('.smp')].map(e=>[e.dataset.file,[...e.querySelectorAll('a[href^=\"#/lesson/\"]')].map(a=>+a.getAttribute('href').split('/').pop())]))")
+        check(f"site {lang} samples list the days that use them", got == {k: sorted(v) for k, v in want.items()} and any(want.values()))
         pg.goto(pg.url.split("#")[0] + "#/lesson/1"); pg.wait_for_selector("#quiz")
         check(f"site {lang} free lesson + video works", pg.locator("video source").count() >= 1)
         pg.evaluate("localStorage.removeItem('aiw:unlock')")

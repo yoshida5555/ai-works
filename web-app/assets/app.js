@@ -35,6 +35,7 @@
       rs_title: "続きから学ぶ", rs_start: "Day 1 から始める", rs_next: "次の教材", rs_go: "この教材を開く", rs_ck: "検証チェック {n} / {N} 項目済み",
       rs_locked: "この Day は有料版に収録されています（販売開始前のため現在は購入できません）。", rs_alldone: "公開中の {n} 日分はすべて完了しました。続きの Day は準備中です。", rs_bar: "28日講座の進捗",
       ck_count: "{n} / {N} 項目を確認済み", ck_all: "すべて確認できました。問題がなければ下の「完了にする」で記録しましょう。", ck_note: "チェックはこの端末に保存され、あとで続きから確認できます。教材が改訂されるとチェックは外れます。", ck_reset: "チェックを外す", md_ck: "チェックのある日",
+      sm_intro: "教材で使う練習用のファイルです。「中身をコピー」を押すと、そのままAIに貼り付けられます。Excelで開くときは「ダウンロード」を使ってください。", sm_show: "中身を見る", sm_copy: "中身をコピー", sm_used: "使う教材", sm_unused: "使う教材は準備中です。",
       tc_title: "このページの目次", tc_back: "↑ 目次へ",
       ln_label: "教材の移動", ln_prev: "前の教材", ln_next: "次の教材", ln_soon: "Day {d} は準備中です。", ln_last: "28日講座の最終日です。", ln_course: "28日講座の一覧へ", ln_paid: "有料",
       cr_summary: "完了 {n} / {N} 日（公開中 {m} 日）", cr_soon: "準備中", cr_next: "次はここ", cr_ck: "チェック {n}/{N}", cr_week: "{n} / {N} 日完了",
@@ -70,6 +71,7 @@
       rs_title: "Continue learning", rs_start: "Start with Day 1", rs_next: "Next lesson", rs_go: "Open this lesson", rs_ck: "Checklist: {n} / {N} items checked",
       rs_locked: "This day is in the paid edition (not on sale yet).", rs_alldone: "You have finished all {n} days available so far. The next days are coming soon.", rs_bar: "28-day course progress",
       ck_count: "{n} / {N} items checked", ck_all: "All items checked. If everything looks right, record it with \"Mark as done\" below.", ck_note: "Your ticks are saved on this device so you can continue later. They are cleared when the lesson is revised.", ck_reset: "Clear ticks", md_ck: "Days with ticks",
+      sm_intro: "Practice files used in the lessons. Press \"Copy contents\" to paste a file straight into your AI. To open it in Excel, use Download.", sm_show: "See contents", sm_copy: "Copy contents", sm_used: "Used in", sm_unused: "The lesson that uses this file is coming soon.",
       tc_title: "On this page", tc_back: "↑ Contents",
       ln_label: "Lesson navigation", ln_prev: "Previous lesson", ln_next: "Next lesson", ln_soon: "Day {d} is coming soon.", ln_last: "This is the last day of the 28-day course.", ln_course: "All 28 days", ln_paid: "Paid",
       cr_summary: "Finished {n} / {N} days ({m} days available)", cr_soon: "Coming soon", cr_next: "Start here", cr_ck: "Checklist {n}/{N}", cr_week: "{n} / {N} days done",
@@ -320,7 +322,7 @@
       <p class="muted">${esc(st.ui_note)}</p><p class="notice">${T.privacy}: ${esc(st.privacy)}</p>
       ${mp && !mp._stub ? `<h2>${T.full}｜${mp.id}</h2><pre class="code">${esc(level1(mp))}</pre><button class="btn" id="copyMain">${T.copy}</button> <a href="#/p/${mp.id}">${T.form} →</a>
       <h2>${T.output_ex}</h2><div class="out">${md(mp.output_example)}</div>` : ""}
-      <h2>${T.samples}</h2><ul>${l.sample_data.map((f) => `<li><a href="${D.sample_base}${f}" download>${esc(f)}</a></li>`).join("")}</ul>
+      <h2>${T.samples}</h2><p class="muted">${T.sm_intro}</p>${l.sample_data.map((f) => sampleBox(f, false)).join("")}
       <h2>${T.checklist}</h2>${(() => { const c = ckOf(l); return `<p class="muted">${T.ck_note}</p><ul class="ck" id="ck">${l.checklist.map((x, i) => `<li><label><input type="checkbox" data-ck="${i}"${c.includes(i) ? " checked" : ""}> ${esc(x)}</label></li>`).join("")}</ul>
       <p id="ckCount" role="status" aria-live="polite"></p><p><button class="btn ghost" id="ckReset" type="button">${T.ck_reset}</button></p>`; })()}
       <h2>${T.mistakes}</h2><dl class="gl">${[...l.mistakes, ...st.recover].map((m) => `<dt>${esc(m.problem)}</dt><dd>${esc(m.fix)}</dd>`).join("")}</dl>
@@ -432,8 +434,36 @@
       ${list.length ? `<dl class="gl glx" id="gl">${list.map(item).join("")}</dl>` : `<div id="glNone"><p>${T.gl_none}</p><p class="muted">${T.gl_hint}</p></div>`}
       ${locked.length ? `<p class="notice" id="glLocked">${T.gl_locked.replace("{d}", dayRanges(locked))}</p>` : ""}`;
   }
+  // T-034 サンプルファイル：説明・使う教材・中身の表示（CSVは表）・中身のコピー・ダウンロード。教材ページでも同じ表示を使う（端末内のみ・通信なし）
+  function parseCsv(text) { // 引用符（"a,b" と ""）に対応した最小限の CSV 読み取り
+    const rows = [[]]; let cell = "", quoted = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (quoted) { if (c !== '"') cell += c; else if (text[i + 1] === '"') { cell += c; i++; } else quoted = false; }
+      else if (c === '"') quoted = true;
+      else if (c === ",") { rows[rows.length - 1].push(cell); cell = ""; }
+      else if (c === "\n") { rows[rows.length - 1].push(cell); cell = ""; rows.push([]); }
+      else if (c !== "\r") cell += c;
+    }
+    rows[rows.length - 1].push(cell);
+    return rows.filter((r) => r.length > 1 || r[0] !== "");
+  }
+  function sampleBox(f, showDays) {
+    const s = D.samples[f];
+    const body = /\.csv$/.test(f)
+      ? `<div class="tbl" tabindex="0"><table>${parseCsv(s.text).map((r, i) => `<tr>${r.map((c) => (i ? `<td>${esc(c)}</td>` : `<th scope="col">${esc(c)}</th>`)).join("")}</tr>`).join("")}</table></div>`
+      : `<pre class="code" tabindex="0">${esc(s.text)}</pre>`;
+    const days = D.lessons.filter((l) => l.sample_data && l.sample_data.includes(f)).map((l) => l.day).sort((a, b) => a - b);
+    const used = days.length ? `${T.sm_used}: ${days.map((n) => `<a href="#/lesson/${n}">${T.day} ${n}</a>`).join(" ")}` : T.sm_unused;
+    return `<section class="smp" data-file="${esc(f)}"><h3>${esc(s.title)}</h3><p class="id">${esc(f)}</p><p>${esc(s.note)}</p>${showDays ? `<p class="muted">${used}</p>` : ""}
+      <details><summary>${T.sm_show}</summary>${body}</details>
+      <div class="cta"><button class="btn" type="button" data-smp="${esc(f)}" aria-label="${T.sm_copy}: ${esc(s.title)}">${T.sm_copy}</button><a class="btn ghost" href="${D.sample_base}${f}" download aria-label="${T.sample_dl}: ${esc(s.title)}">${T.sample_dl}</a></div></section>`;
+  }
+  function bindSamples() {
+    document.querySelectorAll("[data-smp]").forEach((b) => (b.onclick = () => copyText(D.samples[b.dataset.smp].text, b, { sample: b.dataset.smp })));
+  }
   function samplesView() {
-    return `<h1>${T.samples}</h1><p class="muted">${T.demo_note}</p><ul>${D.sample_files.map((f) => `<li><a href="${D.sample_base}${f}" download>${esc(f)}</a></li>`).join("")}</ul>`;
+    return `<h1>${T.samples}</h1><p>${T.sm_intro}</p><p class="muted">${T.demo_note}</p>${D.sample_files.map((f) => sampleBox(f, true)).join("")}`;
   }
   function favView() {
     const f = favs();
@@ -576,6 +606,7 @@
     track("page", { path: path || "/" });
     if (parts[0] === "p") bindPrompt(parts[1]);
     bindToc(); // 教材以外の画面では前の監視を外すだけ
+    bindSamples(); // サンプルファイル画面と教材ページ
     if (parts[0] === "lesson") bindLesson(parts[1]);
     if (parts[0] === "prompts" || parts[0] === "glossary") document.querySelectorAll("[data-f]").forEach((el) => (el.onchange = el.oninput = () => {
       const nq = new URLSearchParams();

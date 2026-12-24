@@ -266,10 +266,14 @@ def build_webapp(b, all_langs):
         vfiles[v.stem] = {"src": f"../media/{lang}/{v.name}", "poster": f"../media/{lang}/{poster.name}" if poster.exists() else "",
                           "vtt": f"../media/{lang}/{vtt.name}" if vtt.exists() else ""}
     loc = C.locales()["locales"]
+    # T-034 サンプルファイルの説明と中身（画面での表示・コピー用。file:// でも動くようにデータへ含める）
+    names = sorted(p.name for p in sd.iterdir() if p.suffix in (".csv", ".txt"))
+    info = C.resolved(lang, "samples.json", "samples.json", C.load_json(C.DATA / "samples.json"))[0]["files"]
+    samples = {n: {**info[n], "text": (sd / n).read_text(encoding="utf-8-sig")} for n in names}
     data = {"lang": lang, "langs": [{"code": l, "name": loc[l]["name"]} for l in all_langs],
             "curriculum": b["curriculum"], "common_steps": b["common_steps"], "prompts": b["prompts"], "lessons": b["lessons"],
             "video_files": vfiles, "sample_base": f"../sample-data/{lang}/",
-            "sample_files": sorted(p.name for p in sd.iterdir() if p.suffix in (".csv", ".txt")),
+            "sample_files": names, "samples": samples,
             "footer": landing(lang)["footer"]}
     (wa / "assets" / "data").mkdir(parents=True, exist_ok=True)
     (wa / "assets" / "data" / f"{lang}.js").write_text("window.AIW=" + json.dumps(data, ensure_ascii=False) + ";\n", encoding="utf-8")

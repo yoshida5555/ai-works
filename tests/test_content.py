@@ -500,6 +500,16 @@ class TestI18n(unittest.TestCase):
                 self.assertEqual(m.qa(lang), [])
 
 
+class TestSamplesInfo(unittest.TestCase):
+    def test_every_sample_file_described(self):  # T-034 ファイルを増やしたら説明（日英）も必ず書く
+        for lang, p in (("ja", ROOT / "data" / "samples.json"), ("en", ROOT / "data" / "i18n" / "en" / "samples.json")):
+            info = json.loads(p.read_text(encoding="utf-8"))["files"]
+            files = {f.name for f in (ROOT / "sample-data" / lang).iterdir() if f.suffix in (".csv", ".txt")}
+            self.assertEqual(set(info), files, lang)
+            for n, v in info.items():
+                self.assertTrue(v["title"].strip() and v["note"].strip(), f"{lang} {n}")
+
+
 class TestPolicy(unittest.TestCase):
     """禁止事項：経営者個人名の掲載、架空の実績・口コミ。"""
     FORBIDDEN = [r"Kanji\s+Yoshida", r"吉田\s*寛?治?", r"受講者数\s*[\d,]+", r"満足度\s*\d+\s*%", r"\d[\d,]*\s*人が受講", r"students enrolled"]

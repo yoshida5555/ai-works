@@ -309,6 +309,42 @@
    true
   ],
   [
+   "ja/pc samples: every file has title, note, copy and download",
+   true
+  ],
+  [
+   "ja/pc samples: contents match the real files",
+   true
+  ],
+  [
+   "ja/pc samples: contents closed at first",
+   true
+  ],
+  [
+   "ja/pc samples: csv shown as table",
+   true
+  ],
+  [
+   "ja/pc samples: text shown, no page overflow",
+   true
+  ],
+  [
+   "ja/pc samples: days that use each file",
+   true
+  ],
+  [
+   "ja/pc samples: copy gives whole file without BOM",
+   true
+  ],
+  [
+   "ja/pc samples: lesson shows its own files",
+   true
+  ],
+  [
+   "ja/pc samples: copy works in lesson",
+   true
+  ],
+  [
    "ja/pc analytics events",
    true
   ],
@@ -706,6 +742,42 @@
   ],
   [
    "ja/mobile sample files listed",
+   true
+  ],
+  [
+   "ja/mobile samples: every file has title, note, copy and download",
+   true
+  ],
+  [
+   "ja/mobile samples: contents match the real files",
+   true
+  ],
+  [
+   "ja/mobile samples: contents closed at first",
+   true
+  ],
+  [
+   "ja/mobile samples: csv shown as table",
+   true
+  ],
+  [
+   "ja/mobile samples: text shown, no page overflow",
+   true
+  ],
+  [
+   "ja/mobile samples: days that use each file",
+   true
+  ],
+  [
+   "ja/mobile samples: copy gives whole file without BOM",
+   true
+  ],
+  [
+   "ja/mobile samples: lesson shows its own files",
+   true
+  ],
+  [
+   "ja/mobile samples: copy works in lesson",
    true
   ],
   [
@@ -1109,6 +1181,42 @@
    true
   ],
   [
+   "en/pc samples: every file has title, note, copy and download",
+   true
+  ],
+  [
+   "en/pc samples: contents match the real files",
+   true
+  ],
+  [
+   "en/pc samples: contents closed at first",
+   true
+  ],
+  [
+   "en/pc samples: csv shown as table",
+   true
+  ],
+  [
+   "en/pc samples: text shown, no page overflow",
+   true
+  ],
+  [
+   "en/pc samples: days that use each file",
+   true
+  ],
+  [
+   "en/pc samples: copy gives whole file without BOM",
+   true
+  ],
+  [
+   "en/pc samples: lesson shows its own files",
+   true
+  ],
+  [
+   "en/pc samples: copy works in lesson",
+   true
+  ],
+  [
    "en/pc analytics events",
    true
   ],
@@ -1509,6 +1617,42 @@
    true
   ],
   [
+   "en/mobile samples: every file has title, note, copy and download",
+   true
+  ],
+  [
+   "en/mobile samples: contents match the real files",
+   true
+  ],
+  [
+   "en/mobile samples: contents closed at first",
+   true
+  ],
+  [
+   "en/mobile samples: csv shown as table",
+   true
+  ],
+  [
+   "en/mobile samples: text shown, no page overflow",
+   true
+  ],
+  [
+   "en/mobile samples: days that use each file",
+   true
+  ],
+  [
+   "en/mobile samples: copy gives whole file without BOM",
+   true
+  ],
+  [
+   "en/mobile samples: lesson shows its own files",
+   true
+  ],
+  [
+   "en/mobile samples: copy works in lesson",
+   true
+  ],
+  [
    "en/mobile analytics events",
    true
   ],
@@ -1685,6 +1829,10 @@
    true
   ],
   [
+   "site ja samples list the days that use them",
+   true
+  ],
+  [
    "site ja free lesson + video works",
    true
   ],
@@ -1706,6 +1854,10 @@
   ],
   [
    "site en glossary free terms only",
+   true
+  ],
+  [
+   "site en samples list the days that use them",
    true
   ],
   [

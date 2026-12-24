@@ -65,7 +65,7 @@ def master_units():
         for p in sorted(DATA.glob(f"{sub}/*.json")):
             o = load_json(p)
             units.append((p.relative_to(DATA).as_posix(), o["id"], o))
-    for name in ("curriculum.json", "common_steps.json", "landing.json"):
+    for name in ("curriculum.json", "common_steps.json", "landing.json", "samples.json"):
         units.append((name, name, load_json(DATA / name)))
     return units
 

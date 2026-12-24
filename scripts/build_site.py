@@ -37,7 +37,7 @@ SITE_LIMIT_MB = 1000   # GitHub Pages の公開サイト上限 1GB
 PROMPT_STUB_KEYS = ("id", "title", "job", "task", "category", "difficulty", "purpose", "inputs", "ai", "plan", "free", "day",
                     "last_verified", "verification_status", "version", "region_dependency", "sale_ready")
 STUB_KEYS = ("id", "day", "version", "updated", "access", "title", "problem", "before", "after", "deliverable",
-             "minutes", "tools", "plan", "main_prompt", "expert_review")
+             "minutes", "tools", "plan", "main_prompt", "expert_review", "sample_data")  # sample_data はファイル名だけ（サンプル画面の「使う教材」に使う）
 NOINDEX = '<meta name="robots" content="noindex,nofollow">'
 
 

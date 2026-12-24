@@ -1,0 +1,54 @@
+{
+  "id": "samples",
+  "files": {
+    "bank_statement_2026-10.csv": {
+      "title": "Bank statement (October 2026)",
+      "note": "The first row is the opening balance, followed by money in and out."
+    },
+    "cash_ledger_2026-10.csv": {
+      "title": "Cash book (October 2026)",
+      "note": "The company's own records, to compare with the bank statement. The two balances do not match."
+    },
+    "cash_plan_inputs_2026-11.csv": {
+      "title": "Cash plan inputs (November 2026 to January 2027)",
+      "note": "The opening balance and the expected money in and out for each month."
+    },
+    "expenses_2026-10.csv": {
+      "title": "Expense list (October 2026)",
+      "note": "Dates, descriptions and amounts only. Accounts are not filled in."
+    },
+    "expenses_2026-10_answer.csv": {
+      "title": "Expense list with suggested accounts (October 2026)",
+      "note": "For checking your answers. When practicing account coding, start with the \"Expense list\" file."
+    },
+    "half_year_report_2026.txt": {
+      "title": "Half-year results report (fiscal 2026)",
+      "note": "An internal report used to practice summarizing."
+    },
+    "invoice_kawasemi_2026-10.txt": {
+      "title": "Invoice received (October 2026)",
+      "note": "Used to practice reading the invoice number, line items and amounts."
+    },
+    "meeting_notes_2026-11-04.txt": {
+      "title": "Accounting team meeting notes (November 4, 2026)",
+      "note": "Rough notes used to sort out who does what by when."
+    },
+    "monthly_close_memo.txt": {
+      "title": "Notes on the month-end close",
+      "note": "A staff member's notes, used as the source for a written procedure."
+    },
+    "monthly_pl_2026.csv": {
+      "title": "Monthly P&L (fiscal 2026)",
+      "note": "One row per month, from sales to operating profit."
+    },
+    "my_tasks_list.txt": {
+      "title": "My task list",
+      "note": "Used to find tasks you can hand to AI."
+    },
+    "service_agreement_shirasagi.txt": {
+      "title": "Service agreement",
+      "note": "A contract between two fictional companies, used to practice contract review."
+    }
+  },
+  "_source_hash": "26611140b02798e8"
+}
