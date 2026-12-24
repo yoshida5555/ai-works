@@ -578,6 +578,17 @@ class TestPlaceholderGuide(unittest.TestCase):
             found = set(re.findall(r"【ここに[^】]*】" if lang == "ja" else r"\[PASTE[^\]]*\]", guide))
             self.assertEqual(found, {label}, lang)
 
+    def test_free_pdf_lists_every_input(self):
+        """無料PDFは入力欄の表示がすべて同じなので、欄の数だけ「何を入れるか」を並べる。"""
+        import build_content as B
+        for lang, label in self.LABEL.items():
+            b = C.bundle(lang)
+            html = B.free_pdf_html(b)
+            for p in [x for x in b["prompts"] if x["free"]]:
+                names = B.fill_in_labels(p)
+                self.assertEqual(len(names), B.level1(p, lang).count(label), f"{lang} {p['id']}")
+                self.assertIn("".join(f"<li>{B.E(n)}</li>" for n in names), html, f"{lang} {p['id']}")
+
 
 if __name__ == "__main__":
     unittest.main()
