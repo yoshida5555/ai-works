@@ -35,7 +35,9 @@ L10N = {
            "lib_title": "実務プロンプトライブラリ", "free_title": "経理のためのAI実務プロンプト10選", "free_sub": "＋AI初心者チェックリスト＋28日間ロードマップ",
            "checklist_title": "AI初心者チェックリスト（使う前に毎回確認）", "roadmap": "28日間ロードマップ", "fictional": "教材内の会社名・データはすべて架空です。",
            "id": "ID", "job": "対象職種", "task": "対象業務", "difficulty": "難易度", "purpose": "利用目的", "inputs": "必要な入力情報", "ai": "対応AI",
-           "verify": "検証方法", "cautions": "注意事項", "verified": "最終検証日", "status": "検証状況", "input_ex": "入力例", "form": "フォーム項目（レベル2）"},
+           "verify": "検証方法", "cautions": "注意事項", "verified": "最終検証日", "status": "検証状況", "input_ex": "入力例", "form": "フォーム項目（レベル2）",
+           "fill_in": "【ここに入力】に入れる内容（プロンプトの上から順）", "theme": "テーマ",
+           "check_scope": "動作確認の範囲：制作環境の Claude で確認し、出力例の数値は元データと照合しています。ChatGPT・Claude・Gemini の一般向けアプリでの確認はまだ行っていません。"},
     "en": {"day": "Day", "problem": "The problem this solves", "before": "Before", "after": "After", "deliverable": "What you'll make",
            "tools": "AI tools needed", "plan": "Plan needed", "glossary": "Key terms", "points": "Key points", "steps": "Step-by-step for beginners", "send_how": "How to paste and send (common steps)",
            "prompt": "Ready-to-paste prompt", "sample": "Practice data", "output": "Example output", "check": "Output checklist",
@@ -45,7 +47,9 @@ L10N = {
            "lib_title": "Practical Prompt Library", "free_title": "10 Practical AI Prompts for Accounting", "free_sub": "+ AI beginner checklist + 28-day roadmap",
            "checklist_title": "AI beginner checklist (check every time)", "roadmap": "28-day roadmap", "fictional": "All company names and data are fictional.",
            "id": "ID", "job": "Roles", "task": "Task", "difficulty": "Level", "purpose": "Purpose", "inputs": "What you need", "ai": "Works with",
-           "verify": "How to check", "cautions": "Cautions", "verified": "Last checked", "status": "Check status", "input_ex": "Example input", "form": "Form fields (Level 2)"},
+           "verify": "How to check", "cautions": "Cautions", "verified": "Last checked", "status": "Check status", "input_ex": "Example input", "form": "Form fields (Level 2)",
+           "fill_in": "What goes in each [PASTE HERE] (top to bottom)", "theme": "Topic",
+           "check_scope": "What we checked: prompts were run with Claude in our production environment, and numbers in the examples were matched to the source data. They have not yet been tested in the ChatGPT, Claude or Gemini consumer apps."},
 }
 DIFF = {"ja": ["", "かんたん", "ふつう", "応用"], "en": ["", "Easy", "Medium", "Advanced"]}
 BEGINNER_CHECK = {
@@ -77,6 +81,13 @@ def level1(p, lang):
     ph = "【ここに入力】" if lang == "ja" else "[PASTE HERE]"
     import re
     return re.sub(r"\{\{(\w+)\}\}", ph, p["template"])
+
+
+def fill_in_labels(p):
+    """プロンプト内の入力欄を、出てくる順に並べたラベル一覧。PDF では入力欄の表示がすべて同じため、何を入れるかを別に示す。"""
+    import re
+    labels = {f["key"]: f["label"] for f in p["form_fields"]}
+    return [labels[k] for k in re.findall(r"\{\{(\w+)\}\}", p["template"])]
 
 
 def md_table_to_html(text):
@@ -222,12 +233,15 @@ def free_pdf_html(b):
     h = [f"<div class='cover'><p>AI WORKS</p><h1>{E(t['free_title'])}</h1><p>{E(t['free_sub'])}</p><p style='font-size:10pt;opacity:.8'>{E(cur['audience'])}<br>{E(t['fictional'])}</p></div>"]
     h.append(f"<h2>{t['checklist_title']}</h2><ul class='ck'>" + "".join(f"<li>{E(x)}</li>" for x in BEGINNER_CHECK[lang]) + "</ul>")
     h.append(f"<p class='box'><b>{t['privacy']}</b>: {E(b['common_steps']['privacy'])}</p>")
-    h.append(f"<h2>{t['roadmap']}</h2><table><tr><th>{t['day']}</th><th>Title</th><th>{t['deliverable']}</th></tr>" +
+    h.append(f"<p class='meta'>{E(t['check_scope'])}</p>")
+    h.append(f"<h2>{t['roadmap']}</h2><table><tr><th>{t['day']}</th><th>{t['theme']}</th><th>{t['deliverable']}</th></tr>" +
              "".join(f"<tr><td>{d['day']}</td><td>{E(d['title'])}</td><td>{E(d['deliverable'])}</td></tr>" for d in cur["days"]) + "</table>")
     for p in [x for x in b["prompts"] if x["free"]]:
         h.append(f"<h2 style='page-break-before:always'>{p['id']}｜{E(p['title'])}</h2><p>{E(p['purpose'])}</p>"
                  f"<p class='meta'>{t['ai']}: {E(' / '.join(p['ai']))} ・ {t['plan']}: {E(p['plan'])} ・ {t['verified']}: {p['last_verified']} ・ v{p['version']}</p>"
-                 f"<pre>{E(level1(p, lang))}</pre><h3>{t['output']}</h3>{md_table_to_html(p['output_example'])}"
+                 f"<pre>{E(level1(p, lang))}</pre>"
+                 f"<h3>{t['fill_in']}</h3><ol>" + "".join(f"<li>{E(x)}</li>" for x in fill_in_labels(p)) + "</ol>"
+                 f"<h3>{t['output']}</h3>{md_table_to_html(p['output_example'])}"
                  f"<h3>{t['verify']}</h3><ul class='ck'>" + "".join(f"<li>{E(v)}</li>" for v in p["verification"]) + "</ul>"
                  f"<h3>{t['cautions']}</h3><ul>" + "".join(f"<li>{E(v)}</li>" for v in p["cautions"]) + "</ul>")
     return page(t["free_title"], "".join(h), lang)
