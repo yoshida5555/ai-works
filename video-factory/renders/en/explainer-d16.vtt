@@ -1,0 +1,250 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.302
+Day 16. KPI analysis (choose
+three numbers to watch each month,
+
+00:00:04.302 --> 00:00:07.921
+with formulas). The goal of
+this lesson is to finish:
+
+00:00:07.921 --> 00:00:11.130
+A list of three KPIs for
+your company (formula,
+
+00:00:11.130 --> 00:00:16.251
+September and October values, when to
+check, and who to ask when it moves).
+
+00:00:16.251 --> 00:00:18.027
+It takes about 12 minutes.
+
+00:00:18.377 --> 00:00:22.022
+Does this sound familiar? The
+monthly P&L is full of numbers.
+
+00:00:22.022 --> 00:00:24.114
+You don't know which ones to watch,
+
+00:00:24.114 --> 00:00:26.983
+so you notice a fall in
+profit too late. Before:
+
+00:00:26.983 --> 00:00:31.106
+You read every line from top to
+bottom and calculate whatever catches
+
+00:00:31.106 --> 00:00:34.931
+your eye, so the numbers you look
+at change from month to month.
+
+00:00:35.281 --> 00:00:39.062
+After this lesson: You have three
+numbers that fit your purpose,
+
+00:00:39.062 --> 00:00:40.656
+each with an Excel formula.
+
+00:00:40.656 --> 00:00:43.964
+You can check the same numbers
+the same way every month.
+
+00:00:44.314 --> 00:00:46.251
+First, a few key terms. KPI:
+
+00:00:46.251 --> 00:00:50.472
+A number you keep watching to
+see whether work is going well.
+
+00:00:50.472 --> 00:00:53.931
+Short for key performance
+indicator. Gross margin:
+
+00:00:53.931 --> 00:00:57.114
+The share of revenue
+left after cost of sales.
+
+00:00:57.114 --> 00:01:00.366
+Divide gross profit by
+revenue. Cell reference:
+
+00:01:00.366 --> 00:01:04.794
+The address of a box in a
+spreadsheet. D8 means column D, row 8.
+
+00:01:05.144 --> 00:01:06.533
+Here are 3 key points.
+
+00:01:06.533 --> 00:01:10.954
+Decide what you want to know before
+you choose numbers Recalculate the
+
+00:01:10.954 --> 00:01:15.375
+AI's percentages with an Excel formula
+Line up several months to learn
+
+00:01:15.375 --> 00:01:16.259
+what is normal
+
+00:01:16.609 --> 00:01:20.174
+You'll use Any one of
+ChatGPT, Claude or Gemini,
+
+00:01:20.174 --> 00:01:24.408
+Excel (Google Sheets also
+works), to check the AI's math.
+
+00:01:24.408 --> 00:01:26.785
+Can be completed on a free plan.
+
+00:01:27.135 --> 00:01:29.279
+Now, step by step. Step 1.
+
+00:01:29.279 --> 00:01:34.640
+Paste your purpose and seven months
+of P&L into ACC-015 and send.
+
+00:01:34.640 --> 00:01:38.434
+In "Industry and why you
+look at the numbers",
+
+00:01:38.434 --> 00:01:43.052
+enter "Wholesale of household
+goods (fictional company).
+
+00:01:43.052 --> 00:01:47.094
+Want to know quickly why
+profit fell in October".
+
+00:01:47.094 --> 00:01:52.372
+Paste everything in monthly_pl_2026.csv,
+including the headings,
+
+00:01:52.372 --> 00:01:58.228
+and send it to the AI. Step 2. Check
+the October gross margin in Excel.
+
+00:01:58.228 --> 00:02:03.259
+Open monthly_pl_2026.csv in
+Excel and type =D8/B8 in cell K8.
+
+00:02:03.259 --> 00:02:07.382
+If you see 0.37, the AI's
+37.00% is right. Step 3.
+
+00:02:07.382 --> 00:02:13.403
+Copy the formula to the other months.
+Copy K8 and paste it into K2 to K7.
+
+00:02:13.403 --> 00:02:19.011
+April to September all show 0.4,
+which is 40.00%. Only October fell.
+
+00:02:19.361 --> 00:02:21.814
+Step 4. Choose three
+of the candidates.
+
+00:02:21.814 --> 00:02:24.958
+Keep the ones that help
+you learn why profit fell.
+
+00:02:24.958 --> 00:02:27.348
+In this example they
+are gross margin,
+
+00:02:27.348 --> 00:02:30.303
+advertising ratio and
+operating margin. Step 5.
+
+00:02:30.303 --> 00:02:34.642
+Add when to check and who to ask.
+Add two columns to your three KPIs:
+
+00:02:34.642 --> 00:02:38.415
+when you check it each month,
+and who you ask when it moves.
+
+00:02:38.415 --> 00:02:40.993
+Show your manager and
+agree on the three.
+
+00:02:41.343 --> 00:02:44.798
+Here is the actual prompt
+and an example of the output.
+
+00:02:44.798 --> 00:02:48.127
+Just copy the prompt, paste
+it into the AI, and send.
+
+00:02:48.477 --> 00:02:56.015
+Never use the AI's answer as is. Here
+are 5 things to check. Gross margin:
+
+00:02:56.015 --> 00:03:00.904
+40.00% to 37.00% (Sep to
+Oct) Advertising ratio:
+
+00:03:00.904 --> 00:03:04.163
+2.50% to 6.52% Operating margin:
+
+00:03:04.163 --> 00:03:11.293
+5.80% to 0.53% Cell references match
+your rows and columns Three KPIs,
+
+00:03:11.293 --> 00:03:15.571
+each with a check date
+and a person to ask
+
+00:03:15.921 --> 00:03:18.789
+Common mistakes, and how to fix them.
+
+00:03:18.789 --> 00:03:23.209
+Excel gives a different answer
+from the AI. In that case:
+
+00:03:23.209 --> 00:03:28.559
+Check that the headings are in row
+1 and October is in row 8. If not,
+
+00:03:28.559 --> 00:03:33.288
+send this with your actual row
+number: "October is in row __.
+
+00:03:33.288 --> 00:03:38.871
+Correct the Excel formulas." Excel
+shows 0.37 or 37% without two decimal
+
+00:03:38.871 --> 00:03:43.290
+places. In that case: The math
+is right. On the Home tab,
+
+00:03:43.290 --> 00:03:48.640
+click the % button, then click
+Increase Decimal twice to show 37.00%.
+
+00:03:48.990 --> 00:03:54.117
+One last important point. Do not enter
+real customer names, personal names,
+
+00:03:54.117 --> 00:03:57.125
+bank account numbers
+or unpublished results.
+
+00:03:57.125 --> 00:04:00.338
+Always practice with the
+fictional sample data,
+
+00:04:00.338 --> 00:04:04.713
+and check your company's AI policy
+before using AI on real work.
+
+00:04:05.063 --> 00:04:09.057
+The practice data and prompts are
+in the web app and the lesson PDF.
+
+00:04:09.057 --> 00:04:11.054
+When you've finished today's work,
+
+00:04:11.054 --> 00:04:14.108
+mark the lesson as done in
+your progress. Great job.

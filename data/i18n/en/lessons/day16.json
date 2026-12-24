@@ -1,0 +1,125 @@
+{
+  "id": "ACC28-D16",
+  "title": "KPI analysis (choose three numbers to watch each month, with formulas)",
+  "problem": "The monthly P&L is full of numbers. You don't know which ones to watch, so you notice a fall in profit too late.",
+  "before": "You read every line from top to bottom and calculate whatever catches your eye, so the numbers you look at change from month to month.",
+  "after": "You have three numbers that fit your purpose, each with an Excel formula. You can check the same numbers the same way every month.",
+  "deliverable": "A list of three KPIs for your company (formula, September and October values, when to check, and who to ask when it moves)",
+  "tools": [
+    "Any one of ChatGPT, Claude or Gemini",
+    "Excel (Google Sheets also works), to check the AI's math"
+  ],
+  "plan": "Can be completed on a free plan.",
+  "glossary": [
+    {
+      "term": "KPI",
+      "plain": "A number you keep watching to see whether work is going well. Short for key performance indicator."
+    },
+    {
+      "term": "Gross margin",
+      "plain": "The share of revenue left after cost of sales. Divide gross profit by revenue."
+    },
+    {
+      "term": "Cell reference",
+      "plain": "The address of a box in a spreadsheet. D8 means column D, row 8."
+    }
+  ],
+  "key_points": [
+    "Decide what you want to know before you choose numbers",
+    "Recalculate the AI's percentages with an Excel formula",
+    "Line up several months to learn what is normal"
+  ],
+  "steps": [
+    {
+      "action": "Paste your purpose and seven months of P&L into ACC-015 and send",
+      "detail": "In \"Industry and why you look at the numbers\", enter \"Wholesale of household goods (fictional company). Want to know quickly why profit fell in October\". Paste everything in monthly_pl_2026.csv, including the headings, and send it to the AI."
+    },
+    {
+      "action": "Check the October gross margin in Excel",
+      "detail": "Open monthly_pl_2026.csv in Excel and type =D8/B8 in cell K8. If you see 0.37, the AI's 37.00% is right."
+    },
+    {
+      "action": "Copy the formula to the other months",
+      "detail": "Copy K8 and paste it into K2 to K7. April to September all show 0.4, which is 40.00%. Only October fell."
+    },
+    {
+      "action": "Choose three of the candidates",
+      "detail": "Keep the ones that help you learn why profit fell. In this example they are gross margin, advertising ratio and operating margin."
+    },
+    {
+      "action": "Add when to check and who to ask",
+      "detail": "Add two columns to your three KPIs: when you check it each month, and who you ask when it moves. Show your manager and agree on the three."
+    }
+  ],
+  "checklist": [
+    "Gross margin: 40.00% to 37.00% (Sep to Oct)",
+    "Advertising ratio: 2.50% to 6.52%",
+    "Operating margin: 5.80% to 0.53%",
+    "Cell references match your rows and columns",
+    "Three KPIs, each with a check date and a person to ask"
+  ],
+  "mistakes": [
+    {
+      "problem": "Excel gives a different answer from the AI",
+      "fix": "Check that the headings are in row 1 and October is in row 8. If not, send this with your actual row number: \"October is in row __. Correct the Excel formulas.\""
+    },
+    {
+      "problem": "Excel shows 0.37 or 37% without two decimal places",
+      "fix": "The math is right. On the Home tab, click the % button, then click Increase Decimal twice to show 37.00%."
+    },
+    {
+      "problem": "The AI gives values for average order value or inventory days",
+      "fix": "Your data has no customer or inventory numbers, so the AI made them up. Send: \"For KPIs that need data I did not provide, give no value and list them under 'needs more data'.\""
+    },
+    {
+      "problem": "The AI returns ten KPIs",
+      "fix": "Send: \"Rank them by how well they fit my purpose and keep only the top five. Add one line on why you chose each.\""
+    }
+  ],
+  "advanced_prompts": [
+    {
+      "title": "Show the seven-month trend and the normal range",
+      "prompt": "From the KPIs above, calculate gross margin, advertising ratio and operating margin for every month in the data and put them in one table. Round to 2 decimal places. Below the table, give the lowest and highest value of each KPI for all months except the last one, and say whether the last month is \"inside\" or \"outside\" that range. Do not guess at causes."
+    },
+    {
+      "title": "Turn it into a note for your manager",
+      "prompt": "Write a note of up to 150 words proposing to my manager that we check these three KPIs every month. For each KPI, give one line with what it tells us, the values for the last two months, and who to ask when it moves. Do not include numbers or benefits that are not in this conversation.\n\nThe three KPIs: [PASTE HERE]"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "In October, revenue was 93,500.00, gross profit 34,595.00 and operating profit 495.00. What is the operating margin?",
+      "choices": [
+        "37.00%",
+        "1.43%",
+        "0.53%"
+      ],
+      "answer": 2,
+      "explain": "Divide operating profit of 495.00 by revenue of 93,500.00. 37.00% is the gross margin, and 1.43% comes from dividing by gross profit by mistake."
+    },
+    {
+      "q": "The advertising ratio was 2.03% to 2.50% from April to September, and 6.52% in October. What can you say from the data alone?",
+      "choices": [
+        "October is outside the earlier range",
+        "The advertising failed",
+        "Advertising should stop in November"
+      ],
+      "answer": 0,
+      "explain": "The data only shows that October is outside the normal range. To judge the advertising or decide whether to continue, talk to Sales and look at revenue from November on."
+    },
+    {
+      "q": "The AI suggests \"inventory days\", but your data has no inventory numbers. What do you do?",
+      "choices": [
+        "Ask the AI to estimate the inventory",
+        "List it under \"needs more data\" and get inventory data if you want to use it",
+        "Use revenue in place of inventory"
+      ],
+      "answer": 1,
+      "explain": "You cannot calculate a KPI without its source data. If you need it, ask the team that holds the inventory numbers first, then add it."
+    }
+  ],
+  "expert_review": {
+    "reason": "It only divides figures in the monthly P&L to get ratios and chooses which ones to watch, and involves no accounting treatment, tax or audit judgement. Lesson quality is checked by the regular quality checks."
+  },
+  "_source_hash": "72537b6f0d032422"
+}

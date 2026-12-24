@@ -819,6 +819,66 @@ class TestDay15(unittest.TestCase):
             self.assertRegex(memo, r"広告宣伝費.*営業部に理由を確認" if lang == "ja" else r"Advertising.*ask Sales why")
 
 
+class TestDay16(unittest.TestCase):
+    """Day 16 教材（KPI分析）の比率を、月次損益CSVの全7か月から再計算した値に照合する。"""
+    def test_lesson_day16(self):
+        rate = lambda a, b: str((a / b * 100).quantize(Decimal("0.01"), rounding="ROUND_HALF_UP")) + "%"  # noqa: E731
+        for lang in LANGS:
+            b = C.bundle(lang)
+            l = next(x for x in b["lessons"] if x["day"] == 16)
+            self.assertEqual(l["main_prompt"], "ACC-015")
+            self.assertEqual(l["sample_data"], ["monthly_pl_2026.csv"])
+            self.assertFalse(l["expert_review"]["required"])
+            rows = list(csv.reader(open(ROOT / "sample-data" / lang / "monthly_pl_2026.csv", encoding="utf-8-sig")))
+            # 教材のセル番地（見出し＝1行目、9月＝7行目、10月＝8行目、K列は空き）がCSVの並びと合っている
+            self.assertEqual(len(rows), 8)
+            self.assertEqual((len(rows[0]), rows[6][0], rows[7][0]), (10, "2026-09", "2026-10"))
+            names = [rows[0][i] for i in (1, 3, 6, 9)]
+            self.assertEqual(names, {"ja": ["売上高", "売上総利益", "広告宣伝費", "営業利益"],
+                                     "en": ["Revenue", "Gross profit", "Advertising", "Operating profit"]}[lang])
+            v = [[Decimal(r[i]) for i in (1, 3, 6, 9)] for r in rows[1:]]
+            gm, ad, op = ([rate(m[k], m[0]) for m in v] for k in (1, 2, 3))
+            j = lambda k: json.dumps(l[k], ensure_ascii=False)  # noqa: E731
+            steps, chk, quiz = j("steps"), j("checklist"), j("quiz")
+            for x in ("K8", "=D8/B8", "K2", "K7", gm[-1]):
+                self.assertIn(x, steps)
+            self.assertEqual(v[-1][1] / v[-1][0], Decimal("0.37"))
+            self.assertEqual(set(gm[:-1]), {"40.00%"})
+            self.assertIn("40.00%", steps)
+            for c, k in zip(l["checklist"], (gm, ad, op)):
+                self.assertLess(c.index(k[-2]), c.index(k[-1]))
+            # 理解度テスト：正解と、誤りの選択肢の作り方（売上総利益率・売上総利益で割る）、4〜9月の幅
+            q1, q2 = l["quiz"][0], l["quiz"][1]
+            self.assertEqual(q1["choices"], [gm[-1], rate(v[-1][3], v[-1][1]), op[-1]])
+            self.assertEqual(q1["answer"], 2)
+            for i in (0, 1, 3):
+                self.assertIn(fmt(v[-1][i], lang), q1["q"])
+            num = lambda x: Decimal(x.rstrip("%"))  # noqa: E731
+            lo, hi = min(ad[:-1], key=num), max(ad[:-1], key=num)
+            for x in (lo, hi, ad[-1]):
+                self.assertIn(x, q2["q"])
+            self.assertGreater(num(ad[-1]), num(hi))
+            self.assertEqual(q2["answer"], 0)
+            # 教材に出る率は、上で計算した値だけ
+            allowed = set(gm + ad + op) | {q1["choices"][1]}
+            for x in re.findall(r"\d+\.\d\d%", steps + chk + quiz + j("mistakes")):
+                self.assertIn(x, allowed, f"{lang} {x}")
+            # 必須欄の名前と入力値を、送る手順の中で示している
+            p = next(x for x in b["prompts"] if x["id"] == "ACC-015")
+            send = next(s["detail"] for s in l["steps"] if s.get("send"))
+            self.assertIn(next(f["label"] for f in p["form_fields"] if f["key"] == "business"), send)
+            self.assertIn(p["input_example"]["business"], send)
+
+    def test_formula_is_read_aloud(self):
+        # 日本語の音声合成は「=」「/」を読まないので、割り算の式は読みに直してから渡す
+        src = (ROOT / "video-factory" / "pipeline.py").read_text(encoding="utf-8")
+        ns = {"re": re}
+        exec(src[src.index("def tts_clean("):src.index("_kokoro = None")], ns)
+        self.assertIn("イコール、D8、スラッシュ、B8", ns["tts_reading"]("K8のセルに =D8/B8 と入れます。", "ja"))
+        self.assertIn("=D8/B8", ns["tts_clean"]("K8のセルに =D8/B8 と入れます。", "ja"))  # 字幕は式のまま
+        self.assertIn("=D8/B8", ns["tts_reading"]("type =D8/B8 in cell K8", "en"))
+
+
 class TestStepOrder(unittest.TestCase):
     """操作手順の並び順（T-029）：共通手順「貼り付けて送信」は、AI に送る手順の中に1回だけ出て、結果を確かめる手順より前にある。"""
     def test_paste_and_send_sits_in_send_step(self):

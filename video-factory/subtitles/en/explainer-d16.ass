@@ -1,0 +1,77 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,DejaVu Sans,48,&H00FFFFFF,&H00FFFFFF,&H00000000,&HB0202A3A,1,0,0,0,100,100,0,0,3,12,0,2,70,70,50,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:04.30,Default,,0,0,0,,Day 16. KPI analysis (choose\Nthree numbers to watch each month,
+Dialogue: 0,0:00:04.30,0:00:07.92,Default,,0,0,0,,with formulas). The goal of\Nthis lesson is to finish:
+Dialogue: 0,0:00:07.92,0:00:11.13,Default,,0,0,0,,A list of three KPIs for\Nyour company (formula,
+Dialogue: 0,0:00:11.13,0:00:16.25,Default,,0,0,0,,September and October values, when to\Ncheck, and who to ask when it moves).
+Dialogue: 0,0:00:16.25,0:00:18.03,Default,,0,0,0,,It takes about 12 minutes.
+Dialogue: 0,0:00:18.38,0:00:22.02,Default,,0,0,0,,Does this sound familiar? The\Nmonthly P&L is full of numbers.
+Dialogue: 0,0:00:22.02,0:00:24.11,Default,,0,0,0,,You don't know which ones to watch,
+Dialogue: 0,0:00:24.11,0:00:26.98,Default,,0,0,0,,so you notice a fall in\Nprofit too late. Before:
+Dialogue: 0,0:00:26.98,0:00:31.11,Default,,0,0,0,,You read every line from top to\Nbottom and calculate whatever catches
+Dialogue: 0,0:00:31.11,0:00:34.93,Default,,0,0,0,,your eye, so the numbers you look\Nat change from month to month.
+Dialogue: 0,0:00:35.28,0:00:39.06,Default,,0,0,0,,After this lesson: You have three\Nnumbers that fit your purpose,
+Dialogue: 0,0:00:39.06,0:00:40.66,Default,,0,0,0,,each with an Excel formula.
+Dialogue: 0,0:00:40.66,0:00:43.96,Default,,0,0,0,,You can check the same numbers\Nthe same way every month.
+Dialogue: 0,0:00:44.31,0:00:46.25,Default,,0,0,0,,First, a few key terms. KPI:
+Dialogue: 0,0:00:46.25,0:00:50.47,Default,,0,0,0,,A number you keep watching to\Nsee whether work is going well.
+Dialogue: 0,0:00:50.47,0:00:53.93,Default,,0,0,0,,Short for key performance\Nindicator. Gross margin:
+Dialogue: 0,0:00:53.93,0:00:57.11,Default,,0,0,0,,The share of revenue\Nleft after cost of sales.
+Dialogue: 0,0:00:57.11,0:01:00.37,Default,,0,0,0,,Divide gross profit by\Nrevenue. Cell reference:
+Dialogue: 0,0:01:00.37,0:01:04.79,Default,,0,0,0,,The address of a box in a\Nspreadsheet. D8 means column D, row 8.
+Dialogue: 0,0:01:05.14,0:01:06.53,Default,,0,0,0,,Here are 3 key points.
+Dialogue: 0,0:01:06.53,0:01:10.95,Default,,0,0,0,,Decide what you want to know before\Nyou choose numbers Recalculate the
+Dialogue: 0,0:01:10.95,0:01:15.37,Default,,0,0,0,,AI's percentages with an Excel formula\NLine up several months to learn
+Dialogue: 0,0:01:15.37,0:01:16.26,Default,,0,0,0,,what is normal
+Dialogue: 0,0:01:16.61,0:01:20.17,Default,,0,0,0,,You'll use Any one of\NChatGPT, Claude or Gemini,
+Dialogue: 0,0:01:20.17,0:01:24.41,Default,,0,0,0,,Excel (Google Sheets also\Nworks), to check the AI's math.
+Dialogue: 0,0:01:24.41,0:01:26.78,Default,,0,0,0,,Can be completed on a free plan.
+Dialogue: 0,0:01:27.13,0:01:29.28,Default,,0,0,0,,Now, step by step. Step 1.
+Dialogue: 0,0:01:29.28,0:01:34.64,Default,,0,0,0,,Paste your purpose and seven months\Nof P&L into ACC-015 and send.
+Dialogue: 0,0:01:34.64,0:01:38.43,Default,,0,0,0,,In "Industry and why you\Nlook at the numbers",
+Dialogue: 0,0:01:38.43,0:01:43.05,Default,,0,0,0,,enter "Wholesale of household\Ngoods (fictional company).
+Dialogue: 0,0:01:43.05,0:01:47.09,Default,,0,0,0,,Want to know quickly why\Nprofit fell in October".
+Dialogue: 0,0:01:47.09,0:01:52.37,Default,,0,0,0,,Paste everything in monthly_pl_2026.csv,\Nincluding the headings,
+Dialogue: 0,0:01:52.37,0:01:58.23,Default,,0,0,0,,and send it to the AI. Step 2. Check\Nthe October gross margin in Excel.
+Dialogue: 0,0:01:58.23,0:02:03.26,Default,,0,0,0,,Open monthly_pl_2026.csv in\NExcel and type =D8/B8 in cell K8.
+Dialogue: 0,0:02:03.26,0:02:07.38,Default,,0,0,0,,If you see 0.37, the AI's\N37.00% is right. Step 3.
+Dialogue: 0,0:02:07.38,0:02:13.40,Default,,0,0,0,,Copy the formula to the other months.\NCopy K8 and paste it into K2 to K7.
+Dialogue: 0,0:02:13.40,0:02:19.01,Default,,0,0,0,,April to September all show 0.4,\Nwhich is 40.00%. Only October fell.
+Dialogue: 0,0:02:19.36,0:02:21.81,Default,,0,0,0,,Step 4. Choose three\Nof the candidates.
+Dialogue: 0,0:02:21.81,0:02:24.96,Default,,0,0,0,,Keep the ones that help\Nyou learn why profit fell.
+Dialogue: 0,0:02:24.96,0:02:27.35,Default,,0,0,0,,In this example they\Nare gross margin,
+Dialogue: 0,0:02:27.35,0:02:30.30,Default,,0,0,0,,advertising ratio and\Noperating margin. Step 5.
+Dialogue: 0,0:02:30.30,0:02:34.64,Default,,0,0,0,,Add when to check and who to ask.\NAdd two columns to your three KPIs:
+Dialogue: 0,0:02:34.64,0:02:38.42,Default,,0,0,0,,when you check it each month,\Nand who you ask when it moves.
+Dialogue: 0,0:02:38.42,0:02:40.99,Default,,0,0,0,,Show your manager and\Nagree on the three.
+Dialogue: 0,0:02:41.34,0:02:44.80,Default,,0,0,0,,Here is the actual prompt\Nand an example of the output.
+Dialogue: 0,0:02:44.80,0:02:48.13,Default,,0,0,0,,Just copy the prompt, paste\Nit into the AI, and send.
+Dialogue: 0,0:02:48.48,0:02:56.01,Default,,0,0,0,,Never use the AI's answer as is. Here\Nare 5 things to check. Gross margin:
+Dialogue: 0,0:02:56.01,0:03:00.90,Default,,0,0,0,,40.00% to 37.00% (Sep to\NOct) Advertising ratio:
+Dialogue: 0,0:03:00.90,0:03:04.16,Default,,0,0,0,,2.50% to 6.52% Operating margin:
+Dialogue: 0,0:03:04.16,0:03:11.29,Default,,0,0,0,,5.80% to 0.53% Cell references match\Nyour rows and columns Three KPIs,
+Dialogue: 0,0:03:11.29,0:03:15.57,Default,,0,0,0,,each with a check date\Nand a person to ask
+Dialogue: 0,0:03:15.92,0:03:18.79,Default,,0,0,0,,Common mistakes, and how to fix them.
+Dialogue: 0,0:03:18.79,0:03:23.21,Default,,0,0,0,,Excel gives a different answer\Nfrom the AI. In that case:
+Dialogue: 0,0:03:23.21,0:03:28.56,Default,,0,0,0,,Check that the headings are in row\N1 and October is in row 8. If not,
+Dialogue: 0,0:03:28.56,0:03:33.29,Default,,0,0,0,,send this with your actual row\Nnumber: "October is in row __.
+Dialogue: 0,0:03:33.29,0:03:38.87,Default,,0,0,0,,Correct the Excel formulas." Excel\Nshows 0.37 or 37% without two decimal
+Dialogue: 0,0:03:38.87,0:03:43.29,Default,,0,0,0,,places. In that case: The math\Nis right. On the Home tab,
+Dialogue: 0,0:03:43.29,0:03:48.64,Default,,0,0,0,,click the % button, then click\NIncrease Decimal twice to show 37.00%.
+Dialogue: 0,0:03:48.99,0:03:54.12,Default,,0,0,0,,One last important point. Do not enter\Nreal customer names, personal names,
+Dialogue: 0,0:03:54.12,0:03:57.12,Default,,0,0,0,,bank account numbers\Nor unpublished results.
+Dialogue: 0,0:03:57.12,0:04:00.34,Default,,0,0,0,,Always practice with the\Nfictional sample data,
+Dialogue: 0,0:04:00.34,0:04:04.71,Default,,0,0,0,,and check your company's AI policy\Nbefore using AI on real work.
+Dialogue: 0,0:04:05.06,0:04:09.06,Default,,0,0,0,,The practice data and prompts are\Nin the web app and the lesson PDF.
+Dialogue: 0,0:04:09.06,0:04:11.05,Default,,0,0,0,,When you've finished today's work,
+Dialogue: 0,0:04:11.05,0:04:14.11,Default,,0,0,0,,mark the lesson as done in\Nyour progress. Great job.

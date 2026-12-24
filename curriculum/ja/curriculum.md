@@ -33,7 +33,7 @@
 | Day | Title | Deliverable | Status |
 |---|---|---|---|
 | 15 | 財務諸表分析 | 前月比の増減分析コメント | draft_complete |
-| 16 | KPI分析 | 自社向けKPI候補と計算式 | planned |
+| 16 | KPI分析 | 自社向けKPI候補と計算式 | draft_complete |
 | 17 | キャッシュフロー予測 | 3か月の資金繰り表の下書き | planned |
 | 18 | 異常値検出 | 異常値候補リストと確認先 | planned |
 | 19 | 財務モデリング | 前提条件つきの簡易収益モデル | planned |

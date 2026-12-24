@@ -254,12 +254,18 @@ def tts_clean(text, lang):
     return t.replace("\n", " ").strip()
 
 
+def tts_reading(text, lang):
+    """音声に渡す文だけを読みに直す（字幕は元の式のまま）。Open JTalk は「=」「/」を読み飛ばすため。"""
+    t = tts_clean(text, lang)
+    return re.sub(r"=\s*([A-Z]\d+)/([A-Z]\d+)", r"イコール、\1、スラッシュ、\2、", t) if lang == "ja" else t
+
+
 _kokoro = None
 
 
 def tts(text, lang, path, voice):
     import numpy as np
-    text = tts_clean(text, lang)
+    text = tts_reading(text, lang)
     if lang == "ja":
         import pyopenjtalk
         x, sr = pyopenjtalk.tts(text, speed=1.08)
