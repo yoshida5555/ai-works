@@ -286,24 +286,98 @@ def tts(text, lang, path, voice):
 
 
 # ---------------- 4. 字幕 ----------------
+def sub_width(s):
+    """字幕の見た目の幅（全角＝1、半角＝0.5）。"""
+    return sum(0.5 if ord(ch) < 128 else 1 for ch in s)
+
+
+def split_sub_ja(text, maxw=17, hardw=19):
+    """日本語字幕を最大2行の表示単位に分ける。ファイル名・金額・英単語（半角の連続＋直後の単位）・カタカナ語の途中では切らない。"""
+    particles, closing = "はをにがのでともへ", "、。！？）」』】・ゃゅょっーぁぃぅぇぉャュョッァィゥェォ"
+
+    def script(ch):
+        for name, pat in (("hira", "[ぁ-ん]"), ("kata", "[ァ-ヶー]"), ("kanji", "[一-龥々]")):
+            if re.match(pat, ch):
+                return name
+        return "other"
+
+    def penalty(a, b):
+        """a と b の間で切ったときの読みにくさ（小さいほど自然）。文節の切れ目＝ひらがなの後に漢字・カタカナ・英数字が来る所を優先。"""
+        if a in "、。！？ " or b == " ":
+            return 0
+        sa, sb = script(a[-1]), script(b[0])
+        if sb == "hira":
+            return 3 if a in particles else 9
+        if sa == "hira":
+            return 6 if a in "おご" else 1
+        return 1 if a == "・" else 7 if sa == sb == "kanji" else 4
+
+    def units(t):
+        return re.findall(r"[!-~]+[円月日年時分件名本行個人％]?|.", t)
+
+    def breaks(us):
+        """区切ってよい位置 (位置, 優先度0が最良) を返す。"""
+        out = []
+        for k in range(1, len(us)):
+            a, b = us[k - 1], us[k]
+            if b[0] in closing or a in "（「『【" or script(a[-1]) == script(b[0]) == "kata":
+                continue
+            out.append((k, penalty(a, b)))
+        return out
+
+    def wrap(us):
+        """1〜2行に収まれば表示文字列、収まらなければ None。"""
+        s = "".join(us).strip()
+        if sub_width(s) <= maxw:
+            return s
+        best = None
+        for k, pen in breaks(us):
+            a, b = "".join(us[:k]).strip(), "".join(us[k:]).strip()
+            wa, wb = sub_width(a), sub_width(b)
+            if max(wa, wb) <= hardw and a and b:
+                score = abs(wa - wb) / 2 + pen + (3 if max(wa, wb) > maxw else 0)
+                if best is None or score < best[0]:
+                    best = (score, a + "\\N" + b)
+        return best[1] if best else None
+
+    chunks, cur = [], []
+    for part in re.split(r"(?<=[。、！？])", text):
+        us = units(part)
+        if not us:
+            continue
+        if wrap(cur + us) is not None:
+            cur = cur + us
+            continue
+        if cur:
+            chunks.append(cur)
+        while wrap(us) is None:
+            fit = [(k, pen) for k, pen in breaks(us) if wrap(us[:k]) is not None]
+            if not fit:  # 1語だけで2行を超える場合（通常は起きない）
+                break
+            k = max(fit, key=lambda x: x[0] - 2 * x[1])[0]
+            chunks.append(us[:k])
+            us = us[k:]
+        cur = us
+    if cur:
+        chunks.append(cur)
+    return [("".join(c).strip(), wrap(c) or "".join(c).strip()) for c in chunks if "".join(c).strip()]
+
+
 def split_sub(text, lang):
     text = tts_clean(text, lang)
-    maxc = 17 if lang == "ja" else 37
     if lang == "ja":
-        parts = [p for p in re.split(r"(?<=[。、！？])", text) if p.strip()]
-    else:
-        parts = [p for p in re.split(r"(?<=[.,!?;:])\s+", text) if p.strip()]
+        return split_sub_ja(text)
+    maxc = 37
+    parts = [p for p in re.split(r"(?<=[.,!?;:])\s+", text) if p.strip()]
     chunks, cur = [], ""
     for p in parts:
         if len(cur) + len(p) <= maxc * 2:
-            cur += p if lang == "ja" else ((" " if cur else "") + p)
+            cur += (" " if cur else "") + p
         else:
             if cur:
                 chunks.append(cur)
             while len(p) > maxc * 2:
-                cut = maxc * 2
-                if lang != "ja":
-                    cut = p.rfind(" ", 0, maxc * 2) if p.rfind(" ", 0, maxc * 2) > 0 else maxc * 2
+                cut = p.rfind(" ", 0, maxc * 2) if p.rfind(" ", 0, maxc * 2) > 0 else maxc * 2
                 chunks.append(p[:cut].strip())
                 p = p[cut:].strip()
             cur = p
@@ -313,19 +387,6 @@ def split_sub(text, lang):
     def wrap(c):
         if len(c) <= maxc:
             return c
-        if lang == "ja":
-            m = len(c) // 2
-            best = None
-            for d in range(0, 6):
-                for k in (m + d, m - d):
-                    if 0 < k < len(c) and len(c) - k <= maxc + 2 and k <= maxc + 2:
-                        if c[k - 1] in "、。！？" or (c[k - 1] in "はをにがのでともへ" and not c[k] in "、。"):
-                            best = k
-                            break
-                if best:
-                    break
-            m = best or m
-            return c[:m] + "\\N" + c[m:]
         spaces = [i for i, ch in enumerate(c) if ch == " "]
         if not spaces:
             return c
@@ -388,13 +449,14 @@ def qc_video(mp4, kind, lang, cues, audio_len, overflow, all_text):
     m = re.findall(r"I:\s+(-?[\d.]+) LUFS", loud)
     lufs = float(m[-1]) if m else None
     missing = glyph_missing(all_text, FONT_FILES[lang])
+    line_max = max((sub_width if lang == "ja" else len)(x) for c in cues for x in c[3].split("\\N"))
     checks = {
         "resolution": {"ok": (v["width"], v["height"]) == (W, H), "value": f"{v['width']}x{v['height']}"},
         "codec": {"ok": v["codec_name"] == "h264" and v.get("pix_fmt") == "yuv420p", "value": f"{v['codec_name']}/{v.get('pix_fmt')}"},
         "audio_stream": {"ok": bool(a) and a[0]["codec_name"] == "aac", "value": a[0]["codec_name"] if a else None},
         "duration": {"ok": lo <= dur <= hi, "value": round(dur, 2), "range": [lo, hi]},
         "subtitle_audio_sync": {"ok": abs(cues[-1][1] - audio_len) < 0.8, "value": {"last_cue_end": round(cues[-1][1], 2), "audio_end": round(audio_len, 2)}},
-        "subtitle_line_length": {"ok": all(max(len(x) for x in c[3].split("\\N")) <= (19 if lang == "ja" else 46) for c in cues), "value": max(max(len(x) for x in c[3].split("\\N")) for c in cues)},
+        "subtitle_line_length": {"ok": line_max <= (19 if lang == "ja" else 46), "value": line_max},
         "text_overflow": {"ok": not overflow, "value": overflow},
         "glyph_coverage": {"ok": not missing, "value": missing},
         "mojibake": {"ok": "\ufffd" not in all_text, "value": None},
@@ -410,7 +472,8 @@ def produce(lang, vid, force=False):
     b, video = load_video(lang, vid)
     kind = video["kind"]
     loc = b["locale"]
-    key = h({"video": video, "kind": kind, "v": 3, "tts": loc.get("tts")})
+    # sub：日本語字幕の区切り方の版。変えると日本語版だけが次の video ジョブで再生成される
+    key = h({"video": video, "kind": kind, "v": 3, "tts": loc.get("tts"), **({"sub": 2} if lang == "ja" else {})})
     out = HERE / "renders" / lang
     out.mkdir(parents=True, exist_ok=True)
     mp4 = out / f"{vid}.mp4"

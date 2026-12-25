@@ -879,6 +879,41 @@ class TestDay16(unittest.TestCase):
         self.assertIn("=D8/B8", ns["tts_reading"]("type =D8/B8 in cell K8", "en"))
 
 
+class TestJapaneseSubtitles(unittest.TestCase):
+    """日本語字幕の区切り（T-035）：ファイル名・金額・英単語・カタカナ語の途中で行や表示が切れない。"""
+    @classmethod
+    def setUpClass(cls):
+        src = (ROOT / "video-factory" / "pipeline.py").read_text(encoding="utf-8")
+        cls.ns = {"re": re}
+        exec(src[src.index("def tts_clean("):src.index("_kokoro = None")], cls.ns)
+        exec(src[src.index("def sub_width("):src.index("def ts_ass(")], cls.ns)
+
+    def check(self, text, where=""):
+        cues = self.ns["split_sub"](text, "ja")
+        flat = lambda x: re.sub(r"\s", "", x)  # noqa: E731
+        clean = self.ns["tts_clean"](text, "ja")
+        self.assertEqual(flat("".join(c[0] for c in cues)), flat(clean), where)  # 文字の欠落・重複がない
+        lines = [x for c in cues for x in c[1].split("\\N")]
+        for x in lines:
+            self.assertLessEqual(self.ns["sub_width"](x), 19, f"{where} {x}")
+        for w in re.findall(r"[A-Za-z0-9_.,%\-]{2,}|[ァ-ヶー]{2,}", clean):
+            self.assertTrue(any(w in x for x in lines), f"{where} 「{w}」が途中で切れている")
+        return lines
+
+    def test_known_cases(self):
+        self.check("monthly_pl_2026.csv の中身を見出しごと全部貼り、AIに送ります。")
+        self.check("service_agreement_shirasagi.txt を開き、全文を契約書の本文に貼り付けて、AIに送ります。")
+        lines = self.check("表のすべての行に条項番号と原文の引用がある 金額（月額220,000円・追加8,000円/時間）と率（年14.6%）が一致")
+        self.assertTrue(any("220,000円" in x for x in lines))
+
+    def test_all_narrations(self):
+        files = sorted((ROOT / "video-factory" / "storyboards" / "ja").glob("*.json"))
+        self.assertTrue(files)
+        for f in files:
+            for sc in json.loads(f.read_text(encoding="utf-8"))["scenes"]:
+                self.check(sc["narration"], f.stem)
+
+
 class TestStepOrder(unittest.TestCase):
     """操作手順の並び順（T-029）：共通手順「貼り付けて送信」は、AI に送る手順の中に1回だけ出て、結果を確かめる手順より前にある。"""
     def test_paste_and_send_sits_in_send_step(self):

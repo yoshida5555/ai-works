@@ -2,21 +2,21 @@
  "id": "short-d01",
  "lang": "ja",
  "kind": "short",
- "input_hash": "0fc4557faf4a9da1",
+ "input_hash": "cc57985e040fc052",
  "status": "passed",
- "started": "2026-12-08T15:27:22+0000",
- "finished": "2026-12-08T15:27:40+0000",
+ "started": "2026-12-25T02:52:29+0000",
+ "finished": "2026-12-25T02:52:54+0000",
  "duration_sec": 42.27,
  "scenes": 5,
  "frames": 14,
- "wall_sec": 17.7,
- "cpu_sec_process": 1.81,
+ "wall_sec": 24.82,
+ "cpu_sec_process": 1.79,
  "timings": {
   "script_storyboard": 0.0,
-  "narration": 1.29,
-  "frames": 1.5,
-  "render": 12.66,
-  "qc": 1.54
+  "narration": 1.33,
+  "frames": 2.23,
+  "render": 16.47,
+  "qc": 3.48
  },
  "qc": {
   "pass": true,
@@ -50,7 +50,7 @@
    },
    "subtitle_line_length": {
     "ok": true,
-    "value": 17
+    "value": 19.0
    },
    "text_overflow": {
     "ok": true,

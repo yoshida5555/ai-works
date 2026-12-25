@@ -240,6 +240,13 @@
       "category": "web",
       "title": "サンプルファイル画面の改善（#/samples・#/lesson）：各ファイルの説明・使う教材へのリンク・中身の表示（CSVは表）・「中身をコピー」でそのままAIに貼り付け・ダウンロード。教材ページでも同じ表示。説明の正本は data/samples.json（日英）。通信なし",
       "status": "done"
+    },
+    {
+      "id": "T-035",
+      "priority": 1,
+      "category": "qc",
+      "title": "日本語動画の字幕が、ファイル名・金額・英単語の途中で切れる（例：monthly_pl_2026.c／sv、220,00／0円。解説 Day 1〜16 の全部）のを修正。区切り処理を直し、再発防止テスト TestJapaneseSubtitles を追加。explainer-d04・d16・short-d01 は再生成済み。残りの日本語16本は 2026-12-26 00:00 の video ジョブで自動再生成",
+      "status": "done"
     }
   ]
 }

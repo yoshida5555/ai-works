@@ -959,6 +959,39 @@
    "loc_hash": "36cce2b02889"
   },
   {
+   "id": "ACC28-D16",
+   "field": "title",
+   "back": "KPI分析（毎月見る数字を3つ選び、計算式も付ける）",
+   "verdict": "match",
+   "note": "",
+   "checked": "2026-12-25",
+   "checked_by": "Claude（qc ジョブ）",
+   "ja_hash": "e9211ab06f66",
+   "loc_hash": "23601f0e2e86"
+  },
+  {
+   "id": "ACC28-D16",
+   "field": "problem",
+   "back": "月次損益は数字でいっぱいである。どれを見ればよいか分からず、利益が減ったことに気づくのが遅れる。",
+   "verdict": "match",
+   "note": "",
+   "checked": "2026-12-25",
+   "checked_by": "Claude（qc ジョブ）",
+   "ja_hash": "e7bff9676e19",
+   "loc_hash": "08f9a4200b9e"
+  },
+  {
+   "id": "ACC28-D16",
+   "field": "deliverable",
+   "back": "自社向けの3つのKPIの一覧（計算式、9月と10月の値、いつ確認するか、動いたときに誰に聞くか）",
+   "verdict": "match",
+   "note": "",
+   "checked": "2026-12-25",
+   "checked_by": "Claude（qc ジョブ）",
+   "ja_hash": "8a690bad3b32",
+   "loc_hash": "7186883fb060"
+  },
+  {
    "id": "landing.json",
    "field": "hero.lead",
    "back": "AIの知識は不要。プロンプトをコピーして普段使っているAIに貼り付け、前月比コメント・手順書・銀行残高照合を下書き。1日5〜15分、架空データで安全に練習",
