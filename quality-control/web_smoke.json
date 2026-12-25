@@ -429,6 +429,42 @@
    true
   ],
   [
+   "ja/pc every screen has its own title",
+   true
+  ],
+  [
+   "ja/pc title names the lesson and prompt",
+   true
+  ],
+  [
+   "ja/pc nav marks current section",
+   true
+  ],
+  [
+   "ja/pc focus starts at heading after moving",
+   true
+  ],
+  [
+   "ja/pc unknown address explains and offers ways back",
+   true
+  ],
+  [
+   "ja/pc day not made yet says coming soon",
+   true
+  ],
+  [
+   "ja/pc not-found no overflow",
+   true
+  ],
+  [
+   "ja/pc prompt lists every lesson using it, main lesson first",
+   true
+  ],
+  [
+   "ja/pc moving screens: no network / no JS errors",
+   true
+  ],
+  [
    "ja/pc LP no overflow",
    true
   ],
@@ -862,6 +898,42 @@
   ],
   [
    "ja/mobile my-data page no overflow / no network / no JS errors",
+   true
+  ],
+  [
+   "ja/mobile every screen has its own title",
+   true
+  ],
+  [
+   "ja/mobile title names the lesson and prompt",
+   true
+  ],
+  [
+   "ja/mobile nav marks current section",
+   true
+  ],
+  [
+   "ja/mobile focus starts at heading after moving",
+   true
+  ],
+  [
+   "ja/mobile unknown address explains and offers ways back",
+   true
+  ],
+  [
+   "ja/mobile day not made yet says coming soon",
+   true
+  ],
+  [
+   "ja/mobile not-found no overflow",
+   true
+  ],
+  [
+   "ja/mobile prompt lists every lesson using it, main lesson first",
+   true
+  ],
+  [
+   "ja/mobile moving screens: no network / no JS errors",
    true
   ],
   [
@@ -1301,6 +1373,42 @@
    true
   ],
   [
+   "en/pc every screen has its own title",
+   true
+  ],
+  [
+   "en/pc title names the lesson and prompt",
+   true
+  ],
+  [
+   "en/pc nav marks current section",
+   true
+  ],
+  [
+   "en/pc focus starts at heading after moving",
+   true
+  ],
+  [
+   "en/pc unknown address explains and offers ways back",
+   true
+  ],
+  [
+   "en/pc day not made yet says coming soon",
+   true
+  ],
+  [
+   "en/pc not-found no overflow",
+   true
+  ],
+  [
+   "en/pc prompt lists every lesson using it, main lesson first",
+   true
+  ],
+  [
+   "en/pc moving screens: no network / no JS errors",
+   true
+  ],
+  [
    "en/pc LP no overflow",
    true
   ],
@@ -1737,6 +1845,42 @@
    true
   ],
   [
+   "en/mobile every screen has its own title",
+   true
+  ],
+  [
+   "en/mobile title names the lesson and prompt",
+   true
+  ],
+  [
+   "en/mobile nav marks current section",
+   true
+  ],
+  [
+   "en/mobile focus starts at heading after moving",
+   true
+  ],
+  [
+   "en/mobile unknown address explains and offers ways back",
+   true
+  ],
+  [
+   "en/mobile day not made yet says coming soon",
+   true
+  ],
+  [
+   "en/mobile not-found no overflow",
+   true
+  ],
+  [
+   "en/mobile prompt lists every lesson using it, main lesson first",
+   true
+  ],
+  [
+   "en/mobile moving screens: no network / no JS errors",
+   true
+  ],
+  [
    "en/mobile LP no overflow",
    true
   ],
@@ -1833,6 +1977,10 @@
    true
   ],
   [
+   "site ja prompts list the lessons that use them",
+   true
+  ],
+  [
    "site ja free lesson + video works",
    true
   ],
@@ -1858,6 +2006,10 @@
   ],
   [
    "site en samples list the days that use them",
+   true
+  ],
+  [
+   "site en prompts list the lessons that use them",
    true
   ],
   [

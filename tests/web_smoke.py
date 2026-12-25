@@ -358,6 +358,37 @@ with sync_playwright() as p:
             check(f"{lang}/{tag} paid lesson still locked after import", pg.locator("#quiz").count() == 0)
             check(f"{lang}/{tag} my-data page no overflow / no network / no JS errors", not net and not js_err
                   and (pg.goto(base + "#/mydata") or True) and pg.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
+            # ---- T-036 画面の移動：画面ごとのタイトル・現在地（aria-current）・移動後は見出しから・見つからない画面の案内・プロンプトを使う教材（主教材が先） ----
+            pg.goto(base + "#/"); pg.reload(); pg.wait_for_selector("#resume")
+            titles = {"#/": pg.title()}
+            cur = lambda: pg.evaluate("[...document.querySelectorAll('nav a[aria-current=page]')].map(a=>a.getAttribute('href')).join()")
+            nav_ok, focus_ok = cur() == "#/", True
+            for h, want_cur in (("#/prompts", "#/prompts"), ("#/p/ACC-004", "#/prompts"), ("#/course", "#/course"), ("#/lesson/1", "#/course"), ("#/lesson/2", "#/course"), ("#/glossary", "#/glossary"),
+                                ("#/samples", "#/samples"), ("#/favorites", "#/favorites"), ("#/feedback", "#/feedback"), ("#/mydata", "#/mydata"), ("#/prompts?q=zz", "#/prompts")):
+                before = pg.title(); pg.evaluate("h => { location.hash = h; }", h); pg.wait_for_function("t => document.title !== t", arg=before, timeout=5000); pg.wait_for_timeout(20)
+                if "?" not in h: titles[h] = pg.title()
+                nav_ok = nav_ok and cur() == want_cur
+                focus_ok = focus_ok and pg.evaluate("document.activeElement === document.querySelector('main h1') && scrollY === 0")
+            check(f"{lang}/{tag} every screen has its own title", len(set(titles.values())) == len(titles) and all(t.endswith("| AI WORKS") for t in titles.values()))
+            check(f"{lang}/{tag} title names the lesson and prompt", pg.evaluate("AIW.lessons.find(l=>l.day===1).title") in titles["#/lesson/1"] and pg.evaluate("AIW.prompts.find(p=>p.id==='ACC-004').title") in titles["#/p/ACC-004"])
+            check(f"{lang}/{tag} nav marks current section", nav_ok)
+            check(f"{lang}/{tag} focus starts at heading after moving", focus_ok)
+            days_total, days_ready = pg.evaluate("AIW.curriculum.days.map(d=>d.day)"), pg.evaluate("AIW.lessons.map(l=>l.day)")
+            nf_word = "見つかりません" if lang == "ja" else "not found"
+            nf_ok = []
+            for h in ("#/nosuch", "#/p/ACC-999", "#/p", "#/lesson/99", "#/lesson/1x", "#/lesson"):
+                pg.goto(base + h); pg.reload(); pg.wait_for_selector("main h1")
+                nf_ok.append(pg.locator("#nf").count() == 1 and nf_word in pg.inner_text("#nf h1") and nf_word in pg.title()
+                             and pg.evaluate("[...document.querySelectorAll('#nf a')].map(a=>a.getAttribute('href')).join()") == "#/course,#/prompts,#/")
+            check(f"{lang}/{tag} unknown address explains and offers ways back", all(nf_ok))
+            unmade = [d for d in days_total if d not in days_ready]
+            if unmade:
+                pg.goto(base + f"#/lesson/{unmade[0]}"); pg.reload(); pg.wait_for_selector("#nf")
+                check(f"{lang}/{tag} day not made yet says coming soon", f"Day {unmade[0]}" in pg.inner_text("#nf h1") and nf_word not in pg.inner_text("#nf"))
+            check(f"{lang}/{tag} not-found no overflow", pg.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
+            pg.goto(base + "#/p/ACC-004"); pg.reload(); pg.wait_for_selector("#plUsed")
+            check(f"{lang}/{tag} prompt lists every lesson using it, main lesson first", pg.evaluate("[...document.querySelectorAll('#plUsed a')].map(a=>a.getAttribute('href')).join()") == "#/lesson/11,#/lesson/2")
+            check(f"{lang}/{tag} moving screens: no network / no JS errors", not net and not js_err)
             lp = (ROOT / "landing-page" / lang / "index.html").as_uri()
             pg.goto(lp); pg.wait_for_timeout(100)
             check(f"{lang}/{tag} LP no overflow", pg.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
@@ -409,6 +440,16 @@ with sync_playwright() as p:
             for f in lo["sample_data"]: want[f].append(lo["day"])
         got = pg.evaluate("Object.fromEntries([...document.querySelectorAll('.smp')].map(e=>[e.dataset.file,[...e.querySelectorAll('a[href^=\"#/lesson/\"]')].map(a=>+a.getAttribute('href').split('/').pop())]))")
         check(f"site {lang} samples list the days that use them", got == {k: sorted(v) for k, v in want.items()} and any(want.values()))
+        used = {}  # T-036 公開用ビルドでも（有料プロンプトの案内画面を含めて）使う教材が元データと一致する
+        for lf in sorted((ROOT / "data" / "lessons").glob("*.json")):
+            lo = json.loads(lf.read_text(encoding="utf-8"))
+            for x in {lo["main_prompt"], *lo.get("related_prompts", [])}: used.setdefault(x, set()).add(lo["day"])
+        shown = {}
+        for x in pg.evaluate("AIW.prompts.map(p=>p.id)"):
+            pg.evaluate("h => { location.hash = h; }", f"#/p/{x}"); pg.wait_for_function("x => document.querySelector('main .id') && document.querySelector('main .id').textContent === x", arg=x)
+            v = pg.evaluate("[...document.querySelectorAll('#plUsed a')].map(a=>+a.getAttribute('href').split('/').pop())")
+            if v: shown[x] = set(v)
+        check(f"site {lang} prompts list the lessons that use them", shown == used)
         pg.goto(pg.url.split("#")[0] + "#/lesson/1"); pg.wait_for_selector("#quiz")
         check(f"site {lang} free lesson + video works", pg.locator("video source").count() >= 1)
         pg.evaluate("localStorage.removeItem('aiw:unlock')")

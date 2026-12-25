@@ -71,30 +71,30 @@
       "finished": "2026-12-25T00:06:32.282704+09:00"
     },
     "web": {
-      "started": "2026-12-24T17:46:40.233535+09:00",
+      "started": "2026-12-25T17:46:47.159892+09:00",
       "status": "succeeded",
       "steps": [
         {
           "step": "build",
           "status": "ok",
           "attempt": 1,
-          "sec": 0.6
+          "sec": 0.8
         },
         {
           "step": "site",
           "status": "ok",
           "attempt": 1,
-          "sec": 0.2
+          "sec": 0.3
         },
         {
           "step": "web_smoke",
           "status": "ok",
           "attempt": 1,
-          "sec": 34.3
+          "sec": 42.0
         }
       ],
       "deterministic_ok": true,
-      "finished": "2026-12-24T17:49:41.135429+09:00"
+      "finished": "2026-12-25T17:50:26.502876+09:00"
     },
     "qc": {
       "started": "2026-12-25T11:57:46.868222+09:00",
@@ -187,8 +187,8 @@
     "content": 0
   },
   "last_run": {
-    "job": "qc",
+    "job": "web",
     "status": "succeeded",
-    "at": "2026-12-25T11:57:51.484450+09:00"
+    "at": "2026-12-25T17:50:26.502890+09:00"
   }
 }

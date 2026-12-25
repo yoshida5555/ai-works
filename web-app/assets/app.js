@@ -36,6 +36,7 @@
       rs_locked: "この Day は有料版に収録されています（販売開始前のため現在は購入できません）。", rs_alldone: "公開中の {n} 日分はすべて完了しました。続きの Day は準備中です。", rs_bar: "28日講座の進捗",
       ck_count: "{n} / {N} 項目を確認済み", ck_all: "すべて確認できました。問題がなければ下の「完了にする」で記録しましょう。", ck_note: "チェックはこの端末に保存され、あとで続きから確認できます。教材が改訂されるとチェックは外れます。", ck_reset: "チェックを外す", md_ck: "チェックのある日",
       sm_intro: "教材で使う練習用のファイルです。「中身をコピー」を押すと、そのままAIに貼り付けられます。Excelで開くときは「ダウンロード」を使ってください。", sm_show: "中身を見る", sm_copy: "中身をコピー", sm_used: "使う教材", sm_unused: "使う教材は準備中です。",
+      nf_title: "ページが見つかりません", nf_text: "アドレスが古いか、途中で切れている可能性があります。下から選び直してください。学習の記録は消えていません。", nf_soon: "Day {d} の教材は準備中です", nf_soon_text: "公開済みの教材は「28日講座」の一覧から選べます。", pl_used: "このプロンプトを使う教材",
       tc_title: "このページの目次", tc_back: "↑ 目次へ",
       ln_label: "教材の移動", ln_prev: "前の教材", ln_next: "次の教材", ln_soon: "Day {d} は準備中です。", ln_last: "28日講座の最終日です。", ln_course: "28日講座の一覧へ", ln_paid: "有料",
       cr_summary: "完了 {n} / {N} 日（公開中 {m} 日）", cr_soon: "準備中", cr_next: "次はここ", cr_ck: "チェック {n}/{N}", cr_week: "{n} / {N} 日完了",
@@ -72,6 +73,7 @@
       rs_locked: "This day is in the paid edition (not on sale yet).", rs_alldone: "You have finished all {n} days available so far. The next days are coming soon.", rs_bar: "28-day course progress",
       ck_count: "{n} / {N} items checked", ck_all: "All items checked. If everything looks right, record it with \"Mark as done\" below.", ck_note: "Your ticks are saved on this device so you can continue later. They are cleared when the lesson is revised.", ck_reset: "Clear ticks", md_ck: "Days with ticks",
       sm_intro: "Practice files used in the lessons. Press \"Copy contents\" to paste a file straight into your AI. To open it in Excel, use Download.", sm_show: "See contents", sm_copy: "Copy contents", sm_used: "Used in", sm_unused: "The lesson that uses this file is coming soon.",
+      nf_title: "Page not found", nf_text: "The address may be old or cut off. Please choose again below. Your learning record has not been deleted.", nf_soon: "Day {d} is coming soon", nf_soon_text: "You can pick any lesson that is ready from the 28-day course list.", pl_used: "Lessons that use this prompt",
       tc_title: "On this page", tc_back: "↑ Contents",
       ln_label: "Lesson navigation", ln_prev: "Previous lesson", ln_next: "Next lesson", ln_soon: "Day {d} is coming soon.", ln_last: "This is the last day of the 28-day course.", ln_course: "All 28 days", ln_paid: "Paid",
       cr_summary: "Finished {n} / {N} days ({m} days available)", cr_soon: "Coming soon", cr_next: "Start here", cr_ck: "Checklist {n}/{N}", cr_week: "{n} / {N} days done",
@@ -142,7 +144,9 @@
     const r = location.hash || "#/";
     const items = [["#/", T.home], ["#/prompts", T.prompts], ["#/course", T.course], ["#/glossary", T.gl_nav], ["#/samples", T.samples], ["#/favorites", T.favorites], ["#/feedback", T.feedback], ["#/mydata", T.mydata]];
     const langs = D.langs.map((l) => `<a href="../${l.code}/${location.hash}" hreflang="${l.code}" ${l.code === LANG ? 'aria-current="true"' : ""}>${esc(l.name)}</a>`).join(" ");
-    return `<header><a class="logo" href="#/">${T.brand}</a><nav>${items.map(([h, t]) => `<a href="${h}" ${r.startsWith(h) && (h !== "#/" || r === "#/") ? 'class="on"' : ""}>${t}</a>`).join("")}</nav><div class="langs" aria-label="${T.lang_label}">${langs}</div></header>`;
+    // T-036 教材ページは「28日講座」、プロンプトの詳細は「プロンプト」を現在地として示す（読み上げにも伝わるよう aria-current を付ける）
+    const cur = r.startsWith("#/lesson/") ? "#/course" : r.startsWith("#/p/") ? "#/prompts" : r.split("?")[0];
+    return `<header><a class="logo" href="#/">${T.brand}</a><nav>${items.map(([h, t]) => `<a href="${h}" ${h === cur ? 'class="on" aria-current="page"' : ""}>${t}</a>`).join("")}</nav><div class="langs" aria-label="${T.lang_label}">${langs}</div></header>`;
   }
   // T-020 ホームの「続きから学ぶ」：次の未完了Day・チェック途中の数・28日の進捗バー（端末内の記録だけを使う）
   const doneDays = () => { const p = prog(); return D.curriculum.days.filter((d) => p[d.day] === true).length; };
@@ -186,12 +190,24 @@
       <p class="muted" id="psCount" aria-live="polite">${T.ps_count.replace("{n}", list.length).replace("{N}", D.prompts.length)}${active ? ` <a href="#/prompts" id="psClear">${T.ps_clear}</a>` : ""}</p>
       <div class="cards">${list.map(card).join("") || `<div id="psNone"><p>${T.noresult}</p><p class="muted">${T.ps_hint}</p></div>`}</div>`;
   }
+  // T-036 見つからない画面：理由と戻り先を示す。28日講座の未作成Dayは「準備中」と伝える
+  function notFoundView(day) {
+    const d = D.curriculum.days.find((x) => String(x.day) === day);
+    return `<section id="nf"><h1>${d ? T.nf_soon.replace("{d}", d.day) : T.nf_title}</h1><p>${d ? T.nf_soon_text : T.nf_text}</p>
+      <div class="cta"><a class="btn" href="#/course">${T.course}</a><a class="btn ghost" href="#/prompts">${T.prompts}</a><a class="btn ghost" href="#/">${T.home}</a></div></section>`;
+  }
+  // T-036 プロンプトを使う教材：主教材（main_prompt）を先に、関連として使う教材を後に、すべて並べる
+  function lessonsUsing(id) {
+    const ls = [...D.lessons].sort((a, b) => a.day - b.day), main = ls.filter((l) => l.main_prompt === id);
+    const all = main.concat(ls.filter((l) => l.main_prompt !== id && (l.related_prompts || []).includes(id)));
+    return all.length ? `<div id="plUsed"><b>${T.pl_used}</b><ul>${all.map((l) => `<li><a href="#/lesson/${l.day}">${T.day} ${l.day}｜${esc(l.title)}</a> <span class="tag ${l.access === "free" ? "free" : "paid"}">${l.access === "free" ? T.free : T.paid}</span></li>`).join("")}</ul></div>` : "";
+  }
   function promptView(id) {
     const p = D.prompts.find((x) => x.id === id);
-    if (!p) return "<p>Not found</p>";
+    if (!p) return notFoundView();
     track("view_prompt", { id });
     const f = favs().includes(id);
-    if (p._stub) return `<article class="prompt"><div class="row"><span class="id">${p.id}</span><span class="tag paid">${T.paid}</span><span class="tag">${T.difficulty[p.difficulty]}</span></div><h1>${esc(p.title)}</h1><p>${esc(p.purpose)}</p><p class="notice">${T.locked_prompt}</p></article>`;
+    if (p._stub) return `<article class="prompt"><div class="row"><span class="id">${p.id}</span><span class="tag paid">${T.paid}</span><span class="tag">${T.difficulty[p.difficulty]}</span></div><h1>${esc(p.title)}</h1><p>${esc(p.purpose)}</p><p class="notice">${T.locked_prompt}</p>${lessonsUsing(id)}</article>`;
     const fields = p.form_fields.map((ff) => {
       const lab = `<label for="f_${ff.key}">${esc(ff.label)}${ff.required ? " *" : ""}</label>`;
       const ex = p.input_example[ff.key] || "";
@@ -199,13 +215,12 @@
       if (ff.type === "textarea") return lab + `<textarea id="f_${ff.key}" data-k="${ff.key}" rows="5" placeholder="${esc(ff.placeholder)}"></textarea><button class="link" data-ex="${ff.key}" data-val="${esc(ex)}">${T.input_ex}</button>`;
       return lab + `<input id="f_${ff.key}" data-k="${ff.key}" type="${ff.type === "number" ? "number" : "text"}" placeholder="${esc(ff.placeholder)}">`;
     }).join("");
-    const lesson = D.lessons.find((l) => l.main_prompt === id || (l.related_prompts || []).includes(id));
     return `<article class="prompt"><div class="row"><span class="id">${p.id}</span><span class="tag ${p.free ? "free" : "paid"}">${p.free ? T.free : T.paid}</span><span class="tag">${T.difficulty[p.difficulty]}</span>${p.region_dependency !== "low" ? `<span class="tag warn">${T.region}: ${p.region_dependency}</span>` : ""}</div>
       <h1>${esc(p.title)}</h1><p>${esc(p.purpose)}</p>${!p.sale_ready ? `<p class="notice">${T.not_ready}</p>` : ""}
       <button class="btn ghost" id="fav">${f ? T.fav_on : T.fav_add}</button>
       <dl class="meta"><dt>${T.job}</dt><dd>${esc(p.job.join(" / "))}</dd><dt>${T.needs}</dt><dd>${esc(p.inputs.join(" / "))}</dd><dt>${T.ai}</dt><dd>${esc(p.ai.join(" / "))}</dd><dt>${T.plan}</dt><dd>${esc(p.plan)}</dd>
       <dt>${T.version}</dt><dd>${esc(p.version)}</dd><dt>${T.verified}</dt><dd>${esc(p.last_verified)}</dd><dt>${T.status}</dt><dd>${esc(p.verification_status)}</dd></dl>
-      ${lesson ? `<p><a href="#/lesson/${lesson.day}">${T.lesson}: ${T.day} ${lesson.day} ${esc(lesson.title)}</a></p>` : ""}
+      ${lessonsUsing(id)}
       <h2>${T.form}</h2><p class="muted" id="pfNote">${T.pf_draft}</p><p><button class="btn ghost" type="button" id="pfExample">${T.pf_example}</button> <button class="btn ghost" type="button" id="pfClear">${T.pf_clear}</button></p>
       <form id="pf" novalidate>${fields}<p id="pfErr" class="res ng" role="alert" hidden></p><p id="pfMsg" class="muted" role="status" aria-live="polite"></p><button class="btn" type="submit">${T.build}</button></form>
       <div id="built" hidden><pre class="code" id="builtText"></pre><button class="btn" id="copyBuilt">${T.copy}</button></div>
@@ -303,8 +318,8 @@
       <a class="lnc" id="lnCourse" href="#/course">${T.ln_course}</a></nav>`;
   }
   function lessonView(day) {
-    const l = D.lessons.find((x) => x.day === +day);
-    if (!l) return "<p>Not found</p>";
+    const l = D.lessons.find((x) => String(x.day) === day);
+    if (!l) return notFoundView(day);
     track("view_lesson", { day: l.day });
     const unlocked = lessonOpen(l);
     const st = D.common_steps;
@@ -357,7 +372,7 @@
     tocScroll();
   }
   function bindLesson(day) {
-    const l = D.lessons.find((x) => x.day === +day);
+    const l = D.lessons.find((x) => String(x.day) === day);
     if (!l || !$("#done")) return;
     const mp = D.prompts.find((p) => p.id === l.main_prompt);
     if ($("#copyMain")) $("#copyMain").onclick = (e) => copyText(level1(mp), e.target, { id: mp.id, level: 1, day: l.day });
@@ -585,6 +600,7 @@
     $("#mdResetNo").onclick = () => { $("#mdConfirm").hidden = true; $("#mdReset").focus(); };
     $("#mdResetYes").onclick = () => { resetData(); route(); msg(T.md_reset_done, true); };
   }
+  const homeTitle = document.title;
   function route() {
     const h = location.hash || "#/";
     const [path, qs] = h.slice(1).split("?");
@@ -601,8 +617,11 @@
     else if (parts[0] === "favorites") html = favView();
     else if (parts[0] === "feedback") html = fbView();
     else if (parts[0] === "mydata") html = myDataView();
-    else html = home();
+    else html = notFoundView();
     $("#app").innerHTML = nav() + `<main>${html}</main><footer>${esc(D.footer)}</footer>`;
+    // T-036 画面ごとのタイトル：タブ・閲覧履歴・ブックマークで見分けられるようにする。ホームは商品名のまま
+    const h1 = $("main h1");
+    document.title = parts.length && h1 ? `${parts[0] === "course" ? T.course + "｜" : ""}${h1.textContent} | ${T.brand}` : homeTitle; // 講座一覧の見出しはホームのタイトルと同じ商品名のため、先に画面名を付ける
     track("page", { path: path || "/" });
     if (parts[0] === "p") bindPrompt(parts[1]);
     bindToc(); // 教材以外の画面では前の監視を外すだけ
@@ -622,7 +641,10 @@
   }
   if (new URLSearchParams(location.search).get("demo") === "1") store.set("unlock", true); // QA 用（本番の購入判定はサーバー側で実装予定）
   // T-023 画面移動（リンク・戻る）では先頭から表示する。完了ボタン・絞り込みなど同じ画面の再描画では位置を保つ
-  window.addEventListener("hashchange", () => { route(); window.scrollTo(0, 0); });
+  window.addEventListener("hashchange", () => {
+    route(); window.scrollTo(0, 0);
+    const h1 = $("main h1"); if (h1) { h1.tabIndex = -1; h1.focus({ preventScroll: true }); } // T-036 読み上げ・キーボード操作を新しい画面の見出しから始める
+  });
   route();
   if (window.AIWPrivacy) window.AIWPrivacy.flush(LANG); // 同意かつ送信先設定時のみ。未接続なら何もしない
 })();
