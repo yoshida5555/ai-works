@@ -927,6 +927,82 @@ class TestStateProducts(unittest.TestCase):
         self.assertEqual(acc["sale_status"], "not_on_sale")  # 販売状態は変えない
 
 
+
+class TestDay17(unittest.TestCase):
+    """Day 17 教材（キャッシュフロー予測）の残高・不足額・式の番地を、資金繰りCSVから再計算した値に照合する。"""
+    def test_lesson_day17(self):
+        for lang in LANGS:
+            b = C.bundle(lang)
+            l = next(x for x in b["lessons"] if x["day"] == 17)
+            self.assertEqual((l["main_prompt"], l["sample_data"]), ("ACC-017", ["cash_plan_inputs_2026-11.csv"]))
+            self.assertEqual((l["expert_review"]["required"], l["expert_review"]["status"]), (True, "pending"))
+            rows = list(csv.reader(open(ROOT / "sample-data" / lang / "cash_plan_inputs_2026-11.csv", encoding="utf-8-sig")))
+            # 式 =C2+C3-SUM(C4:C10) の番地：期首＝2行目、入金＝3行目だけ、出金＝4〜10行目、C〜E列が3か月、11行目は空き
+            kind = {"ja": ("期首", "入金", "出金"), "en": ("Opening", "In", "Out")}[lang]
+            self.assertEqual([r[0] for r in rows[1:]], [kind[0], kind[1]] + [kind[2]] * 7)
+            self.assertEqual(rows[0][2:], ["2026-11", "2026-12", "2027-01"])
+            first, last = {"ja": ("10月末の預金残高", "借入金の返済"), "en": ("Bank balance at Oct 31", "Loan repayment")}[lang]
+            self.assertIn(first, rows[1][1])
+            self.assertEqual(rows[9][1], last)
+            opening = Decimal(rows[1][2])
+            inn = [Decimal(rows[2][2 + i]) for i in range(3)]
+            out = [sum(Decimal(r[2 + i]) for r in rows[3:]) for i in range(3)]
+            close, bal = [], opening
+            for i in range(3):
+                bal += inn[i] - out[i]
+                close.append(bal)
+            mn = Decimal({"ja": 1000000, "en": 10000}[lang])
+            short = [mn - x for x in close]
+            self.assertLess(short[0], 0)
+            f = lambda x: fmt(x, lang)  # noqa: E731
+            steps = l["steps"]
+            for x in ("C11", "=C2+C3-SUM(C4:C10)", str(close[0]), f(close[0])):
+                self.assertIn(x, steps[1]["detail"])
+            for x in ("=C11", "=D11", "D2", "E2", str(close[1]), str(close[2])):
+                self.assertIn(x, steps[2]["detail"])
+            for x in short[1:]:
+                self.assertIn(f(x), steps[3]["detail"])
+                self.assertIn(f(x), l["checklist"][2])
+            pos = [l["checklist"][0].index(f(x)) for x in close]
+            self.assertEqual(pos, sorted(pos))
+            # 理解度テスト：正解と、誤りの選択肢の作り方
+            nums = lambda s: [Decimal(x.replace(",", "")) for x in re.findall(r"-?\d[\d,]*(?:\.\d+)?", s)]  # noqa: E731
+            q1, q2, q3 = l["quiz"]
+            self.assertEqual([nums(c)[0] for c in q1["choices"]],
+                             [close[0] - inn[1] + out[1], close[1], opening + inn[1] - out[1]])
+            for x in (close[0], inn[1], out[1]):
+                self.assertIn(f(x), q1["q"])
+            self.assertEqual([nums(c)[0] for c in q2["choices"]], [short[1], short[2], short[1] + short[2]])
+            self.assertGreater(short[2], short[1])
+            late = inn[1] / 10
+            self.assertEqual([abs(nums(c)[0]) for c in q3["choices"]], [close[1], close[2], late - close[1]])
+            self.assertLess(close[1] - late, 0)
+            self.assertIn(f(late), q3["explain"])
+            self.assertEqual([q["answer"] for q in l["quiz"]], [1, 1, 2])
+            # 教材に出る桁区切りつきの金額は、上で計算した値だけ
+            allowed = {abs(x) for x in close + short[1:] + inn + out + [opening, mn, late, late - close[1], short[1] + short[2]]}
+            allowed |= {nums(c)[0] for c in q1["choices"]}
+            text = json.dumps([l[k] for k in ("steps", "checklist", "mistakes", "quiz")], ensure_ascii=False)
+            for x in re.findall(r"\d{1,3}(?:,\d{3})+(?:\.\d+)?", text):
+                self.assertIn(Decimal(x.replace(",", "")), allowed, f"{lang} {x}")
+            # 必須欄の名前と入力値を、送る手順の中で示している。応用プロンプトの項目名はCSVと同じ
+            p = next(x for x in b["prompts"] if x["id"] == "ACC-017")
+            send = next(s["detail"] for s in steps if s.get("send"))
+            label = next(x["label"] for x in p["form_fields"] if x["key"] == "min_balance")
+            self.assertIn(re.split(r"[（(]", label)[0].strip(), send)
+            self.assertIn(p["input_example"]["min_balance"], send)
+            self.assertIn(rows[2][1], l["advanced_prompts"][0]["prompt"])
+
+    def test_sum_formula_is_read_aloud(self):
+        src = (ROOT / "video-factory" / "pipeline.py").read_text(encoding="utf-8")
+        ns = {"re": re}
+        exec(src[src.index("def tts_clean("):src.index("_kokoro = None")], ns)
+        s = "C11のセルに =C2+C3-SUM(C4:C10) と入れます。"
+        self.assertIn("イコール、C2、プラス、C3、マイナス、サム、C4、から、C10、", ns["tts_reading"](s, "ja"))
+        self.assertIn("=C2+C3-SUM(C4:C10)", ns["tts_clean"](s, "ja"))  # 字幕は式のまま
+        self.assertIn("C3 minus sum of (C4 to C10)", ns["tts_reading"]("type =C2+C3-SUM(C4:C10) in cell C11", "en"))
+
+
 class TestStepOrder(unittest.TestCase):
     """操作手順の並び順（T-029）：共通手順「貼り付けて送信」は、AI に送る手順の中に1回だけ出て、結果を確かめる手順より前にある。"""
     def test_paste_and_send_sits_in_send_step(self):

@@ -254,10 +254,19 @@ def tts_clean(text, lang):
     return t.replace("\n", " ").strip()
 
 
+FORMULA = re.compile(r"=\s*[A-Z]+[A-Z0-9()+\-*/:]*")
+FORMULA_READ = {"+": "プラス", "-": "マイナス", "*": "かける", "/": "スラッシュ", ":": "から", "SUM": "サム", "AVERAGE": "アベレージ"}
+
+
 def tts_reading(text, lang):
-    """音声に渡す文だけを読みに直す（字幕は元の式のまま）。Open JTalk は「=」「/」を読み飛ばすため。"""
+    """音声に渡す文だけを読みに直す（字幕は元の式のまま）。Open JTalk は「=」「/」などの記号を読み飛ばすため。"""
     t = tts_clean(text, lang)
-    return re.sub(r"=\s*([A-Z]\d+)/([A-Z]\d+)", r"イコール、\1、スラッシュ、\2、", t) if lang == "ja" else t
+    if lang == "en":  # 英語の音声は「=」「+」を読むが、引き算の「-」と範囲の「:」を読み飛ばす
+        return FORMULA.sub(lambda m: m.group(0).replace("-", " minus ").replace(":", " to ").replace("SUM(", "sum of ("), t)
+    if lang != "ja":
+        return t
+    parts = lambda m: re.findall(r"[A-Z]+\d+|[A-Z]+|\d+|[+\-*/:]", m.group(0))  # noqa: E731
+    return FORMULA.sub(lambda m: "イコール、" + "".join(FORMULA_READ.get(x, x) + "、" for x in parts(m)), t)
 
 
 _kokoro = None

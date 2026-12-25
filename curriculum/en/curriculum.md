@@ -34,7 +34,7 @@
 |---|---|---|---|
 | 15 | Financial statement analysis | Month-over-month variance comments | draft_complete |
 | 16 | KPI analysis | KPI candidates and formulas for your company | draft_complete |
-| 17 | Cash flow forecasting | Draft 3-month cash flow forecast | planned |
+| 17 | Cash flow forecasting | Draft 3-month cash flow forecast | draft_complete |
 | 18 | Spotting anomalies | Anomaly list and who to ask | planned |
 | 19 | Financial modeling | Simple revenue model with stated assumptions | planned |
 | 20 | Power Query and data preparation | Step-by-step data prep guide | planned |

@@ -1,0 +1,129 @@
+{
+  "id": "ACC28-D17",
+  "title": "Cash flow forecast (build a 3-month plan and spot short months early)",
+  "problem": "You have the planned receipts and payments, but turning them into monthly balances takes time. You notice a short month only just before it arrives.",
+  "before": "You add and subtract each item with a calculator and copy the results into a table. Every time one plan changes, you recalculate every month.",
+  "after": "You have one page with three months of expected balances, the short months and the amounts. If a plan changes, Excel formulas do the math again.",
+  "deliverable": "A draft 3-month cash flow plan (closing balances, months and amounts below the minimum, and points to raise with your manager)",
+  "tools": [
+    "Any one of ChatGPT, Claude or Gemini",
+    "Excel (Google Sheets also works), to check the AI's math"
+  ],
+  "plan": "Can be completed on a free plan.",
+  "glossary": [
+    {
+      "term": "Cash flow plan",
+      "plain": "A table that shows, month by month, when money comes in, when it goes out and how much is left."
+    },
+    {
+      "term": "Opening and closing balance",
+      "plain": "How much is in the bank at the start and at the end of the month."
+    },
+    {
+      "term": "Minimum balance",
+      "plain": "The amount your company has decided its bank balance should not fall below."
+    }
+  ],
+  "key_points": [
+    "Opening balance plus money in, minus money out, is the closing balance",
+    "One month's closing balance is the next month's opening balance",
+    "Let the AI calculate and organize; people decide what to do about a shortfall"
+  ],
+  "steps": [
+    {
+      "action": "Paste the minimum balance and the planned items into ACC-017 and send",
+      "detail": "In \"Minimum cash balance\", enter \"10,000.00 (example company rule)\". Paste all of cash_plan_inputs_2026-11.csv, headings included, and send it to the AI."
+    },
+    {
+      "action": "Check the November closing balance in Excel",
+      "detail": "Open cash_plan_inputs_2026-11.csv in Excel and type =C2+C3-SUM(C4:C10) in cell C11. If you see 20123.52, the AI's 20,123.52 is right."
+    },
+    {
+      "action": "Calculate December and January the same way",
+      "detail": "Type =C11 in D2 and =D11 in E2. Then copy C11 and paste it into D11 and E11. December shows 6798.52 and January shows 5378.52."
+    },
+    {
+      "action": "Write down the short months and amounts",
+      "detail": "December is 3,201.48 below the minimum and January is 4,621.48 below. Do not add the two. January's amount already includes December's shortfall."
+    },
+    {
+      "action": "Put it on one page for your manager",
+      "detail": "List the table, the short months and amounts, and what you want to discuss. Ask whether any payments, such as taxes, are missing from the plan. Do not say whether to borrow."
+    }
+  ],
+  "checklist": [
+    "Closing: 20,123.52, then 6,798.52, then 5,378.52",
+    "Each opening balance equals the last closing balance",
+    "Short by 3,201.48 in December and 4,621.48 in January",
+    "No receipts or payments were added",
+    "It does not decide on loans or late payments"
+  ],
+  "mistakes": [
+    {
+      "problem": "December opens with 24,443.52, the same as November",
+      "fix": "Send: \"Use the previous month's closing balance as the opening balance, and recalculate December and January.\""
+    },
+    {
+      "problem": "The AI added items you did not provide, such as a tax payment",
+      "fix": "Send: \"Remove any receipts or payments that are not in the plan and recalculate.\" If the payment is real, confirm the amount first, then add it to your data."
+    },
+    {
+      "problem": "Excel does not show 20123.52",
+      "fix": "Check that the bank balance at Oct 31 is in row 2 and the loan repayment is in row 10. If not, change the cell references to match your rows."
+    },
+    {
+      "problem": "The formulas were gone when you reopened the file",
+      "fix": "A CSV file cannot store formulas. Choose File, then Save As, and set the type to Excel Workbook."
+    },
+    {
+      "problem": "The AI says \"You should borrow from the bank\"",
+      "fix": "Send: \"Do not say which option is best. List only the options and who to ask about each.\""
+    }
+  ],
+  "advanced_prompts": [
+    {
+      "title": "See what happens if a receipt is late",
+      "prompt": "Using the cash flow plan above, make a table for the case where 10% of December's \"Collections from customers\" arrives in January instead. Change only this receipt and keep everything else the same. For each month, show: Original closing | Closing if late | Difference. Write \"negative\" for any month where the balance falls below zero. Do not comment on how likely the delay is or suggest what to do."
+    },
+    {
+      "title": "Check for a shortfall in the middle of a month",
+      "prompt": "Even when the month-end balance is fine, cash can run short in the middle of the month. Put the dates and amounts below in date order and make a table with the balance after each item. If a receipt and a payment fall on the same day, calculate the payment first. Below the table, give the day with the lowest balance and the amount. Leave out items with no date and list them separately under \"date to be confirmed\".\n\nBalance at the start of the month: [PASTE HERE]\nDates and amounts of receipts and payments: [PASTE HERE]"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "December opens with 20,123.52. Money in is 93,500.00 and money out is 106,825.00. What is the closing balance?",
+      "choices": [
+        "33,448.52",
+        "6,798.52",
+        "11,118.52"
+      ],
+      "answer": 1,
+      "explain": "Add 93,500.00 to 20,123.52 and subtract 106,825.00. 33,448.52 comes from swapping money in and money out, and 11,118.52 comes from opening with the October balance of 24,443.52."
+    },
+    {
+      "q": "You are below the minimum by 3,201.48 in December and 4,621.48 in January. How much extra cash in December would keep both months at the minimum?",
+      "choices": [
+        "3,201.48",
+        "4,621.48",
+        "7,822.96"
+      ],
+      "answer": 1,
+      "explain": "Cash added in December is still there in January, so you need the larger amount, 4,621.48. 7,822.96 comes from adding the two by mistake. Your manager or finance lead decides how to find the cash."
+    },
+    {
+      "q": "10% of December's receipts of 93,500.00 will arrive in January instead. What is the December closing balance?",
+      "choices": [
+        "It stays at 6,798.52",
+        "It becomes 5,378.52",
+        "It becomes -2,551.48"
+      ],
+      "answer": 2,
+      "explain": "December receipts fall by 9,350.00, so subtract 9,350.00 from 6,798.52. Once the money arrives, January still closes at 5,378.52, but December does not have enough cash for its payments. Tell your manager early."
+    }
+  ],
+  "expert_review": {
+    "reason": "Includes how to build a cash flow plan, how to read months that fall short, and what to raise with a manager. Waiting for review by the owner (accounting experience) or a qualified professional (A-002)."
+  },
+  "_source_hash": "f6df3ead2890076e"
+}

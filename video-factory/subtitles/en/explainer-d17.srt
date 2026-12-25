@@ -1,0 +1,329 @@
+1
+00:00:00,000 --> 00:00:00,470
+Day 17.
+
+2
+00:00:00,470 --> 00:00:05,175
+Cash flow forecast (build a 3-month
+plan and spot short months early).
+
+3
+00:00:05,175 --> 00:00:07,662
+The goal of this lesson is to finish:
+
+4
+00:00:07,662 --> 00:00:10,955
+A draft 3-month cash flow
+plan (closing balances,
+
+5
+00:00:10,955 --> 00:00:13,442
+months and amounts below the minimum,
+
+6
+00:00:13,442 --> 00:00:17,877
+and points to raise with your
+manager). It takes about 13 minutes.
+
+7
+00:00:18,227 --> 00:00:22,533
+Does this sound familiar? You have
+the planned receipts and payments,
+
+8
+00:00:22,533 --> 00:00:25,653
+but turning them into
+monthly balances takes time.
+
+9
+00:00:25,653 --> 00:00:29,459
+You notice a short month only
+just before it arrives. Before:
+
+10
+00:00:29,459 --> 00:00:33,765
+You add and subtract each item with
+a calculator and copy the results
+
+11
+00:00:33,765 --> 00:00:38,195
+into a table. Every time one plan
+changes, you recalculate every month.
+
+12
+00:00:38,545 --> 00:00:39,712
+After this lesson:
+
+13
+00:00:39,712 --> 00:00:43,405
+You have one page with three
+months of expected balances,
+
+14
+00:00:43,405 --> 00:00:46,775
+the short months and the
+amounts. If a plan changes,
+
+15
+00:00:46,775 --> 00:00:48,913
+Excel formulas do the math again.
+
+16
+00:00:49,263 --> 00:00:53,846
+First, a few key terms. Cash flow plan:
+A table that shows, month by month,
+
+17
+00:00:53,846 --> 00:00:57,452
+when money comes in, when it
+goes out and how much is left.
+
+18
+00:00:57,452 --> 00:00:59,163
+Opening and closing balance:
+
+19
+00:00:59,163 --> 00:01:03,134
+How much is in the bank at the
+start and at the end of the month.
+
+20
+00:01:03,134 --> 00:01:04,112
+Minimum balance:
+
+21
+00:01:04,112 --> 00:01:08,267
+The amount your company has decided
+its bank balance should not fall
+
+22
+00:01:08,267 --> 00:01:08,634
+below.
+
+23
+00:01:08,984 --> 00:01:13,651
+Here are 3 key points. Opening balance
+plus money in, minus money out,
+
+24
+00:01:13,651 --> 00:01:18,317
+is the closing balance One month's
+closing balance is the next month's
+
+25
+00:01:18,317 --> 00:01:21,651
+opening balance Let the
+AI calculate and organize;
+
+26
+00:01:21,651 --> 00:01:24,451
+people decide what to
+do about a shortfall
+
+27
+00:01:24,801 --> 00:01:28,366
+You'll use Any one of
+ChatGPT, Claude or Gemini,
+
+28
+00:01:28,366 --> 00:01:32,600
+Excel (Google Sheets also
+works), to check the AI's math.
+
+29
+00:01:32,600 --> 00:01:34,977
+Can be completed on a free plan.
+
+30
+00:01:35,327 --> 00:01:38,131
+Now, step by step. Step 1.
+
+31
+00:01:38,131 --> 00:01:45,679
+Paste the minimum balance and the
+planned items into ACC-017 and send.
+
+32
+00:01:45,679 --> 00:01:53,012
+In "Minimum cash balance", enter
+"10,000.00 (example company rule)".
+
+33
+00:01:53,012 --> 00:01:59,591
+Paste all of cash_plan_inputs_2026-11.csv,
+headings included,
+
+34
+00:01:59,591 --> 00:02:07,679
+and send it to the AI. Step 2. Check
+the November closing balance in Excel.
+
+35
+00:02:07,679 --> 00:02:15,551
+Open cash_plan_inputs_2026-11.csv in
+Excel and type =C2+C3-SUM(C4:C10) in
+
+36
+00:02:15,551 --> 00:02:22,776
+cell C11. If you see 20123.52, the
+AI's 20,123.52 is right. Step 3.
+
+37
+00:02:22,776 --> 00:02:27,521
+Calculate December and
+January the same way.
+
+38
+00:02:27,521 --> 00:02:30,864
+Type =C11 in D2 and =D11 in E2.
+
+39
+00:02:30,864 --> 00:02:35,609
+Then copy C11 and paste
+it into D11 and E11.
+
+40
+00:02:35,609 --> 00:02:40,893
+December shows 6798.52
+and January shows 5378.52.
+
+41
+00:02:41,243 --> 00:02:44,891
+Step 4. Write down the
+short months and amounts.
+
+42
+00:02:44,891 --> 00:02:50,134
+December is 3,201.48 below the
+minimum and January is 4,621.48 below.
+
+43
+00:02:50,134 --> 00:02:55,833
+Do not add the two. January's amount
+already includes December's shortfall.
+
+44
+00:02:55,833 --> 00:03:00,392
+Step 5. Put it on one page for
+your manager. List the table,
+
+45
+00:03:00,392 --> 00:03:04,876
+the short months and amounts,
+and what you want to discuss.
+
+46
+00:03:04,876 --> 00:03:09,967
+Ask whether any payments, such as
+taxes, are missing from the plan.
+
+47
+00:03:09,967 --> 00:03:12,171
+Do not say whether to borrow.
+
+48
+00:03:12,521 --> 00:03:15,975
+Here is the actual prompt
+and an example of the output.
+
+49
+00:03:15,975 --> 00:03:19,305
+Just copy the prompt, paste
+it into the AI, and send.
+
+50
+00:03:19,655 --> 00:03:26,650
+Never use the AI's answer as is.
+Here are 5 things to check. Closing:
+
+51
+00:03:26,650 --> 00:03:29,185
+20,123.52, then 6,798.52,
+
+52
+00:03:29,185 --> 00:03:36,485
+then 5,378.52 Each opening balance
+equals the last closing balance Short
+
+53
+00:03:36,485 --> 00:03:43,683
+by 3,201.48 in December and 4,621.48
+in January No receipts or payments
+
+54
+00:03:43,683 --> 00:03:49,259
+were added It does not decide
+on loans or late payments
+
+55
+00:03:49,609 --> 00:03:54,422
+Common mistakes, and how to fix
+them. December opens with 24,443.52,
+
+56
+00:03:54,422 --> 00:03:57,324
+the same as November.
+In that case: Send:
+
+57
+00:03:57,324 --> 00:04:01,924
+"Use the previous month's closing
+balance as the opening balance,
+
+58
+00:04:01,924 --> 00:04:06,808
+and recalculate December and January."
+The AI added items you did not
+
+59
+00:04:06,808 --> 00:04:10,418
+provide, such as a tax
+payment. In that case: Send:
+
+60
+00:04:10,418 --> 00:04:14,735
+"Remove any receipts or payments
+that are not in the plan and
+
+61
+00:04:14,735 --> 00:04:19,194
+recalculate." If the payment is
+real, confirm the amount first,
+
+62
+00:04:19,194 --> 00:04:20,963
+then add it to your data.
+
+63
+00:04:21,313 --> 00:04:26,440
+One last important point. Do not enter
+real customer names, personal names,
+
+64
+00:04:26,440 --> 00:04:29,448
+bank account numbers
+or unpublished results.
+
+65
+00:04:29,448 --> 00:04:32,661
+Always practice with the
+fictional sample data,
+
+66
+00:04:32,661 --> 00:04:37,036
+and check your company's AI policy
+before using AI on real work.
+
+67
+00:04:37,386 --> 00:04:41,380
+The practice data and prompts are
+in the web app and the lesson PDF.
+
+68
+00:04:41,380 --> 00:04:43,377
+When you've finished today's work,
+
+69
+00:04:43,377 --> 00:04:46,431
+mark the lesson as done in
+your progress. Great job.
