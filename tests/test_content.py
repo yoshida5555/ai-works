@@ -914,6 +914,19 @@ class TestJapaneseSubtitles(unittest.TestCase):
                 self.check(sc["narration"], f.stem)
 
 
+class TestStateProducts(unittest.TestCase):
+    """STATE.json の商品情報を教材データから数え直す処理（orchestrator finish）。"""
+    def test_sync_products(self):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import orchestrator
+        st = {"products": {"accounting-28days": {"lessons_complete": [1], "prompts": 1, "sale_status": "not_on_sale"}}}
+        orchestrator.sync_products(st)
+        acc, b = st["products"]["accounting-28days"], C.bundle("ja")
+        self.assertEqual(acc["lessons_complete"], sorted(l["day"] for l in b["lessons"]))
+        self.assertEqual(acc["prompts"], len(b["prompts"]))
+        self.assertEqual(acc["sale_status"], "not_on_sale")  # 販売状態は変えない
+
+
 class TestStepOrder(unittest.TestCase):
     """操作手順の並び順（T-029）：共通手順「貼り付けて送信」は、AI に送る手順の中に1回だけ出て、結果を確かめる手順より前にある。"""
     def test_paste_and_send_sits_in_send_step(self):

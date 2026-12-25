@@ -225,6 +225,19 @@ def backup():
     return "ok" if r.returncode == 0 else f"bundle failed: {r.stderr[-200:]}"
 
 
+def sync_products(st):
+    """STATE.json の商品情報（完成教材・プロンプト数）を教材データから数え直す。手で更新すると古いまま残るため。"""
+    acc = st.get("products", {}).get("accounting-28days")
+    if acc is None:
+        return
+    days = sorted(json.loads(p.read_text(encoding="utf-8"))["day"] for p in (ROOT / "data" / "lessons").glob("day*.json"))
+    d = json.loads((ROOT / "data" / "prompts" / "accounting.json").read_text(encoding="utf-8"))
+    n = len(d if isinstance(d, list) else d["prompts"])
+    if (acc.get("lessons_complete"), acc.get("prompts")) != (days, n):
+        acc.update({"lessons_complete": days, "prompts": n})
+        st["updated"] = now().strftime("%Y-%m-%d")
+
+
 def cmd_finish(job, status=None, note=""):
     st = jload(STATE, {})
     run = st.get("runs", {}).get(job, {})
@@ -238,6 +251,7 @@ def cmd_finish(job, status=None, note=""):
     run.update({"finished": now().isoformat(), "status": status})
     st["runs"][job] = run
     st["last_run"] = {"job": job, "status": status, "at": now().isoformat()}
+    sync_products(st)
     jsave(STATE, st)
     rec = {"ts": now().isoformat(), "job": job, "status": status, "steps": run.get("steps", []), "note": note,
            "host": socket.gethostname()}
