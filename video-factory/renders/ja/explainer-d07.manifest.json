@@ -2,21 +2,21 @@
  "id": "explainer-d07",
  "lang": "ja",
  "kind": "explainer",
- "input_hash": "1fce4dbe1c6364dd",
+ "input_hash": "571f54d8906f82b3",
  "status": "passed",
- "started": "2026-12-11T22:01:08+0000",
- "finished": "2026-12-11T22:02:26+0000",
+ "started": "2026-12-25T15:14:57+0000",
+ "finished": "2026-12-25T15:16:40+0000",
  "duration_sec": 275.25,
  "scenes": 13,
  "frames": 29,
- "wall_sec": 78.08,
- "cpu_sec_process": 8.23,
+ "wall_sec": 102.91,
+ "cpu_sec_process": 57.83,
  "timings": {
   "script_storyboard": 0.0,
-  "narration": 7.73,
-  "frames": 2.3,
-  "render": 61.35,
-  "qc": 6.06
+  "narration": 8.52,
+  "frames": 2.51,
+  "render": 80.82,
+  "qc": 9.8
  },
  "qc": {
   "pass": true,
@@ -50,7 +50,7 @@
    },
    "subtitle_line_length": {
     "ok": true,
-    "value": 19
+    "value": 19.0
    },
    "text_overflow": {
     "ok": true,
