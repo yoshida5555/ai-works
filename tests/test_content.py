@@ -1051,3 +1051,24 @@ class TestStepOrder(unittest.TestCase):
                 pos = [md.index(f"**{s['action']}**") for s in [l["steps"][i], *pas, l["steps"][i + 1]]]
                 self.assertEqual(pos, sorted(pos), f"{lang} Day {l['day']}: 生成物の並び順")
                 self.assertEqual(md.count(f"**{pas[-1]['action']}**"), 1)
+
+
+class TestSalesCountries(unittest.TestCase):
+    """T-038 販売する国の許可リスト：出典の件数と一致・重複なし・承認前は draft のまま・画面用データと一致"""
+    def test_allow_list(self):
+        d = json.loads((ROOT / "data" / "sales_countries.json").read_text(encoding="utf-8"))
+        self.assertEqual({k: len(v) for k, v in d["allow"].items()},
+                         {"Africa": 9, "Asia Pacific": 28, "Europe": 11, "European Union": 27, "Latin America and the Caribbean": 5, "North America": 2})
+        allow = [c for cs in d["allow"].values() for c in cs]
+        self.assertEqual(len(allow), len(set(allow)))
+        self.assertEqual(len(d["all"]), len(set(d["all"])))
+        self.assertLessEqual(set(allow) | set(d["aliases"]) | {d["home"]}, set(d["all"]))
+        self.assertIn(d["home"], allow)
+        self.assertFalse({"BR", "AE"} & set(allow), "税の代行がない国は許可リストに入れない")
+        a003 = next(i for i in json.loads((ROOT / "APPROVALS.json").read_text(encoding="utf-8"))["items"] if i["id"] == "A-003")
+        if a003["status"] != "approved":
+            self.assertEqual(d["status"], "draft", "A-003 の承認前に確定扱いにしない")
+        for lang in LANGS:
+            s = (ROOT / "web-app" / "assets" / "data" / f"{lang}.js").read_text(encoding="utf-8")
+            web = json.loads(s[len("window.AIW="):].rstrip().rstrip(";"))["sales"]
+            self.assertEqual((web["status"], web["allow"], web["all"]), (d["status"], sorted(allow), d["all"]))

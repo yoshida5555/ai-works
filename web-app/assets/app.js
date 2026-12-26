@@ -36,6 +36,9 @@
       rs_locked: "この Day は有料版に収録されています（販売開始前のため現在は購入できません）。", rs_alldone: "公開中の {n} 日分はすべて完了しました。続きの Day は準備中です。", rs_bar: "28日講座の進捗",
       ck_count: "{n} / {N} 項目を確認済み", ck_all: "すべて確認できました。問題がなければ下の「完了にする」で記録しましょう。", ck_note: "チェックはこの端末に保存され、あとで続きから確認できます。教材が改訂されるとチェックは外れます。", ck_reset: "チェックを外す", md_ck: "チェックのある日",
       sm_intro: "教材で使う練習用のファイルです。「中身をコピー」を押すと、そのままAIに貼り付けられます。Excelで開くときは「ダウンロード」を使ってください。", sm_show: "中身を見る", sm_copy: "中身をコピー", sm_used: "使う教材", sm_unused: "使う教材は準備中です。",
+      sc_title: "販売予定の国", sc_link: "お住まいの国で販売予定があるか確認する", sc_intro: "有料版を購入する前に、お住まいの国・地域が販売の対象になる予定かを確認できます。", sc_draft: "まだどの国でも販売していません。この一覧は準備中の案で、販売開始時に変わることがあります。",
+      sc_search: "国・地域の名前で検索（例：日本、ブラジル、US）", sc_count: "{n} 件", sc_yes: "販売予定", sc_no: "販売予定なし", sc_no_why: "「販売予定なし」の国・地域は、現地の税の手続きにまだ対応できないため、有料版を販売しない予定です。無料の教材とPDFは、そのままお使いいただけます。",
+      sc_none: "該当する国・地域がありません。英語名か、2文字の国コード（例：JP）でもお試しください。", sc_list: "販売予定の国・地域をすべて見る（{n}）", sc_priv: "入力した国名は保存も送信もしません。",
       nf_title: "ページが見つかりません", nf_text: "アドレスが古いか、途中で切れている可能性があります。下から選び直してください。学習の記録は消えていません。", nf_soon: "Day {d} の教材は準備中です", nf_soon_text: "公開済みの教材は「28日講座」の一覧から選べます。", pl_used: "このプロンプトを使う教材",
       tc_title: "このページの目次", tc_back: "↑ 目次へ",
       ln_label: "教材の移動", ln_prev: "前の教材", ln_next: "次の教材", ln_soon: "Day {d} は準備中です。", ln_last: "28日講座の最終日です。", ln_course: "28日講座の一覧へ", ln_paid: "有料",
@@ -73,6 +76,9 @@
       rs_locked: "This day is in the paid edition (not on sale yet).", rs_alldone: "You have finished all {n} days available so far. The next days are coming soon.", rs_bar: "28-day course progress",
       ck_count: "{n} / {N} items checked", ck_all: "All items checked. If everything looks right, record it with \"Mark as done\" below.", ck_note: "Your ticks are saved on this device so you can continue later. They are cleared when the lesson is revised.", ck_reset: "Clear ticks", md_ck: "Days with ticks",
       sm_intro: "Practice files used in the lessons. Press \"Copy contents\" to paste a file straight into your AI. To open it in Excel, use Download.", sm_show: "See contents", sm_copy: "Copy contents", sm_used: "Used in", sm_unused: "The lesson that uses this file is coming soon.",
+      sc_title: "Where we plan to sell", sc_link: "Check whether we plan to sell in your country", sc_intro: "Before buying the paid edition, check whether we plan to offer it in your country or region.", sc_draft: "The paid edition is not on sale in any country yet. This list is a draft and may change at launch.",
+      sc_search: "Search by country or region (e.g. Japan, Brazil, US)", sc_count: "Matches: {n}", sc_yes: "Planned", sc_no: "Not planned", sc_no_why: "We do not plan to sell the paid edition in places marked \"Not planned\" because we cannot handle the local tax procedures yet. You can still use the free lessons and PDF.",
+      sc_none: "No matching country or region. Try the English name or the two-letter country code (e.g. JP).", sc_list: "See all countries and regions where we plan to sell ({n})", sc_priv: "What you type here is not saved or sent.",
       nf_title: "Page not found", nf_text: "The address may be old or cut off. Please choose again below. Your learning record has not been deleted.", nf_soon: "Day {d} is coming soon", nf_soon_text: "You can pick any lesson that is ready from the 28-day course list.", pl_used: "Lessons that use this prompt",
       tc_title: "On this page", tc_back: "↑ Contents",
       ln_label: "Lesson navigation", ln_prev: "Previous lesson", ln_next: "Next lesson", ln_soon: "Day {d} is coming soon.", ln_last: "This is the last day of the 28-day course.", ln_course: "All 28 days", ln_paid: "Paid",
@@ -207,7 +213,7 @@
     if (!p) return notFoundView();
     track("view_prompt", { id });
     const f = favs().includes(id);
-    if (p._stub) return `<article class="prompt"><div class="row"><span class="id">${p.id}</span><span class="tag paid">${T.paid}</span><span class="tag">${T.difficulty[p.difficulty]}</span></div><h1>${esc(p.title)}</h1><p>${esc(p.purpose)}</p><p class="notice">${T.locked_prompt}</p>${lessonsUsing(id)}</article>`;
+    if (p._stub) return `<article class="prompt"><div class="row"><span class="id">${p.id}</span><span class="tag paid">${T.paid}</span><span class="tag">${T.difficulty[p.difficulty]}</span></div><h1>${esc(p.title)}</h1><p>${esc(p.purpose)}</p><p class="notice">${T.locked_prompt}</p><p><a class="sc-link" href="#/countries">${T.sc_link}</a></p>${lessonsUsing(id)}</article>`;
     const fields = p.form_fields.map((ff) => {
       const lab = `<label for="f_${ff.key}">${esc(ff.label)}${ff.required ? " *" : ""}</label>`;
       const ex = p.input_example[ff.key] || "";
@@ -327,7 +333,7 @@
       <h1>${T.day} ${l.day}｜${esc(l.title)}</h1><p>${esc(l.problem)}</p>
       <div class="ba"><div><h3>${T.before}</h3><p>${esc(l.before)}</p></div><div><h3>${T.after}</h3><p>${esc(l.after)}</p></div></div>
       <dl class="meta"><dt>${T.deliverable}</dt><dd>${esc(l.deliverable)}</dd><dt>${T.tools}</dt><dd>${esc(l.tools.join(" / "))}</dd><dt>${T.plan}</dt><dd>${esc(l.plan)}</dd></dl>`;
-    if (!unlocked) return head + `<p class="notice">${T.locked}</p><a class="btn ghost" href="../../landing-page/${LANG}/index.html">${T.openlp}</a>` + lessonNav(l);
+    if (!unlocked) return head + `<p class="notice">${T.locked}</p><p><a class="sc-link" href="#/countries">${T.sc_link}</a></p><a class="btn ghost" href="../../landing-page/${LANG}/index.html">${T.openlp}</a>` + lessonNav(l);
     const mp = D.prompts.find((p) => p.id === l.main_prompt);
     const done = !!prog()[l.day];
     return head + `<details class="toc" id="toc"><summary>${T.tc_title}</summary><ol id="tocList"></ol></details><button class="btn" type="button" id="tocBack" hidden>${T.tc_back}</button>` + videoTag(l.videos.explainer, "explainer") +
@@ -448,6 +454,39 @@
       <p class="muted" id="glCount" aria-live="polite">${T.gl_count.replace("{n}", list.length).replace("{N}", all.length)}${words.length ? ` <a href="#/glossary" id="glClear">${T.ps_clear}</a>` : ""}</p>
       ${list.length ? `<dl class="gl glx" id="gl">${list.map(item).join("")}</dl>` : `<div id="glNone"><p>${T.gl_none}</p><p class="muted">${T.gl_hint}</p></div>`}
       ${locked.length ? `<p class="notice" id="glLocked">${T.gl_locked.replace("{d}", dayRanges(locked))}</p>` : ""}`;
+  }
+  // T-038 販売予定の国の確認（#/countries）：許可リスト方式（data/sales_countries.json）。一覧にない国はすべて「販売予定なし」。
+  // 国名は Intl.DisplayNames で表示言語に合わせる。英語名・国コード・別名でも検索でき、ひらがなはカタカナとして探す。入力は保存・送信・記録しない
+  const kana = (s) => norm(s).replace(/[\u3041-\u3096]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 0x60));
+  const canSell = (code) => D.sales.allow.includes(code);
+  let countryCache = null;
+  function countries() {
+    if (countryCache) return countryCache;
+    const names = (l) => { try { const dn = new Intl.DisplayNames([l], { type: "region" }); return (c) => dn.of(c); } catch (e) { return (c) => c; } };
+    const own = names(LANG), eng = names("en");
+    return (countryCache = D.sales.all.map((c) => ({ code: c, name: own(c), keys: [own(c), eng(c), ...(D.sales.aliases[c] || [])].map(kana) }))
+      .sort((a, b) => a.name.localeCompare(b.name, LANG)));
+  }
+  function countryResult(text) {
+    const kw = kana(text), all = countries();
+    // 2文字の英字は国コードを優先（「US」で Australia などを出さない）。該当コードがなければ名前で探す
+    const byCode = /^[a-z]{2}$/.test(kw) ? all.filter((c) => c.code.toLowerCase() === kw || c.keys.includes(kw)) : [];
+    const hit = byCode.length ? byCode : all.filter((c) => c.keys.some((k) => k.includes(kw)));
+    const row = (c) => `<li data-cc="${c.code}"><span>${esc(c.name)}</span> <span class="tag ${canSell(c.code) ? "free" : "paid"}">${canSell(c.code) ? T.sc_yes : T.sc_no}</span></li>`;
+    if (!kw) return "";
+    return hit.length ? `<p class="muted" id="scCount">${T.sc_count.replace("{n}", hit.length)}</p><ul class="cc">${hit.map(row).join("")}</ul>${hit.some((c) => !canSell(c.code)) ? `<p id="scWhy">${T.sc_no_why}</p>` : ""}` : `<p id="scNone">${T.sc_none}</p>`;
+  }
+  function countriesView() {
+    const plan = countries().filter((c) => canSell(c.code));
+    return `<h1>${T.sc_title}</h1><p>${T.sc_intro}</p><p class="notice" id="scDraft">${T.sc_draft}</p>
+      <div class="filters"><input type="search" id="scQ" placeholder="${T.sc_search}" aria-label="${T.sc_search}" autocomplete="off"></div>
+      <p class="muted">${T.sc_priv}</p>
+      <div id="scResult" aria-live="polite"></div>
+      <details id="scAll"><summary>${T.sc_list.replace("{n}", plan.length)}</summary><ul class="cc cols">${plan.map((c) => `<li>${esc(c.name)}</li>`).join("")}</ul></details>
+      <p><a class="btn ghost" href="../../landing-page/${LANG}/index.html">${T.openlp}</a></p>`;
+  }
+  function bindCountries() { // 結果だけを書き換える（URL にも残さない・日本語変換中の入力を壊さない）
+    $("#scQ").oninput = (e) => { $("#scResult").innerHTML = countryResult(e.target.value); };
   }
   // T-034 サンプルファイル：説明・使う教材・中身の表示（CSVは表）・中身のコピー・ダウンロード。教材ページでも同じ表示を使う（端末内のみ・通信なし）
   function parseCsv(text) { // 引用符（"a,b" と ""）に対応した最小限の CSV 読み取り
@@ -613,6 +652,7 @@
     else if (parts[0] === "course") html = courseView();
     else if (parts[0] === "glossary") html = glossaryView(q);
     else if (parts[0] === "lesson") html = lessonView(parts[1]);
+    else if (parts[0] === "countries") html = countriesView();
     else if (parts[0] === "samples") html = samplesView();
     else if (parts[0] === "favorites") html = favView();
     else if (parts[0] === "feedback") html = fbView();
@@ -627,15 +667,21 @@
     bindToc(); // 教材以外の画面では前の監視を外すだけ
     bindSamples(); // サンプルファイル画面と教材ページ
     if (parts[0] === "lesson") bindLesson(parts[1]);
-    if (parts[0] === "prompts" || parts[0] === "glossary") document.querySelectorAll("[data-f]").forEach((el) => (el.onchange = el.oninput = () => {
-      const nq = new URLSearchParams();
-      document.querySelectorAll("[data-f]").forEach((x) => x.value && nq.set(x.dataset.f, x.value));
-      history.replaceState(null, "", `#/${parts[0]}` + (nq.toString() ? "?" + nq.toString() : ""));
-      const pos = el.selectionStart;
-      route();
-      const ne = document.querySelector(`[data-f="${el.dataset.f}"]`);
-      if (ne && ne.tagName === "INPUT") { ne.focus(); try { ne.setSelectionRange(pos, pos); } catch (e) { /* ignore */ } }
-    }));
+    if (parts[0] === "prompts" || parts[0] === "glossary") document.querySelectorAll("[data-f]").forEach((el) => {
+      const apply = (ev) => {
+        if (ev.isComposing) return; // T-038 日本語変換の途中で画面を描き直すと「gぎぎn…」のように文字が重複するため、確定（compositionend）まで待つ
+        const nq = new URLSearchParams();
+        document.querySelectorAll("[data-f]").forEach((x) => x.value && nq.set(x.dataset.f, x.value));
+        history.replaceState(null, "", `#/${parts[0]}` + (nq.toString() ? "?" + nq.toString() : ""));
+        const pos = el.selectionStart;
+        route();
+        const ne = document.querySelector(`[data-f="${el.dataset.f}"]`);
+        if (ne && ne.tagName === "INPUT") { ne.focus(); try { ne.setSelectionRange(pos, pos); } catch (e) { /* ignore */ } }
+      };
+      el.onchange = el.oninput = apply;
+      el.addEventListener("compositionend", apply); // oncompositionend というプロパティは無いため addEventListener を使う
+    });
+    if (parts[0] === "countries") bindCountries();
     if (parts[0] === "feedback") bindFeedback();
     if (parts[0] === "mydata") bindMyData();
   }

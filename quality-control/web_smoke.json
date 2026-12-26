@@ -385,6 +385,38 @@
    true
   ],
   [
+   "ja/pc IME composition keeps the search text and filters once confirmed",
+   true
+  ],
+  [
+   "ja/pc countries opens from locked lesson with draft notice",
+   true
+  ],
+  [
+   "ja/pc countries: every ISO code gives the allow-list answer",
+   true
+  ],
+  [
+   "ja/pc countries: names, aliases, width and kana variants",
+   true
+  ],
+  [
+   "ja/pc countries: reason shown only when not planned",
+   true
+  ],
+  [
+   "ja/pc countries: no match shows hint, blank shows nothing",
+   true
+  ],
+  [
+   "ja/pc countries: full list matches allow-list, names localized, no overflow",
+   true
+  ],
+  [
+   "ja/pc countries: input not saved, logged or put in the URL",
+   true
+  ],
+  [
    "ja/pc export file content",
    true
   ],
@@ -470,6 +502,10 @@
   ],
   [
    "ja/pc LP buy disabled",
+   true
+  ],
+  [
+   "ja/pc LP pricing links to the country check",
    true
   ],
   [
@@ -857,6 +893,38 @@
    true
   ],
   [
+   "ja/mobile IME composition keeps the search text and filters once confirmed",
+   true
+  ],
+  [
+   "ja/mobile countries opens from locked lesson with draft notice",
+   true
+  ],
+  [
+   "ja/mobile countries: every ISO code gives the allow-list answer",
+   true
+  ],
+  [
+   "ja/mobile countries: names, aliases, width and kana variants",
+   true
+  ],
+  [
+   "ja/mobile countries: reason shown only when not planned",
+   true
+  ],
+  [
+   "ja/mobile countries: no match shows hint, blank shows nothing",
+   true
+  ],
+  [
+   "ja/mobile countries: full list matches allow-list, names localized, no overflow",
+   true
+  ],
+  [
+   "ja/mobile countries: input not saved, logged or put in the URL",
+   true
+  ],
+  [
    "ja/mobile export file content",
    true
   ],
@@ -942,6 +1010,10 @@
   ],
   [
    "ja/mobile LP buy disabled",
+   true
+  ],
+  [
+   "ja/mobile LP pricing links to the country check",
    true
   ],
   [
@@ -1329,6 +1401,38 @@
    true
   ],
   [
+   "en/pc IME composition keeps the search text and filters once confirmed",
+   true
+  ],
+  [
+   "en/pc countries opens from locked lesson with draft notice",
+   true
+  ],
+  [
+   "en/pc countries: every ISO code gives the allow-list answer",
+   true
+  ],
+  [
+   "en/pc countries: names, aliases, width and kana variants",
+   true
+  ],
+  [
+   "en/pc countries: reason shown only when not planned",
+   true
+  ],
+  [
+   "en/pc countries: no match shows hint, blank shows nothing",
+   true
+  ],
+  [
+   "en/pc countries: full list matches allow-list, names localized, no overflow",
+   true
+  ],
+  [
+   "en/pc countries: input not saved, logged or put in the URL",
+   true
+  ],
+  [
    "en/pc export file content",
    true
   ],
@@ -1414,6 +1518,10 @@
   ],
   [
    "en/pc LP buy disabled",
+   true
+  ],
+  [
+   "en/pc LP pricing links to the country check",
    true
   ],
   [
@@ -1801,6 +1909,38 @@
    true
   ],
   [
+   "en/mobile IME composition keeps the search text and filters once confirmed",
+   true
+  ],
+  [
+   "en/mobile countries opens from locked lesson with draft notice",
+   true
+  ],
+  [
+   "en/mobile countries: every ISO code gives the allow-list answer",
+   true
+  ],
+  [
+   "en/mobile countries: names, aliases, width and kana variants",
+   true
+  ],
+  [
+   "en/mobile countries: reason shown only when not planned",
+   true
+  ],
+  [
+   "en/mobile countries: no match shows hint, blank shows nothing",
+   true
+  ],
+  [
+   "en/mobile countries: full list matches allow-list, names localized, no overflow",
+   true
+  ],
+  [
+   "en/mobile countries: input not saved, logged or put in the URL",
+   true
+  ],
+  [
    "en/mobile export file content",
    true
   ],
@@ -1886,6 +2026,10 @@
   ],
   [
    "en/mobile LP buy disabled",
+   true
+  ],
+  [
+   "en/mobile LP pricing links to the country check",
    true
   ],
   [

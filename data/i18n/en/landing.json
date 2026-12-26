@@ -132,7 +132,8 @@
       }
     ],
     "buy_label": "Not on sale yet",
-    "tax_note": "Taxes may apply depending on your country."
+    "tax_note": "Taxes may apply depending on your country.",
+    "country_label": "Check whether we plan to sell in your country"
   },
   "faq": {
     "title": "FAQ",
@@ -170,5 +171,5 @@
     "refund": "Refund and cancellation policy"
   },
   "footer": "© AI WORKS (working name) | All company names and data in the lessons are fictional. AI output is a draft; final decisions are made by the user or a qualified professional.",
-  "_source_hash": "63b4cb3a5e5f9471"
+  "_source_hash": "e41cea1edc3afb90"
 }

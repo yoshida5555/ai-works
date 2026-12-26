@@ -270,10 +270,12 @@ def build_webapp(b, all_langs):
     names = sorted(p.name for p in sd.iterdir() if p.suffix in (".csv", ".txt"))
     info = C.resolved(lang, "samples.json", "samples.json", C.load_json(C.DATA / "samples.json"))[0]["files"]
     samples = {n: {**info[n], "text": (sd / n).read_text(encoding="utf-8-sig")} for n in names}
+    sc = C.load_json(C.DATA / "sales_countries.json")  # T-038 販売する国の許可リスト（案）
     data = {"lang": lang, "langs": [{"code": l, "name": loc[l]["name"]} for l in all_langs],
             "curriculum": b["curriculum"], "common_steps": b["common_steps"], "prompts": b["prompts"], "lessons": b["lessons"],
             "video_files": vfiles, "sample_base": f"../sample-data/{lang}/",
             "sample_files": names, "samples": samples,
+            "sales": {"status": sc["status"], "allow": sorted(c for cs in sc["allow"].values() for c in cs), "all": sc["all"], "aliases": sc["aliases"]},
             "footer": landing(lang)["footer"]}
     (wa / "assets" / "data").mkdir(parents=True, exist_ok=True)
     (wa / "assets" / "data" / f"{lang}.js").write_text("window.AIW=" + json.dumps(data, ensure_ascii=False) + ";\n", encoding="utf-8")
@@ -361,7 +363,7 @@ def build_landing(b, all_langs):
 <section id="curriculum"><div class="wrap"><h2>{E(lp['curriculum_title'])}</h2>{''.join(f"<h3>Week {w['week']}｜{E(w['title'])}</h3><ol class='days' start='{(w['week']-1)*7+1}'>" + ''.join(f"<li>{E(d['title'])}</li>" for d in cur['days'] if d['day'] in range((w['week']-1)*7+1, w['week']*7+1)) + '</ol>' for w in cur['weeks'])}</div></section>
 <section id="howto"><div class="wrap"><h2>{E(lp['howto']['title'])}</h2><ol>{''.join(f'<li>{E(s)}</li>' for s in lp['howto']['steps'])}</ol></div></section>
 <section id="contents"><div class="wrap"><h2>{E(lp['contents']['title'])}</h2><ul>{''.join(f'<li>{E(i)}</li>' for i in lp['contents']['items'])}</ul><p class="note">{E(lp['contents']['status_note'])}</p></div></section>
-<section id="pricing"><div class="wrap"><h2>{E(lp['pricing']['title'])}</h2><div class="grid">{plans}</div><p class="note">{E(lp['pricing']['note'])} {E(lp['pricing']['tax_note'])}</p></div></section>
+<section id="pricing"><div class="wrap"><h2>{E(lp['pricing']['title'])}</h2><div class="grid">{plans}</div><p class="note">{E(lp['pricing']['note'])} {E(lp['pricing']['tax_note'])}</p><p><a href="{app}#/countries" data-ev="open_countries">{E(lp['pricing']['country_label'])}</a></p></div></section>
 <section id="faq"><div class="wrap"><h2>{E(lp['faq']['title'])}</h2>{''.join(f"<details><summary>{E(f['q'])}</summary><p>{E(f['a'])}</p></details>" for f in lp['faq']['items'])}</div></section>
 <section id="buy"><div class="wrap"><a class="btn" aria-disabled="true" role="button" href="#pricing" data-ev="buy_click_bottom">{E(lp['pricing']['buy_label'])}</a></div></section>
 <footer><div class="wrap"><p>{' ・ '.join(f'<a href="{k}.html">{E(v)}</a>' for k, v in lp['legal_links'].items())}</p><p>{E(lp['footer'])}</p></div></footer>

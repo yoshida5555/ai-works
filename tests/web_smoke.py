@@ -309,6 +309,40 @@ with sync_playwright() as p:
             pg.reload(); pg.wait_for_selector("#consent")
             check(f"{lang}/{tag} no network while endpoint unset", not net)
             check(f"{lang}/{tag} no JS errors", not js_err)
+            # ---- T-038 日本語変換（IME）の途中で検索欄が壊れない・販売予定の国の確認（#/countries、許可リスト方式・入力は保存しない） ----
+            pg.goto(base + "#/prompts"); pg.wait_for_selector("#psCount"); pg.click("input[data-f=q]")
+            cdp = ctx.new_cdp_session(pg)
+            for s in ("g", "ぎ", "ぎn", "ぎんこう", "銀行"):
+                cdp.send("Input.imeSetComposition", {"text": s, "selectionStart": len(s), "selectionEnd": len(s)}); pg.wait_for_timeout(20)
+            cdp.send("Input.insertText", {"text": "銀行"}); pg.wait_for_timeout(100)
+            check(f"{lang}/{tag} IME composition keeps the search text and filters once confirmed", pg.input_value("input[data-f=q]") == "銀行"
+                  and "q=" in pg.evaluate("location.hash") and pg.locator(".card").count() < total_p and pg.evaluate("document.activeElement.dataset.f") == "q")
+            sales = json.loads((ROOT / "data" / "sales_countries.json").read_text(encoding="utf-8"))
+            allow = {c for cs in sales["allow"].values() for c in cs}
+            pg.goto(base + "#/lesson/3"); pg.wait_for_selector(".sc-link")
+            store_before = pg.evaluate("JSON.stringify(Object.entries(localStorage).filter(([k]) => k !== 'aiw:events').sort())")
+            pg.click(".sc-link"); pg.wait_for_selector("#scQ")
+            check(f"{lang}/{tag} countries opens from locked lesson with draft notice", pg.locator("#scDraft").count() == 1 and pg.locator("#scResult li").count() == 0)
+            def country(text):
+                pg.fill("#scQ", text)
+                return pg.evaluate("Object.fromEntries([...document.querySelectorAll('#scResult li')].map(e => [e.dataset.cc, e.querySelector('.tag').classList.contains('free')]))")
+            check(f"{lang}/{tag} countries: every ISO code gives the allow-list answer", all(country(c) == {c: c in allow} for c in sales["all"]))
+            check(f"{lang}/{tag} countries: names, aliases, width and kana variants", all(country(q).get(c) is v for q, c, v in
+                  (("Brazil", "BR", False), ("ｂｒａｚｉｌ", "BR", False), ("米国", "US", True), ("UK", "GB", True), ("UAE", "AE", False), ("japan", "JP", True)))
+                  and (lang != "ja" or (country("ぶらじる") == {"BR": False} and country("日本") == {"JP": True})))
+            check(f"{lang}/{tag} countries: reason shown only when not planned", country("BR") == {"BR": False} and pg.locator("#scWhy").count() == 1
+                  and country("JP") == {"JP": True} and pg.locator("#scWhy").count() == 0)
+            check(f"{lang}/{tag} countries: no match shows hint, blank shows nothing", country("zzqqxx") == {} and pg.locator("#scNone").count() == 1
+                  and country(" ") == {} and pg.inner_text("#scResult") == "")
+            country("<img src=x onerror=alert(1)>")
+            pg.click("#scAll summary")
+            check(f"{lang}/{tag} countries: full list matches allow-list, names localized, no overflow", pg.locator("#scAll li").count() == len(allow)
+                  and pg.evaluate("[...document.querySelectorAll('#scAll li')].every(e => !/^[A-Z]{2}$/.test(e.textContent))")
+                  and pg.locator("#scResult img").count() == 0 and pg.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
+            pg.fill("#scQ", "Brazil")
+            check(f"{lang}/{tag} countries: input not saved, logged or put in the URL", pg.evaluate("location.hash") == "#/countries"
+                  and "brazil" not in pg.evaluate("JSON.stringify({...localStorage, ...sessionStorage})").lower()
+                  and store_before == pg.evaluate("JSON.stringify(Object.entries(localStorage).filter(([k]) => k !== 'aiw:events').sort())"))
             # ---- T-017 学習データの書き出し・読み込み・消去（端末内で完結・購入状態は読み込まない） ----
             tmp = Path(tempfile.mkdtemp(prefix="aiw-md-"))
             pg.goto(base + "#/mydata"); pg.wait_for_selector("#mdExport")
@@ -393,6 +427,8 @@ with sync_playwright() as p:
             pg.goto(lp); pg.wait_for_timeout(100)
             check(f"{lang}/{tag} LP no overflow", pg.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
             check(f"{lang}/{tag} LP buy disabled", pg.locator("[aria-disabled=true]").count() >= 3)
+            pg.click("a[data-ev=open_countries]"); pg.wait_for_selector("#scQ")
+            check(f"{lang}/{tag} LP pricing links to the country check", pg.evaluate("location.hash") == "#/countries")
             ctx.close()
     # ---- 公開用サイト dist/site（T-010：GitHub Pages 公開準備。公開はしない） ----
     check("site build + link check ok", site_rc == 0)
