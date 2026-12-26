@@ -258,15 +258,43 @@ FORMULA = re.compile(r"=\s*[A-Z]+[A-Z0-9()+\-*/:]*")
 FORMULA_READ = {"+": "プラス", "-": "マイナス", "*": "かける", "/": "スラッシュ", ":": "から", "SUM": "サム", "AVERAGE": "アベレージ"}
 
 
+# 数式・範囲・日付の記号の読み（数字や語にはさまれたときだけ直す。ファイル名・請求書番号の「-」は対象外）
+NUM = r"\d[\d,]*(?:\.\d+)?"
+MARK_READ = {
+    "ja": [  # Open JTalk は「＝」「−」「〜」「/」を読み飛ばし、記号としての「×」を「かける」と読む
+        (re.compile(rf"({NUM}円)/時間"), r"1時間あたり\1"),
+        (re.compile(r"(?<![\d/])(1[0-2]|[1-9])/(3[01]|[12]\d|[1-9])(?![\d/])"), r"\1月\2日"),
+        (re.compile(r"×(?=（)"), "バツ"),
+        (re.compile(r"(?<=[\dA-Z])〜(?=[\dA-Z])"), "から"),
+        (re.compile(r"\s*＝\s*"), "イコール"),
+        (re.compile(r"−"), "マイナス"),
+    ],
+    "en": [  # Kokoro は前後が空白の「-」を読み飛ばし、数字にはさまれた「-」を dash、記号としての「×」を times と読む
+        (re.compile(r"×(?= \()"), "with a cross"),
+        (re.compile(r"(\brows? \d+)-(?=\d)"), r"\1 to "),
+        (re.compile(r"(?<=\.\d\d)-(?=\d[\d,]*\.\d\d)"), " minus "),
+        (re.compile(r"(?<=\s)-\s?(?=\d[\d,]*\.\d\d)"), "minus "),
+        (re.compile(r"(?<=\w) - (?=\w)"), " minus "),
+    ],
+}
+
+
+def mark_readings(scenes, lang):
+    """MARK_READ で読みが変わるナレーション。入力ハッシュに入れ、読みが変わった動画だけを再生成させる。"""
+    return [tts_reading(s["narration"], lang) for s in scenes if any(p.search(tts_clean(s["narration"], lang)) for p, _ in MARK_READ.get(lang, []))]
+
+
 def tts_reading(text, lang):
-    """音声に渡す文だけを読みに直す（字幕は元の式のまま）。Open JTalk は「=」「/」などの記号を読み飛ばすため。"""
+    """音声に渡す文だけを読みに直す（字幕は元の式のまま）。音声合成が記号を読み飛ばす・取り違えるため。"""
     t = tts_clean(text, lang)
     if lang == "en":  # 英語の音声は「=」「+」を読むが、引き算の「-」と範囲の「:」を読み飛ばす
-        return FORMULA.sub(lambda m: m.group(0).replace("-", " minus ").replace(":", " to ").replace("SUM(", "sum of ("), t)
-    if lang != "ja":
-        return t
-    parts = lambda m: re.findall(r"[A-Z]+\d+|[A-Z]+|\d+|[+\-*/:]", m.group(0))  # noqa: E731
-    return FORMULA.sub(lambda m: "イコール、" + "".join(FORMULA_READ.get(x, x) + "、" for x in parts(m)), t)
+        t = FORMULA.sub(lambda m: m.group(0).replace("-", " minus ").replace(":", " to ").replace("SUM(", "sum of ("), t)
+    elif lang == "ja":
+        parts = lambda m: re.findall(r"[A-Z]+\d+|[A-Z]+|\d+|[+\-*/:]", m.group(0))  # noqa: E731
+        t = FORMULA.sub(lambda m: "イコール、" + "".join(FORMULA_READ.get(x, x) + "、" for x in parts(m)), t)
+    for pat, rep in MARK_READ.get(lang, []):
+        t = pat.sub(rep, t)
+    return t
 
 
 _kokoro = None
@@ -482,7 +510,8 @@ def produce(lang, vid, force=False):
     kind = video["kind"]
     loc = b["locale"]
     # sub：日本語字幕の区切り方の版。変えると日本語版だけが次の video ジョブで再生成される
-    key = h({"video": video, "kind": kind, "v": 3, "tts": loc.get("tts"), **({"sub": 2} if lang == "ja" else {})})
+    marks = mark_readings(video["scenes"], lang)
+    key = h({"video": video, "kind": kind, "v": 3, "tts": loc.get("tts"), **({"sub": 2} if lang == "ja" else {}), **({"reading": marks} if marks else {})})
     out = HERE / "renders" / lang
     out.mkdir(parents=True, exist_ok=True)
     mp4 = out / f"{vid}.mp4"

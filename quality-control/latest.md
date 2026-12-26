@@ -1,4 +1,4 @@
-# 品質検査レポート（2026-12-25 11:57 JST）
+# 品質検査レポート（2026-12-26 11:58 JST）
 
 自動検査の総合判定：**合格**
 
@@ -7,32 +7,33 @@
 |---|---|---|
 | unit_tests（構造・数値照合・禁止事項） | ✅ | OK |
 | translation_qa_en（プレースホルダー・数値・未翻訳・文字化け） | ✅ | [] |
-| web_smoke（PC/スマホ・主要機能） | ✅ | 469/469 passed; failed=[] |
-| backtranslation_en（逆翻訳による意味チェック） | ✅ | checked 91/91; stale=0; missing=0; needs_fix=0 |
+| web_smoke（PC/スマホ・主要機能） | ✅ | 507/507 passed; failed=[] |
+| backtranslation_en（逆翻訳による意味チェック） | ✅ | checked 94/94; stale=0; missing=0; needs_fix=0 |
 | field_test_log（実地検証の記録様式） | ✅ | OK |
 
 ## 動画
 | ID | 言語 | 判定 | 尺(秒) | 制作時間(秒) | 不合格項目 |
 |---|---|---|---|---|---|
-| explainer-d01 | ja | passed | 276.53 | 114.56 |  |
-| explainer-d02 | ja | passed | 302.47 | 109.75 |  |
-| explainer-d03 | ja | passed | 235.58 | 81.33 |  |
+| explainer-d01 | ja | passed | 276.53 | 96.02 |  |
+| explainer-d02 | ja | passed | 302.47 | 103.08 |  |
+| explainer-d03 | ja | passed | 235.58 | 80.6 |  |
 | explainer-d04 | ja | passed | 291.56 | 143.55 |  |
-| explainer-d05 | ja | passed | 317.18 | 89.7 |  |
-| explainer-d06 | ja | passed | 282.22 | 78.86 |  |
-| explainer-d07 | ja | passed | 275.25 | 78.08 |  |
-| explainer-d08 | ja | passed | 328.2 | 100.27 |  |
-| explainer-d09 | ja | passed | 322.55 | 106.61 |  |
-| explainer-d10 | ja | passed | 317.6 | 93.92 |  |
-| explainer-d11 | ja | passed | 304.0 | 86.72 |  |
-| explainer-d12 | ja | passed | 317.94 | 88.09 |  |
-| explainer-d13 | ja | passed | 272.48 | 184.74 |  |
-| explainer-d14 | ja | passed | 261.77 | 147.28 |  |
-| explainer-d15 | ja | passed | 291.77 | 190.33 |  |
+| explainer-d05 | ja | passed | 317.18 | 108.75 |  |
+| explainer-d06 | ja | passed | 282.22 | 107.47 |  |
+| explainer-d07 | ja | passed | 275.25 | 102.91 |  |
+| explainer-d08 | ja | passed | 327.81 | 158.13 |  |
+| explainer-d09 | ja | passed | 322.55 | 136.97 |  |
+| explainer-d10 | ja | passed | 317.6 | 118.17 |  |
+| explainer-d11 | ja | passed | 304.0 | 112.17 |  |
+| explainer-d12 | ja | passed | 317.94 | 126.67 |  |
+| explainer-d13 | ja | passed | 272.48 | 113.03 |  |
+| explainer-d14 | ja | passed | 261.77 | 109.25 |  |
+| explainer-d15 | ja | passed | 291.77 | 110.48 |  |
 | explainer-d16 | ja | passed | 293.03 | 143.91 |  |
+| explainer-d17 | ja | passed | 324.56 | 228.27 |  |
 | short-d01 | ja | passed | 42.27 | 24.82 |  |
-| short-d02 | ja | passed | 46.01 | 19.01 |  |
-| short-d03 | ja | passed | 37.61 | 16.56 |  |
+| short-d02 | ja | passed | 46.01 | 20.81 |  |
+| short-d03 | ja | passed | 37.61 | 16.57 |  |
 | explainer-d01 | en | passed | 227.96 | 135.02 |  |
 | explainer-d02 | en | passed | 242.13 | 143.67 |  |
 | explainer-d03 | en | passed | 194.96 | 118.9 |  |
@@ -42,13 +43,14 @@
 | explainer-d07 | en | passed | 256.87 | 115.56 |  |
 | explainer-d08 | en | passed | 290.51 | 140.24 |  |
 | explainer-d09 | en | passed | 278.67 | 150.95 |  |
-| explainer-d10 | en | passed | 309.75 | 138.7 |  |
+| explainer-d10 | en | passed | 310.47 | 224.32 |  |
 | explainer-d11 | en | passed | 284.89 | 131.05 |  |
 | explainer-d12 | en | passed | 283.34 | 126.4 |  |
 | explainer-d13 | en | passed | 233.61 | 239.7 |  |
 | explainer-d14 | en | passed | 241.18 | 204.91 |  |
 | explainer-d15 | en | passed | 277.21 | 262.43 |  |
 | explainer-d16 | en | passed | 254.11 | 255.8 |  |
+| explainer-d17 | en | passed | 286.43 | 219.15 |  |
 | short-d01 | en | passed | 31.86 | 24.19 |  |
 | short-d02 | en | passed | 37.54 | 26.04 |  |
 | short-d03 | en | passed | 34.42 | 23.27 |  |
@@ -78,6 +80,7 @@
 - [ja] Day 11 専門家レビュー待ち：勘定科目の判断（会議費と交際費の区分、高額な備品を資産にするか）という会計・税務の判断を含むため。経営者（会計実務経験）または有資格者のレビュー待ち（A-002）
 - [ja] Day 14 専門家レビュー待ち：決算資料の数字の読み方（増減率・売上総利益率・進捗率）と、良い点・気になる点の書き方を含むため。経営者（会計実務経験）または有資格者のレビュー待ち（A-002）
 - [ja] Day 15 専門家レビュー待ち：損益の増減分析（増減率・売上総利益率・営業利益の内訳の読み方）と、報告コメントの書き方を含むため。経営者（会計実務経験）または有資格者のレビュー待ち（A-002）
+- [ja] Day 17 専門家レビュー待ち：資金繰り表の作り方と、残高が足りない月の読み方・上司への相談事項の書き方を含むため。経営者（会計実務経験）または有資格者のレビュー待ち（A-002）
 - [en] Day 1 専門家レビュー待ち：業務分類の妥当性（会計実務の観点）を有資格者が確認する
 - [en] Day 2 専門家レビュー待ち：勘定科目の模範解答（特に会議費／交際費、少額資産の扱い）を有資格者が確認する
 - [en] Day 3 専門家レビュー待ち：月次決算手順の一般性・妥当性を実務経験者が確認する
@@ -88,6 +91,7 @@
 - [en] Day 11 専門家レビュー待ち：Includes accounting and tax judgments on accounts (meeting expenses vs client entertainment, whether to capitalize expensive equipment). Waiting for review by the owner (accounting experience) or a qualified professional (A-002). Account names and capitalization thresholds differ by country, so the English edition is not sold until a qualified local expert reviews it.
 - [en] Day 14 専門家レビュー待ち：Includes how to read financial figures (growth rates, gross margin, progress rate) and how to describe good points and concerns. Waiting for review by the owner (accounting experience) or a qualified professional (A-002).
 - [en] Day 15 専門家レビュー待ち：Includes how to read changes in a P&L (change %, gross margin, parts of operating profit) and how to write report comments. Waiting for review by the owner (accounting experience) or a qualified professional (A-002).
+- [en] Day 17 専門家レビュー待ち：Includes how to build a cash flow plan, how to read months that fall short, and what to raise with a manager. Waiting for review by the owner (accounting experience) or a qualified professional (A-002).
 - [en] ACC-004 地域依存（high）：現地の会計専門家の確認まで販売不可
 - [en] ACC-005 地域依存（medium）：現地の会計専門家の確認まで販売不可
 - [en] ACC-006 地域依存（high）：現地の会計専門家の確認まで販売不可

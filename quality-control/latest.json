@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-25 11:57",
+ "generated": "2026-12-26 11:58",
  "automated": {
   "unit_tests（構造・数値照合・禁止事項）": {
    "pass": true,
-   "log": "rceWarning: unclosed file <_io.TextIOWrapper name='/home/user/ai-works/sample-data/en/cash_ledger_2026-10.csv' mode='r' encoding='utf-8-sig'>\n  book = list(csv.reader(open(d / \"cash_ledger_2026-10.csv\", encoding=\"utf-8-sig\")))\nResourceWarning: Enable tracemalloc to get the object allocation traceback\n----------------------------------------------------------------------\nRan 59 tests in 2.362s\n\nOK\n"
+   "log": "rceWarning: unclosed file <_io.TextIOWrapper name='/home/user/ai-works/sample-data/en/cash_ledger_2026-10.csv' mode='r' encoding='utf-8-sig'>\n  book = list(csv.reader(open(d / \"cash_ledger_2026-10.csv\", encoding=\"utf-8-sig\")))\nResourceWarning: Enable tracemalloc to get the object allocation traceback\n----------------------------------------------------------------------\nRan 64 tests in 2.503s\n\nOK\n"
   },
   "translation_qa_en（プレースホルダー・数値・未翻訳・文字化け）": {
    "pass": true,
@@ -11,11 +11,11 @@
   },
   "web_smoke（PC/スマホ・主要機能）": {
    "pass": true,
-   "log": "469/469 passed; failed=[]"
+   "log": "507/507 passed; failed=[]"
   },
   "backtranslation_en（逆翻訳による意味チェック）": {
    "pass": true,
-   "log": "checked 91/91; stale=0; missing=0; needs_fix=0"
+   "log": "checked 94/94; stale=0; missing=0; needs_fix=0"
   },
   "field_test_log（実地検証の記録様式）": {
    "pass": true,
@@ -28,7 +28,7 @@
    "lang": "ja",
    "status": "passed",
    "duration": 276.53,
-   "wall_sec": 114.56,
+   "wall_sec": 96.02,
    "failed": []
   },
   {
@@ -36,7 +36,7 @@
    "lang": "ja",
    "status": "passed",
    "duration": 302.47,
-   "wall_sec": 109.75,
+   "wall_sec": 103.08,
    "failed": []
   },
   {
@@ -44,7 +44,7 @@
    "lang": "ja",
    "status": "passed",
    "duration": 235.58,
-   "wall_sec": 81.33,
+   "wall_sec": 80.6,
    "failed": []
   },
   {
@@ -60,7 +60,7 @@
    "lang": "ja",
    "status": "passed",
    "duration": 317.18,
-   "wall_sec": 89.7,
+   "wall_sec": 108.75,
    "failed": []
   },
   {
@@ -68,7 +68,7 @@
    "lang": "ja",
    "status": "passed",
    "duration": 282.22,
-   "wall_sec": 78.86,
+   "wall_sec": 107.47,
    "failed": []
   },
   {
@@ -76,15 +76,15 @@
    "lang": "ja",
    "status": "passed",
    "duration": 275.25,
-   "wall_sec": 78.08,
+   "wall_sec": 102.91,
    "failed": []
   },
   {
    "id": "explainer-d08",
    "lang": "ja",
    "status": "passed",
-   "duration": 328.2,
-   "wall_sec": 100.27,
+   "duration": 327.81,
+   "wall_sec": 158.13,
    "failed": []
   },
   {
@@ -92,7 +92,7 @@
    "lang": "ja",
    "status": "passed",
    "duration": 322.55,
-   "wall_sec": 106.61,
+   "wall_sec": 136.97,
    "failed": []
   },
   {
@@ -100,7 +100,7 @@
    "lang": "ja",
    "status": "passed",
    "duration": 317.6,
-   "wall_sec": 93.92,
+   "wall_sec": 118.17,
    "failed": []
   },
   {
@@ -108,7 +108,7 @@
    "lang": "ja",
    "status": "passed",
    "duration": 304.0,
-   "wall_sec": 86.72,
+   "wall_sec": 112.17,
    "failed": []
   },
   {
@@ -116,7 +116,7 @@
    "lang": "ja",
    "status": "passed",
    "duration": 317.94,
-   "wall_sec": 88.09,
+   "wall_sec": 126.67,
    "failed": []
   },
   {
@@ -124,7 +124,7 @@
    "lang": "ja",
    "status": "passed",
    "duration": 272.48,
-   "wall_sec": 184.74,
+   "wall_sec": 113.03,
    "failed": []
   },
   {
@@ -132,7 +132,7 @@
    "lang": "ja",
    "status": "passed",
    "duration": 261.77,
-   "wall_sec": 147.28,
+   "wall_sec": 109.25,
    "failed": []
   },
   {
@@ -140,7 +140,7 @@
    "lang": "ja",
    "status": "passed",
    "duration": 291.77,
-   "wall_sec": 190.33,
+   "wall_sec": 110.48,
    "failed": []
   },
   {
@@ -149,6 +149,14 @@
    "status": "passed",
    "duration": 293.03,
    "wall_sec": 143.91,
+   "failed": []
+  },
+  {
+   "id": "explainer-d17",
+   "lang": "ja",
+   "status": "passed",
+   "duration": 324.56,
+   "wall_sec": 228.27,
    "failed": []
   },
   {
@@ -164,7 +172,7 @@
    "lang": "ja",
    "status": "passed",
    "duration": 46.01,
-   "wall_sec": 19.01,
+   "wall_sec": 20.81,
    "failed": []
   },
   {
@@ -172,7 +180,7 @@
    "lang": "ja",
    "status": "passed",
    "duration": 37.61,
-   "wall_sec": 16.56,
+   "wall_sec": 16.57,
    "failed": []
   },
   {
@@ -251,8 +259,8 @@
    "id": "explainer-d10",
    "lang": "en",
    "status": "passed",
-   "duration": 309.75,
-   "wall_sec": 138.7,
+   "duration": 310.47,
+   "wall_sec": 224.32,
    "failed": []
   },
   {
@@ -304,6 +312,14 @@
    "failed": []
   },
   {
+   "id": "explainer-d17",
+   "lang": "en",
+   "status": "passed",
+   "duration": 286.43,
+   "wall_sec": 219.15,
+   "failed": []
+  },
+  {
    "id": "short-d01",
    "lang": "en",
    "status": "passed",
@@ -339,6 +355,7 @@
   "[ja] Day 11 専門家レビュー待ち：勘定科目の判断（会議費と交際費の区分、高額な備品を資産にするか）という会計・税務の判断を含むため。経営者（会計実務経験）または有資格者のレビュー待ち（A-002）",
   "[ja] Day 14 専門家レビュー待ち：決算資料の数字の読み方（増減率・売上総利益率・進捗率）と、良い点・気になる点の書き方を含むため。経営者（会計実務経験）または有資格者のレビュー待ち（A-002）",
   "[ja] Day 15 専門家レビュー待ち：損益の増減分析（増減率・売上総利益率・営業利益の内訳の読み方）と、報告コメントの書き方を含むため。経営者（会計実務経験）または有資格者のレビュー待ち（A-002）",
+  "[ja] Day 17 専門家レビュー待ち：資金繰り表の作り方と、残高が足りない月の読み方・上司への相談事項の書き方を含むため。経営者（会計実務経験）または有資格者のレビュー待ち（A-002）",
   "[en] Day 1 専門家レビュー待ち：業務分類の妥当性（会計実務の観点）を有資格者が確認する",
   "[en] Day 2 専門家レビュー待ち：勘定科目の模範解答（特に会議費／交際費、少額資産の扱い）を有資格者が確認する",
   "[en] Day 3 専門家レビュー待ち：月次決算手順の一般性・妥当性を実務経験者が確認する",
@@ -349,6 +366,7 @@
   "[en] Day 11 専門家レビュー待ち：Includes accounting and tax judgments on accounts (meeting expenses vs client entertainment, whether to capitalize expensive equipment). Waiting for review by the owner (accounting experience) or a qualified professional (A-002). Account names and capitalization thresholds differ by country, so the English edition is not sold until a qualified local expert reviews it.",
   "[en] Day 14 専門家レビュー待ち：Includes how to read financial figures (growth rates, gross margin, progress rate) and how to describe good points and concerns. Waiting for review by the owner (accounting experience) or a qualified professional (A-002).",
   "[en] Day 15 専門家レビュー待ち：Includes how to read changes in a P&L (change %, gross margin, parts of operating profit) and how to write report comments. Waiting for review by the owner (accounting experience) or a qualified professional (A-002).",
+  "[en] Day 17 専門家レビュー待ち：Includes how to build a cash flow plan, how to read months that fall short, and what to raise with a manager. Waiting for review by the owner (accounting experience) or a qualified professional (A-002).",
   "[en] ACC-004 地域依存（high）：現地の会計専門家の確認まで販売不可",
   "[en] ACC-005 地域依存（medium）：現地の会計専門家の確認まで販売不可",
   "[en] ACC-006 地域依存（high）：現地の会計専門家の確認まで販売不可",

@@ -992,6 +992,39 @@
    "loc_hash": "7186883fb060"
   },
   {
+   "id": "ACC28-D17",
+   "field": "title",
+   "back": "キャッシュフロー予測（3か月の計画を作り、お金が足りない月を早めに見つける）",
+   "verdict": "match",
+   "note": "",
+   "checked": "2026-12-26",
+   "checked_by": "Claude（qc ジョブ）",
+   "ja_hash": "27b5daf4b7b0",
+   "loc_hash": "34c8249c6f5d"
+  },
+  {
+   "id": "ACC28-D17",
+   "field": "problem",
+   "back": "入金と支払いの予定はあるが、それを月ごとの残高に直すのに時間がかかる。足りない月に気づくのは、その月が来る直前になる。",
+   "verdict": "match",
+   "note": "",
+   "checked": "2026-12-26",
+   "checked_by": "Claude（qc ジョブ）",
+   "ja_hash": "ec8564662001",
+   "loc_hash": "a2d2d200325b"
+  },
+  {
+   "id": "ACC28-D17",
+   "field": "deliverable",
+   "back": "3か月の資金繰り計画の下書き（月末残高、最低残高を下回る月と金額、上司に相談する点）",
+   "verdict": "match",
+   "note": "",
+   "checked": "2026-12-26",
+   "checked_by": "Claude（qc ジョブ）",
+   "ja_hash": "6d0cf7815421",
+   "loc_hash": "0707dc992acf"
+  },
+  {
    "id": "landing.json",
    "field": "hero.lead",
    "back": "AIの知識は不要。プロンプトをコピーして普段使っているAIに貼り付け、前月比コメント・手順書・銀行残高照合を下書き。1日5〜15分、架空データで安全に練習",

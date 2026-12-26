@@ -67,25 +67,25 @@ Dialogue: 0,0:03:17.57,0:03:20.96,Default,,0,0,0,,Post corrections only after\Ny
 Dialogue: 0,0:03:20.96,0:03:24.48,Default,,0,0,0,,Note timing items to confirm\Non next month's statement.
 Dialogue: 0,0:03:24.83,0:03:28.28,Default,,0,0,0,,Here is the actual prompt\Nand an example of the output.
 Dialogue: 0,0:03:28.28,0:03:31.61,Default,,0,0,0,,Just copy the prompt, paste\Nit into the AI, and send.
-Dialogue: 0,0:03:31.96,0:03:41.01,Default,,0,0,0,,Never use the AI's answer as\Nis. Here are 5 things to check.
-Dialogue: 0,0:03:41.01,0:03:49.45,Default,,0,0,0,,Bank 24,443.52 - books 22,880.00\N= 1,563.52 Corrections:
-Dialogue: 0,0:03:49.45,0:03:55.02,Default,,0,0,0,,-6.60 +1,320.00 +0.12 -630.00 Timing:
-Dialogue: 0,0:03:55.02,0:04:06.03,Default,,0,0,0,,Shirakaba Supply payment 880.00 Both\Nadjusted balances agree at 23,563.52
-Dialogue: 0,0:04:06.03,0:04:10.70,Default,,0,0,0,,No "cause unknown" items remain
-Dialogue: 0,0:04:11.05,0:04:13.38,Default,,0,0,0,,Common mistakes, and how to fix them.
-Dialogue: 0,0:04:13.38,0:04:17.17,Default,,0,0,0,,The AI listed a transaction\Nthat is not in either file (e.g.
-Dialogue: 0,0:04:17.17,0:04:20.07,Default,,0,0,0,,"probably a bank charge").\NIn that case: Send:
-Dialogue: 0,0:04:20.07,0:04:24.42,Default,,0,0,0,,"Do not invent transactions that\Nare not in the bank statement or the
-Dialogue: 0,0:04:24.42,0:04:25.05,Default,,0,0,0,,cash book.
-Dialogue: 0,0:04:25.05,0:04:29.46,Default,,0,0,0,,Write 'cause unknown' if you cannot\Nfind the cause." If anything stays
-Dialogue: 0,0:04:29.46,0:04:32.05,Default,,0,0,0,,unknown, check the\Nbank records yourself.
-Dialogue: 0,0:04:32.05,0:04:35.70,Default,,0,0,0,,It says the balances agree\Nwhen they do not. In that case:
-Dialogue: 0,0:04:35.70,0:04:39.61,Default,,0,0,0,,Recalculate the formulas yourself.\NIf they do not agree, send:
-Dialogue: 0,0:04:39.61,0:04:44.28,Default,,0,0,0,,"Recalculate the adjusted balances.\NIf they do not agree, say so clearly."
-Dialogue: 0,0:04:44.63,0:04:49.76,Default,,0,0,0,,One last important point. Do not enter\Nreal customer names, personal names,
-Dialogue: 0,0:04:49.76,0:04:52.76,Default,,0,0,0,,bank account numbers\Nor unpublished results.
-Dialogue: 0,0:04:52.76,0:04:55.98,Default,,0,0,0,,Always practice with the\Nfictional sample data,
-Dialogue: 0,0:04:55.98,0:05:00.35,Default,,0,0,0,,and check your company's AI policy\Nbefore using AI on real work.
-Dialogue: 0,0:05:00.70,0:05:04.70,Default,,0,0,0,,The practice data and prompts are\Nin the web app and the lesson PDF.
-Dialogue: 0,0:05:04.70,0:05:06.69,Default,,0,0,0,,When you've finished today's work,
-Dialogue: 0,0:05:06.69,0:05:09.75,Default,,0,0,0,,mark the lesson as done in\Nyour progress. Great job.
+Dialogue: 0,0:03:31.96,0:03:41.12,Default,,0,0,0,,Never use the AI's answer as\Nis. Here are 5 things to check.
+Dialogue: 0,0:03:41.12,0:03:49.66,Default,,0,0,0,,Bank 24,443.52 - books 22,880.00\N= 1,563.52 Corrections:
+Dialogue: 0,0:03:49.66,0:03:55.30,Default,,0,0,0,,-6.60 +1,320.00 +0.12 -630.00 Timing:
+Dialogue: 0,0:03:55.30,0:04:06.44,Default,,0,0,0,,Shirakaba Supply payment 880.00 Both\Nadjusted balances agree at 23,563.52
+Dialogue: 0,0:04:06.44,0:04:11.17,Default,,0,0,0,,No "cause unknown" items remain
+Dialogue: 0,0:04:11.52,0:04:13.87,Default,,0,0,0,,Common mistakes, and how to fix them.
+Dialogue: 0,0:04:13.87,0:04:17.68,Default,,0,0,0,,The AI listed a transaction\Nthat is not in either file (e.g.
+Dialogue: 0,0:04:17.68,0:04:20.60,Default,,0,0,0,,"probably a bank charge").\NIn that case: Send:
+Dialogue: 0,0:04:20.60,0:04:24.99,Default,,0,0,0,,"Do not invent transactions that\Nare not in the bank statement or the
+Dialogue: 0,0:04:24.99,0:04:25.62,Default,,0,0,0,,cash book.
+Dialogue: 0,0:04:25.62,0:04:30.07,Default,,0,0,0,,Write 'cause unknown' if you cannot\Nfind the cause." If anything stays
+Dialogue: 0,0:04:30.07,0:04:32.68,Default,,0,0,0,,unknown, check the\Nbank records yourself.
+Dialogue: 0,0:04:32.68,0:04:36.36,Default,,0,0,0,,It says the balances agree\Nwhen they do not. In that case:
+Dialogue: 0,0:04:36.36,0:04:40.30,Default,,0,0,0,,Recalculate the formulas yourself.\NIf they do not agree, send:
+Dialogue: 0,0:04:40.30,0:04:45.01,Default,,0,0,0,,"Recalculate the adjusted balances.\NIf they do not agree, say so clearly."
+Dialogue: 0,0:04:45.36,0:04:50.48,Default,,0,0,0,,One last important point. Do not enter\Nreal customer names, personal names,
+Dialogue: 0,0:04:50.48,0:04:53.49,Default,,0,0,0,,bank account numbers\Nor unpublished results.
+Dialogue: 0,0:04:53.49,0:04:56.70,Default,,0,0,0,,Always practice with the\Nfictional sample data,
+Dialogue: 0,0:04:56.70,0:05:01.08,Default,,0,0,0,,and check your company's AI policy\Nbefore using AI on real work.
+Dialogue: 0,0:05:01.43,0:05:05.42,Default,,0,0,0,,The practice data and prompts are\Nin the web app and the lesson PDF.
+Dialogue: 0,0:05:05.42,0:05:07.42,Default,,0,0,0,,When you've finished today's work,
+Dialogue: 0,0:05:07.42,0:05:10.47,Default,,0,0,0,,mark the lesson as done in\Nyour progress. Great job.

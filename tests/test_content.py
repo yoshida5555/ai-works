@@ -879,6 +879,37 @@ class TestDay16(unittest.TestCase):
         self.assertIn("=D8/B8", ns["tts_reading"]("type =D8/B8 in cell K8", "en"))
 
 
+class TestSpokenMarks(unittest.TestCase):
+    """音声合成が読み飛ばす・取り違える記号（＝ − 〜 × 日付の / など）を読みに直す（T-037）。字幕は元の表記のまま。"""
+    def setUp(self):
+        src = (ROOT / "video-factory" / "pipeline.py").read_text(encoding="utf-8")
+        self.ns = {"re": re}
+        exec(src[src.index("def tts_clean("):src.index("_kokoro = None")], self.ns)
+
+    def test_known_cases(self):
+        for lang, text, want in (
+                ("ja", "銀行2,444,352−帳簿2,288,000＝差額156,352", "銀行2,444,352マイナス帳簿2,288,000イコール差額156,352"),
+                ("ja", "帳簿修正：−660＋132,000", "帳簿修正：マイナス660＋132,000"),
+                ("ja", "データは2〜21行目、F2〜F5", "データは2から21行目、F2からF5"),
+                ("ja", "判断が×（AIを使わない）、15,000×2", "判断がバツ（AIを使わない）、15,000×2"),
+                ("ja", "11/14は土曜日、追加8,000円/時間", "11月14日は土曜日、追加1時間あたり8,000円"),
+                ("en", "bank 24,443.52 - books 22,880.00 = 1,563.52", "bank 24,443.52 minus books 22,880.00 = 1,563.52"),
+                ("en", "(5,100.00-495.00), rows 2-21, -6.60", "(5,100.00 minus 495.00), rows 2 to 21, minus 6.60"),
+                ("en", "marked × (no AI), 150.00 × 2", "marked with a cross (no AI), 150.00 × 2")):
+            self.assertEqual(self.ns["tts_reading"](text, lang), want)
+
+    def test_names_and_numbers_untouched(self):
+        for lang in ("ja", "en"):
+            for text in ("cash_ledger_2026-10.csv", "KS-2026-1031", "ACC-017", "2026-10-05 Client dinner", "Ctrl+A"):
+                self.assertEqual(self.ns["tts_reading"](text, lang), text)
+
+    def test_no_unread_mark_left(self):
+        for lang, bad in (("ja", r"[＝−]|[\dA-Z]〜[\dA-Z]|×（"), ("en", r"\w - \w|\d\.\d\d-\d|rows? \d+-\d|× \(")):
+            for f in sorted((ROOT / "video-factory" / "storyboards" / lang).glob("*.json")):
+                for s in json.loads(f.read_text(encoding="utf-8"))["scenes"]:
+                    self.assertNotRegex(self.ns["tts_reading"](s["narration"], lang), bad, f.name)
+
+
 class TestJapaneseSubtitles(unittest.TestCase):
     """日本語字幕の区切り（T-035）：ファイル名・金額・英単語・カタカナ語の途中で行や表示が切れない。"""
     @classmethod
