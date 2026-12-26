@@ -65,245 +65,245 @@ and keep a personal verification
 checklist you can reuse.
 
 15
-00:00:46,725 --> 00:00:49,192
+00:00:46,725 --> 00:00:49,212
 First, a few key
 terms. Hallucination:
 
 16
-00:00:49,192 --> 00:00:52,763
+00:00:49,212 --> 00:00:52,811
 When an AI writes something
 untrue in a convincing way.
 
 17
-00:00:52,763 --> 00:00:56,983
+00:00:52,811 --> 00:00:57,066
 Wrong numbers and unsupported
 explanations of causes are typical.
 
 18
-00:00:56,983 --> 00:01:00,424
+00:00:57,066 --> 00:01:00,534
 Source data: A table or
 document you know is correct.
 
 19
-00:01:00,424 --> 00:01:04,320
+00:01:00,534 --> 00:01:04,461
 You check the AI's answer against
 it. Month-on-month change:
 
 20
-00:01:04,320 --> 00:01:08,086
+00:01:04,461 --> 00:01:08,257
 How much this month rose or
 fell compared with last month:
 
 21
-00:01:08,086 --> 00:01:10,618
+00:01:08,257 --> 00:01:10,810
 (this month - last
 month) / last month.
 
 22
-00:01:10,968 --> 00:01:14,970
+00:01:11,160 --> 00:01:15,162
 Here are 3 key points. Recalculate
 numbers from the source data.
 
 23
-00:01:14,970 --> 00:01:19,346
+00:01:15,162 --> 00:01:19,538
 Asking the AI "Is this right?" is
 not a check For any explanation of a
 
 24
-00:01:19,346 --> 00:01:19,722
+00:01:19,538 --> 00:01:19,914
 cause,
 
 25
-00:01:19,722 --> 00:01:24,161
+00:01:19,914 --> 00:01:24,353
 find the row in the source data that
 supports it Run the check in a new
 
 26
-00:01:24,161 --> 00:01:28,163
+00:01:24,353 --> 00:01:28,355
 chat, and let a person make the
 final call using the source data
 
 27
-00:01:28,513 --> 00:01:31,886
+00:01:28,705 --> 00:01:32,078
 You'll use Any one of
 ChatGPT, Claude or Gemini,
 
 28
-00:01:31,886 --> 00:01:34,908
+00:01:32,078 --> 00:01:35,100
 Excel or Google Sheets
 (for recalculation).
 
 29
-00:01:34,908 --> 00:01:39,265
+00:01:35,100 --> 00:01:39,457
 Can be completed on a free plan
 (run the check in a new chat).
 
 30
-00:01:39,615 --> 00:01:44,939
+00:01:39,807 --> 00:01:45,131
 Now, step by step. Step 1. Open the
 sample monthly P&L. In the web app,
 
 31
-00:01:44,939 --> 00:01:50,189
+00:01:45,131 --> 00:01:50,381
 open monthly_pl_2026.csv from Sample
 files and copy the header and the
 
 32
-00:01:50,189 --> 00:01:54,088
+00:01:50,381 --> 00:01:54,280
 September and October rows
 (fictional data). Step 2.
 
 33
-00:01:54,088 --> 00:01:57,988
+00:01:54,280 --> 00:01:58,180
 Open ACC-010 in the web app
 and fill in both fields.
 
 34
-00:01:57,988 --> 00:02:03,238
+00:01:58,180 --> 00:02:03,430
 Put the three copied rows in Source
 data and the input example text as
 
 35
-00:02:03,238 --> 00:02:06,912
+00:02:03,430 --> 00:02:07,104
 the AI answer to check.
 Step 3. Build the prompt,
 
 36
-00:02:06,912 --> 00:02:09,462
+00:02:07,104 --> 00:02:09,654
 copy it and send it in a new chat.
 
 37
-00:02:09,462 --> 00:02:14,937
+00:02:09,654 --> 00:02:15,129
 Open a new chat so the earlier
 conversation does not influence the check.
 
 38
-00:02:15,287 --> 00:02:18,488
+00:02:15,479 --> 00:02:18,680
 Step 4. Recalculate the
 rows marked wrong yourself.
 
 39
-00:02:18,488 --> 00:02:22,129
+00:02:18,680 --> 00:02:22,321
 Work out the growth rate and
 the fall in operating profit,
 
 40
-00:02:22,129 --> 00:02:25,645
+00:02:22,321 --> 00:02:25,837
 and check in the source whether
 payroll went up. Step 5.
 
 41
-00:02:25,645 --> 00:02:28,595
+00:02:25,837 --> 00:02:28,787
 Write and save your own
 verification checklist.
 
 42
-00:02:28,595 --> 00:02:32,990
+00:02:28,787 --> 00:02:33,182
 Sum up what you checked today in
 five items or fewer and keep it where
 
 43
-00:02:32,990 --> 00:02:34,999
+00:02:33,182 --> 00:02:35,191
 you see it before using AI text.
 
 44
-00:02:35,349 --> 00:02:38,803
+00:02:35,541 --> 00:02:38,995
 Here is the actual prompt
 and an example of the output.
 
 45
-00:02:38,803 --> 00:02:42,133
+00:02:38,995 --> 00:02:42,325
 Just copy the prompt, paste
 it into the AI, and send.
 
 46
-00:02:42,483 --> 00:02:51,330
+00:02:42,675 --> 00:02:51,494
 Never use the AI's answer as
 is. Here are 5 things to check.
 
 47
-00:02:51,330 --> 00:02:59,144
+00:02:51,494 --> 00:02:59,284
 Revenue rose 6.25%
 ((93,500.00-88,000.00)/88,000.00),
 
 48
-00:02:59,144 --> 00:03:09,318
+00:02:59,284 --> 00:03:09,426
 not 7.2% Operating profit fell
 4,605.00 (5,100.00-495.00) Payroll was
 
 49
-00:03:09,318 --> 00:03:13,005
+00:03:09,426 --> 00:03:13,101
 19,000.00 in both months,
 
 50
-00:03:13,005 --> 00:03:23,326
+00:03:13,101 --> 00:03:23,390
 so it was not the cause Advertising
 rose from 2,200.00 to 6,100.00 (up
 
 51
-00:03:23,326 --> 00:03:30,256
+00:03:23,390 --> 00:03:30,299
 3,900.00) I saved my own
 verification checklist
 
 52
-00:03:30,606 --> 00:03:32,938
+00:03:30,649 --> 00:03:32,981
 Common mistakes, and how to fix them.
 
 53
-00:03:32,938 --> 00:03:36,909
+00:03:32,981 --> 00:03:36,952
 The payroll row was marked "cannot
 be confirmed". In that case:
 
 54
-00:03:36,909 --> 00:03:39,808
+00:03:36,952 --> 00:03:39,851
 The source data is missing
 the payroll column.
 
 55
-00:03:39,808 --> 00:03:43,275
+00:03:39,851 --> 00:03:43,318
 Paste the header and both
 month rows again as they are.
 
 56
-00:03:43,275 --> 00:03:46,931
+00:03:43,318 --> 00:03:46,974
 The AI's recalculation does
 not match yours. In that case:
 
 57
-00:03:46,931 --> 00:03:51,406
+00:03:46,974 --> 00:03:51,449
 Trust your own calculation and send:
 "Recheck each formula one by one."
 
 58
-00:03:51,756 --> 00:03:56,883
+00:03:51,799 --> 00:03:56,926
 One last important point. Do not enter
 real customer names, personal names,
 
 59
-00:03:56,883 --> 00:03:59,891
+00:03:56,926 --> 00:03:59,933
 bank account numbers
 or unpublished results.
 
 60
-00:03:59,891 --> 00:04:03,104
+00:03:59,933 --> 00:04:03,146
 Always practice with the
 fictional sample data,
 
 61
-00:04:03,104 --> 00:04:07,479
+00:04:03,146 --> 00:04:07,521
 and check your company's AI policy
 before using AI on real work.
 
 62
-00:04:07,829 --> 00:04:11,823
+00:04:07,871 --> 00:04:11,865
 The practice data and prompts are
 in the web app and the lesson PDF.
 
 63
-00:04:11,823 --> 00:04:13,820
+00:04:11,865 --> 00:04:13,862
 When you've finished today's work,
 
 64
-00:04:13,820 --> 00:04:16,874
+00:04:13,862 --> 00:04:16,917
 mark the lesson as done in
 your progress. Great job.

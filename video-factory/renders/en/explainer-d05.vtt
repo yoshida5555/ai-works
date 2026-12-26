@@ -46,212 +46,212 @@ check them without formulas.
 Use a formula only after it
 matches the status-bar sum.
 
-00:00:43.738 --> 00:00:46.931
+00:00:43.738 --> 00:00:46.907
 First, a few key terms.
 Function / formula:
 
-00:00:46.931 --> 00:00:51.387
+00:00:46.907 --> 00:00:51.329
 A ready-made calculation such
 as "=SUM(C2:C21)". Cell range:
 
-00:00:51.387 --> 00:00:56.809
+00:00:51.329 --> 00:00:56.709
 The first and last cells used in a
 calculation, such as "C2:C21". SUMIFS:
 
-00:00:56.809 --> 00:01:01.710
+00:00:56.709 --> 00:01:01.573
 A function that adds only the rows
 that meet a condition. Example:
 
-00:01:01.710 --> 00:01:06.092
+00:01:01.573 --> 00:01:05.921
 add amounts only where the
 account is "Travel". Status bar:
 
-00:01:06.092 --> 00:01:09.359
+00:01:05.921 --> 00:01:09.163
 The strip at the bottom
 of the Excel window.
 
-00:01:09.359 --> 00:01:14.409
+00:01:09.163 --> 00:01:14.175
 Select cells to see their sum and
 count, which you can use to check.
 
-00:01:14.759 --> 00:01:16.110
+00:01:14.525 --> 00:01:15.876
 Here are 3 key points.
 
-00:01:16.110 --> 00:01:19.365
+00:01:15.876 --> 00:01:19.130
 Give the AI only the column
 layout and what you want.
 
-00:01:19.365 --> 00:01:23.417
+00:01:19.130 --> 00:01:23.183
 It can write formulas without your
 amounts or names Always check a
 
-00:01:23.417 --> 00:01:25.198
+00:01:23.183 --> 00:01:24.963
 formula's answer another way:
 
-00:01:25.198 --> 00:01:28.760
+00:01:24.963 --> 00:01:28.525
 filter plus the status-bar sum
 If the answers don't match,
 
-00:01:28.760 --> 00:01:33.119
+00:01:28.525 --> 00:01:32.885
 first suspect the range (does it
 reach the last row?) and the condition
 
-00:01:33.119 --> 00:01:35.453
+00:01:32.885 --> 00:01:35.218
 text (is it spelled
 exactly the same?)
 
-00:01:35.803 --> 00:01:40.916
+00:01:35.568 --> 00:01:40.682
 You'll use Any one of ChatGPT, Claude
 or Gemini, Excel or Google Sheets.
 
-00:01:40.916 --> 00:01:45.888
+00:01:40.682 --> 00:01:45.653
 Can be completed on a free plan (you
 share only the column layout with
 
-00:01:45.888 --> 00:01:47.451
+00:01:45.653 --> 00:01:47.216
 the AI, not the data).
 
-00:01:47.801 --> 00:01:52.033
+00:01:47.566 --> 00:01:51.789
 Now, step by step. Step 1.
 Open the sample expense list.
 
-00:01:52.033 --> 00:01:57.171
+00:01:51.789 --> 00:01:56.917
 Open expenses_2026-10_answer.csv
 from "Sample files" in the web app.
 
-00:01:57.171 --> 00:02:02.613
+00:01:56.917 --> 00:02:02.347
 Column A is the date, B the description,
 C the amount and D the account;
 
-00:02:02.613 --> 00:02:06.089
+00:02:02.347 --> 00:02:05.816
 data is in rows 2-21
 (fictional data). Step 2.
 
-00:02:06.089 --> 00:02:11.530
+00:02:05.816 --> 00:02:11.245
 Open ACC-012 in the web app and fill
 in the form. Enter the app you use,
 
-00:02:11.530 --> 00:02:16.820
+00:02:11.245 --> 00:02:16.524
 the column layout and the totals you
 need (total, Travel total, count,
 
-00:02:16.820 --> 00:02:22.110
+00:02:16.524 --> 00:02:21.803
 count of 100.00 or more). Do not
 enter the amounts themselves. Step 3.
 
-00:02:22.110 --> 00:02:26.417
+00:02:21.803 --> 00:02:26.101
 Click Build prompt -> Copy ->
 paste into the AI and send.
 
-00:02:26.417 --> 00:02:28.307
+00:02:26.101 --> 00:02:27.987
 Same as the common steps.
 
-00:02:28.657 --> 00:02:33.769
+00:02:28.337 --> 00:02:33.449
 Step 4. Paste the formulas into F2-F5.
 Paste the formulas starting at F2.
 
-00:02:33.769 --> 00:02:37.481
+00:02:33.449 --> 00:02:37.161
 If you see an error, check
 "Common mistakes". Step 5.
 
-00:02:37.481 --> 00:02:40.773
+00:02:37.161 --> 00:02:40.453
 Check without formulas
 and save the test table.
 
-00:02:40.773 --> 00:02:45.746
+00:02:40.453 --> 00:02:45.426
 Compare the formula results with the
 status-bar sum for C2:C21 and with
 
-00:02:45.746 --> 00:02:50.929
+00:02:45.426 --> 00:02:50.609
 the sum after filtering column D to
 "Travel". Save the results as a table.
 
-00:02:51.279 --> 00:02:54.733
+00:02:50.959 --> 00:02:54.413
 Here is the actual prompt
 and an example of the output.
 
-00:02:54.733 --> 00:02:58.063
+00:02:54.413 --> 00:02:57.743
 Just copy the prompt, paste
 it into the AI, and send.
 
-00:02:58.413 --> 00:03:03.601
+00:02:58.093 --> 00:03:03.281
 Never use the AI's answer as
 is. Here are 5 things to check.
 
-00:03:03.601 --> 00:03:09.394
+00:03:03.281 --> 00:03:09.074
 The total-amount formula matches
 the status-bar sum when you select
 
-00:03:09.394 --> 00:03:15.620
+00:03:09.074 --> 00:03:15.300
 C2:C21 (3,287.46 with the sample data)
 The Travel total (348.20 with the
 
-00:03:15.620 --> 00:03:21.760
+00:03:15.300 --> 00:03:21.440
 sample data) matches the sum after
 filtering column D Number of entries
 
-00:03:21.760 --> 00:03:27.726
+00:03:21.440 --> 00:03:27.406
 is 20 and entries of 100.00 or more
 is 5 (sample data) Formula ranges
 
-00:03:27.726 --> 00:03:33.520
+00:03:27.406 --> 00:03:33.200
 reach the last row of data (row
 21) You did not paste real amounts,
 
-00:03:33.520 --> 00:03:37.325
+00:03:33.200 --> 00:03:37.005
 customer names or
 personal names into the AI
 
-00:03:37.675 --> 00:03:42.132
+00:03:37.355 --> 00:03:41.812
 Common mistakes, and how to fix them.
 Pasting the formula shows #NAME?.
 
-00:03:42.132 --> 00:03:44.517
+00:03:41.812 --> 00:03:44.197
 In that case: Check
 the function name,
 
-00:03:44.517 --> 00:03:49.099
+00:03:44.197 --> 00:03:48.779
 commas and brackets for typos or
 non-standard characters and retype them.
 
-00:03:49.099 --> 00:03:53.619
+00:03:48.779 --> 00:03:53.299
 If it still fails, tell the AI which
 app you use. The Travel total is 0.
 
-00:03:53.619 --> 00:03:54.435
+00:03:53.299 --> 00:03:54.115
 In that case:
 
-00:03:54.435 --> 00:03:58.767
+00:03:54.115 --> 00:03:58.447
 Check that the condition text exactly
 matches the account name in the
 
-00:03:58.767 --> 00:04:02.784
+00:03:58.447 --> 00:04:02.464
 table. If there are extra spaces,
 ask the AI how to remove them.
 
-00:04:03.134 --> 00:04:08.261
+00:04:02.814 --> 00:04:07.941
 One last important point. Do not enter
 real customer names, personal names,
 
-00:04:08.261 --> 00:04:11.269
+00:04:07.941 --> 00:04:10.949
 bank account numbers
 or unpublished results.
 
-00:04:11.269 --> 00:04:14.482
+00:04:10.949 --> 00:04:14.162
 Always practice with the
 fictional sample data,
 
-00:04:14.482 --> 00:04:18.857
+00:04:14.162 --> 00:04:18.537
 and check your company's AI policy
 before using AI on real work.
 
-00:04:19.207 --> 00:04:23.201
+00:04:18.887 --> 00:04:22.881
 The practice data and prompts are
 in the web app and the lesson PDF.
 
-00:04:23.201 --> 00:04:25.198
+00:04:22.881 --> 00:04:24.878
 When you've finished today's work,
 
-00:04:25.198 --> 00:04:28.252
+00:04:24.878 --> 00:04:27.932
 mark the lesson as done in
 your progress. Great job.

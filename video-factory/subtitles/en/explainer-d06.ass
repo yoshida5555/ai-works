@@ -60,28 +60,28 @@ Dialogue: 0,0:02:35.36,0:02:39.16,Default,,0,0,0,,Check it against the invoice\N
 Dialogue: 0,0:02:39.16,0:02:41.91,Default,,0,0,0,,then paste the table\Ninto Excel and save it.
 Dialogue: 0,0:02:42.26,0:02:45.72,Default,,0,0,0,,Here is the actual prompt\Nand an example of the output.
 Dialogue: 0,0:02:45.72,0:02:49.04,Default,,0,0,0,,Just copy the prompt, paste\Nit into the AI, and send.
-Dialogue: 0,0:02:49.39,0:02:54.78,Default,,0,0,0,,Never use the AI's answer as\Nis. Here are 5 things to check.
-Dialogue: 0,0:02:54.78,0:02:58.74,Default,,0,0,0,,The table has 8 rows\N(same as the statement,
-Dialogue: 0,0:02:58.74,0:03:04.93,Default,,0,0,0,,without the opening balance) Deposits\Ntotal 11,000.12 and withdrawals
-Dialogue: 0,0:03:04.93,0:03:05.83,Default,,0,0,0,,18,556.60,
-Dialogue: 0,0:03:05.83,0:03:11.85,Default,,0,0,0,,matching your own SUM (sample)\N32,000.00 + deposits - withdrawals =
-Dialogue: 0,0:03:11.85,0:03:12.75,Default,,0,0,0,,24,443.52,
-Dialogue: 0,0:03:12.75,0:03:19.31,Default,,0,0,0,,matching the last row's balance You\Ndecided the medium and low confidence
-Dialogue: 0,0:03:19.31,0:03:20.56,Default,,0,0,0,,rows yourself,
-Dialogue: 0,0:03:20.56,0:03:27.03,Default,,0,0,0,,using invoices No account numbers or\Npersonal names were pasted into the
-Dialogue: 0,0:03:27.03,0:03:27.21,Default,,0,0,0,,AI
-Dialogue: 0,0:03:27.56,0:03:29.87,Default,,0,0,0,,Common mistakes, and how to fix them.
-Dialogue: 0,0:03:29.87,0:03:34.16,Default,,0,0,0,,The AI's table has fewer rows than\Nthe statement. In that case: Send:
-Dialogue: 0,0:03:34.16,0:03:36.34,Default,,0,0,0,,"The original statement has 8 rows.
-Dialogue: 0,0:03:36.34,0:03:40.64,Default,,0,0,0,,Please redo the table including the\Nmissing rows." The check says "no
-Dialogue: 0,0:03:40.64,0:03:41.95,Default,,0,0,0,,match". In that case:
-Dialogue: 0,0:03:41.95,0:03:46.43,Default,,0,0,0,,Compare the amounts in the AI's table\Nwith the original statement row by
-Dialogue: 0,0:03:46.43,0:03:49.23,Default,,0,0,0,,row. If any differ,\Ndon't use the AI's table;
-Dialogue: 0,0:03:49.23,0:03:51.28,Default,,0,0,0,,the original amounts are correct.
-Dialogue: 0,0:03:51.63,0:03:56.76,Default,,0,0,0,,One last important point. Do not enter\Nreal customer names, personal names,
-Dialogue: 0,0:03:56.76,0:03:59.77,Default,,0,0,0,,bank account numbers\Nor unpublished results.
-Dialogue: 0,0:03:59.77,0:04:02.98,Default,,0,0,0,,Always practice with the\Nfictional sample data,
-Dialogue: 0,0:04:02.98,0:04:07.36,Default,,0,0,0,,and check your company's AI policy\Nbefore using AI on real work.
-Dialogue: 0,0:04:07.71,0:04:11.70,Default,,0,0,0,,The practice data and prompts are\Nin the web app and the lesson PDF.
-Dialogue: 0,0:04:11.70,0:04:13.70,Default,,0,0,0,,When you've finished today's work,
-Dialogue: 0,0:04:13.70,0:04:16.75,Default,,0,0,0,,mark the lesson as done in\Nyour progress. Great job.
+Dialogue: 0,0:02:49.39,0:02:54.85,Default,,0,0,0,,Never use the AI's answer as\Nis. Here are 5 things to check.
+Dialogue: 0,0:02:54.85,0:02:58.85,Default,,0,0,0,,The table has 8 rows\N(same as the statement,
+Dialogue: 0,0:02:58.85,0:03:05.12,Default,,0,0,0,,without the opening balance) Deposits\Ntotal 11,000.12 and withdrawals
+Dialogue: 0,0:03:05.12,0:03:06.03,Default,,0,0,0,,18,556.60,
+Dialogue: 0,0:03:06.03,0:03:12.12,Default,,0,0,0,,matching your own SUM (sample)\N32,000.00 + deposits - withdrawals =
+Dialogue: 0,0:03:12.12,0:03:13.03,Default,,0,0,0,,24,443.52,
+Dialogue: 0,0:03:13.03,0:03:19.66,Default,,0,0,0,,matching the last row's balance You\Ndecided the medium and low confidence
+Dialogue: 0,0:03:19.66,0:03:20.93,Default,,0,0,0,,rows yourself,
+Dialogue: 0,0:03:20.93,0:03:27.48,Default,,0,0,0,,using invoices No account numbers or\Npersonal names were pasted into the
+Dialogue: 0,0:03:27.48,0:03:27.66,Default,,0,0,0,,AI
+Dialogue: 0,0:03:28.01,0:03:30.31,Default,,0,0,0,,Common mistakes, and how to fix them.
+Dialogue: 0,0:03:30.31,0:03:34.61,Default,,0,0,0,,The AI's table has fewer rows than\Nthe statement. In that case: Send:
+Dialogue: 0,0:03:34.61,0:03:36.79,Default,,0,0,0,,"The original statement has 8 rows.
+Dialogue: 0,0:03:36.79,0:03:41.09,Default,,0,0,0,,Please redo the table including the\Nmissing rows." The check says "no
+Dialogue: 0,0:03:41.09,0:03:42.39,Default,,0,0,0,,match". In that case:
+Dialogue: 0,0:03:42.39,0:03:46.88,Default,,0,0,0,,Compare the amounts in the AI's table\Nwith the original statement row by
+Dialogue: 0,0:03:46.88,0:03:49.68,Default,,0,0,0,,row. If any differ,\Ndon't use the AI's table;
+Dialogue: 0,0:03:49.68,0:03:51.73,Default,,0,0,0,,the original amounts are correct.
+Dialogue: 0,0:03:52.08,0:03:57.21,Default,,0,0,0,,One last important point. Do not enter\Nreal customer names, personal names,
+Dialogue: 0,0:03:57.21,0:04:00.22,Default,,0,0,0,,bank account numbers\Nor unpublished results.
+Dialogue: 0,0:04:00.22,0:04:03.43,Default,,0,0,0,,Always practice with the\Nfictional sample data,
+Dialogue: 0,0:04:03.43,0:04:07.81,Default,,0,0,0,,and check your company's AI policy\Nbefore using AI on real work.
+Dialogue: 0,0:04:08.16,0:04:12.15,Default,,0,0,0,,The practice data and prompts are\Nin the web app and the lesson PDF.
+Dialogue: 0,0:04:12.15,0:04:14.15,Default,,0,0,0,,When you've finished today's work,
+Dialogue: 0,0:04:14.15,0:04:17.20,Default,,0,0,0,,mark the lesson as done in\Nyour progress. Great job.
